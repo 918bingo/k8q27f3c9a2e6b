@@ -1,0 +1,509 @@
+/* rev-20261202-t220
+   1) Equal year/month/day fields on one row, same width and height.
+   2) Reserved bottom row for 進入 / Enter on directory cards.
+   3) Public-shell visual quality (framework, nav, cards, tools shell).
+
+   Do not change protected first-screen geometry from t219:
+   header 80px desktop / existing 56px small; home luopan 520×520 desktop
+   and 300×300 at ≤560px; placement drawing 504×504; palm early-submit.
+   Do not restyle 六爻 ritual, temple hall, shop shelf, or .sx-marks grid.
+   Do not restore .card-index or the five-phase decorative rings.
+   Fonts remain Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC.
+   Colors remain #0b0b0b / #c6a15b / #efe6d2. No pink, no HK Grotesk.
+*/
+
+/* ========================================================================
+   1. Date fields: one row, three equal boxes, labels uncut
+   ======================================================================== */
+
+.dtt-ymd,
+body.bazi-template .bazi-panel .dtt-ymd,
+body.shengxiao-template .dtt-ymd,
+body.elements-template .dtt-ymd,
+body.palmistry-template .palm-ymd {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dtt-ymd > .dtt-select,
+body.palmistry-template .palm-ymd > select,
+body.palmistry-template .palm-ymd > .palm-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.dtt-select-btn,
+body.palmistry-template .palm-ymd .palm-input,
+body.palmistry-template .palm-ymd select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  line-height: 44px;
+}
+
+/* Keep the chevron in flow so all three buttons share the same inner rhythm. */
+.dtt-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.2;
+  padding: 0 10px 0 12px;
+}
+
+.dtt-select-btn::after {
+  flex: 0 0 8px;
+  margin-left: 8px;
+}
+
+/* Open panel matches the field width — no max-content protrusion. */
+.dtt-select-panel,
+body.shengxiao-template .dtt-select-panel,
+body.bazi-template .dtt-select-panel,
+body.elements-template .dtt-select-panel {
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  min-width: 100%;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.dtt-option {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  padding-right: 12px;
+}
+
+
+/* Outfit / 八字 panels used a 2-column field grid, which squeezed the day
+   box and clipped “December”. Let the date field take the full row. */
+.dtt-birthdate,
+.dtt-ymd {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+body.elements-template .inquiry .panel > .field:has(.dtt-birthdate),
+body.elements-template .inquiry .panel > .field:has(#dtt-birthdate),
+body.elements-template .inquiry .panel > .field:has(.dtt-ymd),
+body.bazi-template .bazi-panel > .field:has(.dtt-birthdate),
+body.bazi-template .bazi-panel .field:has(.dtt-ymd),
+body.shengxiao-template .sx-inquiry .panel > .field:has(.dtt-birthdate) {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Stay on one row at phone width; tighten chrome so 十二月 / 二十七日 / December still fit. */
+@media (max-width: 700px) {
+  .dtt-ymd,
+  body.bazi-template .bazi-panel .dtt-ymd,
+  body.shengxiao-template .dtt-ymd,
+  body.elements-template .dtt-ymd,
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .dtt-select-btn,
+  body.palmistry-template .palm-ymd .palm-input,
+  body.palmistry-template .palm-ymd select {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13px;
+  }
+
+  .dtt-select-btn::after {
+    margin-left: 4px;
+  }
+
+  .dtt-option {
+    font-size: 13px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* ========================================================================
+   2. Directory cards: reserved footer row for 進入 / Enter
+   ======================================================================== */
+
+body.home-template .entries .card,
+body.practice-template .practice-grid .card,
+body.tools-template .tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* overflow stays hidden for the sheen, but the enter row is in-flow */
+}
+
+body.practice-template .practice-grid .card {
+  padding: 0 20px 20px;
+}
+body.practice-template .practice-grid .sc-card-media {
+  flex: 0 0 auto;
+  margin: 0 -20px 0;
+  width: calc(100% + 40px);
+  max-width: none;
+}
+body.practice-template .practice-grid .card > h2 {
+  margin-top: 16px;
+}
+
+body.home-template .entries .card > h2,
+body.practice-template .practice-grid .card > h2,
+body.tools-template .tool-card > h2 {
+  flex: 0 0 auto;
+}
+
+body.home-template .entries .card > p,
+body.practice-template .practice-grid .card > p,
+body.tools-template .tool-card > p {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+body.home-template .entries .card::after,
+body.practice-template .practice-grid .card::after {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: auto;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 16px 0 0;
+  min-height: 32px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Home first screen is tight on 390 (EN fold margin was ~28px). Keep the
+   footer row compact there so the 300×300 luopan, lede and CTA stay on screen. */
+@media (max-width: 560px) {
+  body.home-template .entries .card::after {
+    padding-top: 8px;
+    min-height: 20px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+}
+
+body.tools-template .tool-card .link-quiet {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  box-sizing: border-box;
+}
+
+/* ========================================================================
+   3. Visual quality — atmosphere, nav, surfaces, type (no geometry grabs)
+   ======================================================================== */
+
+/* Fine grain + a quiet gold wash: first-screen texture without flattening
+   the 3D luopan or temple statues (those sit above this layer). */
+body.home-template,
+body.practice-template,
+body.tools-template,
+body.elements-template,
+body.bazi-template,
+body.shengxiao-template,
+body.shengxiao-profile-template,
+body.palmistry-template,
+body.placement-template,
+body.daily-template,
+body.consult-template,
+body.membership-template,
+body.feixing-template {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(198, 161, 91, 0.10), transparent 58%),
+    url("../img/rev1202-grain.png");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 70vh, 128px 128px;
+  background-attachment: scroll, scroll;
+}
+
+body.home-template .hero {
+  background:
+    radial-gradient(ellipse 64% 72% at 78% 46%, rgba(198, 161, 91, 0.11), transparent 62%),
+    radial-gradient(ellipse 48% 36% at 18% 8%, rgba(239, 230, 210, 0.04), transparent 55%);
+}
+
+body.practice-template .practice-hero,
+body.tools-template .tools-hero,
+body.elements-template .sc-hero,
+body.bazi-template .bazi-hero,
+body.consult-template .consult-hero {
+  background:
+    radial-gradient(ellipse 70% 80% at 12% 0%, rgba(198, 161, 91, 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 50% at 90% 20%, rgba(198, 161, 91, 0.04), transparent 50%);
+}
+
+/* Navigation: same 80px bar, quieter rule, more deliberate current state. */
+header {
+  border-bottom-color: rgba(198, 161, 91, 0.22);
+  background: linear-gradient(180deg, rgba(18, 17, 14, 0.96), rgba(11, 11, 11, 0.92));
+}
+
+nav {
+  letter-spacing: 0.12em;
+}
+
+nav a {
+  position: relative;
+  padding: 6px 0 8px;
+}
+
+nav a.current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.lang .current {
+  color: var(--gold);
+}
+
+/* Kickers and titles: more tracking, still the existing scale.
+   Do not bump home/placement/palm type on short desktops or 390. */
+.kicker {
+  letter-spacing: 0.28em;
+}
+
+/* Card surface: a quiet object, not a flat box. Image frames get a hairline. */
+body.home-template .entries .card,
+body.practice-template .practice-grid .card,
+body.tools-template .tool-card {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.04), transparent 34%),
+    var(--bg-raised);
+  border-color: rgba(198, 161, 91, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+body.practice-template .practice-grid .sc-card-media {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.18);
+  background: #0b0b0b;
+}
+
+body.practice-template .practice-grid .sc-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+body.home-template .entries .card:hover,
+body.home-template .entries .card:focus-visible,
+body.practice-template .practice-grid .card:hover,
+body.practice-template .practice-grid .card:focus-visible,
+body.tools-template .tool-card:hover,
+body.tools-template .tool-card:focus-visible {
+  border-color: var(--gold-dim);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    0 0 0 1px rgba(198, 161, 91, 0.28),
+    0 16px 36px rgba(0, 0, 0, 0.38);
+}
+
+header a:focus-visible,
+.lang a:focus-visible,
+.lang button:focus-visible,
+.consult:focus-visible,
+footer a:focus-visible,
+.consult-strip a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* Tools shell only (not the 飞星 plate, 六爻 stage, or shop shelf). */
+body.tools-template .tools-hero h1 {
+  letter-spacing: 0.06em;
+}
+
+body.tools-template .tool-card .link-quiet {
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  border-bottom-color: rgba(198, 161, 91, 0.45);
+}
+
+/* Consultation strip: a drawn hairline rather than a heavy rule. */
+.consult-strip {
+  border-top-color: rgba(198, 161, 91, 0.22);
+  border-bottom-color: rgba(42, 38, 28, 0.9);
+  background: linear-gradient(180deg, rgba(198, 161, 91, 0.04), transparent 70%);
+}
+
+/* Forms on outfit / oracles sit on a slightly lifted panel edge. */
+body.elements-template .inquiry .panel,
+body.bazi-template .bazi-panel,
+body.shengxiao-template .sx-inquiry .panel {
+  border-color: rgba(198, 161, 91, 0.22);
+  box-shadow: inset 0 1px 0 rgba(239, 230, 210, 0.06);
+}
+
+/* Five-phase intro cards: keep Metal naming and t219 types-first layout;
+   only give the frames a quieter edge. */
+body.elements-template .types .type-card,
+body.elements-template .type-card {
+  border-color: rgba(198, 161, 91, 0.20);
+}
+
+/* Do not let later hover transforms eat 390 home space: transform is visual only. */
+
+/* ========================================================================
+   4. Home luopan: GPU-composited layers + plate volume
+   Layout size stays 520×520 desktop / 300×300 at ≤560px. Do not flatten
+   the plate. Do not copy Moon Omens' globe, stars, or brand.
+   ======================================================================== */
+
+.luopan-layer-stack {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: inherit;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.luopan-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+body.home-template .luopan-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+}
+
+body.home-template .luopan-wrap {
+  transform-style: preserve-3d;
+  box-shadow: 0 28px 40px rgba(0, 0, 0, 0.45), 0 8px 22px rgba(198, 161, 91, 0.16);
+  border-radius: 50%;
+}
+
+body.home-template .luopan-wrap > svg#luopan-svg {
+  position: relative;
+  z-index: 0;
+  transform: rotateX(14deg);
+  transform-style: preserve-3d;
+  /* Volume shadow is on the wrap (box-shadow), not a per-svg drop-shadow. */
+}
+
+body.home-template .luopan-layer-stack {
+  transform: translateX(-50%) rotateX(14deg);
+  transform-style: preserve-3d;
+}
+
+/* Volume light: a gold specular wash and a thin rim, not a copied starfield. */
+body.home-template .luopan-wrap::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -6%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.home-template .luopan-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 42% 28% at 32% 22%, rgba(239, 230, 210, 0.16), transparent 62%),
+    radial-gradient(ellipse 70% 70% at 50% 50%, transparent 58%, rgba(198, 161, 91, 0.10) 72%, transparent 76%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    inset 0 -14px 28px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luopan-layer { will-change: auto; }
+}
+
+.luopan-tianxin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: inherit;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+body.home-template .luopan-tianxin {
+  transform: translateX(-50%) rotateX(14deg);
+}
+
+body.home-template .luopan-stage .sound-toggle {
+  z-index: 5;
+}
+
+.luopan-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+body.home-template .luopan-wrap svg,
+body.home-template .luopan-wrap canvas,
+body.home-template .luopan-wrap img,
+body.home-template .luopan-wrap object {
+  filter: none !important;
+}

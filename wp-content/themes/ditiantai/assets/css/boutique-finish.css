@@ -1,0 +1,1906 @@
+/* boutique-finish: first-screen presence, lighting, hover, inviting cards.
+   Stack after comfort-pass2 (enqueue 140, version 0.1.23-bf3).
+   Do not shrink the home luopan. Do not restyle 六爻 or the temple hall.
+   Tokens stay #0b0b0b / #c6a15b / #efe6d2. Gold in English is Metal.
+   Fonts remain Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC. */
+
+/* ========================================================================
+   Shared lighting, buttons, inviting cards
+   ======================================================================== */
+
+body.home-template .hero,
+body.tools-template .tools-hero,
+body.bazi-template .tools-hero,
+body.palmistry-template .tools-hero,
+body.shengxiao-template .tools-hero,
+body.shengxiao-profile-template .sxp-head,
+body.practice-template .practice-hero,
+body.placement-template .page-hero,
+body.elements-template .page-hero,
+body.daily-template .page-hero,
+body.shop-template .shop-hero,
+body.is-shop .shop-hero,
+body.is-shop .shop-sub-hero,
+body.is-shop .pdp,
+body.consult-template .page-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+body.home-template .hero::before,
+body.tools-template .tools-hero::before,
+body.bazi-template .tools-hero::before,
+body.palmistry-template .tools-hero::before,
+body.shengxiao-template .tools-hero::before,
+body.practice-template .practice-hero::before,
+body.placement-template .page-hero::before,
+body.elements-template .page-hero::before,
+body.daily-template .page-hero::before,
+body.shop-template .shop-hero::before,
+body.is-shop .shop-hero::before,
+body.is-shop .shop-sub-hero::before,
+body.consult-template .page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 58% 72% at 82% 42%, rgba(198, 161, 91, 0.26), transparent 62%),
+    radial-gradient(ellipse 36% 48% at 8% 18%, rgba(198, 161, 91, 0.10), transparent 58%),
+    radial-gradient(ellipse 80% 50% at 40% 110%, rgba(198, 161, 91, 0.08), transparent 55%),
+    radial-gradient(ellipse 100% 40% at 50% -8%, rgba(239, 230, 210, 0.05), transparent 50%);
+}
+
+body.tools-template .tools-hero::after,
+body.shengxiao-template .tools-hero::after,
+body.consult-template .page-hero::after {
+  content: "";
+  position: absolute;
+  right: -4%;
+  top: 50%;
+  width: min(28vw, 280px);
+  height: min(28vw, 280px);
+  transform: translateY(-50%);
+  background: url("../img/luopan-ditiantai.svg") no-repeat center / contain;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 24px rgba(198, 161, 91, 0.18));
+}
+
+body.home-template .hero > *,
+body.tools-template .tools-hero > *,
+body.bazi-template .tools-hero > *,
+body.palmistry-template .tools-hero > *,
+body.shengxiao-template .tools-hero > *,
+body.practice-template .practice-hero > *,
+body.placement-template .page-hero > *,
+body.elements-template .page-hero > *,
+body.daily-template .page-hero > *,
+body.shop-template .shop-hero > *,
+body.is-shop .shop-hero > *,
+body.is-shop .shop-sub-hero > *,
+body.consult-template .page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inviting clickable cards: lift, gold edge, top highlight, shine */
+body.home-template .entries .card,
+body.tools-template .tool-card,
+body.practice-template .practice-grid .card,
+body.is-shop .piece-card,
+body.is-shop .shop-card,
+body.shengxiao-template .sx-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.32s ease,
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background 0.28s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+body.home-template .entries .card::before,
+body.tools-template .tool-card::before,
+body.practice-template .practice-grid .card::before,
+body.is-shop .piece-card::before,
+body.is-shop .shop-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(198, 161, 91, 0.14) 48%, transparent 64%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.home-template .entries .card:hover,
+body.home-template .entries .card:focus-visible,
+body.tools-template .tool-card:hover,
+body.tools-template .tool-card:focus-visible,
+body.practice-template .practice-grid .card:hover,
+body.practice-template .practice-grid .card:focus-visible,
+body.is-shop .piece-card:hover,
+body.is-shop .piece-card:focus-visible,
+body.is-shop .shop-card:hover,
+body.is-shop .shop-card:focus-visible,
+body.shengxiao-template .sx-frame:hover,
+body.shengxiao-template .sx-frame:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    0 0 0 1px rgba(198, 161, 91, 0.38),
+    0 18px 40px rgba(0, 0, 0, 0.42),
+    0 8px 28px rgba(198, 161, 91, 0.20);
+}
+
+body.home-template .entries .card:hover::before,
+body.home-template .entries .card:focus-visible::before,
+body.tools-template .tool-card:hover::before,
+body.tools-template .tool-card:focus-visible::before,
+body.practice-template .practice-grid .card:hover::before,
+body.practice-template .practice-grid .card:focus-visible::before,
+body.is-shop .piece-card:hover::before,
+body.is-shop .piece-card:focus-visible::before,
+body.is-shop .shop-card:hover::before,
+body.is-shop .shop-card:focus-visible::before {
+  transform: translateX(130%);
+}
+
+body.home-template .entries .card:focus-visible,
+body.tools-template .tool-card:focus-visible,
+body.practice-template .practice-grid .card:focus-visible,
+body.is-shop .piece-card:focus-visible,
+body.is-shop .shop-card:focus-visible,
+body.shengxiao-template .sx-frame:focus-visible {
+  outline: none;
+}
+
+/* Enter cue on directory cards */
+body.lang-zh.home-template .entries .card::after,
+body.lang-zh.practice-template .practice-grid .card::after {
+  content: "進入";
+}
+body.lang-en.home-template .entries .card::after,
+body.lang-en.practice-template .practice-grid .card::after {
+  content: "Enter";
+}
+body.home-template .entries .card::after,
+body.practice-template .practice-grid .card::after {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+body.tools-template .tool-card .link-quiet {
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  margin-top: 12px;
+  display: inline-block;
+}
+
+/* Buttons: slightly richer gold presence */
+body.home-template .btn,
+body.tools-template .btn,
+body.bazi-template .btn,
+body.palmistry-template .btn,
+body.shengxiao-template .btn,
+body.practice-template .btn,
+body.placement-template .btn,
+body.elements-template .btn,
+body.daily-template .btn,
+body.shop-template .btn,
+body.is-shop .btn,
+body.consult-template .btn,
+body.consult-template .submit {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.2s ease, filter 0.2s ease;
+}
+body.home-template .btn:hover,
+body.tools-template .btn:hover,
+body.bazi-template .btn:hover,
+body.palmistry-template .btn:hover,
+body.shengxiao-template .btn:hover,
+body.practice-template .btn:hover,
+body.placement-template .btn:hover,
+body.elements-template .btn:hover,
+body.daily-template .btn:hover,
+body.shop-template .btn:hover,
+body.is-shop .btn:hover,
+body.consult-template .btn:hover,
+body.consult-template .submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(198, 161, 91, 0.36), 0 0 0 1px rgba(198, 161, 91, 0.35);
+  filter: brightness(1.04);
+}
+
+/* ========================================================================
+   Home: first-screen composition. Luopan size is not reduced.
+   ======================================================================== */
+
+@media (min-width: 901px) {
+  body.home-template .hero {
+    min-height: 0;
+    padding: 28px 0 32px;
+    overflow: visible;
+    display: block;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+  }
+  body.home-template .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 520px);
+    grid-template-areas:
+      "copy stage"
+      "entries stage";
+    column-gap: 48px;
+    row-gap: 18px;
+    align-items: start;
+  }
+  body.home-template .hero-copy {
+    grid-area: copy;
+    display: block;
+  }
+  body.home-template .luopan-stage {
+    grid-area: stage;
+    align-self: center;
+    width: 100%;
+    max-width: none;
+  }
+  /* Keep the plate at its existing 520px cap; do not shrink. */
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap svg {
+    max-width: 520px;
+    width: 100%;
+  }
+  body.home-template .entries {
+    grid-area: entries;
+    padding: 0;
+  }
+  body.home-template .entry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  body.home-template .entries .card {
+    min-height: 0;
+    padding: 16px 16px 14px;
+    background:
+      linear-gradient(180deg, rgba(198, 161, 91, 0.06), transparent 42%),
+      var(--bg-raised);
+  }
+  body.home-template .entries .card-index {
+    margin-bottom: 6px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+  body.home-template .entries .card h2 {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  body.home-template .entries .card p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  body.home-template .hero h1 {
+    font-size: 42px;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+  body.home-template .hero .kicker {
+    margin-bottom: 12px;
+  }
+  body.home-template .hero .lede {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 28em;
+  }
+}
+
+/* Richer, unflattened lighting around the existing large compass */
+body.home-template .luopan-stage {
+  position: relative;
+  isolation: isolate;
+}
+body.home-template .luopan-stage::before {
+  content: "";
+  position: absolute;
+  inset: -2% -2% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(198, 161, 91, 0.42), rgba(198, 161, 91, 0.14) 36%, transparent 68%),
+    radial-gradient(circle at 38% 32%, rgba(239, 230, 210, 0.16), transparent 34%);
+  filter: blur(16px);
+  z-index: 0;
+  pointer-events: none;
+  animation: sc-breathe 9s ease-in-out infinite;
+}
+body.home-template .luopan-stage::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.62), transparent 72%);
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+}
+body.home-template .luopan-wrap {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 32px rgba(198, 161, 91, 0.28)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.home-template .hero { padding: 20px 0 22px; }
+  body.home-template .hero h1 { font-size: 38px; margin-bottom: 10px; }
+  body.home-template .hero .lede { margin-bottom: 16px; font-size: 15px; }
+  body.home-template .hero-grid { row-gap: 12px; column-gap: 36px; }
+  body.home-template .entries .card { padding: 12px 14px 12px; }
+  body.home-template .entries .card p { font-size: 12.5px; line-height: 1.5; }
+  body.home-template .entries .card::after { margin-top: 8px; }
+}
+
+/* Mobile home: stacked order already defined; keep compass width, tighten cards */
+@media (max-width: 900px) {
+  body.home-template .hero {
+    min-height: 0;
+    overflow: visible;
+  }
+  body.home-template .hero-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  body.home-template .hero-copy { display: contents; }
+  body.home-template .entries {
+    order: 5;
+    padding: 8px 0 0;
+    width: 100%;
+  }
+  body.home-template .luopan-stage { order: 2; }
+}
+@media (max-width: 560px) {
+  body.home-template .entry-grid { grid-template-columns: 1fr; gap: 10px; }
+  body.home-template .entries .card {
+    min-height: 0;
+    padding: 16px 16px 14px;
+  }
+  body.home-template .entries .card p { font-size: 13px; line-height: 1.55; }
+}
+
+/* ========================================================================
+   Oracles directory, zodiac directory, zodiac intro
+   ======================================================================== */
+
+@media (min-width: 901px) {
+  body.tools-template .tools-hero,
+  body.shengxiao-template .tools-hero {
+    padding: 36px 0 20px;
+  }
+  body.tools-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1 {
+    font-size: 44px;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+  body.tools-template .tools-hero .lede,
+  body.shengxiao-template .tools-hero .lede {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 30em;
+  }
+  body.tools-template .tool-grid {
+    gap: 18px 20px;
+  }
+  body.tools-template .tool-card {
+    padding: 24px 24px 22px;
+    min-height: 0;
+    background:
+      linear-gradient(180deg, rgba(198, 161, 91, 0.07), transparent 44%),
+      var(--bg-raised);
+  }
+  body.tools-template .tool-card p { line-height: 1.65; }
+}
+
+body.shengxiao-template .sx-marks {
+  gap: 16px;
+}
+body.shengxiao-template .sx-frame {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(198, 161, 91, 0.16), transparent 62%),
+    var(--bg-raised);
+}
+body.shengxiao-template .sx-frame:hover img,
+body.shengxiao-template .sx-frame:focus-visible img {
+  filter: drop-shadow(0 0 16px rgba(198, 161, 91, 0.35));
+  transform: scale(1.03);
+}
+body.shengxiao-template .sx-frame img {
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* Profile intro chrome only — do not restyle the long article body. */
+body.shengxiao-profile-template .sxp-head {
+  position: relative;
+}
+body.shengxiao-profile-template .sxp-head::before {
+  content: "";
+  position: absolute;
+  inset: -8% -4% auto;
+  height: 140%;
+  background:
+    radial-gradient(ellipse 60% 80% at 86% 40%, rgba(198, 161, 91, 0.22), transparent 64%),
+    radial-gradient(ellipse 40% 50% at 10% 20%, rgba(198, 161, 91, 0.08), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+body.shengxiao-profile-template .sxp-head > * { position: relative; z-index: 1; }
+body.shengxiao-profile-template .sxp-glyph {
+  text-shadow: 0 0 28px rgba(198, 161, 91, 0.35);
+  color: var(--gold);
+}
+body.shengxiao-profile-template .sxp-head + * img,
+body.shengxiao-profile-template .sxp-portrait img,
+body.shengxiao-profile-template .sxp-hero img {
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 18px rgba(198, 161, 91, 0.22));
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.tools-template .tools-hero,
+  body.shengxiao-template .tools-hero { padding: 24px 0 12px; }
+  body.tools-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1 { font-size: 38px; margin-bottom: 8px; }
+  body.tools-template .tool-card { padding: 18px 20px 16px; }
+}
+
+/* ========================================================================
+   Daily auspicious outlook, placement, outfit, meals
+   ======================================================================== */
+
+@media (min-width: 901px) {
+  body.practice-template .practice-hero { padding: 36px 0 18px; }
+  body.practice-template .practice-hero h1 { font-size: 44px; }
+  body.practice-template .practice-grid .card {
+    background:
+      linear-gradient(180deg, rgba(198, 161, 91, 0.05), transparent 30%),
+      var(--bg-raised);
+  }
+  body.practice-template .sc-card-media {
+    position: relative;
+    overflow: hidden;
+  }
+  body.practice-template .sc-card-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(198, 161, 91, 0.18), transparent 64%);
+    pointer-events: none;
+  }
+  body.practice-template .practice-grid .card:hover .sc-card-media img,
+  body.practice-template .practice-grid .card:focus-visible .sc-card-media img {
+    transform: scale(1.05);
+  }
+  body.practice-template .sc-card-media img {
+    transition: transform 0.5s ease;
+  }
+}
+
+/* Placement: keep the compass drawing large; pin the confirm button into view */
+@media (min-width: 901px) {
+  body.placement-template .page-hero { padding: 16px 0 6px; }
+  body.placement-template .page-hero h1 { font-size: 36px; margin-bottom: 6px; }
+  body.placement-template .page-hero .lede { margin-bottom: 0; font-size: 15px; line-height: 1.5; }
+  body.placement-template .work { padding-top: 4px; }
+  body.placement-template .work .panel { padding: 16px 18px 16px; }
+  body.placement-template .work .panel h2 { margin-bottom: 6px; }
+  body.placement-template .work .panel-lead { margin-bottom: 8px; font-size: 13px; line-height: 1.45; }
+  body.placement-template .work .field { margin-bottom: 8px; }
+  body.placement-template .work .hint { margin-top: 2px; font-size: 12px; line-height: 1.4; }
+  body.placement-template .work #submit-btn { margin-top: 4px; }
+}
+
+/* Outfit: date and hour share a row so the branch is not pushed under the fold */
+@media (min-width: 901px) {
+  body.elements-template .page-hero,
+  body.elements-template .wuse-top { padding: 16px 0 6px; }
+  body.elements-template .page-hero h1,
+  body.elements-template .wuse-top h1 { font-size: 36px; margin-bottom: 6px; }
+  body.elements-template .page-hero .lede { font-size: 15px; margin-bottom: 0; }
+  body.elements-template .inquiry { padding-top: 4px; }
+  body.elements-template .panel { padding: 16px 20px 16px; }
+  body.elements-template .inquiry .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    align-items: start;
+  }
+  body.elements-template .inquiry .panel > h2,
+  body.elements-template .inquiry .panel > .panel-lead,
+  body.elements-template .inquiry .panel > .form-error,
+  body.elements-template .inquiry .panel > .btn,
+  body.elements-template .inquiry .panel > button {
+    grid-column: 1 / -1;
+  }
+  body.elements-template .inquiry .panel > .field:has(#name-input) {
+    grid-column: 1 / -1;
+  }
+  body.elements-template .inquiry .panel > .field { margin-bottom: 0; min-width: 0; }
+}
+
+@media (min-width: 901px) {
+  body.daily-template .page-hero { padding: 32px 0 16px; }
+}
+
+/* ========================================================================
+   Shop: jewellery-case lighting, hover, first-screen shelf
+   ======================================================================== */
+
+body.is-shop .piece-art {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(198, 161, 91, 0.20), rgba(198, 161, 91, 0.04) 44%, transparent 68%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.55), transparent 60%),
+    #0a0908;
+  overflow: hidden;
+}
+body.is-shop .piece-art svg,
+body.is-shop .piece-art img {
+  transition: transform 0.45s ease, filter 0.45s ease;
+  position: relative;
+  z-index: 1;
+}
+body.is-shop .piece-card:hover .piece-art svg,
+body.is-shop .piece-card:focus-visible .piece-art svg,
+body.is-shop .piece-card:hover .piece-art img,
+body.is-shop .piece-card:focus-visible .piece-art img {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 18px rgba(198, 161, 91, 0.45));
+}
+body.is-shop .piece-card {
+  background:
+    linear-gradient(180deg, rgba(198, 161, 91, 0.04), transparent 28%),
+    #0d0c0a;
+}
+body.is-shop .piece-meta h2 { letter-spacing: 0.06em; }
+
+@media (min-width: 901px) {
+  body.shop-template .shop-hero,
+  body.shop-template .shop-hero.shop-hero-stage {
+    padding: 28px 0 16px;
+  }
+  body.shop-template .shop-hero h1 { font-size: 40px; }
+  body.shop-template .shop-hero-stage-art {
+    position: relative;
+    filter: drop-shadow(0 0 28px rgba(198, 161, 91, 0.32));
+  }
+  body.crystals-template .shop-sub-hero { padding: 28px 0 14px; }
+  body.product-template .pdp { padding-top: 28px; }
+}
+
+body.product-template .pdp-art,
+body.product-template .product-art,
+body.product-template .piece-art {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(198, 161, 91, 0.22), transparent 64%),
+    #0a0908;
+}
+
+/* ========================================================================
+   Consult
+   ======================================================================== */
+
+@media (min-width: 901px) {
+  body.consult-template .page-hero { padding: 32px 0 14px; }
+  body.consult-template .page-hero h1 { font-size: 42px; }
+  body.consult-template .consult-section { padding-top: 8px; }
+  body.consult-template .consult-visual img,
+  body.consult-template .consult-visual svg {
+    filter: drop-shadow(0 0 24px rgba(198, 161, 91, 0.28));
+  }
+}
+
+/* ========================================================================
+   Form completeness: bazi hour, sticky actions, palmistry lines
+   Do not hide hour / place / longitude behind an "advanced" disclosure.
+   ======================================================================== */
+
+/* Hour select needs the full panel width — a 2-col row clips the default label. */
+@media (min-width: 901px) {
+  body.bazi-template .bazi-time-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px 16px;
+  }
+  body.bazi-template .bazi-time-row > .field:has(#branch-select) {
+    grid-column: 1 / -1;
+  }
+  body.bazi-template #branch-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    text-overflow: clip;
+  }
+}
+
+body.bazi-template #branch-select,
+body.elements-template #branch-select,
+body.shengxiao-template #branch-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Mobile: keep the primary action in view without covering fields.
+   Desktop forms must not use sticky — it was painting over 時辰 / 經度 / 擺放方位. */
+@media (max-width: 900px) {
+  body.bazi-template .bazi-panel,
+  body.palmistry-template .palm-form,
+  body.placement-template .work,
+  body.elements-template .inquiry .panel,
+  body.consult-template .consult-panel {
+    padding-bottom: 88px;
+  }
+  body.bazi-template #submit-btn,
+  body.palmistry-template #palm-submit,
+  body.placement-template #submit-btn,
+  body.elements-template #submit-btn,
+  body.consult-template .form-actions {
+    position: sticky;
+    bottom: 8px;
+    z-index: 8;
+  }
+  body.bazi-template #submit-btn,
+  body.palmistry-template #palm-submit,
+  body.placement-template #submit-btn,
+  body.elements-template #submit-btn {
+    box-shadow: 0 10px 28px rgba(198, 161, 91, 0.28), 0 0 0 8px rgba(11, 11, 11, 0.78);
+  }
+  body.consult-template .form-actions {
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0), rgba(11, 11, 11, 0.94) 28%, var(--bg) 100%);
+    padding: 10px 0 8px;
+    margin-top: 8px;
+  }
+  body.consult-template .seats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body.consult-template .seats .seat {
+    flex: 1 1 30%;
+    min-width: 0;
+  }
+}
+
+/* Palmistry: compact the preamble so principal lines appear sooner */
+@media (min-width: 901px) {
+  body.palmistry-template .tools-hero { padding: 22px 0 8px; }
+  body.palmistry-template .tools-hero h1 { font-size: 36px; margin-bottom: 6px; }
+  body.palmistry-template .tools-hero .lede { font-size: 15px; margin-bottom: 0; }
+  body.palmistry-template .outline-body { padding-top: 6px; }
+  body.palmistry-template .palm-box:first-of-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  body.palmistry-template .palm-box:first-of-type > legend {
+    grid-column: 1 / -1;
+  }
+  body.palmistry-template .palm-row { margin-bottom: 0; }
+  body.palmistry-template .palm-box { padding: 12px 16px 14px; margin-bottom: 12px; }
+  body.palmistry-template .hint { margin-top: 2px; line-height: 1.4; }
+}
+
+@media (max-width: 900px) {
+  body.bazi-template .tools-hero { padding: 10px 0 4px; }
+  body.bazi-template .tools-hero .kicker { margin-bottom: 4px; }
+  body.bazi-template .tools-hero h1 { font-size: 24px; margin-bottom: 4px; }
+  body.bazi-template .tools-hero .lede { font-size: 13px; line-height: 1.4; margin-bottom: 0; }
+  body.bazi-template .bazi-body { padding-top: 0; }
+  body.bazi-template .bazi-panel { padding: 10px 14px 12px; }
+  body.bazi-template .bazi-panel h2 { font-size: 17px; margin-bottom: 4px; }
+  body.bazi-template .panel-lead { font-size: 12px; line-height: 1.35; margin-bottom: 4px; }
+  body.bazi-template .bazi-rule { font-size: 11px; line-height: 1.35; margin: 0 0 6px; padding: 4px 8px; }
+  body.bazi-template .hint { font-size: 11px; line-height: 1.35; margin-top: 2px; }
+  body.bazi-template .field { margin-bottom: 6px; }
+  body.bazi-template .field-label { margin-bottom: 2px; }
+  body.bazi-template .ctrl { padding-top: 6px; padding-bottom: 6px; }
+  body.bazi-template #submit-btn { width: 100%; }
+  /* Don't cover 經度 / 性別: no sticky on this page. Compact instead. */
+  body.bazi-template .bazi-panel { padding-bottom: 12px; }
+  body.bazi-template #submit-btn {
+    position: static;
+    box-shadow: none;
+  }
+
+  body.consult-template .page-hero { padding: 20px 0 8px; }
+  body.consult-template .page-hero h1 { font-size: 28px; margin-bottom: 8px; }
+  body.consult-template .page-hero .lede { font-size: 14px; margin-bottom: 0; }
+  body.consult-template .consult-section { padding-top: 8px; }
+  body.consult-template .consult-lead { font-size: 13px; margin-bottom: 10px; }
+  body.consult-template .field { margin-bottom: 8px; }
+  body.consult-template .field textarea { min-height: 64px; height: 64px; }
+  body.consult-template .consult-visual { display: none; }
+  body.consult-template .form-actions .submit { width: 100%; }
+
+  body.palmistry-template .tools-hero { padding: 16px 0 8px; }
+  body.palmistry-template .tools-hero h1 { font-size: 26px; }
+  body.palmistry-template .hint { font-size: 12px; }
+  body.palmistry-template .palm-box { padding: 12px 14px; margin-bottom: 10px; }
+  body.palmistry-template #palm-submit { width: 100%; }
+
+  body.placement-template .page-hero { padding: 18px 0 8px; }
+  body.placement-template #submit-btn { width: 100%; }
+  body.elements-template .page-hero,
+  body.elements-template .wuse-top { padding: 18px 0 8px; }
+  body.elements-template #submit-btn { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  body.bazi-template #branch-select { font-size: 12px; padding-left: 8px; padding-right: 22px; }
+  body.lang-en.bazi-template #branch-select { font-size: 11px; }
+  body.bazi-template .tools-hero { padding: 8px 0 2px; }
+  body.bazi-template .tools-hero h1 { font-size: 22px; margin-bottom: 2px; line-height: 1.2; }
+  body.lang-en.bazi-template .tools-hero h1 { font-size: 20px; }
+  body.bazi-template .tools-hero .lede { font-size: 12px; line-height: 1.35; }
+  body.bazi-template .bazi-panel h2 { font-size: 16px; margin-bottom: 2px; }
+  body.bazi-template .panel-lead { margin-bottom: 2px; line-height: 1.3; }
+  body.bazi-template .bazi-rule { margin: 0 0 4px; padding: 3px 8px; }
+  body.bazi-template #submit-btn { padding: 8px 16px; min-height: 44px; }
+}
+
+/* ========================================================================
+   Light reading mode: keep gold, lower the glow
+   ======================================================================== */
+
+html[data-theme="light"] body.home-template .hero::before,
+html[data-theme="light"] body.tools-template .tools-hero::before,
+html[data-theme="light"] body.practice-template .practice-hero::before,
+html[data-theme="light"] body.shop-template .shop-hero::before,
+html[data-theme="light"] body.is-shop .shop-hero::before,
+html[data-theme="light"] body.consult-template .page-hero::before,
+html[data-theme="light"] body.placement-template .page-hero::before,
+html[data-theme="light"] body.elements-template .page-hero::before,
+html[data-theme="light"] body.daily-template .page-hero::before,
+html[data-theme="light"] body.shengxiao-template .tools-hero::before {
+  background:
+    radial-gradient(ellipse 58% 72% at 82% 42%, rgba(198, 161, 91, 0.14), transparent 62%),
+    radial-gradient(ellipse 36% 48% at 8% 18%, rgba(198, 161, 91, 0.06), transparent 58%);
+}
+html[data-theme="light"] body.home-template .luopan-stage::before {
+  background: radial-gradient(circle at 50% 46%, rgba(198, 161, 91, 0.22), transparent 68%);
+}
+html[data-theme="light"] body.home-template .luopan-wrap {
+  filter: drop-shadow(0 0 18px rgba(198, 161, 91, 0.16));
+}
+html[data-theme="light"] body.bazi-template #submit-btn,
+html[data-theme="light"] body.palmistry-template #palm-submit,
+html[data-theme="light"] body.placement-template #submit-btn,
+html[data-theme="light"] body.elements-template #submit-btn {
+  box-shadow: 0 8px 20px rgba(198, 161, 91, 0.22), 0 0 0 8px rgba(255, 252, 245, 0.86);
+}
+html[data-theme="light"] body.consult-template .form-actions {
+  background: linear-gradient(180deg, rgba(255, 252, 245, 0), rgba(255, 252, 245, 0.94) 30%, #fffcf5 100%);
+}
+
+/* ========================================================================
+   Motion preference
+   ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-template .luopan-stage::before,
+  .sc-halo { animation: none !important; }
+  body.home-template .entries .card,
+  body.tools-template .tool-card,
+  body.practice-template .practice-grid .card,
+  body.is-shop .piece-card,
+  body.is-shop .shop-card,
+  body.shengxiao-template .sx-frame,
+  body.home-template .entries .card::before,
+  body.tools-template .tool-card::before,
+  body.practice-template .practice-grid .card::before,
+  body.is-shop .piece-card::before {
+    transition: none;
+  }
+  body.home-template .entries .card:hover,
+  body.tools-template .tool-card:hover,
+  body.practice-template .practice-grid .card:hover,
+  body.is-shop .piece-card:hover,
+  body.shengxiao-template .sx-frame:hover {
+    transform: none;
+  }
+}
+
+
+/* ========================================================================
+   bf2: English first-screen residuals (do not restyle Chinese layouts
+   that already cleared review). Do not clip copy with overflow.
+   Do not shrink the home luopan or the placement compass drawing.
+   ======================================================================== */
+
+/* 1. Consult ≤560: English topic chips must sit above sticky submit.
+   Chinese already has a gap; English labels/lede wrap taller, so the
+   sticky “Save this enquiry” was painting over Wealth / Relationships / Career. */
+@media (max-width: 560px) {
+  body.lang-en.consult-template .page-hero { padding: 12px 0 4px; }
+  body.lang-en.consult-template .page-hero h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.consult-template .page-hero .lede {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  body.lang-en.consult-template .consult-section { padding-top: 4px; }
+  body.lang-en.consult-template .consult-panel h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.consult-template .consult-lead {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  body.lang-en.consult-template .form-grid { gap: 6px 12px; }
+  body.lang-en.consult-template .field { margin-bottom: 6px; }
+  body.lang-en.consult-template .field label,
+  body.lang-en.consult-template .seat-legend {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  body.lang-en.consult-template .field input {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  body.lang-en.consult-template .field textarea {
+    min-height: 52px;
+    height: 52px;
+    padding: 8px 12px;
+  }
+  body.lang-en.consult-template .seats .seat {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 6px 4px;
+    min-height: 40px;
+    overflow: visible;
+  }
+  body.lang-en.consult-template .seats .seat input {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+  body.lang-en.consult-template .form-actions {
+    padding: 8px 0 6px;
+  }
+  body.lang-en.consult-template .form-hint {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  body.lang-en.consult-template .form-grid fieldset.field-wide {
+    margin-bottom: 0;
+  }
+}
+
+/* 2. English shop 1280: first-row .piece-short must clear 800 and the
+   ~37px official-pack banner line (y≈760 / 1280×756). Never clip the blurb. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage {
+    padding: 14px 0 8px;
+  }
+  body.lang-en.shop-template .shop-hero h1 {
+    font-size: 32px;
+    line-height: 1.18;
+    margin-bottom: 6px;
+  }
+  body.lang-en.shop-template .shop-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 110px;
+  }
+  body.lang-en.shop-template .shop-hero-actions { margin-top: 8px; }
+  body.lang-en.shop-template .shop-hero .btn {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-height: 36px;
+  }
+  body.lang-en.shop-template details.sc-legal,
+  body.lang-en.shop-template .shop-hero .sc-legal {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.shop-template .shop-hero + .shop-block {
+    padding-top: 10px;
+  }
+  body.lang-en.shop-template .shop-sec-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.shop-template .shop-sec-lede,
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  body.lang-en.shop-template .shop-block .piece-art {
+    aspect-ratio: 2.2 / 1;
+    max-height: 150px;
+  }
+  body.lang-en.shop-template .shop-block .piece-meta {
+    padding: 8px 12px 10px;
+  }
+  body.lang-en.shop-template .shop-block .piece-short {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+    overflow: visible;
+  }
+}
+
+/* 3. English palmistry 1280: “Principal lines” / “Heart line” should
+   meet the same first-screen line as 主紋 / 感情線 (within y≈760). */
+@media (min-width: 901px) {
+  body.lang-en.palmistry-template .tools-hero { padding: 12px 0 4px; }
+  body.lang-en.palmistry-template .tools-hero h1 {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.palmistry-template .tools-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  body.lang-en.palmistry-template .outline-body { padding-top: 2px; }
+  body.lang-en.palmistry-template .palm-form-section h2,
+  body.lang-en.palmistry-template .palm-panel > h2 {
+    margin-bottom: 6px;
+  }
+  body.lang-en.palmistry-template .palm-box {
+    padding: 8px 14px 10px;
+    margin-bottom: 8px;
+  }
+  body.lang-en.palmistry-template .hint {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.lang-en.palmistry-template .palm-box:first-of-type { gap: 4px 16px; }
+  body.lang-en.palmistry-template .palm-box:first-of-type .palm-row {
+    grid-template-columns: 1fr;
+    gap: 2px 0;
+    margin-bottom: 4px;
+  }
+  body.lang-en.palmistry-template .palm-box:first-of-type .palm-lab {
+    padding-top: 0;
+    letter-spacing: 0.02em;
+  }
+  body.lang-en.palmistry-template .palm-opts {
+    gap: 4px 10px;
+    line-height: 1.4;
+  }
+}
+
+/* 4. English placement 1280: “Use this orientation” must be fully on
+   800. Leave a little fold margin; do not shrink #compass. 756 may
+   still only show the button’s top edge, as already accepted. */
+@media (min-width: 901px) {
+  body.lang-en.placement-template .page-hero { padding: 10px 0 4px; }
+  body.lang-en.placement-template .page-hero h1 {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+  body.lang-en.placement-template .page-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  body.lang-en.placement-template .work { padding-top: 2px; }
+  body.lang-en.placement-template .work .panel { padding: 12px 16px 12px; }
+  body.lang-en.placement-template .work .panel h2 { margin-bottom: 4px; }
+  body.lang-en.placement-template .work .panel-lead {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  body.lang-en.placement-template .work .field { margin-bottom: 6px; }
+  body.lang-en.placement-template .work .field-label { margin-bottom: 2px; }
+  body.lang-en.placement-template .work .hint {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.lang-en.placement-template .work #submit-btn { margin-top: 2px; }
+}
+
+
+/* ========================================================================
+   bf3: first-screen residuals WITH the official sticky pack banner
+   (~36.6px at 1280, ~56.2px at 390 when the label wraps).
+   Do not shrink the home luopan or the placement compass drawing.
+   Do not clip the bazi hour default sentence. Do not hide clock / city /
+   longitude. Do not restyle 六爻 or the temple hall.
+   ======================================================================== */
+
+/* 1. Bazi desktop: boutique-finish stacks 時辰 and 鐘點 (full-width hour
+   label must not clip), which dropped 開始排盤 / Cast the chart ~80px.
+   Tighten only short desktop viewports so the submit clears 800 and 756
+   with the 36.6px banner in place. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.bazi-template .tools-hero { padding: 8px 0 4px; }
+  body.bazi-template .tools-hero .kicker { margin-bottom: 2px; }
+  body.bazi-template .tools-hero h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  body.bazi-template .tools-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  body.bazi-template .bazi-body { padding-top: 0; }
+  body.bazi-template .bazi-panel { padding: 8px 18px 8px; }
+  body.bazi-template .bazi-panel h2 {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  body.bazi-template .panel-lead,
+  body.bazi-template .bazi-lead {
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  body.bazi-template .bazi-rule {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+    padding: 3px 8px;
+  }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field,
+  body.bazi-template .bazi-cal-date > .field,
+  body.bazi-template .bazi-time-row > .field,
+  body.bazi-template .bazi-place-row > .field {
+    margin-bottom: 4px;
+  }
+  body.bazi-template .field-label { margin-bottom: 2px; }
+  body.bazi-template .hint {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.bazi-template .ctrl {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  body.bazi-template .seg button {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  body.bazi-template .check { margin-top: 4px; }
+  body.bazi-template #submit-btn,
+  body.bazi-template button.btn {
+    margin-top: 2px;
+    padding: 8px 22px;
+  }
+  /* Keep the full-width hour row so the default long sentence does not clip. */
+  body.bazi-template .bazi-time-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px 16px;
+  }
+  body.bazi-template .bazi-time-row > .field:has(#branch-select) {
+    grid-column: 1 / -1;
+  }
+  body.bazi-template #branch-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    text-overflow: clip;
+  }
+}
+
+/* 2. Traditional Chinese consult ≤560: the 56px wrapping banner pushes
+   財運 / 情感 / 工作 under the sticky 送出查詢. English 390 already has
+   an 18px gap under the same banner — do not touch lang-en. */
+@media (max-width: 560px) {
+  body.consult-template:not(.lang-en) .page-hero { padding: 12px 0 4px; }
+  body.consult-template:not(.lang-en) .page-hero h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  body.consult-template:not(.lang-en) .page-hero .lede {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  body.consult-template:not(.lang-en) .consult-section { padding-top: 4px; }
+  body.consult-template:not(.lang-en) .consult-panel h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  body.consult-template:not(.lang-en) .consult-lead {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  body.consult-template:not(.lang-en) .form-grid { gap: 6px 12px; }
+  body.consult-template:not(.lang-en) .field { margin-bottom: 6px; }
+  body.consult-template:not(.lang-en) .field label,
+  body.consult-template:not(.lang-en) .seat-legend {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  body.consult-template:not(.lang-en) .field input {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  body.consult-template:not(.lang-en) .field textarea {
+    min-height: 52px;
+    height: 52px;
+    padding: 8px 12px;
+  }
+  body.consult-template:not(.lang-en) .form-actions {
+    padding: 8px 0 6px;
+  }
+  body.consult-template:not(.lang-en) .form-hint {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+
+/* 3. Placement 1280 with banner: 使用此方位 / Use this orientation must
+   be fully on 800. Tighten the left form only; compass frame stays 504×520.
+   756 with banner may remain a residual. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.placement-template .work { padding-top: 2px; }
+  body.placement-template .work .panel { padding: 10px 16px 10px; }
+  body.placement-template .work .panel h2 { margin-bottom: 4px; }
+  body.placement-template .work .panel-lead {
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  body.placement-template .work .field { margin-bottom: 4px; }
+  body.placement-template .work .field-label { margin-bottom: 2px; }
+  body.placement-template .work .hint {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.placement-template .work #submit-btn { margin-top: 2px; }
+  /* lang-en bf2 rules are more specific and otherwise keep the button 16px too low. */
+  body.lang-en.placement-template .work .panel { padding: 6px 16px 6px; }
+  body.lang-en.placement-template .work .panel-lead { margin-bottom: 3px; }
+  body.lang-en.placement-template .work .field { margin-bottom: 3px; }
+  body.lang-en.placement-template .work #submit-btn { margin-top: 0; }
+}
+
+/* 4. Traditional Chinese shop 1280 with banner: first-row .piece-short
+   was cut at 787.8–828. Mirror the English short-viewport compacting
+   onto lang-zh only. Never clip the blurb. Do not change lang-en. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 14px 0 8px;
+  }
+  body.lang-zh.shop-template .shop-hero h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  body.lang-zh.shop-template .shop-hero .lede {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 110px;
+  }
+  body.lang-zh.shop-template .shop-hero-actions { margin-top: 8px; }
+  body.lang-zh.shop-template .shop-hero .btn {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-height: 36px;
+  }
+  body.lang-zh.shop-template details.sc-legal,
+  body.lang-zh.shop-template .shop-hero .sc-legal {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  body.lang-zh.shop-template .shop-hero + .shop-block {
+    padding-top: 10px;
+  }
+  body.lang-zh.shop-template .shop-sec-title {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  body.lang-zh.shop-template .shop-sec-lede,
+  body.lang-zh.shop-template .shop-block .shop-sec-title + p,
+  body.lang-zh.shop-template .shop-seasonal > .wrap > p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  body.lang-zh.shop-template .shop-block .piece-art {
+    aspect-ratio: 2.2 / 1;
+    max-height: 150px;
+  }
+  body.lang-zh.shop-template .shop-block .piece-meta {
+    padding: 8px 12px 10px;
+  }
+  body.lang-zh.shop-template .shop-block .piece-short {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0;
+    overflow: visible;
+  }
+}
+@media (min-width: 901px) and (max-height: 770px) {
+  /* A few more pixels so 繁中 first-row shorts also clear 756 with the banner. */
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 10px 0 6px;
+  }
+  body.lang-zh.shop-template .shop-hero + .shop-block { padding-top: 8px; }
+  body.lang-zh.shop-template .shop-sec-lede,
+  body.lang-zh.shop-template .shop-block .shop-sec-title + p,
+  body.lang-zh.shop-template .shop-seasonal > .wrap > p { margin-bottom: 6px; }
+}
+
+
+/* ========================================================================
+   bf4: first-screen residuals WITH the official sticky pack banner.
+   Do not regress bf3 completion lines (bazi desktop 800/756, consult 390
+   gaps, placement 800, ZH shop 800/756). Do not shrink the home luopan
+   or the placement compass (frame 520×504 / drawing 504×504).
+   Do not restyle 六爻 or the temple hall. Do not clip bazi hour text.
+   ======================================================================== */
+
+/* 1. Home 390: entry-card shorts must sit fully on the first screen.
+   Keep the 366px mobile luopan and the desktop 2×2 + luopan composition.
+   Reorder only on small screens: lede + CTA above the luopan so the
+   cards can start right after the plate; use a 2×2 card grid. */
+@media (max-width: 900px) {
+  body.home-template .hero .kicker { order: 0; }
+  body.home-template .hero h1 { order: 1; }
+  body.home-template .entries { order: 2; }
+  body.home-template .luopan-stage { order: 3; }
+  body.home-template .hero .lede { order: 4; }
+  body.home-template .hero .actions { order: 5; }
+}
+@media (max-width: 560px) {
+  body.home-template .hero { padding: 10px 0 12px; }
+  body.home-template .hero .kicker { margin-bottom: 4px; }
+  body.home-template .hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  body.home-template .hero .lede {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  body.home-template .hero .actions { margin-top: 0; margin-bottom: 6px; }
+  body.home-template .hero .btn {
+    padding: 8px 16px;
+    min-height: 36px;
+  }
+  body.home-template .luopan-stage { margin: 2px auto 4px; }
+  body.home-template .entries { padding: 6px 0 0; }
+  body.home-template .entry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  body.home-template .entries .card {
+    min-height: 0;
+    padding: 8px 8px 8px;
+  }
+  body.home-template .entries .card-index { margin-bottom: 2px; }
+  body.home-template .entries .card h2 {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  body.home-template .entries .card p {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  body.home-template .entries .card::after { margin-top: 4px; }
+}
+
+/* 2. Placement 756 with banner: both language submit buttons must be
+   fully on 756. Tighten the left form only. Do not change #compass /
+   .compass-frame size. 800 is taller than 770, so bf3 800 values stay. */
+@media (min-width: 901px) and (max-height: 770px) {
+  body.placement-template .page-hero { padding: 6px 0 2px; }
+  body.placement-template .page-hero h1 {
+    font-size: 28px;
+    margin-bottom: 2px;
+  }
+  body.placement-template .page-hero .lede {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  body.placement-template .work { padding-top: 0; }
+  body.placement-template .work .panel { padding: 6px 16px 6px; }
+  body.placement-template .work .panel h2 {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  body.placement-template .work .panel-lead {
+    margin-bottom: 2px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.placement-template .work .field { margin-bottom: 2px; }
+  body.placement-template .work .field-label { margin-bottom: 1px; }
+  body.placement-template .work .hint {
+    margin-top: 0;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  body.placement-template .work .ctrl {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  body.placement-template .work .presets { margin-top: 2px; }
+  body.placement-template .work .presets button {
+    padding: 4px 7px;
+    min-height: 0;
+    font-size: 12px;
+  }
+  body.placement-template .work #submit-btn {
+    margin-top: 2px;
+    padding: 8px 18px;
+  }
+  body.lang-en.placement-template .work .panel { padding: 4px 16px 4px; }
+  body.lang-en.placement-template .work .panel-lead { margin-bottom: 1px; }
+  body.lang-en.placement-template .work .field { margin-bottom: 1px; }
+  body.lang-en.placement-template .work #submit-btn { margin-top: 0; padding: 7px 16px; }
+}
+
+/* 3. Outfit desktop 800/756 with banner: hour branch + submit both fully
+   on the first screen. Keep the two-column date/hour arrangement. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.elements-template .page-hero,
+  body.elements-template .wuse-top { padding: 8px 0 2px; }
+  body.elements-template .page-hero .kicker,
+  body.elements-template .wuse-top .kicker { margin-bottom: 4px; }
+  body.elements-template .page-hero h1,
+  body.elements-template .wuse-top h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  body.elements-template .page-hero .lede,
+  body.elements-template .wuse-top .lede {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 0;
+  }
+  body.elements-template .inquiry { padding-top: 2px; }
+  body.elements-template .inquiry .panel {
+    padding: 8px 16px 8px;
+    gap: 6px 16px;
+  }
+  body.elements-template .inquiry .panel > h2 {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  body.elements-template .inquiry .panel > .panel-lead {
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  body.elements-template .inquiry .field-label { margin-bottom: 2px; }
+  body.elements-template .inquiry .ctrl {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  body.elements-template .inquiry .hint {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.elements-template .inquiry #submit-btn,
+  body.elements-template .inquiry .panel > .btn,
+  body.elements-template .inquiry .panel > button.btn {
+    margin-top: 2px;
+    padding: 8px 20px;
+  }
+}
+
+/* 4. Bazi 390 with wrapping banner: 開始排盤 / Cast the chart fully on
+   844. Do not hide main-column fields, do not clip the default hour
+   sentence, do not touch the desktop 901 + max-height 860 completion. */
+@media (max-width: 560px) {
+  body.bazi-template .tools-hero { padding: 6px 0 2px; }
+  body.bazi-template .tools-hero .kicker { margin-bottom: 0; }
+  body.bazi-template .tools-hero h1 {
+    font-size: 22px;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+  body.bazi-template .tools-hero .lede {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-bottom: 0;
+  }
+  body.bazi-template .bazi-body { padding-top: 0; }
+  body.bazi-template .bazi-panel,
+  body.bazi-template .bazi-form { padding: 6px 12px 6px; }
+  body.bazi-template .bazi-panel h2,
+  body.bazi-template .bazi-form h2 {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  body.bazi-template .panel-lead,
+  body.bazi-template .bazi-lead {
+    margin-bottom: 2px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  body.bazi-template .bazi-rule,
+  body.bazi-template .solar-rule {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0 0 2px;
+    padding: 2px 6px;
+  }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field,
+  body.bazi-template .bazi-cal-date > .field,
+  body.bazi-template .bazi-time-row > .field,
+  body.bazi-template .bazi-place-row > .field {
+    margin-bottom: 3px;
+  }
+  body.bazi-template .field-label { margin-bottom: 1px; font-size: 12px; }
+  body.bazi-template .hint {
+    margin-top: 0;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  body.bazi-template .ctrl {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  body.bazi-template .seg button {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  body.bazi-template .bazi-time-row,
+  body.bazi-template .bazi-place-row,
+  body.bazi-template .bazi-cal-date {
+    gap: 4px 12px;
+  }
+  body.bazi-template #branch-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 12.5px;
+    text-overflow: clip;
+  }
+  body.bazi-template #submit-btn,
+  body.bazi-template button.btn {
+    margin-top: 2px;
+    padding: 7px 18px;
+  }
+}
+
+/* 5. Consult desktop 800/756 with banner: English Save this enquiry was
+   clipped. Tighten only ≥901 so the 390 topic/submit gaps stay as bf3.
+   Apply to both languages; ZH already had a small 800/756 margin. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.consult-template .page-hero { padding: 12px 0 6px; }
+  body.consult-template .page-hero h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  body.consult-template .page-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  body.consult-template .consult-section { padding-top: 4px; }
+  body.consult-template .consult-panel { padding: 14px 20px 12px; }
+  body.consult-template .consult-panel h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  body.consult-template .consult-lead {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  body.consult-template .form-grid { gap: 8px 16px; }
+  body.consult-template .field { margin-bottom: 6px; }
+  body.consult-template .field label,
+  body.consult-template .seat-legend {
+    margin-bottom: 2px;
+  }
+  body.consult-template .field input {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  body.consult-template .field textarea,
+  body.consult-template textarea.field-question {
+    min-height: 64px;
+    height: 64px;
+    padding: 8px 12px;
+  }
+  body.consult-template .form-actions { margin-top: 10px; padding: 0; }
+}
+
+/* 6. English shop 756: first-row .piece-short sat on the fold (0.5px).
+   Extra tightening only under 770 so EN 800 and all ZH shop lines stay. */
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage {
+    padding: 10px 0 6px;
+  }
+  body.lang-en.shop-template .shop-hero + .shop-block { padding-top: 8px; }
+  body.lang-en.shop-template .shop-sec-lede,
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p { margin-bottom: 6px; }
+  body.lang-en.shop-template .shop-block .piece-art {
+    aspect-ratio: 2.2 / 1;
+    max-height: 140px;
+  }
+  body.lang-en.shop-template .shop-block .piece-meta { padding: 6px 12px 8px; }
+  body.lang-en.shop-template .shop-block .piece-short {
+    overflow: visible;
+  }
+}
+
+
+/* bf4 follow-up: still-short residuals after the first tightening. */
+
+/* Home 390: place the 2×2 entry cards above the luopan so all four shorts
+   can share the first screen with the unshrunk 366px plate. Tighten EN
+   typography because English blurbs wrap taller in two columns. */
+@media (max-width: 560px) {
+  body.home-template .hero { padding: 6px 0 8px; }
+  body.home-template .hero .kicker { margin-bottom: 2px; }
+  body.home-template .hero h1 { font-size: 24px; margin-bottom: 4px; }
+  body.home-template .hero .lede { margin-bottom: 6px; }
+  body.home-template .hero .actions { margin-top: 6px; margin-bottom: 0; }
+  body.home-template .entry-grid { gap: 6px; }
+  body.home-template .entries { padding: 4px 0 4px; }
+  body.home-template .luopan-stage { margin: 2px auto 4px; }
+  body.lang-en.home-template .hero h1 { font-size: 24px; margin-bottom: 4px; }
+  body.lang-en.home-template .hero .lede {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  body.lang-en.home-template .entries .card { padding: 6px 7px 6px; }
+  body.lang-en.home-template .entries .card h2 {
+    font-size: 13px;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  body.lang-en.home-template .entries .card p {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  body.lang-en.home-template .entries .card::after { margin-top: 3px; }
+}
+
+/* Outfit 756: 800 already clears; this 770 band only applies at 756. */
+@media (min-width: 901px) and (max-height: 770px) {
+  body.elements-template .page-hero,
+  body.elements-template .wuse-top { padding: 4px 0 0; }
+  body.elements-template .page-hero .kicker,
+  body.elements-template .wuse-top .kicker { margin-bottom: 2px; }
+  body.elements-template .page-hero h1,
+  body.elements-template .wuse-top h1 {
+    font-size: 26px;
+    margin-bottom: 2px;
+  }
+  body.elements-template .page-hero .lede,
+  body.elements-template .wuse-top .lede {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  body.elements-template .inquiry { padding-top: 0; }
+  body.elements-template .inquiry .panel {
+    padding: 6px 16px 6px;
+    gap: 3px 14px;
+  }
+  body.elements-template .inquiry .panel > h2 {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  body.elements-template .inquiry .panel > .panel-lead {
+    margin-bottom: 2px;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  body.elements-template .inquiry .ctrl {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  body.elements-template .inquiry .hint {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  body.elements-template .inquiry #submit-btn,
+  body.elements-template .inquiry .panel > .btn,
+  body.elements-template .inquiry .panel > button.btn {
+    margin-top: 0;
+    padding: 6px 16px;
+  }
+}
+
+/* Bazi 390 English still ~10px over; shave a little more without clipping. */
+@media (max-width: 560px) {
+  body.bazi-template .bazi-panel,
+  body.bazi-template .bazi-form { padding: 4px 12px 4px; }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field,
+  body.bazi-template .bazi-cal-date > .field,
+  body.bazi-template .bazi-time-row > .field,
+  body.bazi-template .bazi-place-row > .field {
+    margin-bottom: 2px;
+  }
+  body.lang-en.bazi-template .bazi-rule,
+  body.lang-en.bazi-template .solar-rule {
+    font-size: 10.5px;
+    line-height: 1.25;
+    padding: 1px 6px;
+  }
+}
+
+
+/* ========================================================================
+   bf5: five noted residuals WITH the official sticky pack banner.
+   Do not regress bf3/bf4 first-screen lines. Do not shrink the desktop
+   home luopan (measured 520×520 on packing 0.1.23-bf4) or the placement
+   compass (frame 520×504, drawing 504×504). Do not restyle 六爻 or the
+   temple hall. Do not clip the bazi hour sentence. Do not hide shop or
+   tools copy with overflow.
+   ======================================================================== */
+
+/* 1. Home 390: keep the four entry shorts on the first screen, then place
+   the lede + 開始定位 / Begin orientation, then the luopan, all inside
+   844. Desktop 520×520 is untouched (rules only under max-width 560).
+   The mobile plate is reduced only as far as needed to fit. */
+@media (max-width: 900px) {
+  body.home-template .hero .kicker { order: 0; }
+  body.home-template .hero h1 { order: 1; }
+  body.home-template .entries { order: 2; }
+  body.home-template .hero .lede { order: 3; }
+  body.home-template .hero .actions { order: 4; }
+  body.home-template .luopan-stage { order: 5; }
+}
+@media (max-width: 560px) {
+  body.home-template .hero { padding: 6px 0 8px; }
+  body.home-template .hero .kicker { margin-bottom: 2px; }
+  body.home-template .hero h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  body.home-template .entries { padding: 2px 0 4px; }
+  body.home-template .entry-grid { gap: 6px; }
+  body.home-template .hero .lede {
+    font-size: 12.5px;
+    line-height: 1.35;
+    margin: 6px 0 4px;
+  }
+  body.home-template .hero .actions { margin: 0 0 6px; }
+  body.home-template .hero .btn {
+    padding: 7px 14px;
+    min-height: 34px;
+  }
+  body.home-template .luopan-stage { margin: 0 auto 0; }
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap svg {
+    width: 260px;
+    max-width: 260px;
+    height: auto;
+  }
+  body.lang-en.home-template .hero .lede {
+    font-size: 12px;
+    line-height: 1.3;
+    margin: 4px 0 4px;
+  }
+  body.lang-en.home-template .entries .card { padding: 5px 6px 5px; }
+  body.lang-en.home-template .entries .card h2 {
+    font-size: 12.5px;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  body.lang-en.home-template .entries .card p {
+    font-size: 10.5px;
+    line-height: 1.28;
+  }
+  body.lang-en.home-template .entries .card::after { margin-top: 2px; }
+}
+
+/* 2. Bazi 390: give the English submit a real bottom margin (was ~3px).
+   Keep side inset. Do not touch the desktop 901 + max-height 860 line. */
+@media (max-width: 560px) {
+  body.bazi-template .bazi-panel,
+  body.bazi-template .bazi-form { padding-bottom: 8px; }
+  body.bazi-template #submit-btn,
+  body.bazi-template button.btn {
+    margin-bottom: 0;
+  }
+  body.lang-en.bazi-template .tools-hero { padding: 4px 0 2px; }
+  body.lang-en.bazi-template .tools-hero h1 { font-size: 20px; margin-bottom: 2px; }
+  body.lang-en.bazi-template .panel-lead,
+  body.lang-en.bazi-template .bazi-lead {
+    font-size: 11px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+  body.lang-en.bazi-template .bazi-rule,
+  body.lang-en.bazi-template .solar-rule {
+    font-size: 10.5px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+    padding: 1px 6px;
+  }
+  body.lang-en.bazi-template .field,
+  body.lang-en.bazi-template .inquiry .field,
+  body.lang-en.bazi-template .bazi-cal-date > .field,
+  body.lang-en.bazi-template .bazi-time-row > .field,
+  body.lang-en.bazi-template .bazi-place-row > .field {
+    margin-bottom: 2px;
+  }
+  body.lang-en.bazi-template .hint { font-size: 10px; line-height: 1.2; }
+  body.lang-en.bazi-template .bazi-body { padding-bottom: 24px; }
+}
+
+/* 3. Placement south labels (正南 / Due south) must sit fully on 800 and
+   756. Pull the label ring toward the centre under short desktop
+   viewports only. Do not change #compass / .compass-frame size. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.placement-template #compass #labels {
+    transform-box: view-box;
+    transform-origin: 240px 240px;
+    transform: scale(0.72);
+  }
+}
+
+/* 4. Palmistry: keep checkbox-only. Pin a safe submit bar to the
+   viewport bottom so it is reachable on the first screen and while
+   ticking the long list, without covering the last rows. */
+body.palmistry-template .palm-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(11, 11, 11, 0.96);
+  border-top: 1px solid rgba(198, 161, 91, 0.55);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+body.palmistry-template .palm-actions .btn,
+body.palmistry-template .palm-actions .btn-ghost {
+  margin: 0;
+}
+body.palmistry-template .outline-body,
+body.palmistry-template .palm-page,
+body.palmistry-template .palm-form {
+  padding-bottom: 84px;
+}
+
+/* 5. English oracles directory 800: second-row action links were clipped
+   by 5.8px. Tighten only lang-en under short desktop viewports.
+   Do not hide copy with overflow. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.lang-en.tools-template .tools-hero { padding: 16px 0 8px; }
+  body.lang-en.tools-template .tools-hero h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  body.lang-en.tools-template .tools-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  body.lang-en.tools-template .tool-grid { gap: 12px 16px; }
+  body.lang-en.tools-template .tool-card {
+    padding: 14px 16px 12px;
+    min-height: 0;
+  }
+  body.lang-en.tools-template .tool-card h2 {
+    font-size: 18px;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  body.lang-en.tools-template .tool-card p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  body.lang-en.tools-template .tool-card .link-quiet {
+    margin-top: 6px;
+  }
+}
+
+
+/* bf5 follow-up: close leftover mobile gaps so the 390 luopan finishes
+   on 844; give English bazi a bit more bottom margin; keep the palm
+   sticky bar to one row on 390. */
+@media (max-width: 560px) {
+  body.home-template .hero .lede { margin: 4px 0 2px; }
+  body.home-template .hero .actions { margin: 0 0 4px; }
+  body.home-template .luopan-stage { margin: 4px auto 0; }
+  body.home-template .hero-grid { gap: 0; row-gap: 0; }
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap svg {
+    width: 210px;
+    max-width: 210px;
+    height: auto;
+  }
+  body.lang-en.home-template .hero .lede { margin: 4px 0 2px; }
+
+  body.palmistry-template .palm-actions {
+    flex-wrap: nowrap;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+  body.palmistry-template .palm-actions .btn,
+  body.palmistry-template .palm-actions .btn-ghost {
+    padding: 8px 14px;
+    min-height: 36px;
+    font-size: 14px;
+  }
+  body.palmistry-template .outline-body,
+  body.palmistry-template .palm-page,
+  body.palmistry-template .palm-form {
+    padding-bottom: 72px;
+  }
+
+  body.lang-en.bazi-template .bazi-panel,
+  body.lang-en.bazi-template .bazi-form { padding-bottom: 4px; }
+  body.lang-en.bazi-template .ctrl {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  body.lang-en.bazi-template .seg button {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  body.lang-en.bazi-template #submit-btn,
+  body.lang-en.bazi-template button.btn {
+    margin-top: 0;
+    padding: 6px 16px;
+  }
+}

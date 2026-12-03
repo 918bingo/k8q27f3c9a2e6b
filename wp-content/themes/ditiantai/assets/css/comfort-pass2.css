@@ -1,0 +1,699 @@
+/* comfort-pass2 — airier type rhythm and first-screen spacing
+   layered after theme-modes, tools-comfort, and site-comfort.
+   Keep the accepted black-gold tokens and type faces.
+   Do not shrink the home luopan. Do not restyle 六爻 or the temple hall.
+   Do not copy Moon Omens pink, starfields, or HK Grotesk. */
+
+/* ============================================================
+   Shared typography: open the hierarchy without changing fonts
+   Comfortable viewports (1280×800 and taller)
+   ============================================================ */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.home-template .hero .kicker,
+  body.tools-template .tools-hero .kicker,
+  body.bazi-template .tools-hero .kicker,
+  body.palmistry-template .tools-hero .kicker,
+  body.shengxiao-template .tools-hero .kicker,
+  body.practice-template .practice-hero .kicker,
+  body.placement-template .page-hero .kicker,
+  body.elements-template .page-hero .kicker,
+  body.daily-template .page-hero .kicker,
+  body.is-shop .shop-hero .kicker,
+  body.is-shop .shop-sub-hero .kicker,
+  body.consult-template .page-hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+
+  body.home-template .hero h1,
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1,
+  body.palmistry-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1,
+  body.practice-template .practice-hero h1,
+  body.placement-template .page-hero h1,
+  body.elements-template .page-hero h1,
+  body.daily-template .page-hero h1,
+  body.is-shop .shop-hero h1,
+  body.is-shop .shop-sub-hero h1,
+  body.lang-zh .shop-hero h1,
+  body.lang-zh .shop-hero.shop-hero-stage h1,
+  body.consult-template .page-hero h1 {
+    font-size: 48px;
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+
+  body.home-template .hero .lede,
+  body.tools-template .tools-hero .lede,
+  body.bazi-template .tools-hero .lede,
+  body.palmistry-template .tools-hero .lede,
+  body.shengxiao-template .tools-hero .lede,
+  body.practice-template .practice-hero .lede,
+  body.placement-template .page-hero .lede,
+  body.elements-template .page-hero .lede,
+  body.daily-template .page-hero .lede,
+  body.is-shop .shop-hero .lede,
+  body.is-shop .shop-sub-hero .lede,
+  body.consult-template .page-hero .lede {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 30em;
+  }
+
+  body.home-template .hero .lede { margin-bottom: 28px; }
+  body.is-shop .shop-hero .lede { margin-bottom: 20px; }
+}
+
+/* ============================================================
+   Home: keep the luopan large; open the text and card rhythm
+   ============================================================ */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.home-template .hero {
+    padding: 48px 0 40px;
+  }
+  body.home-template .entries {
+    padding: 28px 0 96px;
+  }
+  body.home-template .entries .card {
+    padding: 28px 26px 26px;
+  }
+  body.home-template .entries .card-index {
+    margin-bottom: 10px;
+    letter-spacing: 0.16em;
+  }
+  body.home-template .entries h2 {
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+}
+
+/* ============================================================
+   Oracles directory + tool pages (八字 / 掌紋 / 生肖外围)
+   ============================================================ */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.tools-template .tools-hero,
+  body.bazi-template .tools-hero,
+  body.palmistry-template .tools-hero,
+  body.shengxiao-template .tools-hero {
+    padding: 48px 0 28px;
+  }
+  body.tools-template .tools-grid {
+    gap: 22px 24px;
+    padding-top: 12px;
+  }
+  body.tools-template .tools-grid .card {
+    padding: 28px 26px 24px;
+    min-height: 198px;
+  }
+  body.tools-template .tools-grid .card-index {
+    margin-bottom: 10px;
+  }
+  body.tools-template .tools-grid h2 {
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  body.tools-template .tools-grid p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  body.bazi-template .bazi-panel,
+  body.bazi-template .panel {
+    padding: 28px 28px 32px;
+  }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field {
+    margin-bottom: 16px;
+  }
+  body.bazi-template .panel-lead,
+  body.bazi-template .bazi-lead {
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+
+  body.palmistry-template .palm-board,
+  body.palmistry-template .outline-body {
+    padding-top: 8px;
+  }
+}
+
+/* Shengxiao: only the page hero chrome. Do not restyle profile article copy. */
+
+/* ============================================================
+   Daily practice directory and inner pages
+   ============================================================ */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.practice-template .practice-hero {
+    padding: 48px 0 28px;
+  }
+  body.practice-template .practice-grid {
+    gap: 24px;
+    padding-top: 12px;
+    padding-bottom: 56px;
+  }
+  body.practice-template .sc-card-media {
+    height: 148px;
+  }
+  body.practice-template .practice-grid .card-index {
+    margin-top: 20px;
+  }
+  body.practice-template .practice-grid h2 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  body.practice-template .practice-grid p {
+    line-height: 1.65;
+  }
+  body.practice-template .sc-legal {
+    margin-top: 8px;
+    margin-bottom: 64px;
+  }
+
+  body.placement-template .page-hero,
+  body.elements-template .page-hero,
+  body.daily-template .page-hero {
+    padding: 40px 0 20px;
+  }
+  body.placement-template .work,
+  body.elements-template .inquiry,
+  body.daily-template .diet-tomorrow {
+    padding-top: 12px;
+  }
+}
+
+/* ============================================================
+   Shop landing: type air + first shelf row (drawing and title)
+   must land on 1280×800. Also hold the 756 line.
+   ============================================================ */
+@media (min-width: 901px) {
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art {
+    aspect-ratio: 5 / 4;
+    max-height: 300px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: 240px;
+  }
+  /* Shelf drawings were 4:5 and often stretched by SVG, so only
+     empty frame tops cleared the fold. Lock a shorter ratio. */
+  body.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    position: relative;
+  }
+  body.shop-template .shop-block .piece-art svg,
+  body.is-shop .shop-block .piece-art svg {
+    position: absolute;
+    inset: 0;
+    width: 78%;
+    height: 78%;
+    margin: auto;
+  }
+  body.shop-template .shop-block .piece-meta,
+  body.is-shop .shop-block .piece-meta {
+    padding: 12px 14px 14px;
+  }
+  body.shop-template .shop-block .piece-meta h2,
+  body.is-shop .shop-block .piece-meta h2 {
+    font-size: 17px;
+    margin: 0 0 4px;
+    line-height: 1.3;
+  }
+  body.shop-template .shop-block .piece-tags,
+  body.is-shop .shop-block .piece-tags {
+    margin: 0 0 4px;
+  }
+  body.shop-template .shop-block .piece-short,
+  body.is-shop .shop-block .piece-short {
+    line-height: 1.55;
+    margin: 0;
+  }
+  body.shop-template .shop-hero + .shop-block,
+  body.shop-template .shop-hero + .shop-dir {
+    padding-top: 28px;
+  }
+  body.shop-template .shop-sec-title {
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 790px) {
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage,
+  body.is-shop .shop-sub-hero,
+  body.is-shop .pdp {
+    padding: 40px 0 24px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 280px;
+  }
+  body.is-shop .pdp-info h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  body.is-shop .pdp-body {
+    line-height: 1.85;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 860px) {
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art {
+    aspect-ratio: 5 / 4;
+    max-height: 240px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: 200px;
+  }
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage {
+    padding: 20px 0 12px;
+  }
+  body.shop-template .shop-hero + .shop-block {
+    padding-top: 20px;
+  }
+}
+
+/* Crystals and other catalogues: a little more air at 800,
+   keep the sc3 756 completeness (do not add height below 790). */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.crystals-template .shop-sub-hero {
+    padding: 28px 0 14px;
+  }
+  body.crystals-template .shop-sub-hero h1,
+  body.lang-zh.crystals-template .shop-sub-hero h1 {
+    font-size: 44px;
+    margin-bottom: 10px;
+  }
+  body.crystals-template .shop-sub-hero .lede {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  body.crystals-template .shop-catalogue .piece-meta {
+    padding: 12px 16px 16px;
+  }
+  body.crystals-template .shop-catalogue .piece-meta h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  body.crystals-template .shop-catalogue .piece-short {
+    line-height: 1.6;
+  }
+  body.crystals-template .shop-catalogue .piece-grid,
+  body.crystals-template .shop-catalogue .piece-grid.shelf-4 {
+    gap: 22px 24px;
+  }
+}
+
+/* ============================================================
+   Consult: comfortable field rhythm at 800; keep 756 complete
+   ============================================================ */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.consult-template .page-hero {
+    padding: 40px 0 16px;
+  }
+  body.consult-template .consult-panel {
+    padding: 28px 28px 28px;
+  }
+  body.consult-template .consult-lead {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  body.consult-template .form-grid {
+    gap: 16px 24px;
+  }
+  body.consult-template .field textarea {
+    min-height: 88px;
+    height: 88px;
+  }
+  body.consult-template .form-actions {
+    margin-top: 20px;
+  }
+}
+
+/* ============================================================
+   Narrow screens: slightly more open type, still form-first
+   ============================================================ */
+@media (max-width: 900px) {
+  body.home-template .hero .lede,
+  body.tools-template .tools-hero .lede,
+  body.practice-template .practice-hero .lede,
+  body.is-shop .shop-hero .lede,
+  body.consult-template .page-hero .lede {
+    line-height: 1.65;
+  }
+  body.home-template .hero {
+    padding: 32px 0 28px;
+  }
+  body.tools-template .tools-grid .card {
+    padding: 24px 22px 22px;
+  }
+}
+
+/* Honor reduced motion already handled in prior layers; no new motion. */
+
+/* ---- Completeness fixes at 1280×800 ---- */
+
+/* 八字: the looser hero/panel pushed「開始排盤」under the fold. */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.bazi-template .tools-hero {
+    padding: 32px 0 16px;
+  }
+  body.bazi-template .tools-hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+  body.bazi-template .tools-hero .lede {
+    margin-bottom: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  body.bazi-template .bazi-panel,
+  body.bazi-template .panel {
+    padding: 22px 24px 24px;
+  }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field {
+    margin-bottom: 12px;
+  }
+}
+
+/* Shop landing: first shelf row must show drawing AND title at 800,
+   including English where the hero title wraps. */
+@media (min-width: 901px) {
+  body.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art {
+    aspect-ratio: 3 / 2;
+  }
+}
+@media (min-width: 901px) and (min-height: 790px) {
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage {
+    padding: 24px 0 14px;
+  }
+  body.shop-template .shop-hero h1,
+  body.lang-zh .shop-hero h1,
+  body.lang-zh .shop-hero.shop-hero-stage h1,
+  body.is-shop .shop-hero h1 {
+    font-size: 42px;
+    line-height: 1.16;
+    margin-bottom: 12px;
+  }
+  body.is-shop .shop-hero .lede {
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art {
+    max-height: 200px;
+    aspect-ratio: 1 / 1;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: 160px;
+  }
+  body.shop-template .shop-hero + .shop-block,
+  body.shop-template .shop-hero + .shop-dir {
+    padding-top: 16px;
+  }
+  body.shop-template .shop-sec-title {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  body.shop-template .shop-block .shop-sec-title + p,
+  body.shop-template .shop-seasonal > .wrap > p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+}
+
+/* Shop: one more lift so shelf titles clear 1280×800 (EN included). */
+@media (min-width: 901px) and (min-height: 790px) {
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage {
+    padding: 18px 0 10px;
+  }
+  body.is-shop .shop-hero .lede {
+    max-width: 38em;
+    margin-bottom: 8px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art {
+    max-height: 168px;
+  }
+  body.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: 132px;
+  }
+  body.shop-template .shop-hero + .shop-block {
+    padding-top: 12px;
+  }
+  body.shop-template .shop-sec-title {
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  body.shop-template .shop-block .shop-sec-title + p,
+  body.shop-template .shop-seasonal > .wrap > p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  body.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art {
+    aspect-ratio: 16 / 10;
+  }
+  body.shop-template .shop-block .piece-meta,
+  body.is-shop .shop-block .piece-meta {
+    padding: 8px 12px 10px;
+  }
+}
+
+/* Shop first row (drawing + title) on both 1280×800 and 1280×756. */
+@media (min-width: 901px) {
+  body.is-shop.shop-template .shop-hero,
+  body.is-shop.shop-template .shop-hero.shop-hero-stage {
+    padding: 16px 0 8px;
+  }
+  body.is-shop.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  body.is-shop.shop-template .shop-hero .lede {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 40em;
+    margin-bottom: 8px;
+  }
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 156px;
+    aspect-ratio: 1 / 1;
+  }
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: 120px;
+  }
+  body.is-shop.shop-template .shop-hero + .shop-block {
+    padding-top: 10px;
+  }
+  body.is-shop.shop-template .shop-sec-title {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  body.is-shop.shop-template .shop-block .shop-sec-title + p,
+  body.is-shop.shop-template .shop-seasonal > .wrap > p {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  body.is-shop.shop-template .shop-block .piece-art {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    position: relative;
+  }
+  body.is-shop.shop-template .shop-block .piece-art svg {
+    position: absolute;
+    inset: 0;
+    width: 72%;
+    height: 72%;
+    margin: auto;
+  }
+  body.is-shop.shop-template .shop-block .piece-meta {
+    padding: 8px 12px 10px;
+  }
+  body.is-shop.shop-template .shop-block .piece-meta h2 {
+    font-size: 16px;
+    margin: 0 0 2px;
+    line-height: 1.3;
+  }
+}
+
+/* English shop hero wraps more; tighten so titles clear 800 and 756. */
+@media (min-width: 901px) {
+  body.lang-en.shop-template .shop-hero .lede {
+    max-width: 52em;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p {
+    max-width: 62em;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 140px;
+  }
+  body.is-shop.shop-template .shop-block .piece-art {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: 112px;
+  }
+  body.lang-en.shop-template .shop-hero h1 {
+    font-size: 36px;
+    margin-bottom: 6px;
+  }
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage {
+    padding: 12px 0 6px;
+  }
+  body.lang-en.shop-template .shop-hero + .shop-block {
+    padding-top: 8px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-en.shop-template .shop-sec-title { font-size: 22px; margin-bottom: 2px; }
+  body.lang-en.shop-template .shop-hero .lede { margin-bottom: 4px; }
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art { max-height: 100px; }
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p { margin-bottom: 6px; }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-en.shop-template .shop-hero .btn,
+  body.lang-en.shop-template .shop-hero .btn-ghost {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    min-height: 36px;
+  }
+  body.lang-en.shop-template details.sc-legal,
+  body.lang-en.shop-template .shop-hero .shop-note,
+  body.lang-en.shop-template .shop-hero .sc-legal {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+}
+
+/* Four Pillars form now keeps clock, city and longitude in the main column.
+   The long on-form rule box was replaced with a short pointer; tighten
+   short desktop first screens (1280×800 and 1280×756, including the official
+   44px pack banner) so 開始排盤 / Cast the chart sits as close to the fold
+   as readable type allows. Do not apply under 901px. Leave height > 860 alone. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.bazi-template .tools-hero {
+    padding: 16px 0 8px;
+  }
+  body.bazi-template .tools-hero .kicker {
+    margin-bottom: 6px;
+  }
+  body.bazi-template .tools-hero h1 {
+    font-size: 36px;
+    line-height: 1.18;
+    margin-bottom: 6px;
+  }
+  body.bazi-template .tools-hero .lede {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 0;
+  }
+  body.bazi-template .bazi-body {
+    padding-top: 0;
+  }
+  body.bazi-template .bazi-grid {
+    gap: 16px 28px;
+  }
+  body.bazi-template .bazi-panel {
+    padding: 12px 20px 14px;
+  }
+  body.bazi-template .bazi-panel h2 {
+    margin-bottom: 4px;
+    font-size: 20px;
+  }
+  body.bazi-template .panel-lead,
+  body.bazi-template .bazi-lead {
+    margin-bottom: 6px;
+    line-height: 1.45;
+    font-size: 13px;
+  }
+  body.bazi-template .bazi-rule {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+  }
+  body.bazi-template .field,
+  body.bazi-template .inquiry .field {
+    margin-bottom: 7px;
+  }
+  body.bazi-template .field-label {
+    margin-bottom: 3px;
+  }
+  body.bazi-template .hint {
+    margin-top: 3px;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+  body.bazi-template .ctrl {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  body.bazi-template .seg button {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  body.bazi-template .check {
+    margin-top: 8px;
+  }
+  body.bazi-template .tools-hero {
+    padding: 12px 0 6px;
+  }
+  body.bazi-template #submit-btn,
+  body.bazi-template button.btn {
+    padding: 8px 22px;
+  }
+  body.bazi-template .bazi-cal-date,
+  body.bazi-template .bazi-time-row,
+  body.bazi-template .bazi-place-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 16px;
+    align-items: start;
+    margin: 0;
+  }
+  body.bazi-template .bazi-time-row,
+  body.bazi-template .bazi-place-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  body.bazi-template .bazi-cal-date > .field,
+  body.bazi-template .bazi-time-row > .field,
+  body.bazi-template .bazi-place-row > .field {
+    margin-bottom: 7px;
+    min-width: 0;
+  }
+}

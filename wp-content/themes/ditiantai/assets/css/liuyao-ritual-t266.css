@@ -1,0 +1,311 @@
+/* t266 — 六爻儀式：進入提示、地天泰中央、外圓正圓.
+   Loaded after liuyao.css and later shushu layers (enqueue 250).
+   Do not restyle the cream ritual beyond these three items. */
+
+/* ------------------------------------------------------------------
+   8. Prelude dialog. The top capsule stays visible with the new
+      sentence (same wording as the dialog). At 390 the capsule may
+      wrap; do not hide it and do not nowrap-clip it.
+   ------------------------------------------------------------------ */
+body.liuyao-template.is-liuyao-prelude-open,
+html:has(body.liuyao-template.is-liuyao-prelude-open) {
+  overflow: hidden;
+}
+
+body.liuyao-template .ritual-kicker {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  white-space: normal;
+}
+
+body.liuyao-template .ritual-kicker .kicker-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.45;
+  text-align: left;
+}
+
+@media (max-width: 420px) {
+  body.liuyao-template .ritual-kicker,
+  html[lang="en"] body.liuyao-template .ritual-kicker,
+  body.lang-en.liuyao-template .ritual-kicker {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 7px 16px 7px 12px;
+  }
+  html[lang="en"] body.liuyao-template .ritual-kicker,
+  body.lang-en.liuyao-template .ritual-kicker {
+    letter-spacing: 0.02em;
+  }
+}
+
+body.liuyao-template.is-liuyao-prelude-open #liuyao-ritual,
+body.liuyao-template.is-liuyao-prelude-open #liuyao-intro,
+body.liuyao-template.is-liuyao-prelude-open #liuyao-alt,
+body.liuyao-template.is-liuyao-prelude-open #liuyao-reading {
+  pointer-events: none;
+  user-select: none;
+}
+
+.dtt-liuyao-prelude {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.dtt-liuyao-prelude.is-open {
+  display: flex;
+}
+
+.dtt-liuyao-prelude-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 16, 13, 0.46);
+}
+
+.dtt-liuyao-prelude-panel {
+  position: relative;
+  z-index: 1;
+  width: min(440px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 28px 28px 24px;
+  background: #f7f5f4;
+  border: 1px solid #cbbbaf;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 3px #f4f2f3,
+    0 0 0 4px #e4dbd2,
+    0 24px 48px rgba(40, 32, 24, 0.28);
+  color: #5c5348;
+  text-align: center;
+}
+
+.dtt-liuyao-prelude-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", Alice, serif;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #8a7b6c;
+}
+
+html[lang="en"] .dtt-liuyao-prelude-kicker,
+body.lang-en .dtt-liuyao-prelude-kicker {
+  font-family: Alice, "Noto Serif", serif;
+  letter-spacing: 0.08em;
+}
+
+.dtt-liuyao-prelude-book {
+  width: 14px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 1.5px solid #b7a89a;
+  border-radius: 2px 5px 5px 2px;
+  position: relative;
+  background: linear-gradient(90deg, #d8cfc6 0 3px, transparent 3px);
+}
+
+.dtt-liuyao-prelude-book::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 3px;
+  top: 4px;
+  height: 1px;
+  background: #b7a89a;
+  box-shadow: 0 3px 0 #b7a89a, 0 6px 0 #b7a89a;
+}
+
+.dtt-liuyao-prelude-body {
+  margin: 0 0 22px;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", Alice, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: #4a433c;
+}
+
+html[lang="en"] .dtt-liuyao-prelude-body,
+body.lang-en .dtt-liuyao-prelude-body {
+  font-family: Alice, "Noto Serif", serif;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.dtt-liuyao-prelude-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 40px;
+  padding: 8px 22px;
+  border: 1px solid #8a7b6c;
+  border-radius: 2px;
+  background: #f7f5f4;
+  color: #5c5348;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "Hanken Grotesk", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+html[lang="en"] .dtt-liuyao-prelude-close,
+body.lang-en .dtt-liuyao-prelude-close {
+  font-family: "Hanken Grotesk", "Noto Sans", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.dtt-liuyao-prelude-close:hover {
+  background: #efeae4;
+}
+
+.dtt-liuyao-prelude-close:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #f7f5f4, 0 0 0 4px #8a7b6c;
+}
+
+/* ------------------------------------------------------------------
+   10. Outer (and inner) ring must be a perfect circle.
+       width and height already share --ring, but later flex / used-size
+       drift or a non-square containing block can turn border-radius: 50%
+       into an ellipse. Lock a 1:1 box and draw the stroke from the centre.
+   ------------------------------------------------------------------ */
+body.liuyao-template .trigram-ring {
+  width: var(--ring);
+  height: var(--ring);
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: none;
+  max-height: none;
+}
+
+body.liuyao-template .ring-circle {
+  box-sizing: border-box;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+}
+
+body.liuyao-template .ring-circle-outer,
+body.liuyao-template .ring-circle-inner {
+  /* Replace inset-only sizing with an explicit square so a stretched
+     parent cannot pull one axis. Centre on the ring. */
+  width: 100%;
+  height: 100%;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+body.liuyao-template .ring-circle-inner {
+  width: 80.7%;
+  height: 80.7%;
+  /* inner r 402 / outer 498 ≈ 0.807, same as liuyao.css inset 9.65% */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dtt-liuyao-prelude-panel {
+    box-shadow:
+      0 0 0 3px #f4f2f3,
+      0 0 0 4px #e4dbd2,
+      0 8px 16px rgba(40, 32, 24, 0.2);
+  }
+}
+
+/* ------------------------------------------------------------------
+   11. 六爻付費區：單次諮詢 US$99.99 與虛擬產品確認。
+       Only the 六爻 gate / checkout. Dark board, gold type, no pink.
+   ------------------------------------------------------------------ */
+body.liuyao-template .dtt-liuyao-offer-t266 {
+  margin: 16px 0 18px;
+}
+
+body.liuyao-template .dtt-liuyao-offer-price {
+  margin: 0 0 10px;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", Alice, serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: #c6a15b;
+}
+
+html[lang="en"] body.liuyao-template .dtt-liuyao-offer-price,
+body.lang-en.liuyao-template .dtt-liuyao-offer-price {
+  font-family: Alice, "Noto Serif", serif;
+  letter-spacing: 0.03em;
+}
+
+body.liuyao-template .dtt-liuyao-offer-terms,
+body.liuyao-template .dtt-liuyao-offer-demo {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted, #9a8f7a);
+}
+
+body.liuyao-template .dtt-liuyao-offer-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #efe6d2;
+}
+
+body.liuyao-template .dtt-liuyao-offer-confirm input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: #c6a15b;
+  cursor: pointer;
+}
+
+body.liuyao-template .dtt-liuyao-offer-confirm input:focus-visible {
+  outline: 2px solid #c6a15b;
+  outline-offset: 2px;
+}
+
+body.liuyao-template #liuyao-unlock-btn.is-awaiting-confirm {
+  opacity: 0.55;
+}
+
+body.liuyao-template #liuyao-unlock-error:not([hidden]) {
+  display: block;
+  margin: 10px 0 0;
+  color: #c48a7a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body.liuyao-template #liuyao-checkout .dtt-checkout-price {
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", Alice, serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #c6a15b;
+}
+
+html[lang="en"] body.liuyao-template #liuyao-checkout .dtt-checkout-price,
+body.lang-en.liuyao-template #liuyao-checkout .dtt-checkout-price {
+  font-family: Alice, "Noto Serif", serif;
+  letter-spacing: 0.03em;
+}

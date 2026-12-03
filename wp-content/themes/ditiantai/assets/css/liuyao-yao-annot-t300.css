@@ -1,0 +1,30 @@
+/**
+ * t300: remove technical annotations beside 六爻 line drawings.
+ * Does not restyle the cream ritual, 地天泰 turtle, outer ring, or paid box.
+ * Does not remove 蓍草法.
+ */
+
+/* Hollow circle (CSS ::after) to the right of moving lines,
+   on the cream ritual board and the dark reading list. */
+body.liuyao-template .yao-row.is-moving .yao-mark::after,
+body.liuyao-template .ritual-yao-row.is-moving .yao-mark::after,
+.yao-row.is-moving .yao-mark::after,
+.ritual-yao-row.is-moving .yao-mark::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Per-line 老陽／少陽／老陰／少陰／動 and English equivalents
+   (Old Yang, Young Yang, Old Yin, Young Yin, Moving) beside each
+   drawing on the result / reading page. Line drawings and 初爻
+   index labels stay. Body copy such as 動爻讀法 stays. */
+body.liuyao-template .yao-list .yao-name,
+body.liuyao-template .yao-row > .yao-name,
+.yao-list .yao-name {
+  display: none !important;
+}

@@ -1,0 +1,416 @@
+/* First-screen completeness for the oracles directory, Four Pillars, palmistry,
+   and a light pass on the zodiac fortunes intro. Tokens follow the accepted
+   black-gold system (theme-modes.css). Do not use this file to restyle 六爻. */
+
+/* ---------- Shared hero rhythm on these tool pages ---------- */
+body.tools-template .tools-hero,
+body.bazi-template .tools-hero,
+body.palmistry-template .tools-hero,
+body.shengxiao-template .tools-hero,
+body.shengxiao-template .sx-hero {
+  padding: 40px 0 24px;
+}
+
+body.tools-template .tools-hero .kicker,
+body.bazi-template .tools-hero .kicker,
+body.palmistry-template .tools-hero .kicker,
+body.shengxiao-template .tools-hero .kicker {
+  margin-bottom: 16px;
+}
+
+body.tools-template .tools-hero h1,
+body.bazi-template .tools-hero h1,
+body.palmistry-template .tools-hero h1,
+body.shengxiao-template .tools-hero h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+body.tools-template .tools-hero .lede,
+body.bazi-template .tools-hero .lede,
+body.palmistry-template .tools-hero .lede,
+body.shengxiao-template .tools-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 32em;
+  margin-bottom: 0;
+}
+
+/* ---------- Oracles directory ---------- */
+body.tools-template .tools-dir {
+  padding: 8px 0 80px;
+}
+body.tools-template .tool-grid {
+  gap: 24px;
+}
+body.tools-template .tool-card {
+  min-height: 0;
+  padding: 24px 24px 22px;
+}
+body.tools-template .tool-card .card-index {
+  margin-bottom: 12px;
+}
+body.tools-template .tool-card h2 {
+  margin-bottom: 8px;
+}
+body.tools-template .tool-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+body.tools-template .tools-note {
+  margin-top: 32px;
+  padding-top: 24px;
+}
+
+/* ---------- Four Pillars ---------- */
+body.bazi-template .bazi-body {
+  padding: 4px 0 80px;
+}
+body.bazi-template .bazi-grid {
+  gap: 28px 36px;
+}
+body.bazi-template .bazi-panel {
+  padding: 24px 24px 28px;
+}
+body.bazi-template .bazi-panel h2 {
+  margin-bottom: 6px;
+}
+body.bazi-template .panel-lead {
+  margin-bottom: 16px;
+  line-height: 1.55;
+  font-size: 14px; /* theme-modes sets 18px for reading leads; this is a short form hint */
+  max-width: none;
+}
+body.bazi-template .field {
+  margin-bottom: 14px;
+}
+body.bazi-template .field-label {
+  margin-bottom: 6px;
+}
+body.bazi-template .hint {
+  margin-top: 6px;
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.bazi-advanced {
+  margin: 4px 0 20px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0 16px;
+  border-radius: 2px;
+}
+.bazi-advanced > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 0;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+.bazi-advanced > summary::-webkit-details-marker { display: none; }
+.bazi-advanced[open] { padding-bottom: 8px; }
+.bazi-advanced[open] > summary { padding-bottom: 12px; }
+
+/* ---------- Palmistry: form first, notes beside ---------- */
+/* theme-modes.css caps .outline-body at 38em for reading measure;
+   that is too narrow for a form + sidebar, so lift it on this page only. */
+body.palmistry-template .outline-body {
+  padding-top: 4px;
+  max-width: none;
+  width: auto;
+}
+.wrap.palm-layout,
+.palm-layout {
+  display: grid;
+  grid-template-columns: minmax(28em, 1fr) minmax(16em, 22em);
+  gap: 28px 32px;
+  align-items: start;
+  padding-bottom: 24px;
+  width: min(1160px, calc(100% - 64px));
+}
+.palm-page .outline-panel.palm-panel,
+.palm-page .palm-panel {
+  max-width: none;
+  width: auto;
+  min-width: 0;
+  justify-self: stretch;
+  padding: 28px 32px 32px;
+}
+body.palmistry-template .outline-body p,
+body.palmistry-template .outline-body li {
+  max-width: none;
+}
+.palm-page .palm-form p,
+.palm-page .palm-form .hint {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.palm-form-section {
+  margin-top: 0;
+}
+.palm-form-section > h2 {
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  margin: 0 0 16px;
+  font-weight: 400;
+  font-family: var(--font-serif, "Noto Serif TC", "Noto Serif CJK TC", serif);
+}
+.palm-page .palm-form { margin-top: 0; }
+.palm-page .palm-box {
+  padding: 14px 16px 16px;
+  margin-bottom: 16px;
+}
+.palm-page .palm-row { margin-bottom: 8px; }
+.palm-page .palm-form .hint {
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+aside.palm-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 2px;
+  min-width: 0;
+}
+.palm-side-card {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  padding: 18px 20px 20px;
+  border-radius: 2px;
+}
+.palm-side-card h2 {
+  font-family: var(--font-serif, "Noto Serif TC", "Noto Serif CJK TC", serif);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.palm-side-card p,
+.palm-side-card li {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.palm-side-card ul {
+  margin: 8px 0 0 1.15em;
+  padding: 0;
+}
+.palm-side-card li:last-child,
+.palm-side-card p:last-child { margin-bottom: 0; }
+.palm-side-card.palm-note-limits {
+  padding: 12px 20px 16px;
+}
+.palm-note-limits summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  list-style: none;
+}
+.palm-note-limits summary::-webkit-details-marker { display: none; }
+.palm-note-limits[open] summary { margin-bottom: 10px; }
+
+/* Keep accepted site fonts; do not let the palmistry Inter face take over English UI. */
+html[lang="en"] body.palmistry-template,
+html[lang="en"] body.palmistry-template .palm-page,
+html[lang="en"] body.palmistry-template .palm-page * {
+  font-family: var(--font-sans, "Hanken Grotesk", "Noto Sans TC", sans-serif);
+}
+html[lang="en"] body.palmistry-template h1,
+html[lang="en"] body.palmistry-template h2,
+html[lang="en"] body.palmistry-template h3,
+html[lang="en"] body.palmistry-template .palm-form-section > h2,
+html[lang="en"] body.palmistry-template .palm-side-card h2,
+html[lang="en"] body.palmistry-template .palm-feat h3 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+}
+
+/* ---------- Zodiac fortunes intro ---------- */
+body.shengxiao-template .sx-intro {
+  padding-top: 0;
+}
+body.shengxiao-template .sx-intro-line {
+  margin: 0 0 28px;
+  max-width: 36em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+body.shengxiao-template .sx-marks {
+  margin: 0 0 36px;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  body.tools-template .tools-hero,
+  body.bazi-template .tools-hero,
+  body.palmistry-template .tools-hero,
+  body.shengxiao-template .tools-hero,
+  body.shengxiao-template .sx-hero {
+    padding: 32px 0 20px;
+  }
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1,
+  body.palmistry-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1 {
+    font-size: 36px;
+  }
+  .wrap.palm-layout,
+  .palm-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    width: min(1160px, calc(100% - 48px));
+  }
+  .palm-page .outline-panel.palm-panel {
+    padding: 24px 22px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.tools-template .tools-hero,
+  body.bazi-template .tools-hero,
+  body.palmistry-template .tools-hero,
+  body.shengxiao-template .tools-hero,
+  body.shengxiao-template .sx-hero {
+    padding: 24px 0 16px;
+  }
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1,
+  body.palmistry-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+  body.tools-template .tool-card {
+    padding: 20px 18px 20px;
+  }
+  body.bazi-template .bazi-panel {
+    padding: 18px 16px 20px;
+  }
+  body.bazi-template .tools-hero {
+    padding: 20px 0 12px;
+  }
+  body.bazi-template .tools-hero h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  body.bazi-template .tools-hero .lede {
+    font-size: 15px;
+  }
+  body.bazi-template .panel-lead {
+    margin-bottom: 10px;
+  }
+  body.bazi-template .field {
+    margin-bottom: 10px;
+  }
+  body.bazi-template .ymd {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 8px;
+  }
+  body.bazi-template .bazi-advanced {
+    margin: 0 0 12px;
+  }
+  body.bazi-template .bazi-advanced > summary {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+}
+
+
+/* Short desktop / 1280×800 laptops.
+   Official pack adds an ~44px gold preview bar, so design to 1280×756:
+   Four Pillars sex + primary CTA, and EN directory 04–06 action links,
+   must sit fully on the first screen with a little margin.
+   Do not apply under 901px — phone layouts stay as they are.
+   Leave 1440×900 (already accepted) unchanged (height > 860). */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.tools-template .tools-hero,
+  body.bazi-template .tools-hero {
+    padding: 20px 0 12px;
+  }
+  body.tools-template .tools-hero .kicker,
+  body.bazi-template .tools-hero .kicker {
+    margin-bottom: 8px;
+  }
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1 {
+    font-size: 36px;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  body.tools-template .tools-hero .lede,
+  body.bazi-template .tools-hero .lede {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  body.tools-template .tools-dir {
+    padding-top: 4px;
+  }
+  body.tools-template .tool-grid {
+    gap: 16px;
+  }
+  body.tools-template .tool-card {
+    padding: 16px 20px 16px;
+  }
+  body.tools-template .tool-card .card-index {
+    margin-bottom: 8px;
+  }
+  body.tools-template .tool-card h2 {
+    margin-bottom: 6px;
+    line-height: 1.22;
+  }
+  html[lang="en"] body.tools-template .tool-card h2 {
+    line-height: 1.2;
+  }
+  body.tools-template .tool-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  body.bazi-template .bazi-body {
+    padding-top: 0;
+  }
+  body.bazi-template .bazi-grid {
+    gap: 20px 28px;
+  }
+  body.bazi-template .bazi-panel {
+    padding: 16px 22px 16px;
+  }
+  body.bazi-template .bazi-panel h2 {
+    margin-bottom: 4px;
+  }
+  body.bazi-template .panel-lead {
+    margin-bottom: 8px;
+  }
+  body.bazi-template .field {
+    margin-bottom: 8px;
+  }
+  body.bazi-template .field-label {
+    margin-bottom: 4px;
+  }
+  body.bazi-template .hint {
+    margin-top: 4px;
+  }
+  body.bazi-template .bazi-advanced {
+    margin: 0 0 10px;
+  }
+  body.bazi-template .bazi-advanced > summary {
+    padding: 8px 0;
+  }
+  body.bazi-template .ctrl {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  body.bazi-template .seg button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

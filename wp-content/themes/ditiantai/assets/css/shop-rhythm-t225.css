@@ -1,0 +1,924 @@
+/* shop-rhythm-t225.css
+ * 出海组 2026-12-01 t225：商店与商品页的间距、字号、节奏、图与文案层次。
+ * 对照基建组 visual-spec.md，并按 moonomens 的疏排与图文主次来提高舒适度。
+ * 挂在 boutique-finish 之后（enqueue 150）。
+ *
+ * 色板与字体不变：黑金 token；英文标题 Alice、正文 Hanken Grotesk；
+ * 中文标题 Noto Serif TC、正文 Noto Sans TC。不用 HK Grotesk，不用 #F5B0CF。
+ *
+ * 本层有意解除 boutique-finish 为了 756/800 首屏塞进第一排短文
+ * 而对商店英雄区、画框比例做的压缩（h1 收到 32–36px、舞台限高 110px、
+ * 货架画框改成 2.2:1 / 150px）。商店首页改为「先把英雄区说完，再进入货架」，
+ * 短桌面第一排短文可以到下一屏。这是为了精品店节奏，不是回退。
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. 英雄区：一屏把主标题与主视觉说完                                */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .shop-hero:not(.shop-sub-hero),
+body.is-shop .shop-hero.shop-hero-stage,
+body.shop-template .shop-hero:not(.shop-sub-hero),
+body.shop-template .shop-hero.shop-hero-stage {
+  padding: 72px 0 64px;
+}
+
+/* 目录与自选页没有主视觉，副英雄区只需舒适边距，不要空出一屏 */
+body.is-shop .shop-sub-hero,
+body.crystals-template .shop-sub-hero,
+body.bracelets-template .shop-sub-hero,
+body.memorial-template .shop-sub-hero,
+body.objects-template .shop-sub-hero,
+body.phases-template .shop-sub-hero,
+body.bracelet-workshop-template .shop-sub-hero,
+body.shop-guide-template .shop-sub-hero,
+body.shop-care-template .shop-sub-hero,
+body.shop-shipping-template .shop-sub-hero,
+body.shop-list-template .shop-sub-hero {
+  padding: 48px 0 28px;
+}
+
+body.is-shop .shop-hero .kicker,
+body.is-shop .shop-sub-hero .kicker,
+body.product-template .pdp-info .kicker {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  margin-bottom: 24px;
+}
+
+body.is-shop .shop-hero h1,
+body.is-shop .shop-sub-hero h1,
+body.shop-template .shop-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 14em;
+  margin: 0 0 24px;
+}
+
+body.lang-zh.is-shop .shop-hero h1,
+body.lang-zh.is-shop .shop-sub-hero h1,
+body.lang-zh.shop-template .shop-hero h1 {
+  font-size: 48px;
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+}
+
+body.lang-en.is-shop .shop-hero h1,
+body.lang-en.is-shop .shop-sub-hero h1,
+body.lang-en.shop-template .shop-hero h1 {
+  font-size: 56px;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+}
+
+body.lang-zh .shop-hero.shop-hero-stage .shop-hero-phrase {
+  white-space: normal;
+}
+
+body.is-shop .shop-hero .lede,
+body.is-shop .shop-sub-hero .lede,
+body.shop-template .shop-hero .lede {
+  max-width: 32em;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+body.is-shop .shop-hero .sc-legal,
+body.is-shop .shop-hero details.sc-legal {
+  margin: 0 0 28px;
+  max-width: 32em;
+}
+
+body.is-shop .shop-hero-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+body.is-shop .shop-hero-actions .btn,
+body.is-shop .pdp-actions .btn,
+body.is-shop .strand-actions .btn {
+  min-height: 44px;
+  border-radius: 2px;
+  padding: 14px 28px;
+}
+
+body.is-shop .shop-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 48px 80px;
+  align-items: center;
+}
+
+body.is-shop .shop-hero-stage-art,
+body.shop-template .shop-hero-stage-art {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 380px;
+  max-height: none;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background:
+    radial-gradient(78% 62% at 50% 42%, #2a241a 0%, #18150f 70%, #12110e 100%);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: none;
+}
+
+body.is-shop .shop-hero-stage-art svg,
+body.shop-template .shop-hero-stage-art svg {
+  width: 88%;
+  height: 88%;
+  display: block;
+}
+
+body.is-shop .shop-hero-caption {
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: center;
+  max-width: 380px;
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. 区块节奏：英雄区说完，再进入货架                                 */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.lang-en.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.lang-zh.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.is-shop .shop-hero:not(.shop-sub-hero) + .shop-dir {
+  padding-top: 72px;
+}
+
+body.is-shop .shop-sub-hero + .shop-catalogue,
+body.is-shop .shop-sub-hero + .shop-guide,
+body.is-shop .shop-sub-hero + .strand-section,
+body.is-shop .shop-hero.shop-sub-hero + .shop-catalogue,
+body.is-shop .shop-hero.shop-sub-hero + .shop-guide,
+body.is-shop .shop-hero.shop-sub-hero + .strand-section {
+  padding-top: 16px;
+}
+
+body.is-shop .shop-block,
+body.is-shop .shop-dir,
+body.is-shop .shop-catalogue,
+body.is-shop .shop-notes,
+body.is-shop .shop-entry,
+body.is-shop .shop-guide,
+body.is-shop .strand-section {
+  padding-bottom: 96px;
+}
+
+body.is-shop .shop-block + .shop-block,
+body.is-shop .shop-dir + .shop-block,
+body.is-shop .shop-block + .shop-dir,
+body.is-shop .shop-entry + .shop-notes {
+  border-top: 1px solid var(--line);
+  padding-top: 80px;
+}
+
+body.is-shop .shop-sec-title,
+body.lang-en.shop-template .shop-sec-title,
+body.lang-zh.shop-template .shop-sec-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+body.lang-en.is-shop .shop-sec-title,
+body.lang-en.shop-template .shop-sec-title {
+  letter-spacing: 0.02em;
+}
+
+body.is-shop .shop-block > .wrap > .kicker,
+body.is-shop .shop-dir > .wrap > .kicker,
+body.is-shop .shop-notes > .wrap > .kicker,
+body.is-shop .pdp-related > .wrap > .kicker {
+  margin-bottom: 16px;
+}
+
+body.is-shop .shop-sec-lede,
+body.is-shop .shop-block .shop-sec-title + p,
+body.is-shop .shop-seasonal > .wrap > p,
+body.lang-en.shop-template .shop-sec-lede,
+body.lang-en.shop-template .shop-block .shop-sec-title + p,
+body.lang-en.shop-template .shop-seasonal > .wrap > p,
+body.lang-zh.shop-template .shop-sec-lede,
+body.lang-zh.shop-template .shop-block .shop-sec-title + p,
+body.lang-zh.shop-template .shop-seasonal > .wrap > p {
+  max-width: 36em;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 36px;
+}
+
+body.is-shop .shop-block-link { margin: -16px 0 32px; }
+
+/* ------------------------------------------------------------------ */
+/* 3. 货架卡：图是主角，标题其次，短文最轻；画框回到 4:5              */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .piece-grid,
+body.is-shop .piece-grid.shelf-4 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+}
+
+body.is-shop .piece-card,
+body.is-shop .piece-card:hover,
+body.is-shop .piece-card:focus-visible {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: auto;
+  transform: none;
+}
+
+body.is-shop .piece-card::before {
+  content: none;
+  display: none;
+}
+
+body.is-shop .piece-art,
+body.lang-en.shop-template .shop-block .piece-art,
+body.lang-zh.shop-template .shop-block .piece-art {
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background:
+    radial-gradient(78% 62% at 50% 42%, #2a241a 0%, #18150f 72%, #12110e 100%);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+body.is-shop .piece-art svg,
+body.is-shop .piece-art img {
+  width: 90%;
+  height: 90%;
+  display: block;
+  filter: none;
+  transform: none;
+  transition: transform 0.4s ease;
+}
+
+body.is-shop .piece-card:hover .piece-art,
+body.is-shop .piece-card:focus-visible .piece-art {
+  border-color: var(--gold-dim);
+}
+
+body.is-shop .piece-card:hover .piece-art svg,
+body.is-shop .piece-card:focus-visible .piece-art svg,
+body.is-shop .piece-card:hover .piece-art img,
+body.is-shop .piece-card:focus-visible .piece-art img {
+  transform: scale(1.03);
+  filter: none;
+}
+
+body.is-shop .piece-meta,
+body.lang-en.shop-template .shop-block .piece-meta,
+body.lang-zh.shop-template .shop-block .piece-meta {
+  padding: 20px 2px 0;
+  background: transparent;
+}
+
+body.is-shop .piece-tags {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+body.is-shop .piece-meta h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+body.lang-en.is-shop .piece-meta h2 { letter-spacing: 0.01em; }
+
+body.is-shop .piece-short,
+body.lang-en.shop-template .shop-block .piece-short,
+body.lang-zh.shop-template .shop-block .piece-short {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+  overflow: visible;
+}
+
+body.is-shop .piece-card .piece-price { display: none; }
+
+/* 分类入口：上图下文，同样让图承担第一眼 */
+body.is-shop .shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 32px;
+}
+
+body.is-shop .shop-card,
+body.is-shop .shop-card:hover,
+body.is-shop .shop-card:focus-visible {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: auto;
+  transform: none;
+}
+
+body.is-shop .shop-card::before { content: none; display: none; }
+
+body.is-shop .shop-ico {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background:
+    radial-gradient(78% 62% at 50% 42%, #2a241a 0%, #18150f 72%, #12110e 100%);
+}
+
+body.is-shop .shop-card:hover .shop-ico,
+body.is-shop .shop-card:focus-visible .shop-ico {
+  border-color: var(--gold-dim);
+}
+
+body.is-shop .shop-ico svg { width: 70%; height: 70%; }
+
+body.is-shop .shop-body {
+  padding: 20px 2px 0;
+  height: auto;
+}
+
+body.is-shop .shop-card h2 {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+body.is-shop .shop-card .tool-sub,
+body.is-shop .shop-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+body.is-shop .note-card {
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  border-radius: 2px;
+}
+
+body.is-shop .note-card h2 { font-size: 22px; letter-spacing: 0.04em; margin-bottom: 12px; }
+
+body.is-shop .shop-entry-panel {
+  padding: 56px 56px 64px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  border-radius: 2px;
+}
+
+body.is-shop .shop-entry-panel h2 {
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  margin: 0 0 16px;
+}
+
+body.is-shop .shop-entry-panel p {
+  max-width: 36em;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+
+/* 目录货架：盖过 site-comfort 给水晶目录的 3:2，以及同类选择器，统一回到 4:5 */
+body.is-shop .shop-catalogue .piece-art,
+body.is-shop.crystals-template .shop-catalogue .piece-art,
+body.crystals-template .shop-catalogue .piece-art,
+body.bracelets-template .shop-catalogue .piece-art,
+body.memorial-template .shop-catalogue .piece-art,
+body.objects-template .shop-catalogue .piece-art,
+body.phases-template .shop-catalogue .piece-art {
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  overflow: hidden;
+}
+body.is-shop .shop-catalogue .piece-art svg,
+body.is-shop.crystals-template .shop-catalogue .piece-art svg,
+body.crystals-template .shop-catalogue .piece-art svg {
+  width: 90%;
+  height: 90%;
+  margin: auto;
+}
+body.is-shop .shop-catalogue .piece-meta,
+body.crystals-template .shop-catalogue .piece-meta {
+  padding: 20px 2px 0;
+}
+body.is-shop .shop-catalogue .piece-meta h2,
+body.crystals-template .shop-catalogue .piece-meta h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+body.is-shop .shop-catalogue .piece-short,
+body.crystals-template .shop-catalogue .piece-short {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  overflow: visible;
+}
+body.is-shop .shop-catalogue .piece-grid,
+body.is-shop .shop-catalogue .piece-grid.shelf-4,
+body.crystals-template .shop-catalogue .piece-grid,
+body.crystals-template .shop-catalogue .piece-grid.shelf-4 {
+  gap: 40px 32px;
+}
+
+@media (max-width: 900px) {
+  body.is-shop.crystals-template .shop-catalogue .piece-art,
+  body.crystals-template .shop-catalogue .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. 商品页：大图、主标题、说明、保养，层次拉开                        */
+/* ------------------------------------------------------------------ */
+
+body.product-template .pdp,
+body.is-shop .pdp {
+  padding: 48px 0 80px;
+}
+
+body.product-template .pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.05fr) minmax(280px, 0.95fr);
+  gap: 64px 80px;
+  align-items: start;
+}
+
+body.product-template .pdp-art {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background:
+    radial-gradient(78% 62% at 50% 42%, #2a241a 0%, #18150f 72%, #12110e 100%);
+  box-shadow: none;
+}
+
+body.product-template .pdp-art svg { width: 88%; height: 88%; }
+
+body.product-template .pdp-art-caption {
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+body.product-template .pdp-info h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+
+body.lang-zh.product-template .pdp-info h1 {
+  font-size: 48px;
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+}
+
+body.lang-en.product-template .pdp-info h1 {
+  font-size: 52px;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+}
+
+body.product-template .pdp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+
+body.product-template .pdp-tags span {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 2px;
+}
+
+body.product-template .pdp-body {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink);
+  max-width: 34em;
+  margin: 0 0 32px;
+}
+
+body.product-template .pdp-note {
+  margin: 0 0 28px;
+  max-width: 34em;
+}
+
+body.product-template .pdp-note h2 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+body.product-template .pdp-note p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+
+body.product-template .pdp-price {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 8px 0 28px;
+}
+
+body.product-template .pdp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  margin-bottom: 24px;
+}
+
+body.product-template .pdp-related,
+body.is-shop .pdp-related {
+  margin-top: 16px;
+  padding-top: 80px;
+  padding-bottom: 96px;
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. 说明页、筛选、手串自选                                           */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .shop-subnav {
+  position: sticky;
+  top: 80px;
+  z-index: 20;
+  background: var(--bg);
+}
+
+body.is-shop .shop-subnav-row {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  gap: 8px 28px;
+}
+
+body.is-shop .shop-subnav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+body.is-shop .guide-stack { padding: 0; max-width: 42em; }
+
+body.is-shop .guide-block {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--line);
+}
+
+body.is-shop .guide-block:first-child { border-top: 0; padding-top: 0; }
+
+body.is-shop .guide-block h2 {
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  margin: 0 0 16px;
+}
+
+body.is-shop .guide-block p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+body.is-shop .filter-chip {
+  min-height: 40px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+}
+
+body.is-shop .filter-chip.on,
+body.is-shop .filter-chip[aria-pressed="true"] {
+  background: rgba(198, 161, 91, 0.14);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+body.is-shop .strand-section { padding: 48px 0 96px; }
+
+body.is-shop .strand-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 32px 48px;
+}
+
+body.is-shop .strand-preview {
+  border-radius: 2px;
+  background:
+    radial-gradient(78% 62% at 50% 42%, #2a241a 0%, #18150f 70%, #12110e 100%);
+  box-shadow: none;
+  padding: 20px 16px 12px;
+}
+
+body.is-shop .strand-controls {
+  gap: 16px 24px;
+  margin-bottom: 32px;
+}
+
+body.is-shop .strand-actions { gap: 16px; margin-top: 32px; }
+
+/* ------------------------------------------------------------------ */
+/* 6. 解除短视口压缩（与 boutique-finish 同等媒体条件，后挂覆盖）         */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 901px) {
+  body.shop-template .shop-hero,
+  body.shop-template .shop-hero.shop-hero-stage,
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage,
+  body.is-shop .shop-sub-hero {
+    padding: 72px 0 64px;
+  }
+  body.shop-template .shop-hero h1,
+  body.is-shop .shop-hero h1 {
+    margin-bottom: 24px;
+  }
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.is-shop .shop-hero h1 { font-size: 48px; }
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.is-shop .shop-hero h1 { font-size: 56px; }
+  body.shop-template .shop-hero-stage-art,
+  body.is-shop .shop-hero-stage-art {
+    max-height: none;
+    filter: none;
+  }
+  body.crystals-template .shop-sub-hero,
+  body.bracelets-template .shop-sub-hero,
+  body.memorial-template .shop-sub-hero,
+  body.objects-template .shop-sub-hero,
+  body.phases-template .shop-sub-hero,
+  body.bracelet-workshop-template .shop-sub-hero,
+  body.shop-guide-template .shop-sub-hero,
+  body.shop-list-template .shop-sub-hero {
+    padding: 48px 0 28px;
+  }
+  body.product-template .pdp { padding-top: 48px; }
+}
+
+@media (min-width: 901px) and (max-height: 860px) {
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage,
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 64px 0 56px;
+  }
+  body.lang-en.shop-template .shop-hero h1 {
+    font-size: 52px;
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+  body.lang-zh.shop-template .shop-hero h1 {
+    font-size: 44px;
+    line-height: 1.22;
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+  body.lang-en.shop-template .shop-hero .lede,
+  body.lang-zh.shop-template .shop-hero .lede {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+  body.lang-en.shop-template .shop-hero-actions,
+  body.lang-zh.shop-template .shop-hero-actions { margin-top: 8px; }
+  body.lang-en.shop-template .shop-hero .btn,
+  body.lang-zh.shop-template .shop-hero .btn {
+    padding: 14px 28px;
+    min-height: 44px;
+  }
+  body.lang-en.shop-template details.sc-legal,
+  body.lang-en.shop-template .shop-hero .sc-legal,
+  body.lang-zh.shop-template details.sc-legal,
+  body.lang-zh.shop-template .shop-hero .sc-legal {
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+  body.lang-en.shop-template .shop-hero + .shop-block,
+  body.lang-zh.shop-template .shop-hero + .shop-block {
+    padding-top: 64px;
+  }
+  body.lang-en.shop-template .shop-sec-title,
+  body.lang-zh.shop-template .shop-sec-title {
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+  body.lang-en.shop-template .shop-sec-lede,
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p,
+  body.lang-zh.shop-template .shop-sec-lede,
+  body.lang-zh.shop-template .shop-block .shop-sec-title + p,
+  body.lang-zh.shop-template .shop-seasonal > .wrap > p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  body.lang-en.shop-template .shop-block .piece-art,
+  body.lang-zh.shop-template .shop-block .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+  body.lang-en.shop-template .shop-block .piece-meta,
+  body.lang-zh.shop-template .shop-block .piece-meta {
+    padding: 20px 2px 0;
+  }
+  body.lang-en.shop-template .shop-block .piece-short,
+  body.lang-zh.shop-template .shop-block .piece-short {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 56px 0 48px;
+  }
+  body.lang-zh.shop-template .shop-hero + .shop-block { padding-top: 56px; }
+  body.lang-zh.shop-template .shop-sec-lede,
+  body.lang-zh.shop-template .shop-block .shop-sec-title + p,
+  body.lang-zh.shop-template .shop-seasonal > .wrap > p { margin-bottom: 28px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. 断点                                                             */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  body.is-shop .shop-subnav { top: 56px; }
+  body.is-shop .shop-hero:not(.shop-sub-hero),
+  body.is-shop .shop-hero.shop-hero-stage,
+  body.shop-template .shop-hero:not(.shop-sub-hero) {
+    padding: 48px 0 40px;
+  }
+  body.is-shop .shop-sub-hero,
+  body.product-template .pdp {
+    padding: 36px 0 24px;
+  }
+  body.lang-zh.is-shop .shop-hero h1,
+  body.lang-zh.is-shop .shop-sub-hero h1,
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.product-template .pdp-info h1 { font-size: 36px; }
+  body.lang-en.is-shop .shop-hero h1,
+  body.lang-en.is-shop .shop-sub-hero h1,
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.product-template .pdp-info h1 { font-size: 40px; }
+  body.is-shop .shop-sec-title,
+  body.is-shop .shop-entry-panel h2 { font-size: 26px; }
+  body.is-shop .shop-hero-grid,
+  body.product-template .pdp-grid,
+  body.is-shop .strand-stage {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  body.is-shop .shop-hero-stage-art,
+  body.is-shop .shop-hero-caption {
+    margin-left: 0;
+    max-width: 320px;
+  }
+  body.is-shop .piece-grid,
+  body.is-shop .piece-grid.shelf-4,
+  body.is-shop .shop-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  body.is-shop .shop-hero + .shop-block,
+  body.shop-template .shop-hero + .shop-block,
+  body.is-shop .pdp-related { padding-top: 56px; }
+  body.is-shop .shop-entry-panel { padding: 36px 28px 40px; }
+}
+
+@media (max-width: 560px) {
+  body.is-shop .shop-hero:not(.shop-sub-hero),
+  body.is-shop .shop-hero.shop-hero-stage,
+  body.shop-template .shop-hero:not(.shop-sub-hero) {
+    padding: 36px 0 28px;
+  }
+  body.is-shop .shop-sub-hero,
+  body.product-template .pdp {
+    padding: 28px 0 16px;
+  }
+  body.lang-zh.is-shop .shop-hero h1,
+  body.lang-zh.is-shop .shop-sub-hero h1,
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.product-template .pdp-info h1 { font-size: 32px; }
+  body.lang-en.is-shop .shop-hero h1,
+  body.lang-en.is-shop .shop-sub-hero h1,
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.product-template .pdp-info h1 { font-size: 34px; }
+  body.is-shop .piece-grid,
+  body.is-shop .piece-grid.shelf-4,
+  body.is-shop .shop-grid,
+  body.is-shop .strand-controls,
+  body.is-shop .strand-library {
+    grid-template-columns: 1fr;
+    gap: 32px 0;
+  }
+  body.is-shop .shop-hero-actions .btn,
+  body.is-shop .pdp-actions .btn,
+  body.is-shop .strand-actions .btn,
+  body.is-shop .strand-actions .btn-ghost {
+    width: 100%;
+    min-width: 0;
+  }
+  body.is-shop .shop-block,
+  body.is-shop .shop-dir,
+  body.is-shop .shop-catalogue,
+  body.is-shop .shop-notes,
+  body.is-shop .strand-section { padding-bottom: 64px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. 浅色模式仍用既有 token，不做成白底店                              */
+/* ------------------------------------------------------------------ */
+
+html[data-theme="light"] body.is-shop .piece-art,
+html[data-theme="light"] body.is-shop .shop-ico,
+html[data-theme="light"] body.is-shop .shop-hero-stage-art,
+html[data-theme="light"] body.product-template .pdp-art,
+html[data-theme="light"] body.is-shop .strand-preview {
+  background:
+    radial-gradient(78% 62% at 50% 42%, rgba(198, 161, 91, 0.16), transparent 68%),
+    var(--bg-raised);
+}
+
+/* 焦点环沿用规范 */
+body.is-shop a:focus-visible,
+body.is-shop button:focus-visible,
+body.is-shop .piece-card:focus-visible,
+body.is-shop .shop-card:focus-visible,
+body.is-shop .filter-chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}

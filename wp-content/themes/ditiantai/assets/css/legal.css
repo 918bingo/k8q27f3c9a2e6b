@@ -1,0 +1,70 @@
+/* Practice overview, legal drafts, coming-soon, consult standalone */
+.legal-hero,
+.soon-hero,
+.practice-hero {
+  padding: 64px 0 28px;
+}
+.legal-body {
+  padding: 8px 0 80px;
+}
+.legal-body .legal-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  padding: 36px 40px 40px;
+  max-width: 46em;
+}
+.legal-body h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin: 0 0 16px;
+}
+.legal-body h2 + h2,
+.legal-body h2:not(:first-child) { margin-top: 32px; }
+.legal-body p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+.legal-body ul,
+.legal-body ol {
+  margin: 0 0 16px 1.2em;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.draft-flag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold-dim);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  margin-bottom: 22px;
+}
+.soon-hero .lede { margin-bottom: 28px; }
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 12px 0 72px;
+}
+.practice-grid .card { min-height: 200px; }
+@media (max-width: 900px) {
+  .practice-grid { grid-template-columns: 1fr; }
+  .legal-body .legal-panel { padding: 28px 24px 32px; }
+}
+/* language links in the mobile drawer */
+.app-menu .lang-row {
+  display: none;
+  margin-top: 28px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  gap: 8px;
+}
+.app-menu.is-open .lang-row { display: flex; }
+.app-menu .lang-row a { border-bottom: 0; padding: 0; }
+.app-menu .lang-row .current { color: var(--gold); }

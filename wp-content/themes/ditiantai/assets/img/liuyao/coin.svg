@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-hidden="true">
+  <defs>
+    <radialGradient id="coinFace" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#d9bf7a"/>
+      <stop offset="55%" stop-color="#b0893e"/>
+      <stop offset="100%" stop-color="#5a3f16"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#coinFace)" stroke="#e4c888" stroke-width="3"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#8a7344" stroke-width="1.2"/>
+  <rect x="48" y="48" width="24" height="24" rx="2" fill="#0b0b0b" stroke="#e4c888" stroke-width="1.5"/>
+  <!-- Four simple marks around the square: original, not a historical inscription copy. -->
+  <g fill="none" stroke="#2a1d0c" stroke-width="2.2" stroke-linecap="round" opacity="0.75">
+    <path d="M60 20 V36"/>
+    <path d="M60 84 V100"/>
+    <path d="M20 60 H36"/>
+    <path d="M84 60 H100"/>
+    <circle cx="60" cy="28" r="3"/>
+    <circle cx="60" cy="92" r="3"/>
+    <path d="M26 54 L26 66 M30 60 H22"/>
+    <path d="M94 54 L94 66 M98 60 H90"/>
+  </g>
+</svg>

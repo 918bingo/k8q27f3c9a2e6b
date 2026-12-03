@@ -1,0 +1,885 @@
+/* shop-frame-t2240.css
+ * 出海组 2026-12-02 t2240：商店各页的画面——留白、字阶、图片框、节奏。
+ * 对照 moonomens 的疏黑底、大封面图、图下文案层次，但只用自有黑金色板
+ * 与 Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC。
+ * 不用 HK Grotesk，不用粉 #F5B0CF，不定价，不假装实拍。
+ *
+ * 叠在 shop-rhythm-t225 之后（enqueue 160）。本层把画框做成 4:5 封面：
+ * 图样收紧后填满画幅（配合 shop-drawings.php 的 viewBox），英雄区主视觉
+ * 不再是细线空框里的小图标，而是一件被灯光托住的物件。
+ * 短桌面窗口不压扁画框；第一排货架落到下一屏时，请看 REPORT。
+ */
+
+/* ------------------------------------------------------------------ */
+/* 共用画框：4:5 封面，舞台光，图样填满                               */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .piece-art,
+body.is-shop .shop-ico,
+body.is-shop .shop-hero-stage-art,
+body.is-shop .pdp-art,
+body.shop-template .shop-hero-stage-art,
+body.product-template .pdp-art,
+body.lang-en.shop-template .shop-block .piece-art,
+body.lang-zh.shop-template .shop-block .piece-art,
+body.is-shop .shop-catalogue .piece-art,
+body.is-shop.crystals-template .shop-catalogue .piece-art,
+body.crystals-template .shop-catalogue .piece-art,
+body.bracelets-template .shop-catalogue .piece-art,
+body.memorial-template .shop-catalogue .piece-art,
+body.objects-template .shop-catalogue .piece-art,
+body.phases-template .shop-catalogue .piece-art {
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  background:
+    radial-gradient(70% 58% at 50% 42%, rgba(198, 161, 91, 0.14) 0%, #1a1610 42%, var(--bg) 78%);
+  filter: none;
+}
+
+body.is-shop .piece-art,
+body.is-shop .shop-ico,
+body.is-shop .pdp-art,
+body.is-shop .shop-catalogue .piece-art,
+body.is-shop.crystals-template .shop-catalogue .piece-art,
+body.crystals-template .shop-catalogue .piece-art {
+  border: 1px solid var(--line);
+}
+
+body.is-shop .piece-art svg,
+body.is-shop .piece-art img,
+body.is-shop .shop-ico svg,
+body.is-shop .shop-hero-stage-art svg,
+body.shop-template .shop-hero-stage-art svg,
+body.is-shop .pdp-art svg,
+body.product-template .pdp-art svg,
+body.is-shop .shop-catalogue .piece-art svg,
+body.is-shop.crystals-template .shop-catalogue .piece-art svg,
+body.crystals-template .shop-catalogue .piece-art svg {
+  width: 88%;
+  height: 88%;
+  max-width: none;
+  max-height: none;
+  display: block;
+  filter: none;
+  transform: none;
+  transition: transform 0.45s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. 商店首页英雄区：主视觉是一件被托住的物件，不是空框               */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .shop-hero:not(.shop-sub-hero),
+body.is-shop .shop-hero.shop-hero-stage,
+body.shop-template .shop-hero:not(.shop-sub-hero),
+body.shop-template .shop-hero.shop-hero-stage {
+  padding: 80px 0 88px;
+}
+
+body.is-shop .shop-sub-hero,
+body.crystals-template .shop-sub-hero,
+body.bracelets-template .shop-sub-hero,
+body.memorial-template .shop-sub-hero,
+body.objects-template .shop-sub-hero,
+body.phases-template .shop-sub-hero,
+body.bracelet-workshop-template .shop-sub-hero,
+body.shop-guide-template .shop-sub-hero,
+body.shop-care-template .shop-sub-hero,
+body.shop-shipping-template .shop-sub-hero,
+body.shop-list-template .shop-sub-hero {
+  padding: 56px 0 32px;
+}
+
+body.is-shop .shop-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  gap: 48px 72px;
+  align-items: center;
+}
+
+body.is-shop .shop-hero .kicker,
+body.is-shop .shop-sub-hero .kicker,
+body.product-template .pdp-info .kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+  margin-bottom: 28px;
+}
+
+body.lang-en.is-shop .shop-hero .kicker,
+body.lang-en.is-shop .shop-sub-hero .kicker,
+body.lang-en.product-template .pdp-info .kicker {
+  text-transform: uppercase;
+}
+
+body.is-shop .shop-hero h1,
+body.is-shop .shop-sub-hero h1,
+body.shop-template .shop-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 14em;
+  margin: 0 0 28px;
+}
+
+body.lang-zh.is-shop .shop-hero h1,
+body.lang-zh.is-shop .shop-sub-hero h1,
+body.lang-zh.shop-template .shop-hero h1 {
+  font-size: 52px;
+  line-height: 1.16;
+  letter-spacing: 0.04em;
+}
+
+body.lang-en.is-shop .shop-hero h1,
+body.lang-en.is-shop .shop-sub-hero h1,
+body.lang-en.shop-template .shop-hero h1 {
+  font-size: 64px;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+body.lang-zh .shop-hero.shop-hero-stage .shop-hero-phrase {
+  white-space: normal;
+}
+
+body.is-shop .shop-hero .lede,
+body.is-shop .shop-sub-hero .lede,
+body.shop-template .shop-hero .lede {
+  max-width: 32em;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+body.is-shop .shop-hero .sc-legal,
+body.is-shop .shop-hero details.sc-legal {
+  margin: 0 0 32px;
+  max-width: 32em;
+}
+
+body.is-shop .shop-hero-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+body.is-shop .shop-hero-actions .btn,
+body.is-shop .pdp-actions .btn,
+body.is-shop .strand-actions .btn {
+  min-height: 44px;
+  border-radius: 2px;
+  padding: 14px 28px;
+}
+
+/* 主视觉：去掉硬线空框，用舞台光托住图样 */
+body.is-shop .shop-hero-stage-art,
+body.shop-template .shop-hero-stage-art {
+  max-width: 520px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 46%, rgba(198, 161, 91, 0.2) 0%, rgba(26, 22, 16, 0.55) 42%, transparent 72%);
+  box-shadow: none;
+}
+
+body.is-shop .shop-hero-visual .sc-halo {
+  display: none;
+}
+
+body.is-shop .shop-hero-caption {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+body.lang-en.is-shop .shop-hero-caption {
+  letter-spacing: 0.1em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. 区块节奏：英雄区说完，再进入货架                                 */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.lang-en.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.lang-zh.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+body.is-shop .shop-hero:not(.shop-sub-hero) + .shop-dir {
+  padding-top: 96px;
+}
+
+body.is-shop .shop-sub-hero + .shop-catalogue,
+body.is-shop .shop-sub-hero + .shop-guide,
+body.is-shop .shop-sub-hero + .strand-section,
+body.is-shop .shop-hero.shop-sub-hero + .shop-catalogue,
+body.is-shop .shop-hero.shop-sub-hero + .shop-guide,
+body.is-shop .shop-hero.shop-sub-hero + .strand-section {
+  padding-top: 20px;
+}
+
+body.is-shop .shop-block,
+body.is-shop .shop-dir,
+body.is-shop .shop-catalogue,
+body.is-shop .shop-notes,
+body.is-shop .shop-entry,
+body.is-shop .strand-section {
+  padding: 88px 0;
+}
+
+body.is-shop .shop-block .kicker,
+body.is-shop .shop-catalogue .kicker,
+body.is-shop .shop-dir .kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+  margin-bottom: 16px;
+}
+
+body.lang-en.is-shop .shop-block .kicker,
+body.lang-en.is-shop .shop-catalogue .kicker,
+body.lang-en.is-shop .shop-dir .kicker {
+  text-transform: uppercase;
+}
+
+body.is-shop .shop-block h2,
+body.is-shop .shop-catalogue > .wrap > h1,
+body.is-shop .shop-dir h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+body.lang-zh.is-shop .shop-block h2,
+body.lang-zh.is-shop .shop-catalogue > .wrap > h1,
+body.lang-zh.is-shop .shop-dir h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+body.lang-en.is-shop .shop-block h2,
+body.lang-en.is-shop .shop-catalogue > .wrap > h1,
+body.lang-en.is-shop .shop-dir h2 {
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+body.is-shop .shop-block .lede,
+body.is-shop .shop-catalogue .lede,
+body.is-shop .shop-dir .lede {
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 48px;
+}
+
+body.is-shop .shop-block-link { margin: -24px 0 40px; }
+
+/* ------------------------------------------------------------------ */
+/* 3. 货架与目录：封面式画框，标题在图下                               */
+/* ------------------------------------------------------------------ */
+
+body.is-shop .piece-grid,
+body.is-shop .piece-grid.shelf-4 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 36px;
+}
+
+body.is-shop .piece-card,
+body.is-shop .piece-card:hover,
+body.is-shop .piece-card:focus-visible,
+body.is-shop .shop-card,
+body.is-shop .shop-card:hover,
+body.is-shop .shop-card:focus-visible {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: auto;
+  transform: none;
+}
+
+body.is-shop .piece-card::before,
+body.is-shop .shop-card::before {
+  content: none;
+  display: none;
+}
+
+body.is-shop .piece-card:hover .piece-art,
+body.is-shop .piece-card:focus-visible .piece-art,
+body.is-shop .shop-card:hover .shop-ico,
+body.is-shop .shop-card:focus-visible .shop-ico {
+  border-color: var(--gold-dim);
+}
+
+body.is-shop .piece-card:hover .piece-art svg,
+body.is-shop .piece-card:focus-visible .piece-art svg,
+body.is-shop .piece-card:hover .piece-art img,
+body.is-shop .piece-card:focus-visible .piece-art img,
+body.is-shop .shop-card:hover .shop-ico svg,
+body.is-shop .shop-card:focus-visible .shop-ico svg {
+  transform: scale(1.03);
+}
+
+body.is-shop .piece-meta,
+body.lang-en.shop-template .shop-block .piece-meta,
+body.lang-zh.shop-template .shop-block .piece-meta,
+body.is-shop .shop-body {
+  padding: 18px 2px 0;
+  background: transparent;
+  height: auto;
+}
+
+body.is-shop .piece-tags {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+body.lang-en.is-shop .piece-tags { text-transform: uppercase; }
+
+body.is-shop .piece-meta h2,
+body.is-shop .shop-card h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+body.lang-en.is-shop .piece-meta h2,
+body.lang-en.is-shop .shop-card h2 { letter-spacing: 0.01em; }
+
+body.is-shop .piece-short,
+body.lang-en.shop-template .shop-block .piece-short,
+body.lang-zh.shop-template .shop-block .piece-short,
+body.is-shop .shop-card .tool-sub,
+body.is-shop .shop-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+  overflow: visible;
+}
+
+body.is-shop .shop-card p { margin-bottom: 14px; }
+
+body.is-shop .piece-card .piece-price { display: none; }
+
+body.is-shop .shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 36px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. 商品页：大幅 4:5 画幅 + 清楚的字阶                               */
+/* ------------------------------------------------------------------ */
+
+body.product-template .pdp,
+body.is-shop.product-template main .wrap.pdp,
+body.product-template .pdp-grid {
+  padding-top: 48px;
+}
+
+body.product-template .pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(280px, 0.95fr);
+  gap: 48px 72px;
+  align-items: start;
+  padding-bottom: 88px;
+}
+
+body.product-template .pdp-art {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+body.product-template .pdp-art-caption {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+body.product-template .pdp-info .kicker { margin-bottom: 20px; }
+
+body.lang-zh.product-template .pdp-info h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.16;
+  letter-spacing: 0.04em;
+  margin: 0 0 20px;
+}
+
+body.lang-en.product-template .pdp-info h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  margin: 0 0 20px;
+}
+
+body.product-template .pdp-info .lede,
+body.product-template .pdp-copy p,
+body.product-template .pdp-section p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+body.product-template .pdp-price,
+body.product-template .price-note,
+body.is-shop .pdp-info .price-note {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+body.product-template .pdp-related {
+  padding-top: 24px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. 短桌面窗口：保持 4:5 与舒适字阶，不把图压扁塞首屏                 */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 901px) and (max-height: 860px) {
+  body.shop-template .shop-hero:not(.shop-sub-hero),
+  body.shop-template .shop-hero.shop-hero-stage,
+  body.lang-en.shop-template .shop-hero:not(.shop-sub-hero),
+  body.lang-zh.shop-template .shop-hero:not(.shop-sub-hero),
+  body.lang-en.shop-template .shop-hero.shop-hero-stage,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 56px 0 64px;
+  }
+
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.is-shop .shop-hero h1 {
+    font-size: 56px;
+    line-height: 1.06;
+  }
+
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.is-shop .shop-hero h1 {
+    font-size: 48px;
+    line-height: 1.16;
+  }
+
+  body.shop-template .shop-hero-stage-art,
+  body.is-shop .shop-hero-stage-art,
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: none;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+  }
+
+  body.lang-en.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+  body.lang-zh.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+  body.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block {
+    padding-top: 72px;
+  }
+
+  body.lang-en.shop-template .shop-block .piece-art,
+  body.lang-zh.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art,
+  body.is-shop .shop-catalogue .piece-art,
+  body.is-shop.crystals-template .shop-catalogue .piece-art,
+  body.crystals-template .shop-catalogue .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.is-shop .shop-hero h1 {
+    font-size: 44px;
+    line-height: 1.16;
+  }
+
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.is-shop .shop-hero h1 {
+    font-size: 52px;
+    line-height: 1.06;
+  }
+}
+
+@media (max-width: 900px) {
+  body.is-shop .shop-hero:not(.shop-sub-hero),
+  body.shop-template .shop-hero:not(.shop-sub-hero),
+  body.shop-template .shop-hero.shop-hero-stage {
+    padding: 48px 0 56px;
+  }
+
+  body.is-shop .shop-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  body.is-shop .shop-hero-stage-art,
+  body.shop-template .shop-hero-stage-art {
+    max-width: 360px;
+    margin-left: 0;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  body.is-shop .shop-hero-caption { margin-left: 0; max-width: 360px; }
+
+  body.lang-zh.is-shop .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero h1 { font-size: 36px; }
+
+  body.lang-en.is-shop .shop-hero h1,
+  body.lang-en.shop-template .shop-hero h1 { font-size: 44px; }
+
+  body.is-shop .piece-grid,
+  body.is-shop .piece-grid.shelf-4,
+  body.is-shop .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 24px;
+  }
+
+  body.product-template .pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  body.lang-zh.product-template .pdp-info h1 { font-size: 36px; }
+  body.lang-en.product-template .pdp-info h1 { font-size: 40px; }
+
+  body.is-shop.crystals-template .shop-catalogue .piece-art,
+  body.crystals-template .shop-catalogue .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  body.is-shop .piece-grid,
+  body.is-shop .piece-grid.shelf-4,
+  body.is-shop .shop-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  body.lang-zh.is-shop .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero h1 { font-size: 32px; }
+
+  body.lang-en.is-shop .shop-hero h1,
+  body.lang-en.shop-template .shop-hero h1 { font-size: 36px; }
+
+  body.is-shop .shop-block,
+  body.is-shop .shop-catalogue,
+  body.is-shop .shop-dir {
+    padding: 64px 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. 浅色模式只用既有 token，不成白底店                               */
+/* ------------------------------------------------------------------ */
+
+html[data-theme="light"] body.is-shop .piece-art,
+html[data-theme="light"] body.is-shop .shop-ico,
+html[data-theme="light"] body.is-shop .pdp-art,
+html[data-theme="light"] body.is-shop .shop-hero-stage-art,
+html[data-theme="light"] body.shop-template .shop-hero-stage-art {
+  background:
+    radial-gradient(70% 58% at 50% 42%, rgba(198, 161, 91, 0.16) 0%, var(--bg-raised) 48%, var(--bg) 80%);
+}
+
+/* 焦点环仍是 1px 金线 */
+body.is-shop a:focus-visible,
+body.is-shop button:focus-visible,
+body.is-shop .piece-card:focus-visible,
+body.is-shop .shop-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 7. 覆盖 packing 里 comfort-pass2 / boutique-finish 的高特异性压缩    */
+/*     （min-width:901px 把英雄区 SVG 限高 120px、把中文标题收成 40px、 */
+/*      把货架画框改成 16:9 / 绝对定位 72%。本层有意全部拉回封面。）   */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 901px) {
+  body.is-shop.shop-template .shop-hero,
+  body.is-shop.shop-template .shop-hero.shop-hero-stage,
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage,
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage {
+    padding: 80px 0 88px;
+  }
+
+  body.is-shop.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-zh.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 52px;
+    line-height: 1.16;
+    letter-spacing: 0.04em;
+    margin-bottom: 28px;
+  }
+
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.is-shop.shop-template .shop-hero h1,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-en.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 64px;
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+
+  body.is-shop.shop-template .shop-hero .lede,
+  body.lang-zh.shop-template .shop-hero .lede,
+  body.lang-en.shop-template .shop-hero .lede {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    max-width: 32em;
+  }
+
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art,
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.is-shop.shop-template .shop-hero-stage-art svg {
+    position: static;
+    inset: auto;
+    width: 88%;
+    height: 88%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+
+  body.is-shop.shop-template .shop-hero + .shop-block,
+  body.is-shop.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+  body.lang-zh.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+  body.lang-en.shop-template .shop-hero:not(.shop-sub-hero) + .shop-block,
+  body.shop-template .shop-hero + .shop-block {
+    padding-top: 96px;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-art,
+  body.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art,
+  body.lang-en.shop-template .shop-block .piece-art,
+  body.lang-zh.shop-template .shop-block .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-art svg,
+  body.shop-template .shop-block .piece-art svg,
+  body.is-shop .shop-block .piece-art svg {
+    position: absolute;
+    inset: 0;
+    width: 88%;
+    height: 88%;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-meta,
+  body.is-shop .shop-block .piece-meta,
+  body.shop-template .shop-block .piece-meta {
+    padding: 18px 2px 0;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-meta h2,
+  body.is-shop .shop-block .piece-meta h2,
+  body.shop-template .shop-block .piece-meta h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+  }
+
+  body.is-shop.shop-template .shop-sec-title,
+  body.shop-template .shop-sec-title,
+  body.is-shop.shop-template .shop-block h2 {
+    font-size: inherit;
+  }
+
+  body.lang-zh.is-shop.shop-template .shop-block h2,
+  body.lang-zh.shop-template .shop-block h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  body.lang-en.is-shop.shop-template .shop-block h2,
+  body.lang-en.shop-template .shop-block h2 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  body.is-shop.shop-template .shop-block .shop-sec-title + p,
+  body.is-shop.shop-template .shop-seasonal > .wrap > p,
+  body.shop-template .shop-block .shop-sec-title + p,
+  body.shop-template .shop-seasonal > .wrap > p,
+  body.lang-en.shop-template .shop-block .shop-sec-title + p,
+  body.lang-en.shop-template .shop-seasonal > .wrap > p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 48px;
+    max-width: 36em;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 860px) {
+  body.is-shop.shop-template .shop-hero,
+  body.is-shop.shop-template .shop-hero.shop-hero-stage,
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage,
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage {
+    padding: 56px 0 64px;
+  }
+
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-zh.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 48px;
+    line-height: 1.16;
+    margin-bottom: 22px;
+  }
+
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-en.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 56px;
+    line-height: 1.06;
+    margin-bottom: 22px;
+  }
+
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art,
+  body.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: none;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+  }
+
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art svg {
+    position: static;
+    width: 88%;
+    height: 88%;
+    max-height: none;
+    max-width: none;
+  }
+
+  body.is-shop.shop-template .shop-hero + .shop-block,
+  body.lang-zh.shop-template .shop-hero + .shop-block,
+  body.lang-en.shop-template .shop-hero + .shop-block,
+  body.shop-template .shop-hero + .shop-block {
+    padding-top: 72px;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-art,
+  body.shop-template .shop-block .piece-art,
+  body.is-shop .shop-block .piece-art {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  body.is-shop.shop-template .shop-block .piece-art svg,
+  body.shop-template .shop-block .piece-art svg,
+  body.is-shop .shop-block .piece-art svg {
+    width: 88%;
+    height: 88%;
+    max-height: none;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.lang-zh.shop-template .shop-hero h1,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-zh.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 44px;
+    line-height: 1.16;
+  }
+
+  body.lang-en.shop-template .shop-hero h1,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage h1,
+  body.lang-en.is-shop.shop-template .shop-hero.shop-hero-stage h1 {
+    font-size: 52px;
+    line-height: 1.06;
+  }
+
+  body.lang-en.shop-template .shop-hero,
+  body.lang-en.shop-template .shop-hero.shop-hero-stage,
+  body.lang-zh.shop-template .shop-hero,
+  body.lang-zh.shop-template .shop-hero.shop-hero-stage {
+    padding: 48px 0 56px;
+  }
+
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art {
+    max-height: none;
+    max-width: 400px;
+    aspect-ratio: 4 / 5;
+  }
+
+  body.lang-en.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.lang-zh.shop-template .shop-hero .shop-hero-stage-art svg,
+  body.is-shop.shop-template .shop-hero .shop-hero-stage-art svg {
+    max-height: none;
+    width: 88%;
+    height: 88%;
+  }
+}

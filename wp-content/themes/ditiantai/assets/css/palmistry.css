@@ -1,0 +1,393 @@
+@font-face {
+  font-family: "DTT Palm Latin";
+  src: url("../fonts/Inter-latin.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.palm-section { margin-top: 32px; }
+.palm-section:first-of-type { margin-top: 0; }
+.palm-ia {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.palm-ia-row {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  gap: 12px 20px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.palm-ia-row:last-child { border-bottom: 0; }
+.palm-ia-row dt {
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.palm-ia-row dd {
+  margin: 0;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .palm-ia-row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+.palm-panel { max-width: 52em; }
+.palm-form { margin-top: 8px; }
+.palm-box {
+  margin: 0 0 22px;
+  border: 1px solid var(--line, #2a261c);
+  background: var(--bg, #0b0b0b);
+  padding: 16px 18px 18px;
+}
+.palm-box legend {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--gold, #c6a15b);
+  padding: 0 8px;
+}
+.palm-feat {
+  border-top: 1px solid var(--line, #2a261c);
+  padding: 14px 0 4px;
+}
+.palm-feat:first-of-type { border-top: 0; padding-top: 4px; }
+.palm-feat h3 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  color: var(--ink, #efe6d2);
+}
+.palm-row {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  align-items: start;
+}
+.palm-lab {
+  color: var(--ink, #efe6d2);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding-top: 4px;
+}
+.palm-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+  color: var(--muted, #9a8f7a);
+  line-height: 1.6;
+}
+.palm-opts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.palm-opts input {
+  accent-color: var(--gold, #c6a15b);
+}
+.palm-opts .is-none { color: var(--muted, #9a8f7a); opacity: 0.85; }
+.palm-input {
+  background: var(--bg-raised, #12110e);
+  color: var(--ink, #efe6d2);
+  border: 1px solid var(--gold-dim, #8a7344);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+.palm-input:focus {
+  outline: none;
+  border-color: var(--gold, #c6a15b);
+  box-shadow: 0 0 0 1px var(--gold, #c6a15b);
+}
+.palm-input-short { width: 7em; }
+.palm-form .hint,
+.palm-stage .hint,
+.palm-stages .hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted, #9a8f7a);
+  line-height: 1.7;
+}
+.palm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+.form-error {
+  color: #e8c4a0;
+  border: 1px solid var(--gold-dim, #8a7344);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.palm-result { border-top: 1px solid var(--line, #2a261c); padding-top: 28px; }
+.palm-meta, .palm-sign { color: var(--gold, #c6a15b); letter-spacing: 0.06em; }
+.palm-sign { font-size: 18px; margin-bottom: 8px; }
+.palm-ix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+.palm-ix {
+  border: 1px solid var(--line, #2a261c);
+  background: var(--bg, #0b0b0b);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.palm-ix-name { font-size: 12px; letter-spacing: 0.08em; color: var(--muted, #9a8f7a); }
+.palm-ix-score { font-size: 28px; color: var(--ink, #efe6d2); letter-spacing: 0.04em; }
+.palm-ix-tier { font-size: 12px; letter-spacing: 0.12em; color: var(--gold, #c6a15b); }
+.palm-ix.t-good { box-shadow: inset 0 0 0 1px var(--gold-dim, #8a7344); }
+.palm-ix.t-caution .palm-ix-tier { color: #c9a07a; }
+.palm-sec, .palm-stage {
+  border-bottom: 1px solid var(--line, #2a261c);
+  padding: 14px 0;
+}
+.palm-sec h4, .palm-stage h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+.palm-sec h4 small, .palm-stage h4 small {
+  margin-left: 10px;
+  color: var(--gold, #c6a15b);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.palm-short { color: var(--gold, #c6a15b); }
+.palm-months { margin: 0 0 16px 1.1em; color: var(--muted, #9a8f7a); }
+.palm-months li { margin-bottom: 10px; }
+.palm-months strong, .palm-notes strong { color: var(--ink, #efe6d2); }
+.palm-stage.is-now { box-shadow: inset 3px 0 0 var(--gold, #c6a15b); padding-left: 12px; }
+.palm-method {
+  margin-top: 28px;
+  border: 1px solid var(--line, #2a261c);
+  padding: 12px 16px;
+}
+.palm-method summary {
+  cursor: pointer;
+  color: var(--gold, #c6a15b);
+  letter-spacing: 0.08em;
+}
+.palm-method p { margin: 12px 0 0; font-size: 14px; }
+.attr-note { color: var(--muted, #9a8f7a); font-size: 13px !important; line-height: 1.8; }
+.palm-attrs.is-disabled { opacity: 0.45; pointer-events: none; }
+
+
+.palm-ymd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+}
+.palm-ymd .palm-input,
+.palm-ymd select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  padding: 12px 32px 12px 14px;
+  background-color: var(--bg, #0b0b0b);
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold-dim, #8a7344) 50%),
+    linear-gradient(135deg, var(--gold-dim, #8a7344) 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 3px), calc(100% - 11px) calc(50% - 3px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line, #2a261c);
+  border-radius: 2px;
+  color: var(--ink, #efe6d2);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  appearance: none;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.palm-ymd select:hover { border-color: var(--gold-dim, #8a7344); }
+.palm-ymd select:focus,
+.palm-ymd select:focus-visible {
+  outline: none;
+  border-color: var(--gold, #c6a15b);
+  box-shadow: 0 0 0 1px var(--gold, #c6a15b);
+}
+.palm-ymd select option {
+  white-space: nowrap;
+}
+.palm-limits { margin-top: 10px; max-width: 46em; }
+
+@media (max-width: 560px) {
+  .palm-ymd { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 700px) {
+  .palm-row { grid-template-columns: 1fr; gap: 4px; }
+  .palm-ix-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* English: self-hosted Latin face first (ASCII apostrophes are the primary fix; this is extra insurance). */
+html[lang="en"],
+html[lang="en"] body {
+  font-family: "DTT Palm Latin", "Inter", "Noto Sans", "Source Sans 3", "Noto Sans CJK TC", "Noto Sans CJK", sans-serif;
+  letter-spacing: normal;
+}
+html[lang="en"] .palm-panel,
+html[lang="en"] .palm-panel *,
+html[lang="en"] .palm-result,
+html[lang="en"] .palm-result *,
+html[lang="en"] .palm-method,
+html[lang="en"] .palm-method *,
+html[lang="en"] .attr-note,
+html[lang="en"] .tools-note,
+html[lang="en"] .outline-panel,
+html[lang="en"] .outline-panel p,
+html[lang="en"] .outline-panel li {
+  letter-spacing: normal;
+}
+html[lang="en"] .outline-panel h2,
+html[lang="en"] .palm-box legend,
+html[lang="en"] .palm-ix-name,
+html[lang="en"] .palm-ix-tier {
+  letter-spacing: 0.04em;
+}
+
+/* Custom list layered on the native observation-date <select> so the open
+   panel stays inside the day column (same visual as .dtt-select). */
+.palm-select {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.palm-select,
+.palm-select-btn,
+.palm-select-panel,
+.palm-option {
+  box-sizing: border-box;
+}
+.palm-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 12px 14px;
+  background: var(--bg, #0b0b0b);
+  border: 1px solid var(--line, #2a261c);
+  border-radius: 2px;
+  color: var(--ink, #efe6d2);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.palm-select-btn::after {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  border-right: 1px solid var(--gold-dim, #8a7344);
+  border-bottom: 1px solid var(--gold-dim, #8a7344);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.palm-select-btn:hover { border-color: var(--gold-dim, #8a7344); }
+.palm-select-btn:focus,
+.palm-select-btn:focus-visible {
+  outline: none;
+  border-color: var(--gold, #c6a15b);
+  box-shadow: 0 0 0 1px var(--gold, #c6a15b);
+}
+.palm-select.is-open .palm-select-btn {
+  border-color: var(--gold, #c6a15b);
+  box-shadow: 0 0 0 1px var(--gold, #c6a15b);
+}
+.palm-select.is-open .palm-select-btn::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.palm-select-panel {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  width: auto;
+  min-width: 100%;
+  max-width: 100%;
+  background: var(--bg-raised, #12110e);
+  border: 1px solid var(--gold-dim, #8a7344);
+  border-radius: 2px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.palm-select.is-open .palm-select-panel { display: block; }
+.palm-select-list {
+  max-height: 256px;
+  overflow-y: auto;
+  padding: 6px 0;
+  overscroll-behavior: contain;
+}
+.palm-option {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #efe6d2);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.palm-option:hover,
+.palm-option:focus,
+.palm-option:focus-visible {
+  outline: none;
+  background: rgba(198, 161, 91, 0.12);
+  color: var(--ink, #efe6d2);
+}
+.palm-option.is-selected { color: var(--gold, #c6a15b); }
+.palm-ymd[data-enhanced="1"] select.palm-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,455 @@
+/* practice-comfort — spacing, type size, and section rhythm
+   for 每日催吉運勢, 擺水定位, and 日常催財飲食 only.
+   Stack after boutique-finish (enqueue priority 145).
+   Fonts and black-gold tokens stay as they are.
+   Do not shrink #compass or .compass-frame.
+   Do not restyle the outfit page (elements-template). */
+
+/* ============================================================
+   1. 每日催吉目錄 / Daily Auspicious Outlook hub
+   ============================================================ */
+
+/* Tall desktops: tools-comfort first-screen pace (40 / 24, 44px, 17 / 1.55). */
+@media (min-width: 901px) and (min-height: 900px) {
+  body.practice-template .practice-hero {
+    padding: 40px 0 24px;
+  }
+  body.practice-template .practice-hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+  body.practice-template .practice-hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  body.practice-template .practice-hero .lede {
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 28em;
+    margin-bottom: 0;
+  }
+  body.practice-template .practice-grid {
+    gap: 24px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  body.practice-template .sc-card-media {
+    height: 148px;
+  }
+  body.practice-template .practice-grid .card-index {
+    margin-top: 16px;
+  }
+  body.practice-template .practice-grid .card {
+    padding-bottom: 24px;
+  }
+  body.practice-template .practice-grid h2 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  body.practice-template .practice-grid p {
+    line-height: 1.6;
+  }
+  body.practice-template .sc-legal {
+    margin-top: 16px;
+    margin-bottom: 64px;
+    padding: 10px 16px 12px;
+  }
+}
+
+/*
+ * 1280×800 and 1280×756, including the official sticky pack banner
+ * (~36.6px). comfort-pass2 opened the grid bottom padding and card
+ * media on ≥790px-tall viewports, so the closed legal <details> fell
+ * below the fold (EN 800 overflow ~59px). Keep the three entry cards
+ * and the legal bar fully on screen.
+ */
+@media (min-width: 901px) and (max-height: 899px) {
+  body.practice-template .practice-hero {
+    padding: 32px 0 16px;
+  }
+  body.practice-template .practice-hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+  body.practice-template .practice-hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  body.practice-template .practice-hero .lede {
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 28em;
+    margin-bottom: 0;
+  }
+  body.practice-template .practice-grid {
+    gap: 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  body.practice-template .sc-card-media {
+    height: 132px;
+  }
+  body.practice-template .practice-grid .card-index {
+    margin-top: 16px;
+  }
+  body.practice-template .practice-grid .card {
+    padding-bottom: 16px;
+  }
+  body.practice-template .practice-grid h2 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  body.practice-template .practice-grid p {
+    line-height: 1.55;
+  }
+  body.practice-template .sc-legal {
+    margin-top: 8px;
+    margin-bottom: 48px;
+    padding: 8px 16px;
+  }
+}
+
+/* 1280×756 only: English legal bar was still ~8px under the fold
+   after the 800 pass (longer card blurbs). Tighten the gap under the
+   cards, not the compass or type face. */
+@media (min-width: 901px) and (max-height: 770px) {
+  body.practice-template .practice-hero {
+    padding: 24px 0 16px;
+  }
+  body.practice-template .practice-hero h1 {
+    margin-bottom: 8px;
+  }
+  body.practice-template .practice-grid {
+    padding-bottom: 0;
+  }
+  body.practice-template .sc-card-media {
+    height: 128px;
+  }
+  body.practice-template .sc-legal {
+    margin-top: 0;
+    padding: 8px 16px;
+  }
+}
+
+/* Narrow: short title + lede, then the first entry card. */
+@media (max-width: 900px) {
+  body.practice-template .practice-hero {
+    padding: 24px 0 16px;
+  }
+  body.practice-template .practice-hero .kicker {
+    margin-bottom: 8px;
+  }
+  body.practice-template .practice-hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  body.practice-template .practice-hero .lede {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  body.practice-template .sc-hero-visual {
+    min-height: 0;
+    padding: 4px 0 0;
+  }
+  body.practice-template .sc-wuxing-ring {
+    width: 128px;
+    height: 128px;
+    transform: scale(0.72);
+    transform-origin: center;
+  }
+  body.practice-template .practice-grid {
+    padding-top: 8px;
+    padding-bottom: 32px;
+    gap: 16px;
+  }
+  body.practice-template .sc-legal {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.practice-template .practice-hero {
+    padding: 24px 0 16px;
+  }
+  body.practice-template .practice-hero h1 {
+    font-size: 28px;
+  }
+  body.practice-template .sc-wuxing-ring {
+    width: 112px;
+    height: 112px;
+    transform: scale(0.68);
+  }
+}
+
+/* ============================================================
+   2. 擺水定位 / Placement of water
+   Do not change #compass or .compass-frame size.
+   Do not override bf5 #compass #labels scale(0.72) on short desktops.
+   800 / 756 already land the submit button (EN 800 has only ~4px
+   fold margin). Do not open spacing on those short viewports.
+   ============================================================ */
+
+/* Tall desktops only: restore a calmer type pace. */
+@media (min-width: 901px) and (min-height: 900px) {
+  body.placement-template .page-hero {
+    padding: 32px 0 16px;
+  }
+  body.placement-template .page-hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+  body.placement-template .page-hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  body.placement-template .page-hero .lede {
+    font-size: 17px;
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+  body.placement-template .work {
+    padding-top: 8px;
+  }
+  body.placement-template .work .panel {
+    padding: 24px;
+  }
+  body.placement-template .work .panel h2 {
+    margin-bottom: 8px;
+  }
+  body.placement-template .work .panel-lead {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  body.placement-template .work .field {
+    margin-bottom: 16px;
+  }
+  body.placement-template .work .field-label {
+    margin-bottom: 8px;
+  }
+  body.placement-template .work .hint {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  body.placement-template .work #submit-btn {
+    margin-top: 8px;
+  }
+}
+
+/*
+ * English 800 with the pack banner: submit bottom sits ~4px above
+ * the fold. Give a little more fold margin by tightening the left
+ * form only. Compass frame stays 520×504 / 504×504.
+ */
+@media (min-width: 901px) and (min-height: 790px) and (max-height: 860px) {
+  body.lang-en.placement-template .work .panel {
+    padding: 4px 16px;
+  }
+  body.lang-en.placement-template .work .panel-lead {
+    margin-bottom: 2px;
+  }
+  body.lang-en.placement-template .work .field {
+    margin-bottom: 2px;
+  }
+  body.lang-en.placement-template .work #submit-btn {
+    margin-top: 0;
+  }
+}
+
+/* Narrow: form fields should start on the first screen. */
+@media (max-width: 900px) {
+  body.placement-template .page-hero {
+    padding: 16px 0 8px;
+  }
+  body.placement-template .page-hero .kicker {
+    margin-bottom: 8px;
+  }
+  body.placement-template .page-hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  body.placement-template .page-hero .lede {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+  body.placement-template .sc-hero-visual {
+    display: none;
+  }
+  body.placement-template .work {
+    padding-top: 8px;
+  }
+  body.placement-template .work .panel {
+    padding: 20px 16px 24px;
+  }
+  /* Keep boutique-finish mobile sticky submit; do not restyle it here. */
+}
+
+@media (max-width: 560px) {
+  body.placement-template .page-hero h1 {
+    font-size: 26px;
+  }
+  body.placement-template .page-hero .lede {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* ============================================================
+   3. 日常催財飲食 / Daily Fortune Meals
+   Date and today’s guide must keep starting on the first screen.
+   ============================================================ */
+
+@media (min-width: 901px) {
+  body.daily-template .page-hero {
+    padding: 40px 0 24px;
+  }
+  body.daily-template .page-hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+  body.daily-template .page-hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  body.daily-template .page-hero .lede {
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 32em;
+    margin-bottom: 0;
+  }
+  body.daily-template .diet-tomorrow {
+    padding-top: 8px;
+  }
+  body.daily-template .diet-feature,
+  body.daily-template .diet-hist-panel {
+    padding: 32px;
+  }
+  body.daily-template .diet-kicker {
+    margin-bottom: 8px;
+  }
+  body.daily-template .diet-date {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  body.daily-template .diet-meta {
+    margin-bottom: 16px;
+  }
+  body.daily-template .diet-feature h2,
+  body.daily-template .diet-hist-panel h3 {
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  body.daily-template .diet-lead {
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  body.daily-template .diet-body,
+  body.daily-template .diet-why,
+  body.daily-template .diet-note {
+    margin-bottom: 24px;
+  }
+  body.daily-template .diet-menu {
+    margin: 16px 0 24px;
+    padding: 16px 20px;
+  }
+  body.daily-template .diet-history {
+    padding: 48px 0 32px;
+  }
+  body.daily-template .section-head {
+    margin-bottom: 24px;
+  }
+  body.daily-template .diet-hist-grid {
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  body.daily-template .diet-hist-card {
+    padding: 16px;
+    min-height: 144px;
+    gap: 8px;
+  }
+}
+
+/* Short desktop: keep the 44px title, slightly tighter hero so the
+   date and today’s guide still start above the fold. */
+@media (min-width: 901px) and (max-height: 770px) {
+  body.daily-template .page-hero {
+    padding: 32px 0 16px;
+  }
+  body.daily-template .page-hero h1 {
+    font-size: 44px;
+    margin-bottom: 8px;
+  }
+  body.daily-template .diet-tomorrow {
+    padding-top: 8px;
+  }
+  body.daily-template .diet-feature,
+  body.daily-template .diet-hist-panel {
+    padding: 24px 32px 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  body.daily-template .page-hero {
+    padding: 24px 0 16px;
+  }
+  body.daily-template .page-hero .kicker {
+    margin-bottom: 8px;
+  }
+  body.daily-template .page-hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  body.daily-template .page-hero .lede {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  body.daily-template .sc-hero-visual {
+    min-height: 0;
+    padding: 0;
+  }
+  body.daily-template .sc-hero-visual img {
+    max-height: 96px;
+    width: auto;
+  }
+  body.daily-template .diet-tomorrow {
+    padding-top: 8px;
+  }
+  body.daily-template .diet-feature,
+  body.daily-template .diet-hist-panel {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.daily-template .page-hero {
+    padding: 24px 0 16px;
+  }
+  body.daily-template .page-hero h1 {
+    font-size: 28px;
+  }
+  body.daily-template .sc-hero-visual {
+    display: none;
+  }
+  body.daily-template .diet-date {
+    font-size: 15px;
+  }
+  body.daily-template .diet-feature h2 {
+    font-size: 22px;
+  }
+  body.daily-template .diet-history {
+    padding: 32px 0 24px;
+  }
+}

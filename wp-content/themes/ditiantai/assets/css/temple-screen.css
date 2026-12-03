@@ -1,0 +1,485 @@
+/* 賽博拜廟 / Cyber Temple — typographic screen layer (rev-20261202-t0830)
+   Enqueue after dtt-temple, dtt-site-comfort, and dtt-temple-rhythm
+   (priority ≥ 127). This is not another spacing-only pass.
+
+   Deepens, on top of t225 (8-grid gaps, 16px/1.7 panel copy, 520px panel,
+   serif panel titles, quiet hovers):
+
+   1. Type scale — the HUD wordmark is a 24px serif title, not a 13px chip
+      matching the hint. Panel titles step up to 28px with a hairline beat.
+   2. Hairlines — 1px var(--line) rules under panel titles and between the
+      dock note and tools; ritual buttons use a thin 1px border, not a
+      borderless text row. No thick gold rules, no double lines.
+   3. Measure and air — panel column ~560px, 40px padding, 24–32px beats
+      after titles and before actions. Dock padding opens to 24px.
+
+   Learns Moon Omens air, scale, and thin rules only. Does not take
+   #F5B0CF, HK Grotesk, 64px HUD titles, light article pages, or a
+   cosmic-black hall. Tokens and families stay with the packing theme:
+   Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC; black-gold
+   chrome; daylight hall. Does not restyle the 3D scene or site header.
+*/
+
+body.sanctum-template .temple-app {
+  font-family: var(--font-sans);
+  --temple-dock-clearance: 256px;
+}
+
+/* ----- Top HUD: wordmark vs. quiet hint ----- */
+
+body.sanctum-template .temple-top {
+  gap: 24px;
+  padding: 32px 40px 0;
+  align-items: start;
+}
+
+body.sanctum-template .temple-top .kicker {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  padding: 14px 20px;
+  background: var(--temple-overlay);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-shadow: none;
+}
+
+body.sanctum-template .temple-hint {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 32em;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 12px 16px;
+  background: var(--temple-overlay);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-shadow: none;
+}
+
+body.sanctum-template .temple-mute {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  padding: 12px 20px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--temple-overlay);
+  color: var(--muted);
+}
+
+body.sanctum-template .temple-mute:hover,
+body.sanctum-template .temple-mute[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ----- Dock: note / hairline / bordered tools ----- */
+
+body.sanctum-template .temple-dock {
+  bottom: 32px;
+  gap: 0;
+  padding: 24px;
+  width: min(1160px, calc(100% - 80px));
+  max-width: min(1160px, calc(100% - 80px));
+  background: var(--temple-overlay);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+body.sanctum-template .temple-bow-note {
+  margin: 0 0 16px;
+  padding: 0 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+}
+
+body.sanctum-template .temple-dock-tools {
+  gap: 16px;
+}
+
+body.sanctum-template .temple-tool {
+  gap: 8px;
+}
+
+body.sanctum-template .temple-tool button,
+body.sanctum-template .temple-sub {
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  min-height: 44px;
+}
+
+body.sanctum-template .temple-tool button {
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  padding: 12px 10px;
+  color: var(--ink);
+}
+
+body.sanctum-template .temple-sub {
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  padding: 10px 8px;
+  color: var(--muted);
+}
+
+body.sanctum-template .temple-tool button:hover,
+body.sanctum-template .temple-sub:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: transparent;
+}
+
+body.sanctum-template .temple-tool button.is-on,
+body.sanctum-template .temple-tool button[aria-pressed="true"],
+body.sanctum-template .temple-sub[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ----- Panels: title, hairline, reading measure ----- */
+
+body.sanctum-template .temple-wish,
+body.sanctum-template .temple-panel {
+  width: min(560px, calc(100% - 80px));
+  padding: 40px 32px 32px;
+  background: var(--temple-overlay);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+/* Keep the wish panel in the hall above the dock; t225 centered it in the
+   full app, and the taller type scale would otherwise overlap the tools. */
+body.sanctum-template .temple-wish {
+  top: auto;
+  bottom: var(--temple-dock-clearance);
+  transform: translateX(-50%) translateY(8px) scale(0.98);
+}
+body.sanctum-template .temple-wish.is-on {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+body.sanctum-template .temple-wish h2,
+body.sanctum-template .temple-panel h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+body.sanctum-template .temple-wish p,
+body.sanctum-template .temple-panel p {
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin: 24px 0 0;
+}
+
+body.sanctum-template .temple-wish textarea {
+  margin-top: 24px;
+  height: 96px;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+body.sanctum-template .temple-wish-actions {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+body.sanctum-template .temple-wish-cancel {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  padding: 12px 16px;
+  min-height: 44px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+body.sanctum-template .temple-wish-cancel:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  transform: none;
+  box-shadow: none;
+}
+
+body.sanctum-template .temple-wish-set {
+  background: var(--gold);
+  color: var(--on-gold);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  padding: 14px 28px;
+  min-width: 148px;
+  min-height: 44px;
+}
+
+body.sanctum-template .temple-wish-set:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  transform: none;
+  box-shadow: none;
+}
+
+body.sanctum-template .temple-wish-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+body.sanctum-template .temple-wish-list h3 {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: var(--gold-dim);
+  font-weight: 400;
+  margin: 0 0 16px;
+}
+
+body.sanctum-template .temple-wish-list li {
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 8px 0;
+}
+
+body.sanctum-template .temple-offer-actions {
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+body.sanctum-template .temple-offer-actions button {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  padding: 12px 8px;
+  min-height: 44px;
+}
+
+body.sanctum-template .temple-offer-actions button:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  transform: none;
+  box-shadow: none;
+}
+
+body.sanctum-template .temple-offer-actions button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+}
+
+body.sanctum-template .temple-sit-time {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--gold);
+  text-align: center;
+  margin: 32px 0 0 !important;
+}
+
+body.sanctum-template .temple-toast,
+body.sanctum-template .temple-altar-nudge {
+  max-width: min(32em, calc(100% - 80px));
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--temple-overlay);
+}
+
+body.sanctum-template .temple-beads-note {
+  padding: 16px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--temple-overlay);
+}
+
+/* English: tighten tracking so Latin is not stretched like CJK. */
+body.lang-en.sanctum-template .temple-top .kicker {
+  letter-spacing: 0.06em;
+}
+
+body.lang-en.sanctum-template .temple-hint,
+body.lang-en.sanctum-template .temple-tool button,
+body.lang-en.sanctum-template .temple-sub,
+body.lang-en.sanctum-template .temple-bow-note,
+body.lang-en.sanctum-template .temple-beads-note,
+body.lang-en.sanctum-template .temple-wish p,
+body.lang-en.sanctum-template .temple-panel p,
+body.lang-en.sanctum-template .temple-wish textarea,
+body.lang-en.sanctum-template .temple-toast,
+body.lang-en.sanctum-template .temple-altar-nudge {
+  letter-spacing: 0.02em;
+}
+
+body.lang-en.sanctum-template .temple-wish h2,
+body.lang-en.sanctum-template .temple-panel h2 {
+  letter-spacing: 0.04em;
+}
+
+body.lang-en.sanctum-template .temple-mute,
+body.lang-en.sanctum-template .temple-wish-list h3 {
+  letter-spacing: 0.1em;
+}
+
+body.lang-en.sanctum-template .temple-wish-set,
+body.lang-en.sanctum-template .temple-enter-retry {
+  letter-spacing: 0.08em;
+}
+
+/* Mid-width: keep the 8 tools in one row, slightly tighter gutters. */
+@media (max-width: 1199px) {
+  body.sanctum-template .temple-dock-tools { gap: 8px; }
+  body.sanctum-template .temple-top { padding: 24px 32px 0; gap: 16px; }
+}
+
+/* Short desktop: keep the scale, only trim outer air so the hall remains. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.sanctum-template .temple-app { --temple-dock-clearance: 216px; }
+  body.sanctum-template .temple-top { padding: 16px 32px 0; gap: 16px; }
+  body.sanctum-template .temple-top .kicker { font-size: 22px; padding: 10px 16px; }
+  body.sanctum-template .temple-dock {
+    bottom: 24px;
+    padding: 16px;
+  }
+  body.sanctum-template .temple-bow-note {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  body.sanctum-template .temple-wish,
+  body.sanctum-template .temple-panel {
+    padding: 32px 28px 24px;
+  }
+  body.sanctum-template .temple-wish h2,
+  body.sanctum-template .temple-panel h2 { font-size: 24px; }
+  body.sanctum-template .temple-sit-time { font-size: 36px; margin-top: 24px !important; }
+}
+
+@media (max-width: 900px) {
+  body.sanctum-template .temple-app { --temple-dock-clearance: 268px; }
+  body.sanctum-template .temple-top {
+    padding: 16px 16px 0;
+    gap: 16px 8px;
+  }
+  body.sanctum-template .temple-top .kicker {
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    padding: 10px 14px;
+  }
+  body.sanctum-template .temple-dock {
+    width: min(1160px, calc(100% - 32px));
+    max-width: min(1160px, calc(100% - 32px));
+    bottom: 16px;
+    padding: 16px;
+  }
+  body.sanctum-template .temple-dock-tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.sanctum-template .temple-wish,
+  body.sanctum-template .temple-panel {
+    width: min(560px, calc(100% - 40px));
+    padding: 28px 24px 24px;
+  }
+  body.sanctum-template .temple-wish h2,
+  body.sanctum-template .temple-panel h2 { font-size: 24px; }
+}
+
+@media (max-width: 560px) {
+  body.sanctum-template .temple-app { --temple-dock-clearance: 256px; }
+  body.sanctum-template .temple-top .kicker {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    padding: 10px 12px;
+  }
+  body.sanctum-template .temple-dock {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 16px 12px;
+  }
+  body.sanctum-template .temple-tool button,
+  body.sanctum-template .temple-sub {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  body.sanctum-template .temple-wish,
+  body.sanctum-template .temple-panel {
+    width: min(560px, calc(100% - 32px));
+    padding: 24px 20px 20px;
+  }
+  body.sanctum-template .temple-wish h2,
+  body.sanctum-template .temple-panel h2 { font-size: 22px; }
+  body.sanctum-template .temple-sit-time { font-size: 32px; }
+  body.sanctum-template .temple-toast,
+  body.sanctum-template .temple-altar-nudge {
+    max-width: min(32em, calc(100% - 32px));
+    padding: 16px;
+  }
+}
+
+body.lang-en.sanctum-template .temple-top .kicker {
+  /* re-assert after the 900px letter-spacing cut */
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px) {
+  body.lang-en.sanctum-template .temple-top .kicker { letter-spacing: 0.05em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sanctum-template .temple-tool button,
+  body.sanctum-template .temple-sub,
+  body.sanctum-template .temple-mute,
+  body.sanctum-template .temple-wish-cancel,
+  body.sanctum-template .temple-wish-set,
+  body.sanctum-template .temple-offer-actions button {
+    transition: none;
+    transform: none;
+  }
+}

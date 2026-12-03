@@ -1,0 +1,59 @@
+/* Shared luopan plate and sound toggle — used on the home and compass pages. */
+.luopan-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+.luopan-wrap img, .luopan-wrap object, .luopan-wrap svg {
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+  display: block;
+  filter: drop-shadow(0 12px 40px rgba(198,161,91,0.08));
+}
+.luopan-js .luopan-wrap svg { visibility: hidden; }
+.luopan-js .luopan-wrap.is-ready svg { visibility: visible; }
+.luopan-wrap:focus-visible {
+  outline: 1px solid var(--gold-dim);
+  outline-offset: 8px;
+}
+.luopan-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.sound-toggle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(11, 11, 11, 0.72);
+  color: var(--gold);
+  border-radius: 2px;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.sound-toggle:hover { border-color: var(--gold); color: var(--gold-hover); }
+.sound-toggle:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.sound-toggle svg { display: block; width: 18px; height: 18px; }
+.sound-toggle.is-muted .ico-on { display: none; }
+.sound-toggle:not(.is-muted) .ico-off { display: none; }
+
+@media (max-width: 560px) {
+  .sound-toggle { right: 2px; bottom: 2px; width: 32px; height: 32px; }
+}

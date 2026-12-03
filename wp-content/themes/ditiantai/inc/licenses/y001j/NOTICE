@@ -1,0 +1,37 @@
+Zhouyi (y001j) — subset notice
+==============================
+
+This directory vendors a subset of:
+
+    https://github.com/y001j/zhouyi
+
+Copyright 2026 y001j
+Licensed under the Apache License, Version 2.0.
+A copy of the license is in LICENSE in this folder.
+
+Included here (only the 六爻 / Zhouyi hexagram engine sources used
+by the Wonderful port):
+
+    hexagrams.go
+    divination.go
+    derivedhex.go
+    LICENSE
+    UPSTREAM-REVISION.txt
+
+Explicitly not copied and not ported by this merge:
+
+    qimen/          (奇门遁甲)
+    liuren/         (六壬)
+    llm.go          (external AI)
+    huican.go       (三式互参)
+    prompt.go, web/, skill packaging, and any GitHub Release binaries
+    (the zhouyi-divination-skill project is also not used)
+
+The classical 《周易》 material arranged in hexagrams.go (卦名、卦辭、象、爻辭)
+is in the public domain. The Go arrangement and surrounding engine are
+Apache-2.0. The site's Traditional Chinese and English display texts are
+a new port for 旺得福 / Wonderful; English renderings are the site's own
+wording of that public-domain Chinese, not a modern copyrighted commentary.
+
+Do not send birth data, questions, or hexagrams from this site to GitHub,
+third-party APIs, or external AI.

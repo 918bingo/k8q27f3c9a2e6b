@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+    <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2b2418">
+
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>旺得福 · 六爻調試版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="is-liuyao-prelude-open">
+  <div id="dtt-liuyao-prelude" class="dtt-liuyao-prelude is-open" role="dialog" aria-modal="true" aria-labelledby="dtt-liuyao-prelude-title" aria-describedby="dtt-liuyao-prelude-body">
+    <div class="dtt-liuyao-prelude-backdrop" aria-hidden="true"></div>
+    <div class="dtt-liuyao-prelude-panel" role="document">
+      <p class="dtt-liuyao-prelude-kicker" id="dtt-liuyao-prelude-title">
+        <span class="dtt-liuyao-prelude-book" aria-hidden="true"></span>
+        <span>起卦之前</span>
+      </p>
+      <p class="dtt-liuyao-prelude-body" id="dtt-liuyao-prelude-body">請靜下心來後心中默念問題三遍</p>
+      <button type="button" class="dtt-liuyao-prelude-close" id="prelude-close">關閉</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <p class="brand">旺得福 · 六爻調試版</p>
+    <a class="lang-link" href="en.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="wrap">
+    <h1 class="visually-hidden">旺得福六爻調試版</h1>
+    <p class="ritual-kicker">
+      <span class="kicker-book" aria-hidden="true"></span>
+      <span class="kicker-text">請靜下心來後心中默念問題三遍</span>
+    </p>
+
+    <div class="turtle-stage" id="turtle-stage">
+      <div class="trigram-ring" aria-hidden="true">
+        <span class="ring-circle ring-circle-outer"></span>
+        <span class="ring-circle ring-circle-inner"></span>
+        <span class="ring-label ring-trigram" style="--a: 0">離</span>
+        <span class="ring-label ring-trigram" style="--a: 45">坤</span>
+        <span class="ring-label ring-trigram" style="--a: 90">兌</span>
+        <span class="ring-label ring-trigram" style="--a: 135">乾</span>
+        <span class="ring-label ring-trigram" style="--a: 180">坎</span>
+        <span class="ring-label ring-trigram" style="--a: 225">艮</span>
+        <span class="ring-label ring-trigram" style="--a: 270">震</span>
+        <span class="ring-label ring-trigram" style="--a: 315">巽</span>
+        <span class="ring-label ring-branch" style="--a: 0">午</span>
+        <span class="ring-label ring-branch" style="--a: 30">未</span>
+        <span class="ring-label ring-branch" style="--a: 60">申</span>
+        <span class="ring-label ring-branch" style="--a: 90">酉</span>
+        <span class="ring-label ring-branch" style="--a: 120">戌</span>
+        <span class="ring-label ring-branch" style="--a: 150">亥</span>
+        <span class="ring-label ring-branch" style="--a: 180">子</span>
+        <span class="ring-label ring-branch" style="--a: 210">丑</span>
+        <span class="ring-label ring-branch" style="--a: 240">寅</span>
+        <span class="ring-label ring-branch" style="--a: 270">卯</span>
+        <span class="ring-label ring-branch" style="--a: 300">辰</span>
+        <span class="ring-label ring-branch" style="--a: 330">巳</span>
+      </div>
+      <div class="turtle-shell" id="turtle-shell">
+        <img class="turtle-art" src="img/turtle-cutout-tai-t266.png" alt="">
+      </div>
+      <div class="coin-row" aria-hidden="true">
+        <span class="ritual-coin is-tails" style="--coin-rot: -16deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+        <span class="ritual-coin is-heads" style="--coin-rot: 8deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+        <span class="ritual-coin is-tails" style="--coin-rot: 14deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <p class="turtle-action">
+      <span class="action-rule" aria-hidden="true"></span>
+      <span class="action-text">搖一搖，逐次出爻</span>
+      <span class="action-rule" aria-hidden="true"></span>
+    </p>
+
+    <div class="setup" id="setup">
+      <div class="setup-fields">
+        <span class="field-label">起卦方法</span>
+        <p class="method-static" aria-label="起卦方法">銅錢法</p>
+        <details class="extra-fields">
+          <summary>所問之事與調試種子（可不填）</summary>
+          <label class="field-label" for="question">所問之事（可不填）</label>
+          <textarea class="ctrl" id="question" name="question" rows="2" maxlength="200" placeholder="一次只問一件事。只用於本次起卦，不會送出。"></textarea>
+          <label class="field-label" for="seed">調試種子（可不填）</label>
+          <input class="ctrl" id="seed" name="seed" type="text" maxlength="80" placeholder="留空則自動產生，可復現同一卦象" autocomplete="off">
+        </details>
+        <p class="hint">主路徑是搖一搖，一次一爻，由初爻到上爻。未授權感應器或不是 HTTPS 時，改用點按。</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="cast-actions">
+        <button type="button" class="btn btn-primary" id="btn-enable">開啟搖一搖</button>
+        <div id="fallback-box">
+          <button type="button" class="btn btn-fallback" id="btn-fallback">改用點按出一爻</button>
+        </div>
+      </div>
+      <button type="button" class="btn is-hidden" id="btn-again">再起一卦</button>
+    </div>
+    <p class="sound-hint" id="sound-hint">搖動或點按出爻時，會播放站內銅錢或龜殼音效。</p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="cast-progress is-hidden" id="cast-progress" aria-live="polite"></p>
+    <ol class="ritual-yao is-hidden" id="ritual-yao">
+      <li class="ritual-yao-row is-empty" data-line="6"><span class="yao-idx">上爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="5"><span class="yao-idx">五爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="4"><span class="yao-idx">四爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="3"><span class="yao-idx">三爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="2"><span class="yao-idx">二爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="1"><span class="yao-idx">初爻</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+    </ol>
+    <p class="hex-announce is-hidden" id="hex-announce"></p>
+    <section class="result is-hidden" id="result"></section>
+
+    <aside class="liuyao-paid-gate is-hidden" id="dtt-liuyao-paid-gate">
+      <p class="dtt-checkout-kicker">付費內容</p>
+      <h3>詳情付費諮詢</h3>
+      <p>本頁已列出卦象與《周易》本文。若想請人就這一卦再看一遍，可在演示付款之後留下請求。本預覽不接通付款，不會收款，也不會寄信。確認演示支付後，可留下聯絡方式與問題。當時的卦象會一併附上，待日後由人工回覆。</p>
+      <div class="dtt-after-buy dtt-liuyao-offer-t266">
+        <p class="dtt-liuyao-offer-price">單次諮詢 US$99.99</p>
+        <p class="dtt-liuyao-offer-terms">本訂單為虛擬產品，購買的是數位諮詢內容，不是實體商品。完成訂購後不接受退款申請。</p>
+        <p class="dtt-liuyao-offer-demo">這只是預覽裡的購買步驟示範。頁面上不會出現卡號欄位。</p>
+        <label class="dtt-liuyao-offer-confirm" for="dtt-liuyao-virtual-confirm">
+          <input type="checkbox" id="dtt-liuyao-virtual-confirm" name="dtt_liuyao_virtual_confirm" value="1" autocomplete="off">
+          <span>我確認本訂單為虛擬產品，完成訂購後不接受退款</span>
+        </label>
+      </div>
+      <button type="button" class="btn dtt-unlock-btn" id="liuyao-unlock-btn">演示付款（不會收款）</button>
+      <p class="dtt-unlock-error is-hidden" id="liuyao-unlock-error" hidden></p>
+    </aside>
+    <div class="dtt-checkout is-hidden" id="liuyao-checkout" hidden>
+      <div class="dtt-checkout-panel" role="dialog" aria-modal="true" aria-labelledby="liuyao-checkout-title">
+        <p class="dtt-checkout-kicker">演示結帳 · 不會收款</p>
+        <h3 id="liuyao-checkout-title">確認這次演示支付</h3>
+        <p class="dtt-checkout-copy">這只是預覽演示，不會收款，不會寄信，也不會儲存任何付款資料。頁面上不會出現卡號欄位。本訂單為虛擬產品，完成訂購後不接受退款申請。</p>
+        <p class="dtt-checkout-item-label">本次演示要開啟的內容</p>
+        <p class="dtt-checkout-item">詳情付費諮詢，並附上本次卦象。</p>
+        <p class="dtt-checkout-price">單次諮詢 US$99.99</p>
+        <div class="dtt-checkout-actions">
+          <button type="button" class="btn" id="liuyao-confirm-pay">確認演示支付</button>
+          <button type="button" class="btn-ghost" id="liuyao-cancel-pay">取消</button>
+        </div>
+      </div>
+    </div>
+    <div class="liuyao-paid-done is-hidden" id="liuyao-paid-done" role="status"></div>
+  </main>
+
+  <audio id="audio-coin" src="audio/liuyao-coin.wav" preload="auto" playsinline></audio>
+  <audio id="audio-shell" src="audio/liuyao-shell.wav" preload="auto" playsinline></audio>
+  <script src="data/hexagrams.js"></script>
+  <script src="js/liuyao-engine.js"></script>
+  <script src="js/liuyao-mobile.js"></script>
+</body>
+</html>

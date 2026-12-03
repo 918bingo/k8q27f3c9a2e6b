@@ -1,0 +1,590 @@
+/* shushu-comfort-20261201 — layered visual pass for 术数 tool pages.
+   Enqueue AFTER boutique-finish and, if present, rev-20261201.
+   Tokens stay --bg #0b0b0b, ivory --ink, antique gold #c6a15b.
+   Fonts stay Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC.
+   Do not restyle the 六爻 cream ritual stage, turtle art, bagua ring, or coins.
+   Do not shrink or clip birth-date labels (2026年 / 十二月 / 一日 / 二十七日 / December).
+   Year/month/day boxes stay on one equal-width row (shared birth-date.css).
+   8-grid spacing. Gold in English remains Metal (copy unchanged here). */
+
+/* ========================================================================
+   Shared: bring 飞星 into the same hero lighting as other tool pages
+   (boutique-finish already covers 术数目录 / 八字 / 掌纹 / 生肖).
+   ======================================================================== */
+
+body.feixing-template .tools-hero,
+body.feixing-template .fx-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0 24px;
+}
+
+body.feixing-template .tools-hero::before,
+body.feixing-template .fx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 58% 72% at 82% 42%, rgba(198, 161, 91, 0.26), transparent 62%),
+    radial-gradient(ellipse 36% 48% at 8% 18%, rgba(198, 161, 91, 0.10), transparent 58%),
+    radial-gradient(ellipse 80% 50% at 40% 110%, rgba(198, 161, 91, 0.08), transparent 55%),
+    radial-gradient(ellipse 100% 40% at 50% -8%, rgba(239, 230, 210, 0.05), transparent 50%);
+}
+
+body.feixing-template .tools-hero > *,
+body.feixing-template .fx-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.feixing-template .fx-hero .kicker {
+  margin-bottom: 16px;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--gold-dim);
+}
+
+body.feixing-template .fx-hero h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+body.feixing-template .fx-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 32em;
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* Shared wrap already follows visual-spec; keep tool notes at footnote scale. */
+body.tools-template .tools-note,
+body.bazi-template .tools-note,
+body.feixing-template .tools-note,
+body.shengxiao-template .tools-note,
+body.palmistry-template .tools-note {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 36em;
+}
+
+body.tools-template .tool-card,
+body.bazi-template .bazi-panel,
+body.palmistry-template .palm-panel,
+body.palmistry-template .palm-side-card,
+body.shengxiao-template .sx-inquiry .panel,
+body.feixing-template .fx-readout {
+  border-radius: 2px;
+}
+
+body.tools-template .tool-card:focus-visible,
+body.bazi-template .ctrl:focus,
+body.bazi-template .ctrl:focus-visible,
+body.palmistry-template .palm-input:focus,
+body.palmistry-template .palm-input:focus-visible,
+body.shengxiao-template .ctrl:focus,
+body.shengxiao-template .ctrl:focus-visible,
+body.feixing-template .fx-cell:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* ========================================================================
+   术数目录 — boutique-finish already covers hero lighting and cards.
+   Fill: 8-grid gaps, quieter footnote, no invented card system.
+   card-index hide is owned by 基建 rev-20261201.css when that file is merged.
+   ======================================================================== */
+
+body.tools-template .tools-dir {
+  padding: 8px 0 80px;
+}
+
+body.tools-template .tool-grid {
+  gap: 24px;
+}
+
+body.tools-template .tools-note {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ========================================================================
+   八字 — typography and air around T-5 structure. Date columns follow
+   the shared equal-width .dtt-ymd row; long labels stay fully visible.
+   Evidence pack stays secondary (already restyled by T-5; keep it quiet).
+   ======================================================================== */
+
+body.bazi-template .bazi-hero .kicker {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--gold-dim);
+}
+
+body.bazi-template .bazi-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+body.bazi-template .bazi-panel h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+}
+
+body.bazi-template .bazi-reading {
+  margin: 16px 0 24px;
+  padding: 24px 24px 20px;
+}
+
+body.bazi-template .bazi-reading h3 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+
+body.bazi-template .bazi-reading .day-fact {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+body.bazi-template .bazi-result .pillars {
+  margin-bottom: 16px;
+}
+
+body.bazi-template .evidence-pack {
+  margin-top: 48px;
+  padding: 24px 20px 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+body.bazi-template .evidence-pack h3,
+body.bazi-template .evidence-pack .chart-lead {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+body.bazi-template .evidence-list,
+body.bazi-template .evidence-pack p,
+body.bazi-template .evidence-pack li {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Keep long labels on one line; boxes stay inside the equal-width row. */
+body.bazi-template .bazi-panel .dtt-select-btn,
+body.bazi-template .bazi-panel .dtt-option {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+@media (min-width: 901px) {
+  body.bazi-template .bazi-grid {
+    grid-template-columns: minmax(28rem, 1.22fr) minmax(0, 0.95fr);
+  }
+}
+
+body.bazi-template .btn,
+body.palmistry-template .btn,
+body.shengxiao-template .btn {
+  min-height: 44px;
+}
+
+/* ========================================================================
+   六爻 — reading / paid chrome only. The cream ritual first screen
+   (#liuyao-ritual, .turtle-stage, coins, ring, kicker) is untouched.
+   ======================================================================== */
+
+body.liuyao-template .liuyao-body {
+  padding: 48px 0 96px;
+}
+
+body.liuyao-template .liuyao-panel {
+  padding: 32px 32px 40px;
+  border-radius: 2px;
+}
+
+body.liuyao-template .liuyao-panel h2,
+body.liuyao-template .liuyao-panel h3 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+}
+
+body.liuyao-template .liuyao-grid {
+  gap: 32px 40px;
+}
+
+/* Do not change cream ritual colours, typography, or first-screen min-heights. */
+
+/* ========================================================================
+   掌纹 — airier form, 44px rows, date labels unclipped, side notes quieter.
+   Early submit bar layout is owned by 基建 rev-20261201.css when merged.
+   ======================================================================== */
+
+body.palmistry-template .palm-panel {
+  padding: 28px 32px 32px;
+}
+
+body.palmistry-template .palm-form-section > h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.10em;
+  margin: 0 0 16px;
+}
+
+/* First-box 2-col grid (boutique-finish, ≥901px) plus 基建's in-form
+   early submit must not share a cell with the date row. */
+body.palmistry-template .palm-box:first-of-type .palm-actions-early,
+body.palmistry-template .palm-box:first-of-type .palm-row:has(.palm-ymd),
+body.palmistry-template .palm-box:first-of-type .palm-row:has(#palm-date-lab) {
+  grid-column: 1 / -1;
+}
+
+body.palmistry-template .palm-actions-early {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  width: 100%;
+  margin: 8px 0 12px;
+}
+
+body.palmistry-template .palm-row {
+  min-height: 44px;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+body.palmistry-template .palm-opts label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 16px;
+  cursor: pointer;
+}
+
+body.palmistry-template .palm-ymd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body.palmistry-template .palm-ymd select,
+body.palmistry-template .palm-input {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 12px 14px;
+  min-height: 44px;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  color-scheme: dark;
+}
+
+body.palmistry-template .palm-ymd select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 12px 32px 12px 14px;
+  letter-spacing: 0;
+  appearance: none;
+  background-color: var(--bg);
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold-dim) 50%),
+    linear-gradient(135deg, var(--gold-dim) 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 3px), calc(100% - 11px) calc(50% - 3px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+body.palmistry-template .palm-side-card {
+  padding: 20px 20px 20px;
+}
+
+body.palmistry-template .palm-side-card h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.10em;
+}
+
+body.palmistry-template .palm-side-card p,
+body.palmistry-template .palm-side-card li {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+body.palmistry-template .palm-note-limits {
+  padding: 16px 20px;
+}
+
+/* ========================================================================
+   十二生肖运程 — 基建 owns the marks circle (rev-20261201 + template).
+   Fill: quieter seasonal notes, finished form panel, unclipped date labels.
+   ======================================================================== */
+
+body.shengxiao-template .sx-intro-line {
+  max-width: 32em;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0 0 24px;
+}
+
+body.shengxiao-template .sx-intro .wrap > p:not(.sx-intro-line) {
+  max-width: 36em;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+body.shengxiao-template .sx-wuxing-notes {
+  margin: 24px 0 32px;
+  gap: 16px 24px;
+}
+
+body.shengxiao-template .sx-inquiry {
+  padding: 32px 0 80px;
+}
+
+body.shengxiao-template .sx-inquiry .panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  padding: 28px 32px 32px;
+  border-radius: 2px;
+}
+
+body.shengxiao-template .sx-inquiry .panel h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.10em;
+  margin: 0 0 8px;
+}
+
+body.shengxiao-template .sx-inquiry .panel-lead {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 36em;
+  margin: 0 0 24px;
+}
+
+body.shengxiao-template .dtt-ymd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+body.shengxiao-template .dtt-select-btn,
+body.shengxiao-template .dtt-option {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+body.shengxiao-template .dtt-select-panel {
+  left: 0;
+  right: 0;
+  width: auto;
+  min-width: 100%;
+  max-width: 100%;
+}
+
+/* Do not override 基建 .sx-marks-circle placement or hover bounce. */
+body.shengxiao-template .sx-marks-circle {
+  overflow: visible;
+}
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+
+/* ========================================================================
+   飞星 — largest remaining gap. Hero aligned above; plate comes first
+   after the template reorder; method copy is secondary; readout is a card.
+   ======================================================================== */
+
+body.feixing-template .fx-section {
+  padding: 8px 0 80px;
+}
+
+body.feixing-template .fx-stage {
+  margin-top: 8px;
+  gap: 32px 40px;
+}
+
+body.feixing-template .fx-copy {
+  margin-top: 48px;
+}
+
+body.feixing-template .fx-copy h2,
+body.feixing-template .fx-months h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.10em;
+  margin: 0 0 16px;
+}
+
+body.feixing-template .fx-copy p,
+body.feixing-template .fx-months > p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 36em;
+}
+
+body.feixing-template .fx-copy-method {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+body.feixing-template .fx-readout {
+  padding: 28px 32px 28px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+
+body.feixing-template .fx-read-kicker {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: none;
+  color: var(--gold-dim);
+  margin-bottom: 16px;
+}
+
+body.feixing-template .fx-read-title {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.10em;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+body.feixing-template .fx-readout p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+body.feixing-template .fx-cell {
+  min-height: 44px;
+}
+
+body.feixing-template .fx-cell:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+body.feixing-template .fx-months {
+  margin-top: 48px;
+}
+
+body.feixing-template .fx-table th {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+body.feixing-template .fx-section .tools-note {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ========================================================================
+   Breakpoints — keep packing short-desktop first-screen rules intact.
+   Tighten only what this sheet added.
+   ======================================================================== */
+
+@media (max-width: 900px) {
+  body.feixing-template .fx-hero {
+    padding: 32px 0 20px;
+  }
+  body.feixing-template .fx-hero h1 {
+    font-size: 36px;
+  }
+  body.shengxiao-template .dtt-ymd {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  body.feixing-template .fx-hero {
+    padding: 24px 0 16px;
+  }
+  body.feixing-template .fx-hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+  body.feixing-template .fx-hero .lede {
+    font-size: 15px;
+  }
+  body.palmistry-template .palm-panel,
+  body.shengxiao-template .sx-inquiry .panel,
+  body.feixing-template .fx-readout {
+    padding: 20px 16px 24px;
+  }
+  body.palmistry-template .btn,
+  body.shengxiao-template .btn,
+  body.bazi-template .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 860px) {
+  body.feixing-template .fx-hero {
+    padding: 20px 0 12px;
+  }
+  body.feixing-template .fx-hero .kicker {
+    margin-bottom: 8px;
+  }
+  body.feixing-template .fx-hero h1 {
+    font-size: 36px;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  body.feixing-template .fx-hero .lede {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  body.feixing-template .fx-section {
+    padding-top: 0;
+  }
+  body.feixing-template .fx-stage {
+    margin-top: 0;
+    gap: 24px 32px;
+  }
+}

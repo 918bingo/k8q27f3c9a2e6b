@@ -1,0 +1,32 @@
+Font sources and licenses (SIL Open Font License 1.1)
+=====================================================
+
+Downloaded 2026-11-29 from the Google Fonts css2 API and fonts.gstatic.com
+for self-hosting inside this theme. Do not replace these files with fonts
+taken from the Moon Omens theme (in particular HKGrotesk-*.woff2).
+
+Alice
+  Designer / project: The Alice Project Authors
+  https://github.com/cyrealtype/Alice
+  License: SIL OFL 1.1 — see OFL-Alice.txt
+
+Hanken Grotesk
+  Designer / project: The Hanken Grotesk Project Authors
+  https://github.com/marcologous/hanken-grotesk
+  License: SIL OFL 1.1 — see OFL-Hanken-Grotesk.txt
+
+Noto Sans TC
+  Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'
+  (Google Fonts distribution of the Traditional Chinese sans).
+  License: SIL OFL 1.1 — see OFL-Noto-Sans-TC.txt
+  The packed theme already referred to system "Noto Sans CJK TC"; this patch
+  self-hosts Noto Sans TC so preview and production do not depend on the OS.
+
+Noto Serif TC
+  Copyright 2012 Google Inc.
+  License: SIL OFL 1.1 — see OFL-Noto-Serif-TC.txt
+  Self-hosted to keep Traditional Chinese headings in a Song/serif face
+  in sync with Alice on English pages.
+
+System fallbacks "Noto Serif CJK TC" / "Noto Sans CJK TC" remain in the
+font stacks if a character is missing from the self-hosted files.

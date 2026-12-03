@@ -1,0 +1,814 @@
+/* shushu-volume-20261202
+   Volume, lighting, typographic rhythm, and smooth sliding motion
+   for 术数 tool first screens (八字, 生肖填写区, 掌纹, 六爻, 飞星, 目录).
+
+   This is not a spacing-only overlay. Surfaces are lit as raised
+   boards; type follows an editorial scale; lists and results ease.
+
+   Must not regress the shared date row: one row, three equal 44px
+   cells, including at 390px (do not stack). Full labels stay visible.
+   Do not restyle the 六爻 cream ritual, turtle, bagua ring, or coins.
+   Fonts stay Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC.
+   No pink. 金 = Metal, never Gold. Load after shushu-comfort and rev-20261202.
+*/
+
+/* --------------------------------------------------------------------
+   0. Motion language
+   -------------------------------------------------------------------- */
+:root {
+  --shushu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shushu-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shushu-dur: 0.34s;
+  --shushu-dur-slow: 0.62s;
+  --shushu-gold-edge: rgba(198, 161, 91, 0.28);
+  --shushu-gold-wash: rgba(198, 161, 91, 0.16);
+  --shushu-ivory-edge: rgba(239, 230, 210, 0.10);
+  --shushu-well: #0a0908;
+  --shushu-board: #14120e;
+  --shushu-board-hi: #1b1914;
+}
+
+@keyframes shushu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shushu-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shushu-sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --shushu-dur: 0.01s;
+    --shushu-dur-slow: 0.01s;
+  }
+  .dtt-select-panel,
+  body.palmistry-template .palm-select-panel,
+  body.bazi-template .bazi-panel,
+  body.palmistry-template .palm-panel,
+  body.palmistry-template .palm-side-card,
+  body.shengxiao-template .sx-inquiry .panel,
+  body.feixing-template .fx-plate,
+  body.feixing-template .fx-readout,
+  body.tools-template .tool-card,
+  body.liuyao-template .liuyao-intro,
+  body.liuyao-template .liuyao-alt .alt-panel,
+  body.liuyao-template #liuyao-reading,
+  #result-main,
+  #palm-result,
+  #result-card.sx-result,
+  .dtt-select-btn,
+  body.palmistry-template .palm-select-btn,
+  body.bazi-template .seg button,
+  body.bazi-template input,
+  body.bazi-template select,
+  body.bazi-template textarea,
+  body.palmistry-template .palm-input,
+  body.shengxiao-template input,
+  body.tools-template .tool-card {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------
+   1. Date row lock — 390 stays one row of three equal 44px cells
+   -------------------------------------------------------------------- */
+.dtt-ymd,
+body.bazi-template .bazi-panel .dtt-ymd,
+body.shengxiao-template .dtt-ymd,
+body.elements-template .dtt-ymd,
+body.palmistry-template .palm-ymd {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dtt-ymd > .dtt-select,
+body.palmistry-template .palm-ymd > .palm-select,
+body.palmistry-template .palm-ymd > select,
+body.palmistry-template .palm-ymd > .palm-input {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.palmistry-template .palm-ymd .palm-input,
+body.palmistry-template .palm-ymd select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+/* Open list is clipped to its own column and eases into place. */
+.dtt-select-panel,
+body.bazi-template .dtt-select-panel,
+body.shengxiao-template .dtt-select-panel,
+body.elements-template .dtt-select-panel,
+body.palmistry-template .palm-select-panel {
+  display: block;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  min-width: 100%;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transform-origin: top center;
+  transition:
+    opacity var(--shushu-dur) var(--shushu-ease),
+    transform var(--shushu-dur) var(--shushu-ease),
+    visibility 0s linear var(--shushu-dur);
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.05) 0%, transparent 28%),
+    var(--bg-raised, #12110e);
+  border: 1px solid rgba(198, 161, 91, 0.38);
+  box-shadow:
+    0 1px 0 var(--shushu-ivory-edge) inset,
+    0 18px 36px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.dtt-select.is-open .dtt-select-panel,
+body.palmistry-template .palm-select.is-open .palm-select-panel {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+@media (max-width: 700px) {
+  .dtt-ymd,
+  body.bazi-template .bazi-panel .dtt-ymd,
+  body.shengxiao-template .dtt-ymd,
+  body.elements-template .dtt-ymd,
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .dtt-select-btn,
+  body.palmistry-template .palm-select-btn,
+  body.palmistry-template .palm-ymd .palm-input,
+  body.palmistry-template .palm-ymd select {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 13px;
+  }
+  .dtt-select-btn::after,
+  body.palmistry-template .palm-select-btn::after {
+    margin-left: 4px;
+  }
+}
+
+/* --------------------------------------------------------------------
+   2. Shared control material — inset wells, metal-edge light
+   -------------------------------------------------------------------- */
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.bazi-template .bazi-panel input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.bazi-template .bazi-panel select,
+body.bazi-template .bazi-panel textarea,
+body.palmistry-template .palm-input,
+body.shengxiao-template .sx-inquiry input:not([type="hidden"]):not([type="checkbox"]),
+body.shengxiao-template .sx-inquiry select,
+body.liuyao-template .liuyao-alt input:not([type="hidden"]),
+body.liuyao-template .liuyao-alt select,
+body.liuyao-template .liuyao-alt textarea {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.08) 40%, transparent 100%),
+    var(--shushu-well);
+  border: 1px solid #2f2a20;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  color: var(--ink, #efe6d2);
+  border-radius: 2px;
+  transition:
+    border-color var(--shushu-dur) var(--shushu-ease),
+    box-shadow var(--shushu-dur) var(--shushu-ease),
+    background-color var(--shushu-dur) var(--shushu-ease);
+}
+
+.dtt-select-btn:hover,
+body.palmistry-template .palm-select-btn:hover,
+body.bazi-template .bazi-panel input:not([type="hidden"]):hover,
+body.bazi-template .bazi-panel select:hover,
+body.bazi-template .bazi-panel textarea:hover,
+body.palmistry-template .palm-input:hover,
+body.shengxiao-template .sx-inquiry input:hover,
+body.shengxiao-template .sx-inquiry select:hover {
+  border-color: var(--gold-dim, #8a7344);
+}
+
+.dtt-select-btn:focus,
+.dtt-select-btn:focus-visible,
+.dtt-select.is-open .dtt-select-btn,
+body.palmistry-template .palm-select-btn:focus,
+body.palmistry-template .palm-select-btn:focus-visible,
+body.palmistry-template .palm-select.is-open .palm-select-btn,
+body.bazi-template .bazi-panel input:focus,
+body.bazi-template .bazi-panel input:focus-visible,
+body.bazi-template .bazi-panel select:focus,
+body.bazi-template .bazi-panel textarea:focus,
+body.palmistry-template .palm-input:focus,
+body.palmistry-template .palm-input:focus-visible,
+body.shengxiao-template .sx-inquiry input:focus,
+body.shengxiao-template .sx-inquiry select:focus {
+  outline: none;
+  border-color: var(--gold, #c6a15b);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 0 0 1px var(--gold, #c6a15b),
+    0 0 16px rgba(198, 161, 91, 0.18);
+}
+
+.dtt-option,
+body.palmistry-template .palm-select .dtt-option,
+body.palmistry-template .palm-option {
+  transition: background-color 0.18s var(--shushu-ease), color 0.18s var(--shushu-ease);
+}
+
+/* --------------------------------------------------------------------
+   3. Editorial typography — tool heroes (not a form copy of the article)
+   -------------------------------------------------------------------- */
+body.tools-template .tools-hero,
+body.bazi-template .tools-hero,
+body.palmistry-template .tools-hero,
+body.shengxiao-template .tools-hero,
+body.feixing-template .tools-hero,
+body.feixing-template .fx-hero {
+  position: relative;
+  padding: 48px 0 28px;
+}
+
+body.tools-template .tools-hero::before,
+body.bazi-template .tools-hero::before,
+body.palmistry-template .tools-hero::before,
+body.shengxiao-template .tools-hero::before,
+body.feixing-template .tools-hero::before,
+body.feixing-template .fx-hero::before {
+  background:
+    radial-gradient(ellipse 70% 80% at 78% 18%, rgba(198, 161, 91, 0.30), transparent 58%),
+    radial-gradient(ellipse 42% 52% at 8% 0%, rgba(239, 230, 210, 0.10), transparent 62%),
+    radial-gradient(ellipse 90% 55% at 42% 120%, rgba(198, 161, 91, 0.10), transparent 58%),
+    radial-gradient(ellipse 100% 36% at 50% -10%, rgba(239, 230, 210, 0.07), transparent 52%);
+  pointer-events: none;
+}
+
+body.tools-template .tools-hero .kicker,
+body.bazi-template .tools-hero .kicker,
+body.palmistry-template .tools-hero .kicker,
+body.shengxiao-template .tools-hero .kicker,
+body.feixing-template .fx-hero .kicker,
+body.liuyao-template .liuyao-intro .kicker {
+  font-family: var(--font-sans, "Hanken Grotesk", "Noto Sans TC", sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  color: var(--gold-dim, #8a7344);
+  margin: 0 0 20px;
+}
+
+body.lang-en.tools-template .tools-hero .kicker,
+body.lang-en.bazi-template .tools-hero .kicker,
+body.lang-en.palmistry-template .tools-hero .kicker,
+body.lang-en.shengxiao-template .tools-hero .kicker,
+body.lang-en.feixing-template .fx-hero .kicker,
+body.lang-en.liuyao-template .liuyao-intro .kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+
+body.tools-template .tools-hero h1,
+body.bazi-template .tools-hero h1,
+body.palmistry-template .tools-hero h1,
+body.shengxiao-template .tools-hero h1,
+body.feixing-template .fx-hero h1,
+body.liuyao-template .liuyao-intro .intro-title {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--ink, #efe6d2);
+  margin: 0 0 24px;
+  max-width: 16em;
+  text-wrap: balance;
+}
+
+body.lang-en.tools-template .tools-hero h1,
+body.lang-en.bazi-template .tools-hero h1,
+body.lang-en.palmistry-template .tools-hero h1,
+body.lang-en.shengxiao-template .tools-hero h1,
+body.lang-en.feixing-template .fx-hero h1,
+body.lang-en.liuyao-template .liuyao-intro .intro-title {
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+body.tools-template .tools-hero .lede,
+body.bazi-template .tools-hero .lede,
+body.palmistry-template .tools-hero .lede,
+body.shengxiao-template .tools-hero .lede,
+body.feixing-template .fx-hero .lede,
+body.liuyao-template .liuyao-intro .lede {
+  font-family: var(--font-sans, "Hanken Grotesk", "Noto Sans TC", sans-serif);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted, #9a8f7a);
+  max-width: 32em;
+  margin: 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--gold-dim, #8a7344);
+}
+
+/* --------------------------------------------------------------------
+   4. Raised boards — cards, form panels, side notes
+   -------------------------------------------------------------------- */
+body.bazi-template .bazi-panel,
+body.palmistry-template .palm-panel,
+body.palmistry-template .palm-side-card,
+body.shengxiao-template .sx-inquiry .panel,
+body.feixing-template .fx-readout,
+body.feixing-template .fx-block,
+body.liuyao-template .liuyao-alt .alt-panel,
+body.liuyao-template #liuyao-reading .reading-panel,
+body.liuyao-template #liuyao-reading,
+body.tools-template .tool-card {
+  position: relative;
+  background:
+    linear-gradient(165deg, rgba(239, 230, 210, 0.09) 0%, transparent 46%),
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(198, 161, 91, 0.10), transparent 60%),
+    linear-gradient(180deg, #1d1a14 0%, var(--shushu-board) 46%, #0d0c0a 100%);
+  border: 1px solid var(--shushu-gold-edge);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.16) inset,
+    0 -32px 56px rgba(0, 0, 0, 0.38) inset,
+    0 22px 44px rgba(0, 0, 0, 0.48);
+}
+body.bazi-template .bazi-panel::before,
+body.palmistry-template .palm-panel::before,
+body.shengxiao-template .sx-inquiry .panel::before,
+body.feixing-template .fx-readout::before,
+body.tools-template .tool-card::before,
+body.liuyao-template .liuyao-alt .alt-panel::before,
+body.liuyao-template #liuyao-reading::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(239, 230, 210, 0.38) 18%, rgba(198, 161, 91, 0.55) 50%, rgba(239, 230, 210, 0.22) 82%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.bazi-template .bazi-panel,
+body.palmistry-template .palm-panel,
+body.shengxiao-template .sx-inquiry .panel {
+  padding: 32px 36px 36px;
+}
+
+body.bazi-template .bazi-panel > h2,
+body.palmistry-template .palm-form-section > h2,
+body.palmistry-template .palm-panel h2,
+body.shengxiao-template .sx-inquiry .panel h2,
+body.liuyao-template .liuyao-alt .alt-panel summary,
+body.feixing-template .fx-read-title,
+body.tools-template .tool-card .tool-title,
+body.tools-template .tool-card h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  color: var(--ink, #efe6d2);
+  margin: 0 0 12px;
+}
+
+body.bazi-template .bazi-panel .field > label,
+body.bazi-template .bazi-panel .lab,
+body.palmistry-template .palm-lab,
+body.shengxiao-template .sx-inquiry label,
+body.liuyao-template .liuyao-alt .field-label,
+body.bazi-template .dtt-select-kicker,
+body.shengxiao-template .dtt-select-kicker {
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  color: var(--muted, #9a8f7a);
+  margin-bottom: 8px;
+}
+
+body.bazi-template .bazi-panel .hint,
+body.bazi-template .bazi-panel .dtt-birth-hint,
+body.palmistry-template .palm-panel .hint,
+body.shengxiao-template .sx-inquiry .hint,
+body.shengxiao-template .sx-inquiry .panel-lead {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted, #9a8f7a);
+}
+
+body.bazi-template .bazi-panel .field,
+body.shengxiao-template .sx-inquiry .field,
+body.palmistry-template .palm-row {
+  margin-bottom: 16px;
+}
+
+/* Nested boxes inside a board sit slightly deeper, not as a second frame. */
+body.palmistry-template .palm-box,
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .evidence-pack {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: #2a261c;
+  box-shadow: inset 0 1px 0 rgba(239, 230, 210, 0.04);
+}
+
+/* --------------------------------------------------------------------
+   5. Buttons — metal plate, not a flat fill
+   -------------------------------------------------------------------- */
+body.bazi-template .btn,
+body.palmistry-template .btn,
+body.shengxiao-template .btn,
+body.feixing-template .btn,
+body.liuyao-template #view-hex,
+body.liuyao-template .liuyao-alt .btn,
+body.tools-template .btn {
+  background: linear-gradient(180deg, #d4b36c 0%, #c6a15b 46%, #a8863f 100%);
+  color: var(--on-gold, #0b0b0b);
+  border: 1px solid #b08a3e;
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.35) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 8px 18px rgba(0, 0, 0, 0.32);
+  transition:
+    background var(--shushu-dur) var(--shushu-ease),
+    box-shadow var(--shushu-dur) var(--shushu-ease),
+    border-color var(--shushu-dur) var(--shushu-ease);
+}
+
+body.bazi-template .btn:hover,
+body.palmistry-template .btn:hover,
+body.shengxiao-template .btn:hover,
+body.feixing-template .btn:hover,
+body.liuyao-template #view-hex:hover,
+body.liuyao-template .liuyao-alt .btn:hover,
+body.tools-template .btn:hover {
+  background: linear-gradient(180deg, #e0c27a 0%, #d4b36c 46%, #c6a15b 100%);
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.45) inset,
+    0 10px 22px rgba(0, 0, 0, 0.36);
+}
+
+body.bazi-template .btn-ghost,
+body.palmistry-template .btn-ghost,
+body.palmistry-template .palm-actions .btn[type="reset"],
+body.palmistry-template .palm-actions button[type="reset"],
+body.shengxiao-template .btn-ghost,
+body.liuyao-template .btn-ghost {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.04) 0%, transparent 100%),
+    transparent;
+  color: var(--gold, #c6a15b);
+  border: 1px solid var(--gold, #c6a15b);
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.08) inset,
+    0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+body.bazi-template .seg {
+  position: relative;
+  overflow: hidden;
+  background: var(--shushu-well);
+  border: 1px solid #2f2a20;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+body.bazi-template .seg button {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  color: var(--muted, #9a8f7a);
+  border: 0;
+  transition:
+    color var(--shushu-dur) var(--shushu-ease),
+    background var(--shushu-dur) var(--shushu-ease);
+}
+
+body.bazi-template .seg button.is-on {
+  background: linear-gradient(180deg, #d4b36c 0%, #c6a15b 50%, #a8863f 100%);
+  color: var(--on-gold, #0b0b0b);
+  box-shadow: 0 1px 0 rgba(239, 230, 210, 0.3) inset;
+}
+
+/* --------------------------------------------------------------------
+   6. Page-specific surfaces
+   -------------------------------------------------------------------- */
+
+/* 术数目录 cards */
+body.tools-template .tool-card {
+  padding: 28px 28px 24px;
+  transition:
+    border-color var(--shushu-dur) var(--shushu-ease),
+    box-shadow var(--shushu-dur) var(--shushu-ease),
+    background var(--shushu-dur) var(--shushu-ease);
+}
+
+body.tools-template .tool-card:hover,
+body.tools-template .tool-card:focus-visible {
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.14) inset,
+    0 -28px 48px rgba(0, 0, 0, 0.22) inset,
+    0 22px 44px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(198, 161, 91, 0.08);
+}
+
+body.tools-template .tool-card .link-quiet {
+  margin-top: auto;
+}
+
+/* 八字 result rise */
+body.bazi-template #result-main:not(.is-hidden) {
+  animation: shushu-rise var(--shushu-dur-slow) var(--shushu-ease) both;
+}
+
+body.bazi-template .pillar-cell {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.05) 0%, transparent 40%),
+    rgba(0, 0, 0, 0.28);
+  border: 1px solid #2a261c;
+  box-shadow: 0 1px 0 rgba(239, 230, 210, 0.05) inset;
+}
+
+body.bazi-template .pillar-cell.is-day {
+  border-color: rgba(198, 161, 91, 0.45);
+  box-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.08) inset,
+    0 0 18px rgba(198, 161, 91, 0.12);
+}
+
+/* 生肖填写区 — do not restyle the marks circle */
+body.shengxiao-template .sx-inquiry {
+  padding-top: 40px;
+}
+
+body.shengxiao-template #result-card.sx-result:not(.is-empty) {
+  animation: shushu-rise var(--shushu-dur-slow) var(--shushu-ease) both;
+}
+
+/* 掌纹 — early submit stays in document flow; never covers 自述年齡 */
+body.palmistry-template .palm-actions-early,
+body.palmistry-template .palm-box:first-of-type .palm-actions-early,
+body.palmistry-template .palm-actions {
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  z-index: auto;
+}
+
+body.palmistry-template .palm-box:first-of-type .palm-row:has(.palm-ymd),
+body.palmistry-template .palm-box:first-of-type .palm-row:has(#palm-date-lab),
+body.palmistry-template .palm-box:first-of-type .palm-row:has(#palm-age),
+body.palmistry-template .palm-actions-early {
+  grid-column: 1 / -1;
+}
+
+body.palmistry-template #palm-age,
+body.palmistry-template .palm-row:has(#palm-age) {
+  position: relative;
+  z-index: 1;
+}
+
+body.palmistry-template #palm-result:not(.is-hidden) {
+  animation: shushu-rise var(--shushu-dur-slow) var(--shushu-ease) both;
+}
+
+/* 飞星 — lit plate and readout, no change to 年盘 calculation */
+body.feixing-template .fx-stage {
+  gap: 28px 36px;
+}
+
+body.feixing-template .fx-plate {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+body.feixing-template .fx-compass {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(198, 161, 91, 0.18), transparent 58%),
+    radial-gradient(circle at 50% 50%, #1a1610 0%, #100e0b 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.12),
+    inset 0 0 0 1px #1c1810,
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px var(--gold-dim, #8a7344),
+    0 28px 56px rgba(0, 0, 0, 0.5);
+}
+
+body.feixing-template .fx-cell {
+  box-shadow: inset 0 1px 0 rgba(239, 230, 210, 0.06);
+  transition:
+    border-color var(--shushu-dur) var(--shushu-ease),
+    box-shadow var(--shushu-dur) var(--shushu-ease),
+    background-color var(--shushu-dur) var(--shushu-ease);
+}
+
+body.feixing-template .fx-cell:hover,
+body.feixing-template .fx-cell:focus-visible,
+body.feixing-template .fx-cell.is-on,
+body.feixing-template .fx-cell[aria-pressed="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    0 0 16px rgba(198, 161, 91, 0.14);
+}
+
+body.feixing-template .fx-readout {
+  padding: 28px 28px 32px;
+}
+
+body.feixing-template .fx-copy-method,
+body.feixing-template .fx-copy,
+body.feixing-template .fx-months {
+  animation: none;
+}
+
+/* 六爻 — black-gold intro / alt / reading only. Ritual stays cream. */
+body.liuyao-template .liuyao-intro {
+  padding: 64px 0 32px;
+}
+
+body.liuyao-template .liuyao-intro .intro-title {
+  display: block;
+}
+
+body.liuyao-template #liuyao-reading:not(.is-hidden) {
+  animation: shushu-rise var(--shushu-dur-slow) var(--shushu-ease) both;
+}
+
+body.liuyao-template .liuyao-alt .alt-panel {
+  padding: 8px 28px 28px;
+}
+
+/* Do not paint over the cream ritual stage. */
+body.liuyao-template #liuyao-ritual,
+body.liuyao-template .turtle-stage,
+body.liuyao-template .trigram-ring,
+body.liuyao-template .ritual-coin,
+body.liuyao-template .turtle-art {
+  /* ritual composition is owned by liuyao.css */
+}
+
+/* --------------------------------------------------------------------
+   7. Breakpoints — keep the date row as three cells
+   -------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1,
+  body.palmistry-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1,
+  body.feixing-template .fx-hero h1,
+  body.liuyao-template .liuyao-intro .intro-title {
+    font-size: 40px;
+  }
+  body.tools-template .tools-hero,
+  body.bazi-template .tools-hero,
+  body.palmistry-template .tools-hero,
+  body.shengxiao-template .tools-hero,
+  body.feixing-template .fx-hero {
+    padding: 32px 0 20px;
+  }
+  body.bazi-template .bazi-panel,
+  body.palmistry-template .palm-panel,
+  body.shengxiao-template .sx-inquiry .panel {
+    padding: 24px 20px 28px;
+  }
+  body.palmistry-template .palm-actions-early,
+  body.palmistry-template .palm-actions {
+    position: static !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  body.tools-template .tools-hero h1,
+  body.bazi-template .tools-hero h1,
+  body.palmistry-template .tools-hero h1,
+  body.shengxiao-template .tools-hero h1,
+  body.feixing-template .fx-hero h1,
+  body.liuyao-template .liuyao-intro .intro-title {
+    font-size: 34px;
+    margin-bottom: 18px;
+  }
+  body.tools-template .tools-hero .lede,
+  body.bazi-template .tools-hero .lede,
+  body.palmistry-template .tools-hero .lede,
+  body.shengxiao-template .tools-hero .lede,
+  body.feixing-template .fx-hero .lede,
+  body.liuyao-template .liuyao-intro .lede {
+    font-size: 15px;
+    padding-left: 14px;
+  }
+  .dtt-ymd,
+  body.bazi-template .bazi-panel .dtt-ymd,
+  body.shengxiao-template .dtt-ymd,
+  body.elements-template .dtt-ymd,
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+}
+
+body.bazi-template #result-main.is-shushu-rise,
+body.palmistry-template #palm-result.is-shushu-rise,
+body.shengxiao-template #result-card.is-shushu-rise,
+body.liuyao-template #liuyao-reading.is-shushu-rise {
+  animation: shushu-rise var(--shushu-dur-slow) var(--shushu-ease) both;
+}
+
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .bazi-panel .solar-note,
+body.bazi-template .bazi-panel p.note,
+body.bazi-template .bazi-warn {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #2a261c;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--muted, #9a8f7a);
+}
+
+body.bazi-template .bazi-rule {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #2a261c;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--muted, #9a8f7a);
+  padding: 10px 14px;
+}
+
+/* Narrow English "December" must stay fully inside the 44px cell.
+   On 掌纹, lift the field label above the row so the three cells
+   keep a usable width; they remain one row of three. */
+@media (max-width: 700px) {
+  body.palmistry-template .palm-row:has(.palm-ymd),
+  body.palmistry-template .palm-row:has(#palm-date-lab),
+  body.palmistry-template .palm-row:has(#palm-age) {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .dtt-select-btn,
+  body.palmistry-template .palm-select-btn,
+  body.palmistry-template .palm-ymd .palm-input,
+  body.palmistry-template .palm-ymd select,
+  body.bazi-template .bazi-panel .dtt-select-btn,
+  body.shengxiao-template .dtt-select-btn,
+  body.elements-template .dtt-select-btn {
+    font-size: 12px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .dtt-select-btn::after,
+  body.palmistry-template .palm-select-btn::after {
+    margin-left: 2px;
+    flex-basis: 7px;
+    width: 7px;
+    height: 7px;
+  }
+}

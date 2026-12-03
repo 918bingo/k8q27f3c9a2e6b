@@ -1,0 +1,240 @@
+/* 賽博拜廟 / Cyber Temple — atmosphere layer (rev-20261202-t244)
+   Enqueue after dtt-temple, dtt-site-comfort, dtt-temple-rhythm,
+   and dtt-temple-screen (priority ≥ 128).
+
+   This is not another type/spacing pass. It adds:
+   1. Spatial depth over the daylight hall — a soft warm wash in the
+      mid-distance, a light side falloff, and a near-ground weight.
+      The hall stays bright; chrome stays black-gold.
+   2. Enter motion — the hall eases in (opacity + a slight settle),
+      then the HUD and dock follow, one after the other.
+   3. Smooth hover and panel motion — longer ease-out, a quiet warm
+      wash on hover, never the site-comfort lift + gold drop shadow.
+
+   Learns volume, soft glow, layered depth, and ease from Moon Omens.
+   Does not take #F5B0CF, HK Grotesk, planets, orbital lines, a cosmic
+   black hall, or a white article page. Tokens and families stay with
+   the packing theme. Does not retouch copy, ritual markup, or 3D
+   models; scene light/fog/shafts live in temple-atmosphere.js.
+*/
+
+body.sanctum-template .temple-app {
+  --temple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --temple-hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----- Depth over the hall, under the HUD (vignette is z-index 2) ----- */
+
+body.sanctum-template .temple-vignette {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 30%, rgba(255, 236, 200, 0.22) 0%, rgba(255, 236, 200, 0) 68%),
+    linear-gradient(to right, rgba(36, 26, 16, 0.16) 0%, rgba(36, 26, 16, 0) 16%, rgba(36, 26, 16, 0) 84%, rgba(36, 26, 16, 0.16) 100%),
+    linear-gradient(to top, rgba(28, 20, 12, 0.20) 0%, rgba(28, 20, 12, 0.06) 18%, rgba(28, 20, 12, 0) 42%);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  transition: opacity 1.4s var(--temple-ease);
+}
+
+/* ----- Enter: hall settles in, then chrome follows ----- */
+
+body.sanctum-template #temple-canvas {
+  opacity: 0;
+  transform: scale(1.03);
+  transform-origin: 50% 46%;
+  transition:
+    opacity 1.55s var(--temple-ease),
+    transform 1.8s var(--temple-ease);
+}
+
+body.sanctum-template #temple-canvas.is-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+body.sanctum-template .temple-enter {
+  transition: opacity 0.65s var(--temple-ease);
+}
+
+body.sanctum-template .temple-enter .temple-enter-mark {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px rgba(198, 161, 91, 0.35));
+  animation: dtt-temple-enter-breathe 2.4s ease-in-out infinite;
+}
+
+body.sanctum-template .temple-enter span {
+  letter-spacing: 0.08em;
+}
+
+@keyframes dtt-temple-enter-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+body.sanctum-template .temple-top {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.9s var(--temple-ease) 0.28s,
+    transform 0.9s var(--temple-ease) 0.28s;
+}
+
+body.sanctum-template #temple-canvas.is-ready ~ .temple-hud .temple-top {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dock rest pose must keep the existing centering transform. */
+body.sanctum-template .temple-dock {
+  --temple-dock-enter: translateX(-50%) translateY(18px);
+  --temple-dock-rest: translateX(-50%) translateY(0);
+  opacity: 0;
+  transform: var(--temple-dock-enter);
+  transition:
+    opacity 1s var(--temple-ease) 0.48s,
+    transform 1s var(--temple-ease) 0.48s;
+}
+
+body.sanctum-template #temple-canvas.is-ready ~ .temple-hud .temple-dock {
+  opacity: 1;
+  transform: var(--temple-dock-rest);
+}
+
+@media (max-width: 560px) {
+  body.sanctum-template .temple-dock {
+    --temple-dock-enter: translateY(16px);
+    --temple-dock-rest: translateY(0);
+  }
+}
+
+/* ----- Hover: warm wash, no lift, no gold drop shadow ----- */
+
+body.sanctum-template .temple-tool button,
+body.sanctum-template .temple-sub,
+body.sanctum-template .temple-mute,
+body.sanctum-template .temple-wish-cancel,
+body.sanctum-template .temple-wish-set,
+body.sanctum-template .temple-offer-actions button,
+body.sanctum-template .temple-enter-retry {
+  transition:
+    color 0.48s var(--temple-hover-ease),
+    background 0.48s var(--temple-hover-ease),
+    border-color 0.48s var(--temple-hover-ease),
+    box-shadow 0.48s var(--temple-hover-ease),
+    filter 0.48s var(--temple-hover-ease);
+}
+
+body.sanctum-template .temple-tool button:hover,
+body.sanctum-template .temple-sub:hover,
+body.sanctum-template .temple-mute:hover,
+body.sanctum-template .temple-wish-cancel:hover,
+body.sanctum-template .temple-offer-actions button:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: rgba(198, 161, 91, 0.10);
+  filter: none;
+}
+
+body.sanctum-template .temple-tool button.is-on:hover,
+body.sanctum-template .temple-tool button[aria-pressed="true"]:hover,
+body.sanctum-template .temple-sub[aria-pressed="true"]:hover,
+body.sanctum-template .temple-mute[aria-pressed="true"]:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+}
+
+body.sanctum-template .temple-wish-set:hover,
+body.sanctum-template .temple-enter-retry:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  filter: brightness(1.06);
+}
+
+/* ----- Panels and toasts: same ease, slightly longer ----- */
+
+body.sanctum-template .temple-wish {
+  transition:
+    opacity 0.55s var(--temple-ease),
+    transform 0.55s var(--temple-ease),
+    visibility 0.55s;
+}
+
+body.sanctum-template .temple-panel {
+  transition:
+    opacity 0.5s var(--temple-ease),
+    transform 0.5s var(--temple-ease),
+    visibility 0.5s;
+}
+
+body.sanctum-template .temple-toast,
+body.sanctum-template .temple-altar-nudge {
+  transition:
+    opacity 0.55s var(--temple-ease),
+    transform 0.55s var(--temple-ease);
+}
+
+body.sanctum-template .temple-hands {
+  transition: opacity 0.6s var(--temple-ease);
+}
+
+/* ----- Reduced motion: keep the spatial wash, drop the motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+  body.sanctum-template #temple-canvas,
+  body.sanctum-template .temple-enter,
+  body.sanctum-template .temple-enter .temple-enter-mark,
+  body.sanctum-template .temple-top,
+  body.sanctum-template .temple-dock,
+  body.sanctum-template .temple-wish,
+  body.sanctum-template .temple-panel,
+  body.sanctum-template .temple-toast,
+  body.sanctum-template .temple-altar-nudge,
+  body.sanctum-template .temple-hands,
+  body.sanctum-template .temple-vignette,
+  body.sanctum-template .temple-tool button,
+  body.sanctum-template .temple-sub,
+  body.sanctum-template .temple-mute,
+  body.sanctum-template .temple-wish-cancel,
+  body.sanctum-template .temple-wish-set,
+  body.sanctum-template .temple-offer-actions button,
+  body.sanctum-template .temple-enter-retry {
+    animation: none !important;
+    transition: none !important;
+    filter: none;
+  }
+
+  body.sanctum-template #temple-canvas,
+  body.sanctum-template #temple-canvas.is-ready {
+    transform: none;
+    opacity: 1;
+  }
+
+  body.sanctum-template .temple-top,
+  body.sanctum-template #temple-canvas.is-ready ~ .temple-hud .temple-top {
+    opacity: 1;
+    transform: none;
+  }
+
+  body.sanctum-template .temple-dock {
+    opacity: 1;
+    transform: var(--temple-dock-rest);
+  }
+
+  body.sanctum-template .temple-tool button:hover,
+  body.sanctum-template .temple-sub:hover,
+  body.sanctum-template .temple-mute:hover,
+  body.sanctum-template .temple-wish-cancel:hover,
+  body.sanctum-template .temple-wish-set:hover,
+  body.sanctum-template .temple-offer-actions button:hover,
+  body.sanctum-template .temple-enter-retry:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

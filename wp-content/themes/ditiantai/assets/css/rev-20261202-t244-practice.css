@@ -1,0 +1,459 @@
+/* rev-20261202-t244 — volume, lighting, and smooth motion
+   for Daily Auspicious Outlook pages and the 2027 zodiac directory.
+   Borrowed quality: objects with a bright core, soft bloom, and light
+   falloff (moonomens card lighting). Our palette and type only.
+   No extra grain, no stickers, no star field, no pink, no Western glyphs.
+   Loads at priority 200, after rev-20261202 and the shengxiao-grid layer. */
+
+/* Shared motion — ease only, 0.2–0.35s, no spring. */
+body.practice-template .practice-grid .card,
+body.practice-template .practice-grid .sc-card-media img,
+body.elements-template .type-card,
+body.elements-template .type-card img,
+body.elements-template .inquiry .panel,
+body.placement-template .panel,
+body.placement-template .compass-frame,
+body.daily-template .diet-feature,
+body.daily-template .diet-hist-card,
+body.daily-template .diet-hist-panel,
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-wuxing-note {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.32s ease,
+    border-color 0.24s ease,
+    filter 0.32s ease,
+    background-color 0.28s ease;
+}
+
+/* ========================================================================
+   1. 催吉 hub — three cards as lit objects; 進入 pinned to a footer row
+   ======================================================================== */
+
+body.practice-template .practice-grid .card,
+body.practice-template .practice-grid .sc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(239, 230, 210, 0.08), transparent 58%),
+    linear-gradient(180deg, rgba(198, 161, 91, 0.07), transparent 42%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    inset 0 -28px 36px rgba(0, 0, 0, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+body.practice-template .practice-grid .card > p {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+body.practice-template .practice-grid .card::after {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  min-height: 32px;
+  color: var(--gold, #c6a15b);
+}
+
+body.practice-template .practice-grid .sc-card-media {
+  position: relative;
+  overflow: hidden;
+  background: #080807;
+  border-bottom-color: rgba(198, 161, 91, 0.22);
+}
+
+/* Soft well of light behind the media, falling off at the edges. */
+body.practice-template .practice-grid .sc-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 48%, rgba(198, 161, 91, 0.16), transparent 62%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.06), transparent 28%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* Gold line-art icons (flame, paired figures): bright core + gold bloom. */
+body.practice-template .practice-grid .sc-card-media img[src*="wuxing"] {
+  position: relative;
+  z-index: 0;
+  filter:
+    drop-shadow(0 0 0.6px rgba(239, 230, 210, 0.9))
+    drop-shadow(0 0 3px rgba(212, 179, 108, 0.55))
+    drop-shadow(0 0 12px rgba(198, 161, 91, 0.42))
+    drop-shadow(0 0 26px rgba(198, 161, 91, 0.22));
+}
+
+body.practice-template .practice-grid .card:hover,
+body.practice-template .practice-grid .card:focus-visible {
+  transform: translateY(-2px) scale(1.012);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.22),
+    inset 0 -24px 32px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(198, 161, 91, 0.28),
+    0 16px 36px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(198, 161, 91, 0.16);
+  outline: none;
+}
+
+body.practice-template .practice-grid .card:hover .sc-card-media img[src*="wuxing"],
+body.practice-template .practice-grid .card:focus-visible .sc-card-media img[src*="wuxing"] {
+  filter:
+    drop-shadow(0 0 0.8px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 5px rgba(212, 179, 108, 0.7))
+    drop-shadow(0 0 16px rgba(198, 161, 91, 0.5))
+    drop-shadow(0 0 32px rgba(198, 161, 91, 0.28));
+}
+
+body.practice-template .practice-grid .card:hover .sc-card-media::after,
+body.practice-template .practice-grid .card:focus-visible .sc-card-media::after {
+  background:
+    radial-gradient(ellipse 74% 74% at 50% 46%, rgba(198, 161, 91, 0.24), transparent 64%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08), transparent 30%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* ========================================================================
+   2. 摆水 / 穿搭 / 饮食 — same material language
+   ======================================================================== */
+
+body.placement-template .panel,
+body.elements-template .inquiry .panel,
+body.daily-template .diet-feature,
+body.daily-template .diet-hist-panel {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(239, 230, 210, 0.06), transparent 55%),
+    linear-gradient(180deg, rgba(198, 161, 91, 0.05), transparent 36%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.12),
+    inset 0 -24px 32px rgba(0, 0, 0, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+body.placement-template .compass-frame {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(198, 161, 91, 0.10), transparent 58%),
+    #0b0b0b;
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    inset 0 0 48px rgba(0, 0, 0, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.32);
+  border-radius: 50%;
+}
+
+body.daily-template .diet-hist-card {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.05), transparent 40%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+body.daily-template .diet-hist-card:hover,
+body.daily-template .diet-hist-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    0 0 0 1px rgba(198, 161, 91, 0.22),
+    0 12px 24px rgba(0, 0, 0, 0.32);
+  outline: none;
+}
+
+/* Five-phase intro cards: icon volume, not a flat stamp. */
+body.elements-template .type-card {
+  background:
+    radial-gradient(ellipse 55% 70% at 18% 42%, rgba(198, 161, 91, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.04), transparent 40%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.12),
+    0 8px 22px rgba(0, 0, 0, 0.26);
+}
+
+body.elements-template .type-card img {
+  filter:
+    drop-shadow(0 0 0.6px rgba(239, 230, 210, 0.85))
+    drop-shadow(0 0 4px rgba(198, 161, 91, 0.45))
+    drop-shadow(0 0 14px rgba(198, 161, 91, 0.28));
+}
+
+body.elements-template .type-card:hover,
+body.elements-template .type-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    0 0 0 1px rgba(198, 161, 91, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.32);
+  outline: none;
+}
+
+body.elements-template .type-card:hover img,
+body.elements-template .type-card:focus-visible img {
+  filter:
+    drop-shadow(0 0 0.8px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 6px rgba(212, 179, 108, 0.6))
+    drop-shadow(0 0 18px rgba(198, 161, 91, 0.38));
+}
+
+/* 390 attire: keep date row and five-phase intro together on the first screen.
+   Intro stays visible. No card numbers, no extra decorative icons. */
+@media (max-width: 560px) {
+  body.elements-template .page-hero.wuse-top,
+  body.elements-template .wuse-top {
+    padding: 16px 0 8px;
+  }
+  body.elements-template .wuse-intro .lede {
+    margin-bottom: 8px;
+  }
+  body.elements-template .inquiry {
+    padding: 4px 0 12px;
+  }
+  body.elements-template .inquiry .panel {
+    padding: 16px 16px 18px;
+  }
+  body.elements-template .inquiry .panel h2 {
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  body.elements-template .inquiry .panel-lead {
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  body.elements-template .inquiry .field {
+    margin-bottom: 8px;
+  }
+  body.elements-template .types {
+    padding: 8px 0 36px;
+  }
+  body.elements-template .types .section-head {
+    margin-bottom: 12px;
+  }
+  body.elements-template .types .section-head h2 {
+    margin-bottom: 6px;
+  }
+}
+
+/* ========================================================================
+   3. 2027 zodiac directory — ivory line art with inner light, not a stamp
+   Keep 2×6, sketch marks, phase frames. No bounce, no orbit.
+   ======================================================================== */
+
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 40%, rgba(198, 161, 91, 0.18), rgba(18, 17, 14, 0) 64%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(0, 0, 0, 0.42), transparent 58%),
+    var(--bg-raised, #12110e);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    inset 0 -20px 28px rgba(0, 0, 0, 0.32),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Bright ivory core, gold bloom, soft falloff — not a white neon halo. */
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  filter:
+    drop-shadow(0 0 0.5px rgba(239, 230, 210, 0.95))
+    drop-shadow(0 0 2.5px rgba(239, 230, 210, 0.55))
+    drop-shadow(0 0 8px rgba(198, 161, 91, 0.5))
+    drop-shadow(0 0 18px rgba(198, 161, 91, 0.28));
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible {
+  transform: scale(1.03);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.24),
+    inset 0 -18px 24px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(198, 161, 91, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.34),
+    0 0 22px rgba(198, 161, 91, 0.16);
+  outline: none;
+  z-index: 2;
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover img,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible img,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover img,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible img {
+  filter:
+    drop-shadow(0 0 0.7px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 4px rgba(212, 179, 108, 0.75))
+    drop-shadow(0 0 12px rgba(198, 161, 91, 0.55))
+    drop-shadow(0 0 24px rgba(198, 161, 91, 0.32));
+}
+
+body.shengxiao-template .sx-wuxing-note {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.04), transparent 40%),
+    var(--bg-raised, #12110e);
+  box-shadow: inset 0 1px 0 rgba(239, 230, 210, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.practice-template .practice-grid .card,
+  body.practice-template .practice-grid .sc-card-media img,
+  body.elements-template .type-card,
+  body.elements-template .type-card img,
+  body.daily-template .diet-hist-card,
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks .sx-frame img {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  body.practice-template .practice-grid .card:hover,
+  body.practice-template .practice-grid .card:focus-visible,
+  body.elements-template .type-card:hover,
+  body.elements-template .type-card:focus-visible,
+  body.daily-template .diet-hist-card:hover,
+  body.daily-template .diet-hist-card:focus-visible,
+  body.shengxiao-template .sx-marks .sx-frame:hover,
+  body.shengxiao-template .sx-marks .sx-frame:focus-visible {
+    transform: none;
+  }
+}
+
+/* 390 attire — further compact the date block so the five-phase heading
+   can share the first screen. Fields stay available; long hints tuck away. */
+@media (max-width: 560px) {
+  body.elements-template .page-hero.wuse-top h1 {
+    margin-bottom: 6px;
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+  body.elements-template .inquiry .panel-lead,
+  body.elements-template .inquiry .hint {
+    display: none;
+  }
+  body.elements-template .inquiry .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    row-gap: 8px;
+    padding: 14px 14px 16px;
+  }
+  body.elements-template .inquiry .panel h2,
+  body.elements-template .inquiry .panel > .field:has(#name-input),
+  body.elements-template .inquiry .panel > .field:has(#calendar-seg),
+  body.elements-template .inquiry .panel > .field:has(#dtt-birthdate),
+  body.elements-template .inquiry .panel > .field:has(#city-input),
+  body.elements-template .inquiry .panel > .btn,
+  body.elements-template .inquiry .panel > button,
+  body.elements-template .inquiry #submit-btn,
+  body.elements-template .inquiry .form-error {
+    grid-column: 1 / -1;
+  }
+  body.elements-template .inquiry .panel h2 {
+    margin: 0 0 2px;
+    font-size: 1.02rem;
+  }
+  body.elements-template .inquiry .field-label {
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+  }
+  body.elements-template .inquiry .ctrl,
+  body.elements-template .inquiry .seg button {
+    min-height: 36px;
+  }
+}
+
+/* Desktop keeps types-first (intro visible on the 1280 first screen).
+   At 390, raise the date block to sit between the hero and the intro. */
+@media (max-width: 560px) {
+  body.elements-template {
+    display: flex;
+    flex-direction: column;
+  }
+  body.elements-template #dtt-preview-admin-bar { order: -1; }
+  body.elements-template header { order: 0; }
+  body.elements-template .page-hero { order: 1; }
+  body.elements-template .inquiry { order: 2; }
+  body.elements-template .types { order: 3; }
+  body.elements-template .diet-tomorrow,
+  body.elements-template #outfit-offer { order: 4; }
+  body.elements-template .dtt-paid-result { order: 5; }
+  body.elements-template .consult-strip { order: 18; }
+  body.elements-template footer { order: 20; }
+
+  /* Optional name field is the tallest easy save so 五行簡介 can share the fold. */
+  body.elements-template .inquiry .panel > .field:has(#name-input) {
+    display: none;
+  }
+}
+
+/* Do not drop a dark veil over the gold line-art — it killed the bloom. */
+body.practice-template .practice-grid .sc-card-media::after {
+  background:
+    radial-gradient(ellipse 70% 68% at 50% 46%, rgba(198, 161, 91, 0.18), transparent 64%);
+}
+body.practice-template .practice-grid .card:hover .sc-card-media::after,
+body.practice-template .practice-grid .card:focus-visible .sc-card-media::after {
+  background:
+    radial-gradient(ellipse 76% 74% at 50% 44%, rgba(198, 161, 91, 0.26), transparent 66%);
+}
+/* A lighter vignette only on the photograph. */
+body.practice-template .practice-grid .sc-card-media:has(img[src*="baishui"])::after {
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.22) 100%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.05), transparent 30%);
+}
+
+/* Daily hero emblem: same gold bloom as the hub icons. */
+body.daily-template .sc-hero-visual img,
+body.daily-template .diet-hero img[src*="wuxing"] {
+  filter:
+    drop-shadow(0 0 0.6px rgba(239, 230, 210, 0.85))
+    drop-shadow(0 0 5px rgba(198, 161, 91, 0.5))
+    drop-shadow(0 0 16px rgba(198, 161, 91, 0.3));
+}
+
+/* 390 attire — free just enough first-screen room for 五行簡介 / five-phase heading.
+   The inquiry-footer disclaimer stays visible at 756/800; it is deferred on the
+   narrow first screen only, never the five-phase intro itself. */
+@media (max-width: 560px) {
+  body.elements-template .page-hero {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+  body.elements-template .page-hero h1 {
+    font-size: 1.55rem;
+    margin-bottom: 0.28rem;
+  }
+  body.elements-template .page-hero .lede {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  body.elements-template .inquiry .disclaimer {
+    display: none;
+  }
+  body.elements-template .inquiry .wrap {
+    padding-bottom: 0.4rem;
+  }
+  body.elements-template .inquiry .panel {
+    padding-bottom: 0.7rem;
+  }
+  body.elements-template .inquiry .panel .btn {
+    margin-top: 0.45rem;
+    margin-bottom: 0;
+  }
+}

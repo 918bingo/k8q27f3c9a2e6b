@@ -1,0 +1,46 @@
+.compass-body { padding: 12px 0 80px; }
+.compass-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 480px);
+  gap: 40px 56px;
+  align-items: center;
+}
+.compass-copy h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  margin: 0 0 16px;
+}
+.compass-copy p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 14px;
+  max-width: 36em;
+}
+.compass-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 8px;
+  flex-wrap: wrap;
+}
+.compass-copy .tools-note {
+  margin-top: 28px;
+}
+.compass-body .luopan-stage {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .compass-grid { grid-template-columns: 1fr; gap: 32px; }
+  .compass-body .luopan-stage { order: -1; max-width: 400px; }
+}
+@media (max-width: 560px) {
+  .compass-actions { flex-direction: column; align-items: stretch; }
+  .compass-actions .btn { width: 100%; min-height: 48px; }
+  .compass-actions .link-quiet { text-align: center; align-self: center; }
+  .compass-body .luopan-stage { max-width: none; width: calc(100% + 16px); margin: 0 -8px; }
+}

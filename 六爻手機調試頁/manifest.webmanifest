@@ -1,0 +1,22 @@
+{
+  "name": "旺得福 · 六爻調試版",
+  "short_name": "六爻調試",
+  "lang": "zh-Hant",
+  "start_url": "/k8q27f3c9a2e6b/liuyao/",
+  "scope": "/k8q27f3c9a2e6b/liuyao/",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#2b2418",
+  "icons": [
+    {
+      "src": "/k8q27f3c9a2e6b/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/k8q27f3c9a2e6b/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

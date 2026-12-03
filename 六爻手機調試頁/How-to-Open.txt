@@ -1,0 +1,32 @@
+How to open the six-line (Liu Yao) phone debug page
+
+This folder is a set of web pages you can open directly. You do not need to install other software.
+
+1. Open it on a Mac
+
+1. In Finder, open this folder.
+2. For Traditional Chinese, double-click index.html.
+3. For English, double-click en.html.
+4. The page opens in your browser. You do not need a server.
+
+2. About iPhone
+
+An iPhone cannot open 127.0.0.1 on your computer.
+
+Shake needs Safari and an https page. After you close the entry prompt, "Tap to cast one line" stays visible beside "Enable shake". It does not appear only when the page is not https. If you open these files from the iPhone Files app, shake usually will not work, so use "Tap to cast one line": one tap, one line.
+
+The https address will be provided separately. This note does not list a specific address.
+
+3. How to use it
+
+When the page opens, a prompt appears first. Close it yourself, then shake or tap. After you close the prompt, you will see both "Enable shake" and "Tap to cast one line".
+
+Each action casts only one line, from the first line to the top line. When you shake or tap to cast a line, this page plays the site coin or turtle-shell sound. After all six lines are complete, you will see the reading and a paid consultation demo (no charge).
+
+4. Please note
+
+The reading is for cultural reference and entertainment only. It is not a basis for fate, investment, health, relationships, or career decisions, and it should not be used to influence other people's choices.
+
+5. About fonts
+
+This folder includes Alice and Hanken Grotesk. Noto Serif TC and Noto Sans TC could not be bundled here. If you open the page offline, Chinese text may use system fonts. This does not affect casting.

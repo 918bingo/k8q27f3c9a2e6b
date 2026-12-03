@@ -1,0 +1,731 @@
+/* 旺得福 六爻 — black-gold ritual and reading. Latin stack for English. */
+
+.liuyao-hero { padding-top: 36px; } /* kept if a host still wraps this page in tools-hero */
+.liuyao-body { padding: 32px 0 96px; }
+.liuyao-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 40px;
+  align-items: start;
+}
+.liuyao-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  padding: 32px 32px 40px;
+}
+.liuyao-panel h2, .liuyao-panel h3, .alt-form h3, .dtt-checkout-panel h3 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", "Noto Serif", serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.liuyao-panel h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+.liuyao-panel h3, .alt-form h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.panel-lead, .hint, .shake-hint {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.panel-lead { margin-bottom: 22px; }
+.field-label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin: 12px 0 8px;
+}
+.ctrl {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color-scheme: dark;
+  font: inherit;
+}
+.ctrl::placeholder { color: #5e5748; }
+.ctrl:focus { outline: none; border-color: var(--gold-dim); }
+.liuyao-q { resize: vertical; min-height: 72px; line-height: 1.7; }
+button.btn { border: 0; cursor: pointer; }
+button.btn:disabled { opacity: 0.45; cursor: default; }
+.text-btn {
+  display: inline-block;
+  margin-top: 18px;
+  margin-right: 18px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gold-dim);
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+.text-btn:hover { color: var(--gold); }
+
+/* Ritual — cream first screen, matching turtle-ui.jpg composition.
+   Reading / paid stay on the Wonderful black-gold field. */
+.liuyao-ritual {
+  /* Full-site header is 80px (56px under 560px). Isolated ritual previews
+     had no header; subtract it so kicker + shell + the cast line fit the
+     official pack first screen (1280×800 with the ~37–44px admin bar). */
+  --site-header: 80px;
+  padding: 0 0 28px;
+  background:
+    radial-gradient(ellipse 70% 42% at 86% 6%, rgba(255, 255, 255, 0.9), transparent 55%),
+    #f4f2f3;
+  color: #4a453c;
+}
+@media (max-width: 560px) {
+  .liuyao-ritual { --site-header: 56px; }
+}
+html:has(#liuyao-ritual:not(.is-hidden)),
+body:has(#liuyao-ritual:not(.is-hidden)) {
+  background: #f4f2f3;
+  color: #4a453c;
+}
+.liuyao-ritual:not(.is-hidden) {
+  min-height: calc(100svh - var(--pack-sim, 0px) - var(--site-header, 0px));
+}
+.ritual-wrap {
+  max-width: 720px;
+  text-align: center;
+}
+.liuyao-first {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 0 4px;
+  min-height: calc(100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 8px);
+}
+.ritual-kicker {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 7px 22px 7px 16px;
+  border: 1px solid #cbbbaf;
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: #8a7b6c;
+  background: #f7f5f4;
+  box-shadow: 0 0 0 3px #f4f2f3, 0 0 0 4px #e4dbd2;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+.kicker-text { white-space: nowrap; }
+.kicker-book {
+  width: 14px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 1.5px solid #b7a89a;
+  border-radius: 2px 5px 5px 2px;
+  position: relative;
+  background: linear-gradient(90deg, #d8cfc6 0 3px, transparent 3px);
+}
+.kicker-book::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 3px;
+  top: 4px;
+  height: 1px;
+  background: #b7a89a;
+  box-shadow: 0 3px 0 #b7a89a, 0 6px 0 #b7a89a;
+}
+
+/* Stage geometry from turtle-ui.jpg: outer ring r=498, centre (644, 1047). */
+.turtle-stage {
+  position: relative;
+  --ring-shift: 20px;
+  --ring: min(480px, calc((100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 10rem) / 1.22), calc(100vw - 40px));
+  --coin: calc(var(--ring) * 0.217);
+  width: var(--ring);
+  height: calc(var(--ring) * 1.18 + var(--ring-shift));
+  margin: 0 auto 4px;
+  flex: 0 0 auto;
+}
+.trigram-ring {
+  position: absolute;
+  left: 50%;
+  top: var(--ring-shift);
+  width: var(--ring);
+  height: var(--ring);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ring-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ring-circle-outer {
+  inset: 0;
+  border: 1px solid rgba(160, 145, 130, 0.45);
+}
+.ring-circle-inner {
+  /* inner r 402 / outer 498 ≈ 0.807, inset (1-0.807)/2 = 9.65% */
+  inset: 9.65%;
+  border: 1px solid rgba(160, 145, 130, 0.38);
+}
+.ring-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+  transform-origin: 0 0;
+  color: #9a8d80;
+}
+.ring-trigram {
+  font-size: calc(var(--ring) * 0.032);
+  letter-spacing: 0.06em;
+  color: #8d8074;
+  /* Just outside the outer ring. */
+  transform: rotate(calc(var(--a) * 1deg)) translateY(calc(var(--ring) * -0.525)) rotate(calc(var(--a) * -1deg)) translate(-50%, -50%);
+}
+.ring-branch {
+  font-size: calc(var(--ring) * 0.030);
+  letter-spacing: 0.04em;
+  color: #a3988c;
+  /* On the inner ring (402/498 ≈ 0.403 of diameter from centre). */
+  transform: rotate(calc(var(--a) * 1deg)) translateY(calc(var(--ring) * -0.403)) rotate(calc(var(--a) * -1deg)) translate(-50%, -50%);
+}
+.turtle-hit {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ring-shift) + var(--ring) * 0.5);
+  transform: translate(-50%, -50%);
+  /* Cut-out ellipse 620×754 over ring diameter 996. */
+  width: calc(var(--ring) * 0.622);
+  height: calc(var(--ring) * 0.757);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+.turtle-hit:focus-visible { box-shadow: 0 0 0 1px #8a7b6c; border-radius: 50%; }
+.turtle-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(80, 60, 40, 0.22));
+  pointer-events: none;
+}
+.turtle-hit.is-shaking .turtle-art {
+  animation: shell-shake 0.35s ease-in-out;
+}
+@keyframes shell-shake {
+  0%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(-10deg) translate(-2%, -1%); }
+  48% { transform: rotate(9deg) translate(2%, 1%); }
+  72% { transform: rotate(-5deg); }
+}
+.turtle-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 50% 50% 48% 48%;
+  background: radial-gradient(circle at 40% 35%, #c4a46a, #5a3e1e);
+}
+.coin-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ritual-coin {
+  position: absolute;
+  width: var(--coin);
+  height: var(--coin);
+  left: calc(50% + var(--dx) * var(--ring) - var(--coin) / 2);
+  top: calc(var(--ring-shift) + var(--ring) * 0.5 + var(--dy) * var(--ring) - var(--coin) / 2);
+  transform: rotate(var(--coin-rot, 0deg));
+  filter: drop-shadow(0 5px 8px rgba(60, 45, 30, 0.28));
+  transition: left 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              top 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.45s ease;
+}
+.ritual-coin:nth-child(1) { --dx: -0.296; --dy: 0.451; }
+.ritual-coin:nth-child(2) { --dx: 0; --dy: 0.571; }
+.ritual-coin:nth-child(3) { --dx: 0.294; --dy: 0.453; }
+.coin-disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--coin);
+  height: var(--coin);
+}
+.face-obverse, .face-reverse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--coin);
+  height: var(--coin);
+  display: block;
+  object-fit: contain;
+}
+.ritual-coin.is-heads .face-reverse,
+.ritual-coin.is-tails .face-obverse { opacity: 0; }
+.ritual-coin.is-heads .face-obverse,
+.ritual-coin.is-tails .face-reverse { opacity: 1; }
+/* Coins drawn into the shell (towards the ring centre). */
+.ritual-coin.is-in {
+  left: calc(50% - var(--coin) / 2);
+  top: calc(var(--ring-shift) + var(--ring) * 0.5 - var(--coin) / 2);
+  transform: rotate(var(--coin-rot, 0deg)) scale(0.18);
+  opacity: 0;
+  transition-duration: 0.7s;
+}
+.ritual-coin.is-pop {
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1.1);
+}
+
+.turtle-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  color: #9a8e82;
+  margin: 6px 0 0;
+  flex: 0 0 auto;
+  width: 100%;
+}
+.action-rule {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c4b6a8, transparent);
+  flex: 0 0 auto;
+  position: relative;
+}
+.action-rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #c4b6a8;
+  transform: translateY(-50%) rotate(45deg);
+  background: #f4f2f3;
+}
+.action-rule:first-child::after { right: -2px; }
+.action-rule:last-child::after { left: -2px; }
+
+.ritual-question {
+  text-align: left;
+  margin: 10px auto 4px;
+  max-width: 36em;
+  width: 100%;
+}
+.ritual-question summary {
+  cursor: pointer;
+  list-style: none;
+  color: #a3988c;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  text-align: center;
+  padding: 4px 0;
+}
+.ritual-question summary::-webkit-details-marker { display: none; }
+.ritual-question[open] summary { color: #6e645a; }
+.ritual-question .liuyao-q { margin-top: 8px; }
+.liuyao-ritual .ctrl {
+  background: #fbfaf9;
+  border: 1px solid #e0d8d0;
+  color: #3f3a33;
+  color-scheme: light;
+}
+.liuyao-ritual .ctrl::placeholder { color: #b0a69c; }
+.shake-hint { margin: 0 auto 8px; max-width: 32em; color: #a3988c; font-size: 12px; }
+.liuyao-intro {
+  padding: 48px 0 12px;
+  text-align: center;
+}
+body:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro,
+body:has(#liuyao-ritual:not(.is-hidden)) .liuyao-alt {
+  background: #f4f2f3;
+  color: #4a453c;
+}
+.liuyao-intro .intro-wrap { max-width: 40em; }
+.liuyao-intro .kicker { margin-bottom: 12px; color: #8a7b6c; }
+.liuyao-intro .intro-title {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", "Noto Serif", serif;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  margin: 0 0 12px;
+  color: #3f3a33;
+}
+.liuyao-intro .lede { margin: 0 auto; }
+.cast-progress {
+  margin: 10px 0 6px;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: #6e645a;
+}
+.ritual-yao, .yao-list {
+  list-style: none;
+  margin: 12px auto 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  max-width: 28em;
+}
+.ritual-yao {
+  gap: 7px;
+  margin: 4px auto 10px;
+  max-width: 10em;
+}
+.ritual-yao-row, .yao-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 36px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.ritual-yao-row {
+  grid-template-columns: 1fr;
+  border-bottom: 0;
+  padding-bottom: 0;
+  min-height: 12px;
+  justify-items: center;
+}
+.ritual-yao .yao-idx,
+.ritual-yao .yao-name { display: none; }
+.yao-idx {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold-dim);
+}
+.yao-mark {
+  display: block;
+  height: 8px;
+  position: relative;
+  width: 100%;
+}
+.yao-row.is-empty .yao-mark,
+.ritual-yao-row.is-empty .yao-mark {
+  background: #ddd6ce;
+  border-top: 0;
+  height: 6px;
+}
+.yao-row.is-yang .yao-mark,
+.ritual-yao-row.is-yang .yao-mark {
+  background: #5c5348;
+  transform-origin: center;
+  animation: line-draw 0.25s ease forwards;
+}
+.yao-row.is-yin .yao-mark,
+.ritual-yao-row.is-yin .yao-mark {
+  background: linear-gradient(to right, #5c5348 0 42%, transparent 42% 58%, #5c5348 58% 100%);
+  transform-origin: center;
+  animation: line-draw 0.25s ease forwards;
+}
+.yao-row.is-moving .yao-mark::after,
+.ritual-yao-row.is-moving .yao-mark::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #5c5348;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+@keyframes line-draw {
+  from { transform: scaleX(0); opacity: 0.4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.yao-name {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hex-announce {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", "Noto Serif", serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin: 8px 0 12px;
+  color: #3f3a33;
+}
+#view-hex {
+  margin-top: 4px;
+  background: #f7f5f4;
+  color: #5c5348;
+  border: 1px solid #cbbbaf;
+  box-shadow: none;
+  letter-spacing: 0.18em;
+  padding: 8px 28px;
+}
+body:has(#liuyao-ritual:not(.is-hidden)) #view-hex.btn {
+  background: #f7f5f4;
+  color: #5c5348;
+}
+
+/* During the opening ritual, keep kicker + shell in view and open space
+   for 卜卦中, the six yao, the hexagram name and 觀卦. */
+.liuyao-ritual.is-casting .ritual-question { display: none; }
+.liuyao-ritual.is-casting:not(.is-awaiting) .shake-hint { display: none; }
+.liuyao-ritual.is-awaiting .turtle-action {
+  margin-top: 8px;
+}
+html[lang="en"] .liuyao-ritual.is-awaiting .turtle-action,
+body.lang-en .liuyao-ritual.is-awaiting .turtle-action {
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+.liuyao-ritual.is-casting .liuyao-first {
+  min-height: 0;
+  padding-bottom: 0;
+  justify-content: flex-start;
+}
+.liuyao-ritual.is-casting .turtle-stage {
+  --ring: min(400px, calc((100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 16rem) / 1.18), calc(100vw - 40px));
+}
+.liuyao-ritual.is-casting .cast-progress { margin: 8px 0 4px; }
+.liuyao-ritual.is-casting .ritual-yao { margin: 2px auto 8px; }
+.liuyao-ritual.is-casting .hex-announce { margin: 4px 0 8px; font-size: 20px; }
+.liuyao-ritual.is-casting #view-hex { margin-top: 4px; }
+.liuyao-ritual.is-casting ~ .liuyao-intro,
+.liuyao-ritual.is-casting ~ .liuyao-alt { display: none; }
+
+/* Alt methods */
+.liuyao-alt { padding: 0 0 48px; }
+.alt-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  padding: 8px 22px 8px;
+}
+.alt-panel summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  list-style: none;
+}
+.alt-panel summary::-webkit-details-marker { display: none; }
+.alt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 0 24px;
+}
+.alt-form p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+.num-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.num-row label { font-size: 12px; color: var(--muted); }
+
+/* Reading */
+.reading-time, .reading-method { font-size: 13px; color: var(--gold-dim); letter-spacing: 0.06em; margin: 0 0 8px; }
+.reading-question { font-size: 15px; margin: 0 0 12px; line-height: 1.7; }
+.hex-block { margin: 0 0 24px; }
+.hex-block h3 { margin-bottom: 10px; }
+.hex-block p, .focus-item { font-size: 15px; line-height: 1.7; margin: 0 0 12px; }
+.hex-classic {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", "Noto Serif", serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.derived-list { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.liuyao-panel .tools-note { margin-top: 22px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+.back-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.is-hidden { display: none !important; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Paid side-chain (local to this page; does not edit packing-theme paid-preview.js) */
+.liuyao-paid-gate {
+  margin: 8px 0 24px;
+  padding: 24px 20px 28px;
+  border: 1px solid var(--gold-dim);
+  background: #100e0b;
+}
+.liuyao-paid-gate p, .liuyao-paid-form .panel-lead { font-size: 14px; line-height: 1.8; color: var(--muted); }
+.liuyao-paid-gate .dtt-after-buy { margin: 14px 0; }
+.liuyao-paid-form { margin: 0 0 24px; }
+.liuyao-paid-done { border: 1px solid var(--gold-dim); padding: 18px 16px; line-height: 1.8; margin-bottom: 18px; }
+.form-error { color: #c48a7a; font-size: 14px; margin: 10px 0; }
+#liuyao-checkout.dtt-checkout { z-index: 90; }
+
+/* English: load a Latin stack so apostrophes are not stretched by CJK glyphs. */
+html[lang="en"] .liuyao-hero,
+html[lang="en"] .liuyao-ritual,
+html[lang="en"] .liuyao-alt,
+html[lang="en"] .liuyao-body,
+html[lang="en"] .dtt-checkout-panel,
+body.lang-en .liuyao-hero,
+body.lang-en .liuyao-ritual,
+body.lang-en .liuyao-alt,
+body.lang-en .liuyao-body,
+body.lang-en .dtt-checkout-panel {
+  font-family: "Noto Sans", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+html[lang="en"] .ritual-kicker,
+html[lang="en"] .turtle-action,
+html[lang="en"] .cast-progress,
+html[lang="en"] .kicker,
+body.lang-en .ritual-kicker,
+body.lang-en .turtle-action,
+body.lang-en .cast-progress,
+body.lang-en .kicker {
+  letter-spacing: 0.08em;
+}
+html[lang="en"] h1,
+html[lang="en"] .intro-title,
+html[lang="en"] .hex-announce,
+html[lang="en"] .hex-classic,
+html[lang="en"] .liuyao-panel h2,
+html[lang="en"] .liuyao-panel h3,
+body.lang-en h1,
+body.lang-en .intro-title,
+body.lang-en .hex-announce,
+body.lang-en .hex-classic,
+body.lang-en .liuyao-panel h2,
+body.lang-en .liuyao-panel h3 {
+  font-family: "Noto Serif", "Noto Serif CJK TC", serif;
+  letter-spacing: 0.02em;
+}
+html[lang="en"] .yao-name,
+html[lang="en"] .field-label,
+html[lang="en"] .text-btn,
+html[lang="en"] .btn,
+body.lang-en .yao-name,
+body.lang-en .field-label,
+body.lang-en .text-btn,
+body.lang-en .btn {
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 900px) {
+  .liuyao-grid, .alt-grid { grid-template-columns: 1fr; }
+}
+/* Reading-page yao marks stay on the black-gold field. */
+.yao-list .yao-row.is-empty .yao-mark {
+  background: transparent;
+  border-top: 1px dashed var(--line);
+  height: 8px;
+}
+.yao-list .yao-row.is-yang .yao-mark {
+  background: var(--gold);
+  animation: none;
+}
+.yao-list .yao-row.is-yin .yao-mark {
+  background: linear-gradient(to right, var(--gold) 0 42%, transparent 42% 58%, var(--gold) 58% 100%);
+  animation: none;
+}
+.liuyao-body {
+  background: transparent;
+}
+
+
+@media (max-width: 900px) {
+  .turtle-stage {
+    --ring: min(400px, calc((100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 8.5rem) / 1.18), calc(100vw - 32px));
+  }
+}
+@media (max-width: 560px) {
+  .liuyao-panel { padding: 24px 18px 28px; }
+  button.btn { width: 100%; min-height: 48px; }
+  .liuyao-body { padding: 24px 0 64px; }
+  .liuyao-panel { padding: 24px 20px 28px; }
+  .yao-row { grid-template-columns: 4.5em 1fr auto; }
+  .turtle-stage {
+    --ring: min(340px, calc(100vw - 28px), calc((100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 8rem) / 1.18));
+  }
+  .liuyao-first { padding: 6px 0 2px; }
+  .ritual-kicker {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    padding: 6px 16px 6px 12px;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .kicker-text { white-space: nowrap; }
+  .turtle-action { font-size: 14px; letter-spacing: 0.16em; gap: 10px; margin-top: 6px; }
+  .action-rule { width: 36px; }
+  .liuyao-intro { padding-top: 48px; }
+  .liuyao-intro .intro-title { font-size: 24px; }
+  .num-row { grid-template-columns: 1fr; }
+  .liuyao-ritual.is-casting .turtle-stage {
+    --ring: min(300px, calc((100svh - var(--pack-sim, 44px) - var(--site-header, 80px) - 15rem) / 1.18), calc(100vw - 28px));
+  }
+  #view-hex { width: auto; min-height: 40px; padding: 8px 24px; }
+}
+/* English kicker is longer; keep it on one line on the first screen. */
+html[lang="en"] .ritual-kicker,
+body.lang-en .ritual-kicker {
+  letter-spacing: 0.06em;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  html[lang="en"] .ritual-kicker,
+  body.lang-en .ritual-kicker {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 5px 12px 5px 10px;
+  }
+  html[lang="en"] .turtle-action,
+  body.lang-en .turtle-action {
+    letter-spacing: 0.08em;
+    font-size: 13px;
+  }
+}
+@media (max-height: 760px) {
+  .shake-hint { display: none; }
+  .ritual-question { margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritual-coin,
+  .ritual-coin.is-in,
+  .ritual-coin.is-pop,
+  .coin-disc,
+  .yao-row.is-yang .yao-mark,
+  .ritual-yao-row.is-yang .yao-mark,
+  .yao-row.is-yin .yao-mark,
+  .ritual-yao-row.is-yin .yao-mark {
+    animation: none;
+    transition-duration: 0.2s;
+  }
+  .turtle-hit.is-shaking .turtle-art { animation-duration: 0.2s; }
+}

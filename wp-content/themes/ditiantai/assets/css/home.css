@@ -1,0 +1,103 @@
+
+/* Homepage-only: hero, entry cards. Luopan plate styles live in luopan.css. */
+.hero {
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  padding: 48px 0 64px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 520px);
+  gap: 48px 56px;
+  align-items: center;
+}
+.actions { display: flex; align-items: center; gap: 24px; }
+
+.entries { padding: 72px 0 96px; }
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.card {
+  display: block;
+  padding: 28px 24px 32px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  min-height: 220px;
+  transition: border-color .2s ease;
+}
+.card:hover { border-color: var(--gold-dim); }
+.card h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+.card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; padding: 36px 0 48px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero .luopan-stage { order: -1; max-width: 400px; margin: 0 auto; width: 100%; }
+  .entry-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 18px 0 28px; }
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .hero-copy { display: contents; }
+  .hero .kicker { order: 0; margin-bottom: 0; }
+  .hero h1 {
+    order: 1;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    margin-bottom: 0;
+    line-height: 1.28;
+  }
+  .hero .luopan-stage {
+    order: 2;
+    max-width: none;
+    width: calc(100% + 16px);
+    margin: 4px -8px 0;
+  }
+  .hero .luopan-wrap { max-width: none; width: 100%; }
+  .hero .luopan-wrap img, .hero .luopan-wrap object, .hero .luopan-wrap svg {
+    max-width: none;
+    width: 100%;
+  }
+  .hero .lede {
+    order: 3;
+    font-size: 15px;
+    margin-bottom: 0;
+    max-width: none;
+    line-height: 1.75;
+  }
+  .actions {
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 4px;
+    width: 100%;
+  }
+  .actions .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    letter-spacing: 0.2em;
+  }
+  .actions .link-quiet {
+    text-align: center;
+    align-self: center;
+  }
+  .entries { padding: 40px 0 64px; }
+  .entry-grid { grid-template-columns: 1fr; }
+}

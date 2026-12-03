@@ -1,0 +1,505 @@
+.bazi-body { padding: 12px 0 80px; }
+.bazi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  align-items: start;
+}
+.bazi-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  padding: 32px 28px 36px;
+}
+.bazi-panel h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+}
+.panel-lead {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+.field { margin-bottom: 22px; }
+.field-label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.seg button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.is-on {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+.ymd {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 10px;
+}
+.hm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ctrl {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color-scheme: dark;
+}
+.ctrl::placeholder { color: #5e5748; }
+.ctrl:focus {
+  outline: none;
+  border-color: var(--gold-dim);
+}
+select.ctrl {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold-dim) 50%),
+                    linear-gradient(135deg, var(--gold-dim) 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 3px), calc(100% - 10px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+.hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+.check input {
+  accent-color: var(--gold);
+  width: 14px;
+  height: 14px;
+}
+.city-wrap { position: relative; }
+.city-suggest {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  z-index: 12;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  max-height: 240px;
+  overflow: auto;
+}
+.city-suggest.is-open { display: block; }
+.city-suggest button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  padding: 9px 14px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+}
+.city-suggest button:hover,
+.city-suggest button.is-active {
+  background: var(--bg-raised);
+  color: var(--gold);
+}
+.form-error {
+  display: none;
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0 0 18px;
+}
+.form-error.is-on { display: block; }
+button.btn {
+  border: 0;
+  cursor: pointer;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 8px 0 18px;
+}
+.pillar-cell {
+  border: 1px solid var(--line);
+  background: #0e0d0b;
+  padding: 12px 10px 14px;
+  text-align: center;
+}
+.pillar-cell .pk {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+}
+.pillar-cell .pv {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.pillar-cell .ps {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.pillar-cell.is-day {
+  border-color: var(--gold);
+  background: rgba(198, 161, 91, 0.08);
+}
+.pillar-cell.is-day .pk { color: var(--gold); }
+.result-line {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+.day-fact {
+  font-size: 13px;
+  color: var(--gold-dim);
+  letter-spacing: 0.06em;
+  margin: 0 0 16px;
+  line-height: 1.8;
+}
+.alt-box {
+  border: 1px solid var(--line);
+  padding: 14px 16px 16px;
+  margin: 0 0 16px;
+}
+.alt-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+.alt-line {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.result-time, .result-note {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.85;
+  margin-top: 16px;
+  white-space: pre-line;
+}
+.method-note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.bazi-result .tools-note { margin-top: 22px; }
+.back-row { margin-top: 20px; }
+.is-hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  .bazi-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 560px) {
+  .bazi-panel { padding: 24px 18px 28px; }
+  .ymd { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; }
+  button.btn { width: 100%; min-height: 48px; }
+  .pillar-cell .pv { font-size: 17px; }
+}
+
+.pillar-cell .pt,
+.pillar-cell .pc {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+}
+.pillar-cell .pt { color: var(--gold-dim); }
+.chart-block {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.chart-block h3 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.chart-lead {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0 0 14px;
+}
+.chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.chart-table th,
+.chart-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.chart-table th {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--gold-dim);
+  font-size: 11px;
+}
+.chart-table td:last-child {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  letter-spacing: 0.06em;
+}
+.liunian-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.liunian-list li {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.liunian-list li.is-current {
+  border-color: var(--gold);
+  color: var(--ink);
+  background: rgba(198, 161, 91, 0.08);
+}
+.shensha-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.shensha-list li {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.8;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.attr-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+@media (max-width: 560px) {
+  .chart-table th, .chart-table td { padding: 8px 6px; font-size: 12px; }
+}
+
+
+/* Proof-layer evidence pack and location prompt (bazi-merge). */
+.boundary-ask {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--dtt-gold, #c9a227);
+  color: var(--dtt-ink, #111);
+  background: transparent;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.boundary-ask.is-hidden { display: none; }
+.evidence-list {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.6rem 0 0;
+}
+.evidence-list dt {
+  margin: 0;
+  color: var(--dtt-gold, #c9a227);
+  font-weight: 500;
+}
+.evidence-list dd {
+  margin: 0;
+}
+.evidence-list .ev-method {
+  grid-column: 1 / -1;
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+  color: var(--dtt-gold, #c9a227);
+  font-weight: 600;
+}
+.evidence-list .ev-warn {
+  grid-column: 1 / -1;
+  color: var(--dtt-gold, #c9a227);
+}
+.pillar-nayin {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
+}
+.alt-line { margin: 0.4rem 0 0; }
+#block-uncertain.is-hidden,
+#block-evidence.is-hidden,
+#block-relations.is-hidden { display: none; }
+
+
+/* True solar time rule on the form, and a fully visible evidence pack. */
+.bazi-rule {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.55;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: rgba(198, 161, 91, 0.06);
+}
+.evidence-pack {
+  margin-top: 22px;
+  padding: 20px 16px 16px;
+  border: 1px solid var(--gold);
+  background: rgba(198, 161, 91, 0.05);
+}
+.evidence-pack h3 {
+  color: var(--gold);
+}
+.pillar-cell.is-unknown .pv {
+  font-size: 16px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Field-pair wrappers used to tighten the first screen on short desktops.
+   Stay single-column by default (including phones). */
+.bazi-cal-date,
+.bazi-time-row,
+.bazi-place-row { display: block; }
+
+
+/* Shared birth-date widget: inherit the equal-width row; long labels stay visible. */
+.bazi-panel .dtt-ymd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.bazi-panel .dtt-select-btn,
+.bazi-panel .dtt-option {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.bazi-panel .dtt-select-btn {
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.bazi-panel .dtt-select-panel {
+  left: 0;
+  right: 0;
+  width: auto;
+  min-width: 100%;
+  max-width: 100%;
+}
+
+/* Lead with the four pillars, then a readable day-stem / element note. */
+.bazi-result .pillars {
+  margin-bottom: 8px;
+}
+.bazi-reading {
+  margin: 8px 0 20px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(198, 161, 91, 0.08);
+}
+.bazi-reading h3 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", "Noto Serif TC", serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+.bazi-reading .day-fact {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+/* Evidence pack is supporting material below the main reading. */
+.evidence-pack {
+  margin-top: 32px;
+  padding: 16px 14px 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.evidence-pack h3 {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 560px) {
+  .bazi-panel .dtt-ymd { grid-template-columns: 1fr; }
+}
+
+/* Let the form column give the equal year/month/day row enough width
+   for 二十七日 / December when 曆法 and 出生日期 share a line. */
+@media (min-width: 901px) {
+  body.bazi-template .bazi-grid {
+    grid-template-columns: minmax(28rem, 1.22fr) minmax(0, 0.95fr);
+  }
+}

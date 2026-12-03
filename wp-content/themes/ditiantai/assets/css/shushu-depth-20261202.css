@@ -1,0 +1,876 @@
+/* shushu-depth-20261202
+   A further material-light pass on 术数 tool pages, loaded after shushu-volume-20261202 (190) and 基建 rev-20261202-t244 (200),
+   at priority 210. Selectors in section 9 beat 基建's
+   html[data-theme] / html:not([data-theme]) panel rules, which had
+   flattened the 八字 / 生肖 boards back into outlined graphic forms.
+
+   t244 already added serif scale, a gold lede rule, and inset inputs,
+   but the boards still read as outlined graphic forms. This layer adds
+   real lighting — top and edge highlights, folded faces, deeper carved
+   wells, layered drop shadows, a quieter recessed side plane, a deeper
+   type ladder, and smoother sliding — not a second texture, and not
+   anyone else's planet, nebula, mark, or copy.
+
+   Date-row lock is restated, not forked: one row, three equal 44px
+   cells, including at 390px. Do not restyle the 六爻 cream ritual,
+   turtle, bagua ring, or coins. Fonts stay Alice / Hanken Grotesk /
+   Noto Serif TC / Noto Sans TC. No pink. 金 = Metal, never Gold.
+*/
+
+/* --------------------------------------------------------------------
+   0. Motion tokens
+   -------------------------------------------------------------------- */
+:root {
+  --shushu-depth-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --shushu-depth-dur: 0.42s;
+  --shushu-depth-dur-slow: 0.72s;
+}
+
+@keyframes shushu-depth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --shushu-depth-dur: 0.01s;
+    --shushu-depth-dur-slow: 0.01s;
+  }
+  .dtt-select-panel,
+  body.palmistry-template .palm-select-panel,
+  body.bazi-template .bazi-panel,
+  body.palmistry-template .palm-panel,
+  body.palmistry-template .palm-side-card,
+  body.shengxiao-template .sx-inquiry .panel,
+  body.feixing-template .fx-plate,
+  body.feixing-template .fx-readout,
+  body.tools-template .tool-card,
+  body.liuyao-template .liuyao-intro,
+  body.liuyao-template .liuyao-alt .alt-panel,
+  body.liuyao-template #liuyao-reading,
+  #result-main,
+  #palm-result,
+  #result-card.sx-result,
+  .dtt-select-btn,
+  body.palmistry-template .palm-select-btn,
+  body.tools-template .tool-card:hover,
+  body.bazi-template .btn,
+  body.palmistry-template .btn,
+  body.shengxiao-template .btn,
+  body.feixing-template .btn {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------
+   1. Date-row lock — same contract as volume / 基建, not a fork
+   -------------------------------------------------------------------- */
+.dtt-ymd,
+body.bazi-template .bazi-panel .dtt-ymd,
+body.shengxiao-template .dtt-ymd,
+body.elements-template .dtt-ymd,
+body.palmistry-template .palm-ymd {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.palmistry-template .palm-ymd .palm-input,
+body.palmistry-template .palm-ymd select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.dtt-select-panel,
+body.bazi-template .dtt-select-panel,
+body.shengxiao-template .dtt-select-panel,
+body.elements-template .dtt-select-panel,
+body.palmistry-template .palm-select-panel {
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  min-width: 100%;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  transition:
+    opacity var(--shushu-depth-dur) var(--shushu-depth-ease),
+    transform var(--shushu-depth-dur) var(--shushu-depth-ease),
+    visibility 0s linear var(--shushu-depth-dur);
+  /* Lit lid of a thick well — not a flat popup. */
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08) 0%, transparent 22%),
+    #14120e;
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 12px 24px rgba(0, 0, 0, 0.48),
+    0 28px 56px rgba(0, 0, 0, 0.4);
+}
+
+.dtt-select.is-open .dtt-select-panel,
+body.palmistry-template .palm-select.is-open .palm-select-panel {
+  transition-delay: 0s;
+}
+
+@media (max-width: 700px) {
+  .dtt-ymd,
+  body.bazi-template .bazi-panel .dtt-ymd,
+  body.shengxiao-template .dtt-ymd,
+  body.elements-template .dtt-ymd,
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .dtt-ymd,
+  body.bazi-template .bazi-panel .dtt-ymd,
+  body.shengxiao-template .dtt-ymd,
+  body.elements-template .dtt-ymd,
+  body.palmistry-template .palm-ymd {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------
+   2. Atmosphere — directional key light, not a painted sky
+   -------------------------------------------------------------------- */
+body.tools-template .tools-hero::before,
+body.bazi-template .tools-hero::before,
+body.palmistry-template .tools-hero::before,
+body.shengxiao-template .tools-hero::before,
+body.feixing-template .tools-hero::before,
+body.feixing-template .fx-hero::before {
+  background:
+    radial-gradient(ellipse 58% 78% at 74% 0%, rgba(198, 161, 91, 0.42), transparent 56%),
+    radial-gradient(ellipse 28% 44% at 14% 6%, rgba(239, 230, 210, 0.14), transparent 58%),
+    radial-gradient(ellipse 80% 36% at 48% -8%, rgba(239, 230, 210, 0.08), transparent 50%);
+}
+
+body.liuyao-template .liuyao-intro {
+  background:
+    radial-gradient(ellipse 58% 70% at 74% 0%, rgba(198, 161, 91, 0.22), transparent 56%),
+    radial-gradient(ellipse 30% 40% at 16% 0%, rgba(239, 230, 210, 0.08), transparent 58%);
+}
+
+/* --------------------------------------------------------------------
+   3. Deeper type ladder
+   -------------------------------------------------------------------- */
+body.tools-template .tools-hero .kicker,
+body.bazi-template .tools-hero .kicker,
+body.palmistry-template .tools-hero .kicker,
+body.shengxiao-template .tools-hero .kicker,
+body.feixing-template .fx-hero .kicker,
+body.liuyao-template .liuyao-intro .kicker {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  margin: 0 0 22px;
+  color: var(--gold-dim, #8a7344);
+}
+
+body.tools-template .tools-hero h1,
+body.bazi-template .tools-hero h1,
+body.palmistry-template .tools-hero h1,
+body.shengxiao-template .tools-hero h1,
+body.feixing-template .fx-hero h1,
+body.liuyao-template .liuyao-intro .intro-title {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink, #efe6d2);
+  text-shadow:
+    0 1px 0 rgba(239, 230, 210, 0.10),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.tools-template .tools-hero .lede,
+body.bazi-template .tools-hero .lede,
+body.palmistry-template .tools-hero .lede,
+body.shengxiao-template .tools-hero .lede,
+body.feixing-template .fx-hero .lede,
+body.liuyao-template .liuyao-intro .lede {
+  font-size: 17px;
+  line-height: 1.7;
+  border-left-width: 2px;
+  border-left-color: rgba(198, 161, 91, 0.72);
+  padding-left: 18px;
+}
+
+body.bazi-template .bazi-panel > h2,
+body.palmistry-template .palm-form-section > h2,
+body.palmistry-template .palm-panel h2,
+body.shengxiao-template .sx-inquiry .panel h2,
+body.liuyao-template .liuyao-alt .alt-panel summary,
+body.feixing-template .fx-read-title,
+body.tools-template .tool-card .tool-title,
+body.tools-template .tool-card h2 {
+  font-family: var(--font-serif, "Alice", "Noto Serif TC", serif);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+body.bazi-template .bazi-panel .field > label,
+body.bazi-template .bazi-panel .lab,
+body.bazi-template .bazi-panel .field-label,
+body.palmistry-template .palm-lab,
+body.shengxiao-template .sx-inquiry label,
+body.liuyao-template .liuyao-alt .field-label,
+body.bazi-template .dtt-select-kicker,
+body.shengxiao-template .dtt-select-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted, #9a8f7a);
+}
+
+/* --------------------------------------------------------------------
+   4. Folded boards — bevel, floor shade, layered projection
+   -------------------------------------------------------------------- */
+body.bazi-template .bazi-panel,
+body.palmistry-template .palm-panel,
+body.palmistry-template .palm-side-card,
+body.shengxiao-template .sx-inquiry .panel,
+body.feixing-template .fx-readout,
+body.feixing-template .fx-block,
+body.liuyao-template .liuyao-alt .alt-panel,
+body.liuyao-template #liuyao-reading .reading-panel,
+body.liuyao-template #liuyao-reading,
+body.tools-template .tool-card {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.18) 0px, rgba(239, 230, 210, 0.05) 16px, transparent 48px),
+    linear-gradient(115deg, rgba(198, 161, 91, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #241f16 0%, #16140f 44%, #0b0a08 100%);
+  border: 1px solid rgba(198, 161, 91, 0.34);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.34),
+    inset 1px 0 0 rgba(255, 245, 220, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    inset -1px 0 0 rgba(0, 0, 0, 0.38),
+    inset 0 22px 28px rgba(239, 230, 210, 0.035),
+    inset 0 -36px 48px rgba(0, 0, 0, 0.50),
+    0 1px 0 rgba(0, 0, 0, 0.85),
+    0 12px 20px rgba(0, 0, 0, 0.38),
+    0 32px 56px rgba(0, 0, 0, 0.46);
+}
+
+/* Sharper specular along the top face. */
+body.bazi-template .bazi-panel::before,
+body.palmistry-template .palm-panel::before,
+body.shengxiao-template .sx-inquiry .panel::before,
+body.feixing-template .fx-readout::before,
+body.tools-template .tool-card::before,
+body.liuyao-template .liuyao-alt .alt-panel::before,
+body.liuyao-template #liuyao-reading::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(239, 230, 210, 0.55) 18%,
+    rgba(198, 161, 91, 0.85) 50%,
+    rgba(239, 230, 210, 0.35) 82%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* The 八字 side card (#result-card) stays a board, but sits further back. */
+body.bazi-template .bazi-panel.bazi-result,
+body.bazi-template #result-card.bazi-panel {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08) 0px, transparent 36px),
+    linear-gradient(180deg, #1a1712 0%, #100e0b 50%, #0a0908 100%);
+  border-color: rgba(198, 161, 91, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 -28px 40px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(0, 0, 0, 0.7),
+    0 8px 16px rgba(0, 0, 0, 0.28),
+    0 20px 36px rgba(0, 0, 0, 0.32);
+}
+
+/* Nested notes sit deeper in the plate, not as a second frame. */
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .bazi-panel .solar-note,
+body.bazi-template .bazi-panel p.note,
+body.bazi-template .bazi-warn,
+body.bazi-template .bazi-rule,
+body.palmistry-template .palm-box,
+body.bazi-template .evidence-pack {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.22) 100%);
+  border: 1px solid #2a261c;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(239, 230, 210, 0.05);
+}
+
+/* --------------------------------------------------------------------
+   5. Carved wells — deeper slot, bottom return highlight
+   -------------------------------------------------------------------- */
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.bazi-template .bazi-panel input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.bazi-template .bazi-panel select,
+body.bazi-template .bazi-panel textarea,
+body.palmistry-template .palm-input,
+body.shengxiao-template .sx-inquiry input:not([type="hidden"]):not([type="checkbox"]),
+body.shengxiao-template .sx-inquiry select,
+body.liuyao-template .liuyao-alt input:not([type="hidden"]),
+body.liuyao-template .liuyao-alt select,
+body.liuyao-template .liuyao-alt textarea {
+  background-color: #070605;
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.22) 36%,
+    rgba(239, 230, 210, 0.035) 100%
+  );
+  border: 1px solid #261f14;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(0, 0, 0, 0.9),
+    inset 1px 0 0 rgba(0, 0, 0, 0.4),
+    inset -1px 0 0 rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(239, 230, 210, 0.08);
+  transition:
+    border-color var(--shushu-depth-dur) var(--shushu-depth-ease),
+    box-shadow var(--shushu-depth-dur) var(--shushu-depth-ease);
+}
+
+/* Keep the native chevron on 八字 / 生肖 <select class="ctrl">. */
+body.bazi-template .bazi-panel select.ctrl,
+body.shengxiao-template .sx-inquiry select.ctrl {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold-dim, #8a7344) 50%),
+    linear-gradient(135deg, var(--gold-dim, #8a7344) 50%, transparent 50%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.22) 36%, rgba(239, 230, 210, 0.035) 100%);
+  background-position:
+    calc(100% - 16px) calc(50% - 3px),
+    calc(100% - 10px) calc(50% - 3px),
+    0 0;
+  background-size: 6px 6px, 6px 6px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-color: #070605;
+}
+
+.dtt-select-btn:focus,
+.dtt-select-btn:focus-visible,
+.dtt-select.is-open .dtt-select-btn,
+body.palmistry-template .palm-select-btn:focus,
+body.palmistry-template .palm-select-btn:focus-visible,
+body.palmistry-template .palm-select.is-open .palm-select-btn,
+body.bazi-template .bazi-panel input:focus,
+body.bazi-template .bazi-panel input:focus-visible,
+body.bazi-template .bazi-panel select:focus,
+body.bazi-template .bazi-panel textarea:focus,
+body.palmistry-template .palm-input:focus,
+body.palmistry-template .palm-input:focus-visible,
+body.shengxiao-template .sx-inquiry input:focus,
+body.shengxiao-template .sx-inquiry select:focus {
+  outline: none;
+  border-color: var(--gold, #c6a15b);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.7),
+    inset 0 -1px 0 rgba(239, 230, 210, 0.08),
+    0 0 0 1px var(--gold, #c6a15b),
+    0 0 18px rgba(198, 161, 91, 0.2);
+}
+
+body.bazi-template .seg {
+  background: #070605;
+  border: 1px solid #261f14;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.75),
+    inset 0 -1px 0 rgba(239, 230, 210, 0.05);
+}
+
+body.bazi-template .seg button.is-on {
+  background: linear-gradient(180deg, #e0c27a 0%, #c6a15b 52%, #8e6e32 100%);
+  color: var(--on-gold, #0b0b0b);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------
+   6. Thicker metal plates
+   -------------------------------------------------------------------- */
+body.bazi-template .btn,
+body.palmistry-template .btn,
+body.shengxiao-template .btn,
+body.feixing-template .btn,
+body.liuyao-template #view-hex,
+body.liuyao-template .liuyao-alt .btn,
+body.tools-template .btn {
+  background: linear-gradient(180deg, #e4c57c 0%, #c6a15b 48%, #8a6a30 100%);
+  border: 1px solid #b08a3e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(0, 0, 0, 0.45),
+    0 8px 16px rgba(0, 0, 0, 0.36);
+  transition:
+    background var(--shushu-depth-dur) var(--shushu-depth-ease),
+    box-shadow var(--shushu-depth-dur) var(--shushu-depth-ease),
+    transform var(--shushu-depth-dur) var(--shushu-depth-ease);
+}
+
+body.bazi-template .btn:hover,
+body.palmistry-template .btn:hover,
+body.shengxiao-template .btn:hover,
+body.feixing-template .btn:hover,
+body.liuyao-template #view-hex:hover,
+body.liuyao-template .liuyao-alt .btn:hover,
+body.tools-template .btn:hover {
+  background: linear-gradient(180deg, #edd089 0%, #d4b36c 50%, #c6a15b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16),
+    0 2px 0 rgba(0, 0, 0, 0.4),
+    0 12px 22px rgba(0, 0, 0, 0.4);
+}
+
+body.bazi-template .btn-ghost,
+body.palmistry-template .btn-ghost,
+body.palmistry-template .palm-actions .btn[type="reset"],
+body.palmistry-template .palm-actions button[type="reset"],
+body.shengxiao-template .btn-ghost,
+body.liuyao-template .btn-ghost {
+  background: linear-gradient(180deg, rgba(239, 230, 210, 0.06) 0%, rgba(0, 0, 0, 0.2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* --------------------------------------------------------------------
+   7. Page surfaces, motion, 掌纹 flow, 飞星 light, 六爻 black-gold
+   -------------------------------------------------------------------- */
+body.tools-template .tool-card {
+  transition:
+    border-color var(--shushu-depth-dur) var(--shushu-depth-ease),
+    box-shadow var(--shushu-depth-dur) var(--shushu-depth-ease),
+    transform var(--shushu-depth-dur) var(--shushu-depth-ease);
+}
+
+body.tools-template .tool-card:hover,
+body.tools-template .tool-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(198, 161, 91, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.38),
+    inset 1px 0 0 rgba(255, 245, 220, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    inset 0 -28px 40px rgba(0, 0, 0, 0.36),
+    0 2px 0 rgba(0, 0, 0, 0.7),
+    0 16px 28px rgba(0, 0, 0, 0.4),
+    0 36px 64px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(198, 161, 91, 0.10);
+}
+
+body.bazi-template .pillar-cell {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08) 0%, transparent 42%),
+    rgba(0, 0, 0, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    inset 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+body.bazi-template .pillar-cell.is-day {
+  border-color: rgba(198, 161, 91, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.14),
+    0 0 20px rgba(198, 161, 91, 0.16);
+}
+
+body.bazi-template #result-main:not(.is-hidden),
+body.bazi-template #result-main.is-shushu-depth-rise,
+body.palmistry-template #palm-result:not(.is-hidden),
+body.palmistry-template #palm-result.is-shushu-depth-rise,
+body.shengxiao-template #result-card.sx-result:not(.is-empty),
+body.shengxiao-template #result-card.sx-result.is-shushu-depth-rise,
+body.liuyao-template #liuyao-reading:not(.is-hidden),
+body.liuyao-template #liuyao-reading.is-shushu-depth-rise {
+  animation: shushu-depth-rise var(--shushu-depth-dur-slow) var(--shushu-depth-ease) both;
+}
+
+/* 掌纹 — submit stays in document flow; never covers 自述年齡. */
+body.palmistry-template .palm-actions-early,
+body.palmistry-template .palm-box:first-of-type .palm-actions-early,
+body.palmistry-template .palm-actions {
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  z-index: auto;
+}
+
+body.palmistry-template #palm-age,
+body.palmistry-template .palm-row:has(#palm-age) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 飞星 — light the existing plate; do not add a second outer frame. */
+body.feixing-template .fx-compass {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(198, 161, 91, 0.26), transparent 58%),
+    radial-gradient(circle at 50% 50%, #1c1812 0%, #0e0c0a 74%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    inset 0 -24px 36px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px #1c1810,
+    0 0 0 6px #0b0b0b,
+    0 0 0 7px var(--gold-dim, #8a7344),
+    0 28px 56px rgba(0, 0, 0, 0.55);
+}
+
+/* 六爻 — black-gold intro / alt / reading only. Ritual stays cream. */
+body.liuyao-template #liuyao-ritual,
+body.liuyao-template .turtle-stage,
+body.liuyao-template .trigram-ring,
+body.liuyao-template .ritual-coin,
+body.liuyao-template .turtle-art {
+  /* ritual composition is owned by liuyao.css */
+}
+
+/* --------------------------------------------------------------------
+   8. English 390 hour sentence — keep the wording, fit the closed field
+   -------------------------------------------------------------------- */
+body.bazi-template .field.is-shushu-hour-wrap {
+  position: relative;
+}
+
+body.bazi-template .shushu-hour-face {
+  display: none;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1;
+  font-family: var(--font-sans, "Hanken Grotesk", "Noto Sans TC", sans-serif);
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--ink, #efe6d2);
+  padding: 8px 30px 8px 12px;
+  white-space: normal;
+  overflow: hidden;
+}
+
+body.bazi-template .field.is-hour-face-on .shushu-hour-face {
+  display: block;
+  position: absolute;
+}
+
+body.bazi-template #branch-select.is-hour-face-on {
+  color: transparent;
+  min-height: 44px;
+  height: auto;
+  max-height: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 420px) {
+  body.lang-en.bazi-template #branch-select {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding-left: 10px;
+    padding-right: 28px;
+    line-height: 1.35;
+    white-space: normal;
+    height: auto;
+    min-height: 44px;
+    max-height: none;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  body.bazi-template .shushu-hour-face {
+    font-size: 12px;
+    padding: 8px 28px 8px 10px;
+  }
+}
+
+/* Date cells at 390 stay 44px and unclipped; this does not apply to them. */
+@media (max-width: 420px) {
+  .dtt-select-btn,
+  body.palmistry-template .palm-select-btn,
+  body.palmistry-template .palm-ymd .palm-input,
+  body.palmistry-template .palm-ymd select,
+  body.bazi-template .bazi-panel .dtt-select-btn,
+  body.shengxiao-template .dtt-select-btn,
+  body.elements-template .dtt-select-btn {
+    font-size: 12px;
+    padding-left: 6px;
+    padding-right: 6px;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  body.palmistry-template .palm-actions-early,
+  body.palmistry-template .palm-actions {
+    position: static !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  body.palmistry-template .palm-row:has(.palm-ymd),
+  body.palmistry-template .palm-row:has(#palm-date-lab),
+  body.palmistry-template .palm-row:has(#palm-age) {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+}
+
+
+/* --------------------------------------------------------------------
+   9. Win over 基建 rev-20261202-t244 panel flattening
+      That sheet (enqueue 200) uses html[data-theme="dark"] and
+      html:not([data-theme]) on .bazi-panel / .sx-inquiry .panel and
+      left those boards as a thin 150deg wash. Same specificity is
+      used here; this file loads at 210.
+   -------------------------------------------------------------------- */
+html[data-theme="dark"] body.bazi-template .bazi-panel,
+html[data-theme="light"] body.bazi-template .bazi-panel,
+html:not([data-theme]) body.bazi-template .bazi-panel,
+html[data-theme="dark"] body.palmistry-template .palm-panel,
+html[data-theme="light"] body.palmistry-template .palm-panel,
+html:not([data-theme]) body.palmistry-template .palm-panel,
+html[data-theme="dark"] body.palmistry-template .palm-side-card,
+html[data-theme="light"] body.palmistry-template .palm-side-card,
+html:not([data-theme]) body.palmistry-template .palm-side-card,
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry .panel,
+html[data-theme="light"] body.shengxiao-template .sx-inquiry .panel,
+html:not([data-theme]) body.shengxiao-template .sx-inquiry .panel,
+html[data-theme="dark"] body.feixing-template .fx-readout,
+html[data-theme="light"] body.feixing-template .fx-readout,
+html:not([data-theme]) body.feixing-template .fx-readout,
+html[data-theme="dark"] body.feixing-template .fx-block,
+html[data-theme="light"] body.feixing-template .fx-block,
+html:not([data-theme]) body.feixing-template .fx-block,
+html[data-theme="dark"] body.liuyao-template .liuyao-alt .alt-panel,
+html[data-theme="light"] body.liuyao-template .liuyao-alt .alt-panel,
+html:not([data-theme]) body.liuyao-template .liuyao-alt .alt-panel,
+html[data-theme="dark"] body.liuyao-template #liuyao-reading .reading-panel,
+html[data-theme="light"] body.liuyao-template #liuyao-reading .reading-panel,
+html:not([data-theme]) body.liuyao-template #liuyao-reading .reading-panel,
+html[data-theme="dark"] body.liuyao-template #liuyao-reading,
+html[data-theme="light"] body.liuyao-template #liuyao-reading,
+html:not([data-theme]) body.liuyao-template #liuyao-reading,
+html[data-theme="dark"] body.tools-template .tool-card,
+html[data-theme="light"] body.tools-template .tool-card,
+html:not([data-theme]) body.tools-template .tool-card {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.18) 0px, rgba(239, 230, 210, 0.05) 16px, transparent 48px),
+    linear-gradient(115deg, rgba(198, 161, 91, 0.08) 0%, transparent 38%),
+    linear-gradient(180deg, #241f16 0%, #16140f 44%, #0b0a08 100%);
+  border: 1px solid rgba(198, 161, 91, 0.34);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.34),
+    inset 1px 0 0 rgba(255, 245, 220, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    inset -1px 0 0 rgba(0, 0, 0, 0.38),
+    inset 0 22px 28px rgba(239, 230, 210, 0.035),
+    inset 0 -36px 48px rgba(0, 0, 0, 0.50),
+    0 1px 0 rgba(0, 0, 0, 0.85),
+    0 12px 20px rgba(0, 0, 0, 0.38),
+    0 32px 56px rgba(0, 0, 0, 0.46);
+}
+
+html[data-theme="dark"] body.bazi-template .bazi-panel.bazi-result,
+html[data-theme="light"] body.bazi-template .bazi-panel.bazi-result,
+html:not([data-theme]) body.bazi-template .bazi-panel.bazi-result,
+html[data-theme="dark"] body.bazi-template #result-card.bazi-panel,
+html[data-theme="light"] body.bazi-template #result-card.bazi-panel,
+html:not([data-theme]) body.bazi-template #result-card.bazi-panel {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08) 0px, transparent 36px),
+    linear-gradient(180deg, #1a1712 0%, #100e0b 50%, #0a0908 100%);
+  border-color: rgba(198, 161, 91, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    inset 0 -28px 40px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(0, 0, 0, 0.7),
+    0 8px 16px rgba(0, 0, 0, 0.28),
+    0 20px 36px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] body.bazi-template .dtt-select-btn,
+html[data-theme="light"] body.bazi-template .dtt-select-btn,
+html:not([data-theme]) body.bazi-template .dtt-select-btn,
+html[data-theme="dark"] body.shengxiao-template .dtt-select-btn,
+html[data-theme="light"] body.shengxiao-template .dtt-select-btn,
+html:not([data-theme]) body.shengxiao-template .dtt-select-btn,
+html[data-theme="dark"] body.palmistry-template .palm-select-btn,
+html[data-theme="light"] body.palmistry-template .palm-select-btn,
+html:not([data-theme]) body.palmistry-template .palm-select-btn,
+html[data-theme="dark"] body.bazi-template .bazi-panel input:not([type='hidden']):not([type='checkbox']):not([type='radio']),
+html[data-theme="light"] body.bazi-template .bazi-panel input:not([type='hidden']):not([type='checkbox']):not([type='radio']),
+html:not([data-theme]) body.bazi-template .bazi-panel input:not([type='hidden']):not([type='checkbox']):not([type='radio']),
+html[data-theme="dark"] body.bazi-template .bazi-panel select,
+html[data-theme="light"] body.bazi-template .bazi-panel select,
+html:not([data-theme]) body.bazi-template .bazi-panel select,
+html[data-theme="dark"] body.bazi-template .bazi-panel textarea,
+html[data-theme="light"] body.bazi-template .bazi-panel textarea,
+html:not([data-theme]) body.bazi-template .bazi-panel textarea,
+html[data-theme="dark"] body.palmistry-template .palm-input,
+html[data-theme="light"] body.palmistry-template .palm-input,
+html:not([data-theme]) body.palmistry-template .palm-input,
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry input:not([type='hidden']):not([type='checkbox']),
+html[data-theme="light"] body.shengxiao-template .sx-inquiry input:not([type='hidden']):not([type='checkbox']),
+html:not([data-theme]) body.shengxiao-template .sx-inquiry input:not([type='hidden']):not([type='checkbox']),
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry select,
+html[data-theme="light"] body.shengxiao-template .sx-inquiry select,
+html:not([data-theme]) body.shengxiao-template .sx-inquiry select,
+html[data-theme="dark"] body.liuyao-template .liuyao-alt input:not([type='hidden']),
+html[data-theme="light"] body.liuyao-template .liuyao-alt input:not([type='hidden']),
+html:not([data-theme]) body.liuyao-template .liuyao-alt input:not([type='hidden']),
+html[data-theme="dark"] body.liuyao-template .liuyao-alt select,
+html[data-theme="light"] body.liuyao-template .liuyao-alt select,
+html:not([data-theme]) body.liuyao-template .liuyao-alt select,
+html[data-theme="dark"] body.liuyao-template .liuyao-alt textarea,
+html[data-theme="light"] body.liuyao-template .liuyao-alt textarea,
+html:not([data-theme]) body.liuyao-template .liuyao-alt textarea {
+  background-color: #070605;
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.22) 36%,
+    rgba(239, 230, 210, 0.035) 100%
+  );
+  border: 1px solid #261f14;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(0, 0, 0, 0.9),
+    inset 1px 0 0 rgba(0, 0, 0, 0.4),
+    inset -1px 0 0 rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(239, 230, 210, 0.08);
+}
+
+html[data-theme="dark"] body.bazi-template .bazi-panel select.ctrl,
+html[data-theme="light"] body.bazi-template .bazi-panel select.ctrl,
+html:not([data-theme]) body.bazi-template .bazi-panel select.ctrl,
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry select.ctrl,
+html[data-theme="light"] body.shengxiao-template .sx-inquiry select.ctrl,
+html:not([data-theme]) body.shengxiao-template .sx-inquiry select.ctrl {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold-dim, #8a7344) 50%),
+    linear-gradient(135deg, var(--gold-dim, #8a7344) 50%, transparent 50%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.22) 36%, rgba(239, 230, 210, 0.035) 100%);
+  background-position:
+    calc(100% - 16px) calc(50% - 3px),
+    calc(100% - 10px) calc(50% - 3px),
+    0 0;
+  background-size: 6px 6px, 6px 6px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-color: #070605;
+}
+
+html[data-theme="dark"] body.bazi-template .btn,
+html[data-theme="light"] body.bazi-template .btn,
+html:not([data-theme]) body.bazi-template .btn,
+html[data-theme="dark"] body.palmistry-template .btn,
+html[data-theme="light"] body.palmistry-template .btn,
+html:not([data-theme]) body.palmistry-template .btn,
+html[data-theme="dark"] body.shengxiao-template .btn,
+html[data-theme="light"] body.shengxiao-template .btn,
+html:not([data-theme]) body.shengxiao-template .btn,
+html[data-theme="dark"] body.feixing-template .btn,
+html[data-theme="light"] body.feixing-template .btn,
+html:not([data-theme]) body.feixing-template .btn,
+html[data-theme="dark"] body.liuyao-template #view-hex,
+html[data-theme="light"] body.liuyao-template #view-hex,
+html:not([data-theme]) body.liuyao-template #view-hex,
+html[data-theme="dark"] body.liuyao-template .liuyao-alt .btn,
+html[data-theme="light"] body.liuyao-template .liuyao-alt .btn,
+html:not([data-theme]) body.liuyao-template .liuyao-alt .btn,
+html[data-theme="dark"] body.tools-template .btn,
+html[data-theme="light"] body.tools-template .btn,
+html:not([data-theme]) body.tools-template .btn {
+  background: linear-gradient(180deg, #e4c57c 0%, #c6a15b 48%, #8a6a30 100%);
+  border: 1px solid #b08a3e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(0, 0, 0, 0.45),
+    0 8px 16px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] body.tools-template .tool-card,
+html[data-theme="light"] body.tools-template .tool-card,
+html:not([data-theme]) body.tools-template .tool-card {
+  border-top-color: rgba(239, 230, 210, 0.42);
+  border-left-color: rgba(198, 161, 91, 0.38);
+  border-right-color: rgba(90, 70, 36, 0.4);
+  border-bottom-color: rgba(40, 32, 16, 0.7);
+}
+
+html[data-theme="dark"] body.tools-template .tool-card:hover,
+html[data-theme="light"] body.tools-template .tool-card:hover,
+html:not([data-theme]) body.tools-template .tool-card:hover,
+html[data-theme="dark"] body.tools-template .tool-card:focus-visible,
+html[data-theme="light"] body.tools-template .tool-card:focus-visible,
+html:not([data-theme]) body.tools-template .tool-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(198, 161, 91, 0.55);
+  border-top-color: rgba(239, 230, 210, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.38),
+    inset 1px 0 0 rgba(255, 245, 220, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    inset 0 -28px 40px rgba(0, 0, 0, 0.36),
+    0 2px 0 rgba(0, 0, 0, 0.7),
+    0 16px 28px rgba(0, 0, 0, 0.4),
+    0 36px 64px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(198, 161, 91, 0.10);
+}
+
+@media (max-width: 560px) {
+html[data-theme="dark"] body.tools-template .tool-card:hover,
+html[data-theme="light"] body.tools-template .tool-card:hover,
+html:not([data-theme]) body.tools-template .tool-card:hover,
+html[data-theme="dark"] body.tools-template .tool-card:focus-visible,
+html[data-theme="light"] body.tools-template .tool-card:focus-visible,
+html:not([data-theme]) body.tools-template .tool-card:focus-visible {
+    transform: none;
+  }
+}

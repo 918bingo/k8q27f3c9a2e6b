@@ -1,0 +1,90 @@
+/* shengxiao-rest-t263 — 2027 directory marks only.
+   Rest: pull back the t252 default bloom and ivory glare so the
+   twelve ivory line-art marks read quieter, not near-white or harsh.
+   Hover: modest brightness + edge light, scale(1.03), ease 0.28s.
+   No bounce, no translateY, no circle layout, no new grain or ornaments.
+   Palette unchanged. Phase frames kept. */
+
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame,
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.32s ease,
+    border-color 0.24s ease,
+    filter 0.32s ease,
+    background-color 0.28s ease;
+}
+
+/* Rest — quieter well, tightly limited bloom, slightly dimmed strokes. */
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 40%, rgba(198, 161, 91, 0.06), transparent 60%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0, 0, 0, 0.5), transparent 62%),
+    var(--bg-raised, #12110e);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.08),
+    inset 0 -16px 22px rgba(0, 0, 0, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.26);
+}
+
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  /* t252 rest used five stacked gold/ivory glows (up to 26px, ivory at 1.0).
+     Rest now: brightness 0.76, one hairline + a short dim gold dust. */
+  filter:
+    brightness(0.76) contrast(0.96)
+    drop-shadow(0 0 0.3px rgba(239, 230, 210, 0.28))
+    drop-shadow(0 0 3px rgba(138, 115, 68, 0.18));
+}
+
+/* Hover — clearly brighter than rest, still not the t252 default glare.
+   Scale only; override boutique-finish translateY(-5px) and t252 hover bloom. */
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible,
+body.shengxiao-template .sx-frame:hover,
+body.shengxiao-template .sx-frame:focus-visible {
+  transform: scale(1.03);
+  border-color: var(--gold-dim, #8a7344);
+  background:
+    radial-gradient(ellipse 60% 56% at 50% 38%, rgba(198, 161, 91, 0.16), transparent 62%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0, 0, 0, 0.4), transparent 62%),
+    var(--bg-raised, #12110e);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    inset 0 -16px 22px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(198, 161, 91, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.3),
+    0 0 16px rgba(198, 161, 91, 0.12);
+  outline: none;
+  z-index: 2;
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover img,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible img,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover img,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible img {
+  filter:
+    brightness(0.98) contrast(1)
+    drop-shadow(0 0 0.45px rgba(239, 230, 210, 0.7))
+    drop-shadow(0 0 4px rgba(212, 179, 108, 0.4))
+    drop-shadow(0 0 10px rgba(198, 161, 91, 0.26));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-frame {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  body.shengxiao-template .sx-marks .sx-frame:hover,
+  body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+  body.shengxiao-template .sx-frame:hover,
+  body.shengxiao-template .sx-frame:focus-visible {
+    transform: none;
+  }
+}

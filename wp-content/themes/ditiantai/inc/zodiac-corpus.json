@@ -1,0 +1,1524 @@
+{
+  "meta": {
+    "title_zh": "旺得福十二生肖與十二時辰資料庫",
+    "title_en": "Wonderful databank of the twelve zodiac signs and twelve two-hour branches",
+    "brand_zh": "旺得福",
+    "brand_en": "Wonderful",
+    "time_standard_zh": "時刻以二十四小時制書寫，在本站使用時以北京時間讀取，不寫上海時間。",
+    "time_standard_en": "Clocks are written in 24-hour form and, when used on this site, are read as Beijing time, not Shanghai time.",
+    "disclaimer_zh": "生肖是民俗記憶，不是命運判詞。講形象來源，不寫性格定論，不作醫療結論，也不保證運勢。金的英文為 Metal，不寫成 Gold。地支「午」與天干「戊」必須區分。",
+    "disclaimer_en": "The twelve signs are folk memory, not a verdict of fate. These notes speak of the origins of an image; they do not fix a character, make a medical claim, or promise fortune. The English for 金 is Metal, not Gold. The earthly branch Wu (午) must be kept distinct from the heavenly stem Wu (戊).",
+    "poster_found": true,
+    "poster_search_note_zh": "二〇二六年十一月三十日，創始人重發十二生肖對應時辰卦象圖，銘文已據原圖逐字校讀。十二生肖與八卦的對應寫入如下：子坎、丑寅艮、卯震、辰巳巽、午離、未申坤、酉兌、戌亥乾。其中卯為震、午為離，圖上寫有春分卯月、夏至午月；其餘依方位銘文與上述對應歸入，不以通行教科書另編體系。卦符寫法：艮為☶，坤為☷。圖左欄戌時印作 19:00–31:00，是排印筆誤，本站仍寫 19:00–21:00。豬、鼠五行仍為水；圖右側「黑·北方」是五色色名，不是改屬。金的英文為 Metal。地支「午」與天干「戊」必須區分。不轉錄他方署名。",
+    "poster_search_note_en": "On 30 November 2026 the founder re-sent the hour-and-trigram poster of the twelve signs. The inscriptions were read from the original. The twelve sign-to-trigram pairings are: Zi–Kan, Chou and Yin–Gen, Mao–Zhen, Chen and Si–Xun, Wu–Li, Wei and Shen–Kun, You–Dui, Xu and Hai–Qian. Zhen with Mao and Li with Wu are named by month on the poster (the month of Mao at the spring equinox, the month of Wu at the summer solstice). The other ten follow the poster's direction wording together with that correspondence; a textbook system has not been invented in its place. Trigram symbols: Gen is ☶, Kun is ☷. The left-hand hour column prints Xu as 19:00–31:00, a typographical error; the site keeps 19:00–21:00. Pig and Rat remain Water; the right-hand label “Black · North” is a five-colour name, not a change of phase. The English for 金 is Metal. The earthly branch Wu (午) must be kept distinct from the heavenly stem Wu (戊). Third-party credits from the poster are not reproduced.",
+    "pending_fields": [],
+    "direction_source_zh": "方位依創始人指定的地支五行填入：木・東（虎、兔），火・南（蛇、馬），土・中央（龍、狗、牛、羊），金・西（猴、雞），水・北（豬、鼠）。",
+    "direction_source_en": "Direction is filled from the founder-specified earthly-branch five phases: Wood / East (Tiger, Rabbit); Fire / South (Snake, Horse); Earth / Center (Dragon, Dog, Ox, Goat); Metal / West (Monkey, Rooster); Water / North (Pig, Rat).",
+    "rewrite_note_zh": "各生肖簡介已按圖鑒要點改寫，未原文照搬，亦未寫入他方署名。",
+    "rewrite_note_en": "The twelve introductions are rewritten from the illustrated notes in our own words. Third-party credits are not reproduced.",
+    "four_symbols_source_zh": "四象按匯總轉述的海報中心四項補入：青龍・東・春・木，朱雀・南・夏・火，白虎・西・秋・金，玄武・北・冬・水。未把四象自行攤派到十二生肖各條，亦未外加發揮。",
+    "four_symbols_source_en": "The four symbols are filled from the four items at the centre of the hour poster, as relayed in the wrap-up: Azure Dragon · East · Spring · Wood; Vermilion Bird · South · Summer · Fire; White Tiger · West · Autumn · Metal; Black Tortoise · North · Winter · Water. They are not assigned sign by sign, and nothing further has been added."
+  },
+  "hours": [
+    {
+      "order": 1,
+      "branch_key": "zi",
+      "branch": {
+        "zh_hant": "子",
+        "en": "Zi",
+        "pinyin": "Zi"
+      },
+      "animal": {
+        "zh_hant": "鼠",
+        "en": "Rat"
+      },
+      "shi_chen": {
+        "zh_hant": "子時",
+        "en": "Hour of Zi"
+      },
+      "start": "23:00",
+      "end": "01:00",
+      "clock_24h": "23:00–01:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 2,
+      "branch_key": "chou",
+      "branch": {
+        "zh_hant": "丑",
+        "en": "Chou",
+        "pinyin": "Chou"
+      },
+      "animal": {
+        "zh_hant": "牛",
+        "en": "Ox"
+      },
+      "shi_chen": {
+        "zh_hant": "丑時",
+        "en": "Hour of Chou"
+      },
+      "start": "01:00",
+      "end": "03:00",
+      "clock_24h": "01:00–03:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 3,
+      "branch_key": "yin",
+      "branch": {
+        "zh_hant": "寅",
+        "en": "Yin",
+        "pinyin": "Yin"
+      },
+      "animal": {
+        "zh_hant": "虎",
+        "en": "Tiger"
+      },
+      "shi_chen": {
+        "zh_hant": "寅時",
+        "en": "Hour of Yin"
+      },
+      "start": "03:00",
+      "end": "05:00",
+      "clock_24h": "03:00–05:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 4,
+      "branch_key": "mao",
+      "branch": {
+        "zh_hant": "卯",
+        "en": "Mao",
+        "pinyin": "Mao"
+      },
+      "animal": {
+        "zh_hant": "兔",
+        "en": "Rabbit"
+      },
+      "shi_chen": {
+        "zh_hant": "卯時",
+        "en": "Hour of Mao"
+      },
+      "start": "05:00",
+      "end": "07:00",
+      "clock_24h": "05:00–07:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 5,
+      "branch_key": "chen",
+      "branch": {
+        "zh_hant": "辰",
+        "en": "Chen",
+        "pinyin": "Chen"
+      },
+      "animal": {
+        "zh_hant": "龍",
+        "en": "Dragon"
+      },
+      "shi_chen": {
+        "zh_hant": "辰時",
+        "en": "Hour of Chen"
+      },
+      "start": "07:00",
+      "end": "09:00",
+      "clock_24h": "07:00–09:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 6,
+      "branch_key": "si",
+      "branch": {
+        "zh_hant": "巳",
+        "en": "Si",
+        "pinyin": "Si"
+      },
+      "animal": {
+        "zh_hant": "蛇",
+        "en": "Snake"
+      },
+      "shi_chen": {
+        "zh_hant": "巳時",
+        "en": "Hour of Si"
+      },
+      "start": "09:00",
+      "end": "11:00",
+      "clock_24h": "09:00–11:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 7,
+      "branch_key": "wu",
+      "branch": {
+        "zh_hant": "午",
+        "en": "Wu",
+        "pinyin": "Wu"
+      },
+      "animal": {
+        "zh_hant": "馬",
+        "en": "Horse"
+      },
+      "shi_chen": {
+        "zh_hant": "午時",
+        "en": "Hour of Wu"
+      },
+      "start": "11:00",
+      "end": "13:00",
+      "clock_24h": "11:00–13:00",
+      "note_zh": "此處「午」為地支，不是天干「戊」。",
+      "note_en": "This Wu is the earthly branch, not the heavenly stem Wu (戊)."
+    },
+    {
+      "order": 8,
+      "branch_key": "wei",
+      "branch": {
+        "zh_hant": "未",
+        "en": "Wei",
+        "pinyin": "Wei"
+      },
+      "animal": {
+        "zh_hant": "羊",
+        "en": "Goat"
+      },
+      "shi_chen": {
+        "zh_hant": "未時",
+        "en": "Hour of Wei"
+      },
+      "start": "13:00",
+      "end": "15:00",
+      "clock_24h": "13:00–15:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 9,
+      "branch_key": "shen",
+      "branch": {
+        "zh_hant": "申",
+        "en": "Shen",
+        "pinyin": "Shen"
+      },
+      "animal": {
+        "zh_hant": "猴",
+        "en": "Monkey"
+      },
+      "shi_chen": {
+        "zh_hant": "申時",
+        "en": "Hour of Shen"
+      },
+      "start": "15:00",
+      "end": "17:00",
+      "clock_24h": "15:00–17:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 10,
+      "branch_key": "you",
+      "branch": {
+        "zh_hant": "酉",
+        "en": "You",
+        "pinyin": "You"
+      },
+      "animal": {
+        "zh_hant": "雞",
+        "en": "Rooster"
+      },
+      "shi_chen": {
+        "zh_hant": "酉時",
+        "en": "Hour of You"
+      },
+      "start": "17:00",
+      "end": "19:00",
+      "clock_24h": "17:00–19:00",
+      "note_zh": null,
+      "note_en": null
+    },
+    {
+      "order": 11,
+      "branch_key": "xu",
+      "branch": {
+        "zh_hant": "戌",
+        "en": "Xu",
+        "pinyin": "Xu"
+      },
+      "animal": {
+        "zh_hant": "狗",
+        "en": "Dog"
+      },
+      "shi_chen": {
+        "zh_hant": "戌時",
+        "en": "Hour of Xu"
+      },
+      "start": "19:00",
+      "end": "21:00",
+      "clock_24h": "19:00–21:00",
+      "note_zh": "戌時按 19:00–21:00。舊圖若印成 19:00–31:00，是筆誤，不得照抄。",
+      "note_en": "The hour of Xu is 19:00–21:00. If an older poster prints 19:00–31:00, that is a typo and must not be copied."
+    },
+    {
+      "order": 12,
+      "branch_key": "hai",
+      "branch": {
+        "zh_hant": "亥",
+        "en": "Hai",
+        "pinyin": "Hai"
+      },
+      "animal": {
+        "zh_hant": "豬",
+        "en": "Pig"
+      },
+      "shi_chen": {
+        "zh_hant": "亥時",
+        "en": "Hour of Hai"
+      },
+      "start": "21:00",
+      "end": "23:00",
+      "clock_24h": "21:00–23:00",
+      "note_zh": null,
+      "note_en": null
+    }
+  ],
+  "animals": [
+    {
+      "id": "rat",
+      "order": 1,
+      "animal": {
+        "zh_hant": "鼠",
+        "en": "Rat"
+      },
+      "branch": {
+        "key": "zi",
+        "zh_hant": "子",
+        "en": "Zi",
+        "pinyin": "Zi"
+      },
+      "shi_chen": {
+        "zh_hant": "子時",
+        "en": "Hour of Zi",
+        "start": "23:00",
+        "end": "01:00",
+        "clock_24h": "23:00–01:00"
+      },
+      "gua": {
+        "key": "kan",
+        "zh_hant": "坎",
+        "en": "Kan",
+        "pinyin": "Kan",
+        "symbol": "☵",
+        "support": "direction",
+        "poster_label_zh_hans": "坎北",
+        "poster_inscription_zh_hans": "坎为水，陷于北。",
+        "poster_inscription_zh_hant": "坎為水，陷於北。",
+        "meaning_zh": "圖上寫坎為水，陷於北。按生肖與卦象的對應，把坎卦記在子鼠。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Kan as water, sinking in the north. By the present correspondence of sign and trigram, Kan is kept with the Rat. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "北",
+        "en": "North",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "water",
+        "zh_hant": "水",
+        "en": "Water"
+      },
+      "bio_zh": "鼠居十二地支之首，對應子時，自夜裡二十三時至一時。民俗裡常把它寫成夜間出沒的小獸：耳聰須敏，善於藏匿，也和糧倉、積蓄的記憶連在一起。民間賽跑傳說裡，鼠因機敏而排在最前，這是故事裡的形象來源，不是對哪一類人的定論。地支關係上，子與申猴、辰龍三合，與丑牛六合，與午馬相衝。舊時圖像多把它看作豐收的伴侶、夜行的生靈，也用來形容穿壁而行、積蓄有餘。",
+      "bio_en": "The Rat stands first among the twelve earthly branches, and answers to the hour of Zi, from 23:00 to 01:00. In folk memory it is a small night-going creature: sharp of ear and whisker, given to hiding, and often recalled beside the granary and stores of grain. In the well-known race tale it finishes first by quickness; that is a source of the image, not a verdict on any person. In the branch relations, Zi forms a three-harmony with Shen the Monkey and Chen the Dragon, a six-harmony with Chou the Ox, and clashes with Wu the Horse (the earthly branch, not the stem Wu). Older pictures keep it as a companion of the harvest and a spirit of the night, and as one that slips through walls and stores what is left over."
+    },
+    {
+      "id": "ox",
+      "order": 2,
+      "animal": {
+        "zh_hant": "牛",
+        "en": "Ox"
+      },
+      "branch": {
+        "key": "chou",
+        "zh_hant": "丑",
+        "en": "Chou",
+        "pinyin": "Chou"
+      },
+      "shi_chen": {
+        "zh_hant": "丑時",
+        "en": "Hour of Chou",
+        "start": "01:00",
+        "end": "03:00",
+        "clock_24h": "01:00–03:00"
+      },
+      "gua": {
+        "key": "gen",
+        "zh_hant": "艮",
+        "en": "Gen",
+        "pinyin": "Gen",
+        "symbol": "☶",
+        "support": "direction",
+        "poster_label_zh_hans": "东北",
+        "poster_inscription_zh_hans": "艮为山，止于东北。",
+        "poster_inscription_zh_hant": "艮為山，止於東北。",
+        "meaning_zh": "圖上寫艮為山，止於東北。按生肖與卦象的對應，把艮卦記在丑牛。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Gen as mountain, coming to rest in the northeast. By the present correspondence of sign and trigram, Gen is kept with the Ox. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "中央",
+        "en": "Center",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "earth",
+        "zh_hant": "土",
+        "en": "Earth"
+      },
+      "bio_zh": "牛是農耕裡常見的夥伴，對應丑時，自一時至三時。頭上的角，在紋樣裡常被寫成堅韌；四蹄穩實，軛具則記下它與人一同耕田的協作。力能負重、耐力持久，也是舊時農事圖像裡反覆出現的印象。生肖紀年每十二年一輪，丑牛是其中穩定的一位。地支關係上，丑與巳蛇、酉雞三合，與子鼠六合，與未羊相衝。民俗多把它看作耕作的夥伴、土地耕耘與五穀豐登的記號；丑為土，土能承載萬物。這些都是形象來源，不是性格鑑定。",
+      "bio_en": "The Ox is remembered as a partner in farming, and answers to the hour of Chou, from 01:00 to 03:00. Its horns often stand, in pattern-work, for endurance; its four hooves for a firm step, and the yoke for the shared labour of the plough. Strength enough to bear a load, and stamina that lasts, return again and again in older farming pictures. The zodiac year turns once every twelve years, and the Ox of Chou is a steady figure in that round. In the branch relations, Chou forms a three-harmony with Si the Snake and You the Rooster, a six-harmony with Zi the Rat, and clashes with Wei the Goat. Folk images keep it as a companion of tillage, and as a sign of worked earth and a full harvest. Chou belongs to Earth, which is said to bear all things. These are sources of the image, not a judgement of character."
+    },
+    {
+      "id": "tiger",
+      "order": 3,
+      "animal": {
+        "zh_hant": "虎",
+        "en": "Tiger"
+      },
+      "branch": {
+        "key": "yin",
+        "zh_hant": "寅",
+        "en": "Yin",
+        "pinyin": "Yin"
+      },
+      "shi_chen": {
+        "zh_hant": "寅時",
+        "en": "Hour of Yin",
+        "start": "03:00",
+        "end": "05:00",
+        "clock_24h": "03:00–05:00"
+      },
+      "gua": {
+        "key": "gen",
+        "zh_hant": "艮",
+        "en": "Gen",
+        "pinyin": "Gen",
+        "symbol": "☶",
+        "support": "direction",
+        "poster_label_zh_hans": "东北",
+        "poster_inscription_zh_hans": "艮为山，止于东北。",
+        "poster_inscription_zh_hant": "艮為山，止於東北。",
+        "meaning_zh": "圖上寫艮為山，止於東北。按生肖與卦象的對應，把艮卦記在寅虎。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Gen as mountain, coming to rest in the northeast. By the present correspondence of sign and trigram, Gen is kept with the Tiger. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "東",
+        "en": "East",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "wood",
+        "zh_hant": "木",
+        "en": "Wood"
+      },
+      "bio_zh": "虎是山林裡的猛獸，也是常見的辟邪紋樣，對應寅時，自三時至五時。民俗圖像裡，它以山林為家，目光炯炯，掌力清楚，斑紋如王者標記。舊時門上貼虎，或與門神題材同出，意在鎮宅守護，不是對某人脾氣的描述。虎為生肖第三。地支關係上，寅與午馬、戌狗三合，與亥豬六合，與申猴相衝。人們常借它來寫山林之王、威猛勇武、守護辟邪與勇氣的象徵。這裡只講形象從何處來，不下性格定論。",
+      "bio_en": "The Tiger is a great beast of the mountain forest, and a familiar pattern used to ward off harm. It answers to the hour of Yin, from 03:00 to 05:00. In folk pictures its home is the woodland; the gaze is bright, the paws are strong, and the stripes are read as a royal mark. Older households pasted a tiger at the door, or set it beside door-god subjects, as a charm to guard the house — not as a description of anyone's temper. The Tiger is the third of the twelve signs. In the branch relations, Yin forms a three-harmony with Wu the Horse and Xu the Dog, a six-harmony with Hai the Pig, and clashes with Shen the Monkey. The image is borrowed for the lord of the hills, for martial might, for protection against harm, and for courage. What follows is the origin of that image, not a verdict on character."
+    },
+    {
+      "id": "rabbit",
+      "order": 4,
+      "animal": {
+        "zh_hant": "兔",
+        "en": "Rabbit"
+      },
+      "branch": {
+        "key": "mao",
+        "zh_hant": "卯",
+        "en": "Mao",
+        "pinyin": "Mao"
+      },
+      "shi_chen": {
+        "zh_hant": "卯時",
+        "en": "Hour of Mao",
+        "start": "05:00",
+        "end": "07:00",
+        "clock_24h": "05:00–07:00"
+      },
+      "gua": {
+        "key": "zhen",
+        "zh_hant": "震",
+        "en": "Zhen",
+        "pinyin": "Zhen",
+        "symbol": "☳",
+        "support": "named_month",
+        "poster_label_zh_hans": "震东",
+        "poster_inscription_zh_hans": "震为雷，动于东，春分卯月。",
+        "poster_inscription_zh_hant": "震為雷，動於東，春分卯月。",
+        "meaning_zh": "圖上記震為雷，動於東方，並寫明春分卯月。因此把震卦記在兔這一支。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Zhen as thunder, moving in the east, and names the month of Mao at the spring equinox. The trigram Zhen is therefore kept with the Rabbit. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "東",
+        "en": "East",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "wood",
+        "zh_hant": "木",
+        "en": "Wood"
+      },
+      "bio_zh": "兔常與月宮的想像連在一起，形象溫和，對應卯時，自清晨五時至七時。長耳被寫成靈敏，善跳躍，多棲於草叢。卯是地支第四位，正當清晨。月兔的傳說、元宵花燈與圓月，都把兔子帶進團圓和希望的歲時記憶裡。地支關係上，卯與亥豬、未羊三合，與戌狗六合，與酉雞相衝。民俗裡，它也連著草本的生機、月亮的清輝、靈藥長生與燈火團圓。傳說歸傳說，觀察歸觀察，二者不必混為一談。",
+      "bio_en": "The Rabbit is often joined, in the imagination, to the Moon Palace, and is remembered as a gentle folk image. It answers to the hour of Mao, from 05:00 to 07:00. The long ears are drawn as keen, the body as given to leaping, and its dwelling as the grass. Mao is the fourth earthly branch, and falls in the early morning. Tales of the moon rabbit, and the lanterns and full moon of the Lantern Festival, bring the animal into seasonal memories of reunion and hope. In the branch relations, Mao forms a three-harmony with Hai the Pig and Wei the Goat, a six-harmony with Xu the Dog, and clashes with You the Rooster. Folk speech also ties it to the life of plants, to clear moonlight, to the elixir of long life, and to lanterns lit for a gathering. Legend may be kept as legend, and natural observation as observation; the two need not be treated as one."
+    },
+    {
+      "id": "dragon",
+      "order": 5,
+      "animal": {
+        "zh_hant": "龍",
+        "en": "Dragon"
+      },
+      "branch": {
+        "key": "chen",
+        "zh_hant": "辰",
+        "en": "Chen",
+        "pinyin": "Chen"
+      },
+      "shi_chen": {
+        "zh_hant": "辰時",
+        "en": "Hour of Chen",
+        "start": "07:00",
+        "end": "09:00",
+        "clock_24h": "07:00–09:00"
+      },
+      "gua": {
+        "key": "xun",
+        "zh_hant": "巽",
+        "en": "Xun",
+        "pinyin": "Xun",
+        "symbol": "☴",
+        "support": "direction",
+        "poster_label_zh_hans": "巽南 / 东南",
+        "poster_inscription_zh_hans": "巽为风，入于东南。",
+        "poster_inscription_zh_hant": "巽為風，入於東南。",
+        "meaning_zh": "圖上寫巽為風，入於東南。按生肖與卦象的對應，把巽卦記在辰龍。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Xun as wind, entering in the southeast. By the present correspondence of sign and trigram, Xun is kept with the Dragon. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "中央",
+        "en": "Center",
+        "source": "founder_branch_wuxing",
+        "illustrated_note_zh": "圖鑒要點另寫「辰在東方、通江海」，與本站採用的地支五行（龍屬土、土居中央）並記，不以圖鑒方位覆蓋創始人口徑。",
+        "illustrated_note_en": "The illustrated notes also place Chen toward the East and in conversation with rivers and seas. This databank keeps the founder-specified earthly-branch wuxing, in which the Dragon belongs to Earth at the Center; the illustrated direction is recorded here as a note only."
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "earth",
+        "zh_hant": "土",
+        "en": "Earth"
+      },
+      "bio_zh": "龍是十二生肖裡唯一的神獸，多與雲雨、江河的想像連在一起，對應辰時，自上午七時至九時。龍角、龍鱗、興雲布雨，是常見的圖像；行雨與龍紋，也反覆出現在器物與建築上。圖鑑把辰位寫在東方、通向江海；按本站採用的地支五行，龍屬土，土居中央。二者並記，並不互相取代。龍是文化符號，不是自然界的物種。民俗常借它來寫祥瑞之兆、江河之神、王權象徵與文化傳承，而不是對某一年運的許諾。",
+      "bio_en": "The Dragon is the only mythical creature among the twelve signs, and is often imagined with clouds, rain, and rivers. It answers to the hour of Chen, from 07:00 to 09:00. Horns, scales, and the raising of cloud and rain are familiar pictures; the bringing of rain, and the dragon pattern itself, return on vessels and buildings. The illustrated notes place Chen toward the East, in conversation with rivers and seas; by the earthly-branch five phases used on this site, the Dragon belongs to Earth, which sits at the Center. Both remarks are kept; neither replaces the other. The Dragon is a cultural emblem, not a species in nature. Folk images borrow it for an auspicious omen, for a spirit of the rivers, for royal authority, and for a line of cultural memory — not as a promise about the fortune of a given year."
+    },
+    {
+      "id": "snake",
+      "order": 6,
+      "animal": {
+        "zh_hant": "蛇",
+        "en": "Snake"
+      },
+      "branch": {
+        "key": "si",
+        "zh_hant": "巳",
+        "en": "Si",
+        "pinyin": "Si"
+      },
+      "shi_chen": {
+        "zh_hant": "巳時",
+        "en": "Hour of Si",
+        "start": "09:00",
+        "end": "11:00",
+        "clock_24h": "09:00–11:00"
+      },
+      "gua": {
+        "key": "xun",
+        "zh_hant": "巽",
+        "en": "Xun",
+        "pinyin": "Xun",
+        "symbol": "☴",
+        "support": "direction",
+        "poster_label_zh_hans": "巽南 / 东南",
+        "poster_inscription_zh_hans": "巽为风，入于东南。",
+        "poster_inscription_zh_hant": "巽為風，入於東南。",
+        "meaning_zh": "圖上寫巽為風，入於東南。按生肖與卦象的對應，把巽卦記在巳蛇。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Xun as wind, entering in the southeast. By the present correspondence of sign and trigram, Xun is kept with the Snake. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "南",
+        "en": "South",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "fire",
+        "zh_hant": "火",
+        "en": "Fire"
+      },
+      "bio_zh": "蛇以蜿蜒的身形進入民俗圖像，也常被寫成隱於草叢的樣子，對應巳時，自上午九時至十一時。信子、鱗片、蜿蜒的線條，是識別它的主要依據；行動上，可見直行、曲行與盤曲。巳為生肖第六，五行屬火，時節上靠近夏初。民俗裡，人們借蛇的形態來記憶生長與更新、隱忍中的智慧、火的靈動、守護辟邪，以及循環往復的意思。用形態來辨認，用故事來記住，並不把它寫成對人的判詞。",
+      "bio_en": "The Snake enters folk pictures as a winding form, and is often drawn hidden in the grass. It answers to the hour of Si, from 09:00 to 11:00. The flickering tongue, the scales, and the undulating line are the usual means of recognising it; in motion it may go straight, curve, or coil. Si is the sixth of the twelve signs, belongs to Fire in the five phases, and sits near the beginning of summer. Folk memory borrows the form to speak of growth and renewal, of wisdom kept close, of the liveliness of Fire, of protection against harm, and of things that return in a cycle. The animal is known by its shape and remembered by its stories; it is not written here as a judgement on a person."
+    },
+    {
+      "id": "horse",
+      "order": 7,
+      "animal": {
+        "zh_hant": "馬",
+        "en": "Horse"
+      },
+      "branch": {
+        "key": "wu",
+        "zh_hant": "午",
+        "en": "Wu",
+        "pinyin": "Wu"
+      },
+      "shi_chen": {
+        "zh_hant": "午時",
+        "en": "Hour of Wu",
+        "start": "11:00",
+        "end": "13:00",
+        "clock_24h": "11:00–13:00"
+      },
+      "gua": {
+        "key": "li",
+        "zh_hant": "離",
+        "en": "Li",
+        "pinyin": "Li",
+        "symbol": "☲",
+        "support": "named_month",
+        "poster_label_zh_hans": "离南",
+        "poster_inscription_zh_hans": "离为火，明于南，夏至午月。",
+        "poster_inscription_zh_hant": "離為火，明於南，夏至午月。",
+        "meaning_zh": "圖上記離為火，明於南方，並寫明夏至午月。因此把離卦記在馬這一支。這是時辰與卦象的對應，不是性格或運勢的斷語。此處「午」為地支，不是天干「戊」。",
+        "meaning_en": "The poster records Li as fire, shining in the south, and names the month of Wu at the summer solstice. The trigram Li is therefore kept with the Horse. This is a correspondence of hour and trigram, not a verdict on character or fortune. This Wu is the earthly branch, not the heavenly stem Wu (戊)."
+      },
+      "direction": {
+        "zh_hant": "南",
+        "en": "South",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "fire",
+        "zh_hant": "火",
+        "en": "Fire"
+      },
+      "bio_zh": "馬是善於奔跑的動物，也承載著舊時交通與傳書的記憶，對應午時，自十一時至十三時。鬃毛、跨步的力氣、鞍韉與驛路，是常見的形象。地支之午正當正午，陽氣最盛；此處的「午」是地支，不是天干「戊」。古代車馬與驛站傳書，把馬寫成負載前行、把消息送到遠方的夥伴。地支關係上，午與寅虎、戌狗三合，與未羊六合，與子鼠相衝。民俗也用它來寫正午之時、驛路通達、奔跑的姿態與傳遞的使命。",
+      "bio_en": "The Horse is remembered as an animal of running, and as a figure in older memories of travel and the carrying of letters. It answers to the hour of Wu, from 11:00 to 13:00. The mane, the force of the stride, the saddle, and the post road are familiar parts of the picture. The earthly branch Wu falls at noon, when yang is said to stand at its height; this Wu is the branch, not the heavenly stem of the same pinyin. Chariots and post stations of earlier times keep the horse as a companion that bears a load forward and carries a message far. In the branch relations, Wu forms a three-harmony with Yin the Tiger and Xu the Dog, a six-harmony with Wei the Goat, and clashes with Zi the Rat. Folk images also use it for the noon hour, for roads that run through, for the form of a gallop, and for a charge that is carried from one place to another."
+    },
+    {
+      "id": "goat",
+      "order": 8,
+      "animal": {
+        "zh_hant": "羊",
+        "en": "Goat"
+      },
+      "branch": {
+        "key": "wei",
+        "zh_hant": "未",
+        "en": "Wei",
+        "pinyin": "Wei"
+      },
+      "shi_chen": {
+        "zh_hant": "未時",
+        "en": "Hour of Wei",
+        "start": "13:00",
+        "end": "15:00",
+        "clock_24h": "13:00–15:00"
+      },
+      "gua": {
+        "key": "kun",
+        "zh_hant": "坤",
+        "en": "Kun",
+        "pinyin": "Kun",
+        "symbol": "☷",
+        "support": "direction",
+        "poster_label_zh_hans": "坤南",
+        "poster_inscription_zh_hans": "坤为地，顺于南。",
+        "poster_inscription_zh_hant": "坤為地，順於南。",
+        "meaning_zh": "圖上寫坤為地，順於南。按生肖與卦象的對應，把坤卦記在未羊。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Kun as earth, yielding in the south. By the present correspondence of sign and trigram, Kun is kept with the Goat. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "中央",
+        "en": "Center",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "earth",
+        "zh_hant": "土",
+        "en": "Earth"
+      },
+      "bio_zh": "羊在民俗裡常是溫順而喜群居的形象，也常見於祭禮紋樣，對應未時，自十三時至十五時。彎角、毛被、善於攀緣，都是它的形態記憶；毛色與角形各地不同，有人稱為羊、山羊或綿羊，須按當地民俗語境來理解。羊為生肖第八。地支關係上，未與卯兔、亥豬三合，與午馬六合，與丑牛相衝。人們也借它來寫草本的生長、合群的守護、祭禮的供奉、吉祥的紋樣，以及衣被的溫暖。這是禮俗與圖像上的印記，不是命運的判詞。",
+      "bio_en": "The Goat is often remembered as a gentle, gregarious creature, and it appears frequently in ritual patterns. It answers to the hour of Wei, from 13:00 to 15:00. Curved horns, a coat of wool, and a gift for climbing belong to the remembered form; the fleece and the shape of the horns vary from place to place, and the animal may be called a goat, a ram, or a sheep, according to local folk usage. The Goat is the eighth of the twelve signs. In the branch relations, Wei forms a three-harmony with Mao the Rabbit and Hai the Pig, a six-harmony with Wu the Horse, and clashes with Chou the Ox. The image is also borrowed for the growth of plants, for the shelter of a flock, for offerings in rite, for auspicious pattern-work, and for the warmth of clothing. These are marks from custom and from pictures, not a verdict of fate."
+    },
+    {
+      "id": "monkey",
+      "order": 9,
+      "animal": {
+        "zh_hant": "猴",
+        "en": "Monkey"
+      },
+      "branch": {
+        "key": "shen",
+        "zh_hant": "申",
+        "en": "Shen",
+        "pinyin": "Shen"
+      },
+      "shi_chen": {
+        "zh_hant": "申時",
+        "en": "Hour of Shen",
+        "start": "15:00",
+        "end": "17:00",
+        "clock_24h": "15:00–17:00"
+      },
+      "gua": {
+        "key": "kun",
+        "zh_hant": "坤",
+        "en": "Kun",
+        "pinyin": "Kun",
+        "symbol": "☷",
+        "support": "direction",
+        "poster_label_zh_hans": "坤南",
+        "poster_inscription_zh_hans": "坤为地，顺于南。",
+        "poster_inscription_zh_hant": "坤為地，順於南。",
+        "meaning_zh": "圖上寫坤為地，順於南。按生肖與卦象的對應，把坤卦記在申猴。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Kun as earth, yielding in the south. By the present correspondence of sign and trigram, Kun is kept with the Monkey. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "西",
+        "en": "West",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "metal",
+        "zh_hant": "金",
+        "en": "Metal"
+      },
+      "bio_zh": "猴以靈活的動作和山林裡的故事進入民俗記憶，對應申時，自十五時至十七時。手很靈敏，善於攀援，尾長，也常被寫成喜食果實的樣子。申是地支第九位。民間故事裡，猴時常成為主角；齊天大聖大鬧天宮一類的敘事，是文化記憶，不是對運勢的許諾。地支關係上，申與子鼠、辰龍三合，與巳蛇六合，與寅虎相衝。民俗也借它來寫攀援之能、果實之喜、山林之居、變化之巧與如意之象。形象來自民俗敘事，並不等於對人群的標籤。",
+      "bio_en": "The Monkey enters folk memory through agile movement and through stories set in the mountain forest. It answers to the hour of Shen, from 15:00 to 17:00. The hands are drawn as deft, the body as given to climbing, the tail as long; it is often shown delighting in fruit. Shen is the ninth earthly branch. In popular tales the monkey is frequently the leading figure; narratives such as the Monkey King raising havoc in Heaven belong to cultural memory, and are not a promise about fortune. In the branch relations, Shen forms a three-harmony with Zi the Rat and Chen the Dragon, a six-harmony with Si the Snake, and clashes with Yin the Tiger. Folk images also borrow it for the art of climbing, for a joy in fruit, for a dwelling in the hills, for clever change, and for the emblem of a wish fulfilled. The image comes from folk narrative; it is not a label to be set on a group of people."
+    },
+    {
+      "id": "rooster",
+      "order": 10,
+      "animal": {
+        "zh_hant": "雞",
+        "en": "Rooster"
+      },
+      "branch": {
+        "key": "you",
+        "zh_hant": "酉",
+        "en": "You",
+        "pinyin": "You"
+      },
+      "shi_chen": {
+        "zh_hant": "酉時",
+        "en": "Hour of You",
+        "start": "17:00",
+        "end": "19:00",
+        "clock_24h": "17:00–19:00"
+      },
+      "gua": {
+        "key": "dui",
+        "zh_hant": "兌",
+        "en": "Dui",
+        "pinyin": "Dui",
+        "symbol": "☱",
+        "support": "direction",
+        "poster_label_zh_hans": "兑西",
+        "poster_inscription_zh_hans": "兑为泽，说于西。",
+        "poster_inscription_zh_hant": "兌為澤，說於西。",
+        "meaning_zh": "圖上寫兌為澤，說於西。按生肖與卦象的對應，把兌卦記在酉雞。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "The poster records Dui as the marsh, speaking in the west. By the present correspondence of sign and trigram, Dui is kept with the Rooster. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "西",
+        "en": "West",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "metal",
+        "zh_hant": "金",
+        "en": "Metal"
+      },
+      "bio_zh": "雞是報曉的家禽，也是日常生活裡最接近「時間」的動物之一，對應酉時，自十七時至十九時。雞冠、喙部、羽毛與清晨的啼聲，是最容易辨認的特徵。酉為地支第十位。從夜深、黎明、日出到白晝，雞的啼叫曾被當作一種歲時的提醒。地支關係上，酉與巳蛇、丑牛三合，與辰龍六合，與卯兔相衝。民俗圖像裡，它連著蛋食、羽毛的用處、農家相伴，以及歲時習俗。人們多從生活裡的觀察，走進與時間有關的文化記憶。",
+      "bio_en": "The Rooster is the household bird that announces the dawn, and one of the animals closest, in daily life, to the sense of time. It answers to the hour of You, from 17:00 to 19:00. The comb, the beak, the feathers, and the morning crow are the features by which it is most readily known. You is the tenth earthly branch. From the depth of night through daybreak and sunrise into daylight, the crow was once taken as a seasonal reminder of the hour. In the branch relations, You forms a three-harmony with Si the Snake and Chou the Ox, a six-harmony with Chen the Dragon, and clashes with Mao the Rabbit. Folk pictures join it to eggs as food, to the uses of feathers, to companionship on the farm, and to the customs of the year. The path into this cultural memory of time often begins with ordinary observation."
+    },
+    {
+      "id": "dog",
+      "order": 11,
+      "animal": {
+        "zh_hant": "狗",
+        "en": "Dog"
+      },
+      "branch": {
+        "key": "xu",
+        "zh_hant": "戌",
+        "en": "Xu",
+        "pinyin": "Xu"
+      },
+      "shi_chen": {
+        "zh_hant": "戌時",
+        "en": "Hour of Xu",
+        "start": "19:00",
+        "end": "21:00",
+        "clock_24h": "19:00–21:00",
+        "typo_correction_zh": "舊圖若把戌時印成 19:00–31:00，是筆誤；此處更正為 19:00–21:00。",
+        "typo_correction_en": "If an older poster prints the hour of Xu as 19:00–31:00, that is a typo; it is corrected here to 19:00–21:00."
+      },
+      "gua": {
+        "key": "qian",
+        "zh_hant": "乾",
+        "en": "Qian",
+        "pinyin": "Qian",
+        "symbol": "☰",
+        "support": "correspondence",
+        "poster_label_zh_hans": null,
+        "poster_inscription_zh_hans": null,
+        "poster_inscription_zh_hant": null,
+        "meaning_zh": "按生肖與卦象的對應，把乾卦記在戌狗。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "By the present correspondence of sign and trigram, Qian is kept with the Dog. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "中央",
+        "en": "Center",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "earth",
+        "zh_hant": "土",
+        "en": "Earth"
+      },
+      "bio_zh": "狗是看家的夥伴，也是門庭記憶裡常見的形象，對應戌時，自十九時至二十一時。耳朵、項圈與爪掌，是識別它的細節。戌為地支第十一位；若舊圖把戌時印成十九時至三十一時，當屬筆誤，本站按十九時至二十一時書寫。門檻邊的守護、家和人安，以及主人、家人、鄰裡之間的夥伴關係，都寫在它的生活經驗裡。門神與犬、石獅，也是常見的題材。民俗借它來寫家門的守護、鈴聲識家、足跡留痕、餵養的夥伴與歲時看家。這些都是動物形象所承載的生活經驗。",
+      "bio_en": "The Dog is remembered as a companion that watches the house, and as a familiar figure at the threshold. It answers to the hour of Xu, from 19:00 to 21:00. The ears, the collar, and the paws are the usual details by which it is known. Xu is the eleventh earthly branch. If an older poster prints the hour of Xu as 19:00 to 31:00, that is a slip of the press; this site writes 19:00 to 21:00. Guarding the doorstep, the peace of a household, and the companionship of a master, a family, and neighbours, all belong to the living experience carried by this image. Door gods with dogs, and stone lions, are familiar subjects besides. Folk memory borrows the Dog for the watching of the gate, for knowing a house by its sound, for tracks left behind, for a companion that is fed, and for keeping the year at the door. These are lived memories held in an animal form."
+    },
+    {
+      "id": "pig",
+      "order": 12,
+      "animal": {
+        "zh_hant": "豬",
+        "en": "Pig"
+      },
+      "branch": {
+        "key": "hai",
+        "zh_hant": "亥",
+        "en": "Hai",
+        "pinyin": "Hai"
+      },
+      "shi_chen": {
+        "zh_hant": "亥時",
+        "en": "Hour of Hai",
+        "start": "21:00",
+        "end": "23:00",
+        "clock_24h": "21:00–23:00"
+      },
+      "gua": {
+        "key": "qian",
+        "zh_hant": "乾",
+        "en": "Qian",
+        "pinyin": "Qian",
+        "symbol": "☰",
+        "support": "correspondence",
+        "poster_label_zh_hans": null,
+        "poster_inscription_zh_hans": null,
+        "poster_inscription_zh_hant": null,
+        "meaning_zh": "按生肖與卦象的對應，把乾卦記在亥豬。這是時辰與卦象的對應，不是性格或運勢的斷語。",
+        "meaning_en": "By the present correspondence of sign and trigram, Qian is kept with the Pig. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+      },
+      "direction": {
+        "zh_hant": "北",
+        "en": "North",
+        "source": "founder_branch_wuxing"
+      },
+      "four_symbols": null,
+      "wuxing": {
+        "key": "water",
+        "zh_hant": "水",
+        "en": "Water"
+      },
+      "bio_zh": "豬是家畜序列裡的收尾之象，也常與豐收、糧倉連在一起，對應亥時，自二十一時至二十三時。耳朵、鼻吻與飼料，是常見的識別細節。亥為十二地支的最後一位，既是一輪的收束，也是下一輪的起點：十二輪完，便回到子鼠，重新開始。豬為生肖第十二。糧食、五穀與祭禮，常和它一同出現在年節圖像裡。民俗借它來寫豐足之意、家畜的供養、糧倉的記憶與五穀的收成。這裡講的是歲時裡的形象，不是對命運的判定。",
+      "bio_en": "The Pig stands as the closing figure among the domestic animals of the cycle, and is often joined to the thought of harvest and the granary. It answers to the hour of Hai, from 21:00 to 23:00. The ears, the snout, and the feed are the usual details of recognition. Hai is the last of the twelve earthly branches: an image of ending, and also the point from which the next round begins. When the twelve are complete, the cycle returns to the Rat of Zi and starts again. The Pig is the twelfth of the signs. Grain, the five cereals, and ritual offerings often appear with it in pictures of the year. Folk memory borrows it for plenty, for the provision of livestock, for the memory of the granary, and for the gathering of the harvest. What is told here is an image from the seasons of the year, not a judgement of fate."
+    }
+  ],
+  "wuxing": [
+    {
+      "key": "wood",
+      "zh_hant": "木",
+      "en": "Wood",
+      "direction_zh": "東",
+      "direction_en": "East",
+      "animals": [
+        "tiger",
+        "rabbit"
+      ],
+      "blurb_zh": "木主東方，在五行裡對應生發之氣。民俗常以它來談事物逐漸展開的機會、與人往來時的仁愛，以及那種把路走寬的幸運。此處只說明木的屬性，不是對屬虎、屬兔者的運程，也不對人的性格下判詞。",
+      "blurb_en": "Wood belongs to the East, and is spoken of as a rising, generative force. In this folk idiom it is associated with a way opening, a humane regard for others, and the kind of good fortune that comes from growth rather than from a verdict. This note describes the element only. It is not a forecast for the Tiger or the Rabbit, and it does not judge character.",
+      "keywords_zh": [
+        "生發",
+        "幸運",
+        "仁愛"
+      ],
+      "keywords_en": [
+        "growth",
+        "good fortune",
+        "benevolence"
+      ]
+    },
+    {
+      "key": "fire",
+      "zh_hant": "火",
+      "en": "Fire",
+      "direction_zh": "南",
+      "direction_en": "South",
+      "animals": [
+        "snake",
+        "horse"
+      ],
+      "blurb_zh": "火主南方，在五行裡對應光明與溫熱。民俗常以它來談看得見的力氣、待人時的熱情，以及把事情做得分寸清楚的禮儀。此處只說明火的屬性，不是對屬蛇、屬馬者的運程，也不對人的性格下判詞。",
+      "blurb_en": "Fire belongs to the South, and is spoken of as brightness and warmth. In this folk idiom it is associated with visible energy, a warm manner toward others, and the courtesy that keeps an encounter in measure. This note describes the element only. It is not a forecast for the Snake or the Horse, and it does not judge character.",
+      "keywords_zh": [
+        "光明",
+        "熱情",
+        "禮儀"
+      ],
+      "keywords_en": [
+        "brightness",
+        "warmth",
+        "propriety"
+      ]
+    },
+    {
+      "key": "earth",
+      "zh_hant": "土",
+      "en": "Earth",
+      "direction_zh": "中央",
+      "direction_en": "Center",
+      "animals": [
+        "dragon",
+        "dog",
+        "ox",
+        "goat"
+      ],
+      "blurb_zh": "土居中央，在五行裡對應承載。民俗常以它來談把事物托住的力量、對不同人與事的包容，以及把約定守住的誠信。此處只說明土的屬性，不是對屬龍、屬狗、屬牛、屬羊者的運程，也不對人的性格下判詞。",
+      "blurb_en": "Earth sits at the Center, and is spoken of as that which bears and holds. In this folk idiom it is associated with the strength to carry what is placed on it, a capacity to make room for what differs, and the trustworthiness of a promise kept. This note describes the element only. It is not a forecast for the Dragon, the Dog, the Ox, or the Goat, and it does not judge character.",
+      "keywords_zh": [
+        "承載",
+        "包容",
+        "誠信"
+      ],
+      "keywords_en": [
+        "bearing",
+        "inclusion",
+        "trustworthiness"
+      ]
+    },
+    {
+      "key": "metal",
+      "zh_hant": "金",
+      "en": "Metal",
+      "direction_zh": "西",
+      "direction_en": "West",
+      "animals": [
+        "monkey",
+        "rooster"
+      ],
+      "blurb_zh": "金主西方，在五行裡對應收斂與剛堅。民俗常以它來談把事情做到清楚的堅毅、在必要時作出改變的決斷，以及與人共事時的義氣。英文作 Metal，不作 Gold。此處只說明金的屬性，不是對屬猴、屬雞者的運程，也不對人的性格下判詞。",
+      "blurb_en": "Metal belongs to the West, and is spoken of as a clarifying, resolute force. In this folk idiom it is associated with the perseverance to finish a thing cleanly, the willingness to change when change is needed, and a sense of honor among companions. The English name is Metal, not Gold. This note describes the element only. It is not a forecast for the Monkey or the Rooster, and it does not judge character.",
+      "keywords_zh": [
+        "堅毅",
+        "變革",
+        "義氣"
+      ],
+      "keywords_en": [
+        "resolve",
+        "change",
+        "righteousness"
+      ]
+    },
+    {
+      "key": "water",
+      "zh_hant": "水",
+      "en": "Water",
+      "direction_zh": "北",
+      "direction_en": "North",
+      "animals": [
+        "pig",
+        "rat"
+      ],
+      "blurb_zh": "水主北方，在五行裡對應智慧、流動與沉靜。民俗常以它來談能想清楚的智慧、順勢而行的流動，以及把心安住的沉靜。此處只說明水的屬性，不是對屬豬、屬鼠者的運程，也不對人的性格下判詞。",
+      "blurb_en": "Water belongs to the North, and is spoken of as wisdom, flow, and stillness. In this folk idiom it is associated with the clarity to think a thing through, a movement that follows its course, and a quiet in which the mind can settle. This note describes the element only. It is not a forecast for the Pig or the Rat, and it does not judge character.",
+      "keywords_zh": [
+        "智慧",
+        "流動",
+        "沉靜"
+      ],
+      "keywords_en": [
+        "wisdom",
+        "flow",
+        "stillness"
+      ]
+    }
+  ],
+  "four_symbols": {
+    "source_zh": "按匯總當時所見海報中心補入這四項，未再外加發揮。卦象仍留空，不以通識自撰。",
+    "source_en": "These four items are filled as seen at the centre of the hour poster, with nothing added beyond that. The gua field remains empty; a trigram system has not been invented from general knowledge.",
+    "items": [
+      {
+        "key": "qinglong",
+        "name": {
+          "zh_hant": "青龍",
+          "en": "Azure Dragon"
+        },
+        "direction": {
+          "zh_hant": "東",
+          "en": "East"
+        },
+        "season": {
+          "zh_hant": "春",
+          "en": "Spring"
+        },
+        "wuxing": {
+          "key": "wood",
+          "zh_hant": "木",
+          "en": "Wood"
+        }
+      },
+      {
+        "key": "zhuque",
+        "name": {
+          "zh_hant": "朱雀",
+          "en": "Vermilion Bird"
+        },
+        "direction": {
+          "zh_hant": "南",
+          "en": "South"
+        },
+        "season": {
+          "zh_hant": "夏",
+          "en": "Summer"
+        },
+        "wuxing": {
+          "key": "fire",
+          "zh_hant": "火",
+          "en": "Fire"
+        }
+      },
+      {
+        "key": "baihu",
+        "name": {
+          "zh_hant": "白虎",
+          "en": "White Tiger"
+        },
+        "direction": {
+          "zh_hant": "西",
+          "en": "West"
+        },
+        "season": {
+          "zh_hant": "秋",
+          "en": "Autumn"
+        },
+        "wuxing": {
+          "key": "metal",
+          "zh_hant": "金",
+          "en": "Metal"
+        }
+      },
+      {
+        "key": "xuanwu",
+        "name": {
+          "zh_hant": "玄武",
+          "en": "Black Tortoise"
+        },
+        "direction": {
+          "zh_hant": "北",
+          "en": "North"
+        },
+        "season": {
+          "zh_hant": "冬",
+          "en": "Winter"
+        },
+        "wuxing": {
+          "key": "water",
+          "zh_hant": "水",
+          "en": "Water"
+        }
+      }
+    ]
+  },
+  "relations": {
+    "liuhe": {
+      "title_zh": "地支六合",
+      "title_en": "Six harmonies of the earthly branches (liuhe)",
+      "pairs": [
+        {
+          "branches": [
+            "zi",
+            "chou"
+          ],
+          "branches_zh": [
+            "子",
+            "丑"
+          ],
+          "animals": [
+            "rat",
+            "ox"
+          ],
+          "element": {
+            "zh_hant": "土",
+            "en": "Earth"
+          }
+        },
+        {
+          "branches": [
+            "yin",
+            "hai"
+          ],
+          "branches_zh": [
+            "寅",
+            "亥"
+          ],
+          "animals": [
+            "tiger",
+            "pig"
+          ],
+          "element": {
+            "zh_hant": "木",
+            "en": "Wood"
+          }
+        },
+        {
+          "branches": [
+            "mao",
+            "xu"
+          ],
+          "branches_zh": [
+            "卯",
+            "戌"
+          ],
+          "animals": [
+            "rabbit",
+            "dog"
+          ],
+          "element": {
+            "zh_hant": "火",
+            "en": "Fire"
+          }
+        },
+        {
+          "branches": [
+            "chen",
+            "you"
+          ],
+          "branches_zh": [
+            "辰",
+            "酉"
+          ],
+          "animals": [
+            "dragon",
+            "rooster"
+          ],
+          "element": {
+            "zh_hant": "金",
+            "en": "Metal"
+          }
+        },
+        {
+          "branches": [
+            "si",
+            "shen"
+          ],
+          "branches_zh": [
+            "巳",
+            "申"
+          ],
+          "animals": [
+            "snake",
+            "monkey"
+          ],
+          "element": {
+            "zh_hant": "水",
+            "en": "Water"
+          }
+        },
+        {
+          "branches": [
+            "wu",
+            "wei"
+          ],
+          "branches_zh": [
+            "午",
+            "未"
+          ],
+          "animals": [
+            "horse",
+            "goat"
+          ],
+          "element": {
+            "zh_hant": "土",
+            "en": "Earth"
+          }
+        }
+      ]
+    },
+    "sanhe": {
+      "title_zh": "地支三合",
+      "title_en": "Three harmonies of the earthly branches (sanhe)",
+      "groups": [
+        {
+          "branches": [
+            "shen",
+            "zi",
+            "chen"
+          ],
+          "branches_zh": [
+            "申",
+            "子",
+            "辰"
+          ],
+          "animals": [
+            "monkey",
+            "rat",
+            "dragon"
+          ],
+          "element": {
+            "zh_hant": "水",
+            "en": "Water"
+          }
+        },
+        {
+          "branches": [
+            "hai",
+            "mao",
+            "wei"
+          ],
+          "branches_zh": [
+            "亥",
+            "卯",
+            "未"
+          ],
+          "animals": [
+            "pig",
+            "rabbit",
+            "goat"
+          ],
+          "element": {
+            "zh_hant": "木",
+            "en": "Wood"
+          }
+        },
+        {
+          "branches": [
+            "yin",
+            "wu",
+            "xu"
+          ],
+          "branches_zh": [
+            "寅",
+            "午",
+            "戌"
+          ],
+          "animals": [
+            "tiger",
+            "horse",
+            "dog"
+          ],
+          "element": {
+            "zh_hant": "火",
+            "en": "Fire"
+          }
+        },
+        {
+          "branches": [
+            "si",
+            "you",
+            "chou"
+          ],
+          "branches_zh": [
+            "巳",
+            "酉",
+            "丑"
+          ],
+          "animals": [
+            "snake",
+            "rooster",
+            "ox"
+          ],
+          "element": {
+            "zh_hant": "金",
+            "en": "Metal"
+          }
+        }
+      ]
+    },
+    "clash": {
+      "title_zh": "地支六衝",
+      "title_en": "Six clashes of the earthly branches",
+      "pairs": [
+        {
+          "branches": [
+            "zi",
+            "wu"
+          ],
+          "branches_zh": [
+            "子",
+            "午"
+          ],
+          "animals": [
+            "rat",
+            "horse"
+          ],
+          "listed_in_illustrated_notes": true,
+          "note_zh": null,
+          "note_en": null
+        },
+        {
+          "branches": [
+            "chou",
+            "wei"
+          ],
+          "branches_zh": [
+            "丑",
+            "未"
+          ],
+          "animals": [
+            "ox",
+            "goat"
+          ],
+          "listed_in_illustrated_notes": true,
+          "note_zh": null,
+          "note_en": null
+        },
+        {
+          "branches": [
+            "yin",
+            "shen"
+          ],
+          "branches_zh": [
+            "寅",
+            "申"
+          ],
+          "animals": [
+            "tiger",
+            "monkey"
+          ],
+          "listed_in_illustrated_notes": true,
+          "note_zh": null,
+          "note_en": null
+        },
+        {
+          "branches": [
+            "mao",
+            "you"
+          ],
+          "branches_zh": [
+            "卯",
+            "酉"
+          ],
+          "animals": [
+            "rabbit",
+            "rooster"
+          ],
+          "listed_in_illustrated_notes": true,
+          "note_zh": null,
+          "note_en": null
+        },
+        {
+          "branches": [
+            "chen",
+            "xu"
+          ],
+          "branches_zh": [
+            "辰",
+            "戌"
+          ],
+          "animals": [
+            "dragon",
+            "dog"
+          ],
+          "listed_in_illustrated_notes": false,
+          "note_zh": "圖鑒要點未逐條寫出此對，但同屬地支六衝；派任說明在「子衝午、丑衝未」之後以 etc. 概括，故收入資料庫並加註。",
+          "note_en": "This pair is not spelled out animal-by-animal in the illustrated notes, but it belongs to the same set of six clashes. The brief names “zi clashes wu, chou clashes wei, etc.”, so the pair is recorded here with this note."
+        },
+        {
+          "branches": [
+            "si",
+            "hai"
+          ],
+          "branches_zh": [
+            "巳",
+            "亥"
+          ],
+          "animals": [
+            "snake",
+            "pig"
+          ],
+          "listed_in_illustrated_notes": false,
+          "note_zh": "圖鑒要點未逐條寫出此對，但同屬地支六衝；派任說明在「子衝午、丑衝未」之後以 etc. 概括，故收入資料庫並加註。",
+          "note_en": "This pair is not spelled out animal-by-animal in the illustrated notes, but it belongs to the same set of six clashes. The brief names “zi clashes wu, chou clashes wei, etc.”, so the pair is recorded here with this note."
+        }
+      ]
+    }
+  },
+  "gua_catalog": {
+    "source_zh": "據二〇二六年十一月三十日時辰卦象圖原圖逐字轉錄。圖上為簡體，此處並存簡體原文與繁體轉換。",
+    "source_en": "Transcribed character by character from the 30 November 2026 hour-and-trigram poster. The poster is in simplified Chinese; traditional forms are supplied alongside the original wording.",
+    "inscriptions": [
+      {
+        "key": "zhen",
+        "zh_hant": "震",
+        "en": "Zhen",
+        "pinyin": "Zhen",
+        "symbol": "☳",
+        "poster_label_zh_hans": "震东",
+        "poster_inscription_zh_hans": "震为雷，动于东，春分卯月。",
+        "poster_inscription_zh_hant": "震為雷，動於東，春分卯月。",
+        "named_branch": "mao",
+        "assigned_animals": [
+          "rabbit"
+        ],
+        "note_zh": "圖上寫春分卯月，可直接歸入兔。",
+        "note_en": "The poster names the month of Mao at the spring equinox; Zhen is kept with the Rabbit."
+      },
+      {
+        "key": "li",
+        "zh_hant": "離",
+        "en": "Li",
+        "pinyin": "Li",
+        "symbol": "☲",
+        "poster_label_zh_hans": "离南",
+        "poster_inscription_zh_hans": "离为火，明于南，夏至午月。",
+        "poster_inscription_zh_hant": "離為火，明於南，夏至午月。",
+        "named_branch": "wu",
+        "assigned_animals": [
+          "horse"
+        ],
+        "note_zh": "圖上寫夏至午月，可直接歸入馬。此處午為地支，不是天干戊。",
+        "note_en": "The poster names the month of Wu at the summer solstice; Li is kept with the Horse. This Wu is the earthly branch, not the heavenly stem Wu (戊)."
+      },
+      {
+        "key": "xun",
+        "zh_hant": "巽",
+        "en": "Xun",
+        "pinyin": "Xun",
+        "symbol": "☴",
+        "poster_label_zh_hans": "巽南 / 东南",
+        "poster_inscription_zh_hans": "巽为风，入于东南。",
+        "poster_inscription_zh_hant": "巽為風，入於東南。",
+        "named_branch": null,
+        "assigned_animals": [
+          "dragon",
+          "snake"
+        ],
+        "note_zh": "銘文只寫東南，未點名辰、巳。辰龍、巳蛇依確認後的對應同歸巽。其中一枚金圈標作「巽南」，照錄，不改正為東南。",
+        "note_en": "The inscription gives only the southeast; Chen and Si are not named. Dragon and Snake share Xun in the confirmed correspondence. One medallion is labelled “Xun-south” and is kept as written."
+      },
+      {
+        "key": "gen",
+        "zh_hant": "艮",
+        "en": "Gen",
+        "pinyin": "Gen",
+        "symbol": "☶",
+        "poster_label_zh_hans": "东北",
+        "poster_inscription_zh_hans": "艮为山，止于东北。",
+        "poster_inscription_zh_hant": "艮為山，止於東北。",
+        "named_branch": null,
+        "assigned_animals": [
+          "ox",
+          "tiger"
+        ],
+        "note_zh": "銘文只寫東北，未點名丑、寅。丑牛、寅虎依確認後的對應同歸艮。卦符為☶。圖上有兩枚標「东北」的金圈。",
+        "note_en": "The inscription gives only the northeast; Chou and Yin are not named. Ox and Tiger share Gen (☶) in the confirmed correspondence. Two medallions are labelled northeast."
+      },
+      {
+        "key": "kan",
+        "zh_hant": "坎",
+        "en": "Kan",
+        "pinyin": "Kan",
+        "symbol": "☵",
+        "poster_label_zh_hans": "坎北",
+        "poster_inscription_zh_hans": "坎为水，陷于北。",
+        "poster_inscription_zh_hant": "坎為水，陷於北。",
+        "named_branch": null,
+        "assigned_animals": [
+          "rat"
+        ],
+        "note_zh": "銘文只寫北，未寫子月或子。子鼠依確認後的對應歸坎。亥不歸坎，而歸乾。",
+        "note_en": "The inscription gives only the north; the month of Zi is not named. The Rat is kept with Kan in the confirmed correspondence. The Pig is kept with Qian, not with Kan."
+      },
+      {
+        "key": "kun",
+        "zh_hant": "坤",
+        "en": "Kun",
+        "pinyin": "Kun",
+        "symbol": "☷",
+        "poster_label_zh_hans": "坤南",
+        "poster_inscription_zh_hans": "坤为地，顺于南。",
+        "poster_inscription_zh_hant": "坤為地，順於南。",
+        "named_branch": null,
+        "assigned_animals": [
+          "goat",
+          "monkey"
+        ],
+        "note_zh": "銘文寫「坤为地，顺于南」，標作坤南，照錄，不改正為西南。未羊、申猴依確認後的對應同歸坤。卦符為☷。不把坤記到馬。",
+        "note_en": "The poster records Kun as earth, yielding in the south, and labels it Kun-south; the wording is not silently corrected to southwest. Goat and Monkey share Kun (☷) in the confirmed correspondence. Kun is not assigned to the Horse."
+      },
+      {
+        "key": "dui",
+        "zh_hant": "兌",
+        "en": "Dui",
+        "pinyin": "Dui",
+        "symbol": "☱",
+        "poster_label_zh_hans": "兑西",
+        "poster_inscription_zh_hans": "兑为泽，说于西。",
+        "poster_inscription_zh_hant": "兌為澤，說於西。",
+        "named_branch": null,
+        "assigned_animals": [
+          "rooster"
+        ],
+        "note_zh": "銘文寫「兑为泽，说于西」，未見秋分酉月。酉雞依確認後的對應歸兌。申不歸兌，而歸坤。",
+        "note_en": "The inscription ends at the west and does not write “the month of You at the autumn equinox.” The Rooster is kept with Dui. Shen is kept with Kun, not with Dui."
+      },
+      {
+        "key": "qian",
+        "zh_hant": "乾",
+        "en": "Qian",
+        "pinyin": "Qian",
+        "symbol": "☰",
+        "poster_label_zh_hans": null,
+        "poster_inscription_zh_hans": null,
+        "poster_inscription_zh_hant": null,
+        "named_branch": null,
+        "assigned_animals": [
+          "dog",
+          "pig"
+        ],
+        "note_zh": "圖上未檢出「乾為天」的完整句子。戌狗、亥豬依確認後的對應同歸乾。不把亥記到坎。",
+        "note_en": "No complete sentence “Qian is heaven” was found on the poster. Dog and Pig share Qian in the confirmed correspondence. Hai is not kept with Kan."
+      }
+    ],
+    "hour_notes_zh_hans": [
+      "子时夜半，午时日中。",
+      "寅时早旦，戌时暮。",
+      "卯酉为日月之门；子午为阴阳之源。"
+    ],
+    "hour_notes_note_zh": "「寅時早旦，戌時暮」末字在筆勢上近「暮」，也可能是「晚」。這三句是時辰口訣，不是卦象歸屬。",
+    "hour_notes_note_en": "In “Yin is early dawn, Xu is dusk,” the last character reads most like 暮 (dusk), and might also be 晚. These three lines are hour sayings, not trigram assignments.",
+    "assignment_zh": "十二對應如下：子坎☵，丑寅艮☶，卯震☳，辰巳巽☴，午離☲，未申坤☷，酉兌☱，戌亥乾☰。卦符寫法：艮為☶，坤為☷。",
+    "assignment_en": "The twelve pairings are: Zi–Kan ☵, Chou and Yin–Gen ☶, Mao–Zhen ☳, Chen and Si–Xun ☴, Wu–Li ☲, Wei and Shen–Kun ☷, You–Dui ☱, Xu and Hai–Qian ☰. Symbols: Gen is ☶, Kun is ☷."
+  }
+}

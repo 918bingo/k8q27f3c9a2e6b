@@ -1,0 +1,35 @@
+.outline-body { padding: 8px 0 80px; }
+.outline-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  padding: 36px 40px 40px;
+  max-width: 46em;
+}
+.outline-panel h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin: 0 0 16px;
+}
+.outline-panel h2 + h2,
+.outline-panel h2:not(:first-child) { margin-top: 32px; }
+.outline-panel p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+.outline-panel ul,
+.outline-panel ol {
+  margin: 0 0 16px 1.2em;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.outline-panel .tools-note { margin-top: 28px; max-width: none; }
+.back-row { margin-top: 20px; }
+
+@media (max-width: 900px) {
+  .outline-panel { padding: 28px 24px 32px; }
+}

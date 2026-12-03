@@ -1,0 +1,1646 @@
+{
+  "rat": {
+    "id": "rat",
+    "order": 1,
+    "phase": "water",
+    "tagline_zh": "地支之首，夜行的小獸。",
+    "tagline_en": "First among the earthly branches; a small creature of the night.",
+    "hero_alt_zh": "子鼠的形象：一隻毛色深灰的鼠，側身坐着，長尾過身。",
+    "hero_alt_en": "The Rat: a dark-grey rat, seated in profile, its tail longer than the body.",
+    "callouts": [
+      {
+        "title_zh": "耳敏",
+        "title_en": "Keen ears",
+        "body_zh": "圖鑒在耳旁標出聽覺靈敏、警覺性高，用來辨認這隻小獸夜間覓路的樣子。",
+        "body_en": "The plate marks the ears as sharp of hearing and quickly alert — a way of recognising how this small creature finds its way at night."
+      },
+      {
+        "title_zh": "鬚感",
+        "title_en": "Whiskers",
+        "body_zh": "觸覺細膩，便於探測路徑與縫隙。舊圖用這一筆，寫出它近地而行的方法。",
+        "body_en": "The whiskers are noted for a fine sense of touch, used to feel a path or a gap. The plate records how it moves close to the ground."
+      },
+      {
+        "title_zh": "善藏",
+        "title_en": "A habit of storing",
+        "body_zh": "圖中常把它畫在糧倉或洞穴裡，記住儲藏與藏匿的習性。這是生活裡的觀察，不是對財富的許諾。",
+        "body_en": "Older pictures often set it in a granary or a burrow, a way of remembering how it hides and keeps what it finds. It is an observation of habit, not a promise of wealth."
+      },
+      {
+        "title_zh": "夜行",
+        "title_en": "Night-going",
+        "body_zh": "晝伏夜出，活動於夜間。這是圖鑒對它活動時段的標注。",
+        "body_en": "It is described as resting by day and coming out after dark. The plate is marking the hours when it is usually seen."
+      },
+      {
+        "title_zh": "尾長",
+        "title_en": "A long tail",
+        "body_zh": "尾長於身，幫助平衡，行動也顯得靈活。",
+        "body_en": "The tail is drawn longer than the body, a mark of balance and a flexible step."
+      }
+    ],
+    "branch_caption_zh": "十二地支由子起算，鼠位列第一。這是時間秩序的起點，不是爭先的評語。",
+    "branch_caption_en": "The twelve earthly branches begin at Zi, and the Rat stands first. It marks the start of the cycle, not a prize for coming first.",
+    "habits": [
+      {
+        "title_zh": "夜間活動",
+        "title_en": "Activity at night",
+        "img": "rat-habits.jpg",
+        "body_zh": "圖鑒畫出月下、牆根與洞穴：夜色裡的行迹，是這隻小獸最常見的活動畫面。夜色掩護，行動也顯得隱秘。",
+        "body_en": "The plate shows moonlight, a wall, and a hole in the masonry: a picture of movement under cover of night. The darkness is part of how the scene is remembered."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "糧倉記憶",
+        "title_en": "Memory of the granary",
+        "img": "rat-memory.jpg",
+        "body_zh": "鼠與穀並置，是農耕生活裡留下的記憶：糧囤、竹筐與掃帚，都是倉邊常見的物件。這是日常聯想，不是對積蓄或財運的保證。",
+        "body_en": "Folk memory sets the rat beside grain — bins, baskets, and the broom by the store. It is a memory of household life, not a promise of stores or fortune."
+      }
+    ],
+    "legend_title_zh": "機敏傳說",
+    "legend_title_en": "A tale of quickness",
+    "legend_img": "rat-legend.jpg",
+    "legend_zh": "民間賽跑的故事裡，鼠借着機敏，在終點處先到，因而排在十二生肖之首。這是用來記住地支起始的傳說，不是對某一類人的定論，也不把機巧說成命運。",
+    "legend_en": "In the familiar race-tale, the Rat, by a quick turn, arrives first and so stands at the head of the twelve. The story is a way of remembering why the cycle begins here. It is not a verdict on anyone's character, and it does not turn cleverness into a promise of fate.",
+    "year_name_zh": "子鼠年",
+    "year_name_en": "Year of the Rat",
+    "year_zh": "生肖紀年以十二年為一輪。輪到子位，便稱子鼠年。它標記的是時間的循環，不是某一年的吉凶判決。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Zi, it is called a Year of the Rat. The name marks a turn in time, not a verdict on a year's fortune.",
+    "symbols": [
+      {
+        "title_zh": "豐收之伴",
+        "title_en": "A companion of the harvest",
+        "img": "rat-symbol1.jpg"
+      },
+      {
+        "title_zh": "夜行之靈",
+        "title_en": "A spirit of the night hours",
+        "img": "rat-symbol2.jpg"
+      },
+      {
+        "title_zh": "穿壁善行",
+        "title_en": "A creature that finds its way through walls",
+        "img": "rat-symbol3.jpg"
+      },
+      {
+        "title_zh": "善積有餘",
+        "title_en": "The memory of stores laid by",
+        "img": "rat-symbol4.jpg"
+      },
+      {
+        "title_zh": "機巧善謀",
+        "title_en": "Quick planning, as a figure in a tale",
+        "img": "rat-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "鼠，夜行，善積，吉利。",
+    "notes_quote_en": "“The rat: night-going, given to storing, and spoken of as auspicious.”",
+    "notes_zh": "這是圖鑒在「本草拾遺」欄留下的舊注，用來記住形象與聯想，不是吉凶的保證，也不是食療或藥性的建議。",
+    "notes_en": "This is the plate's short note in the materia-medica manner, a way of remembering the image and its associations. It is not a guarantee of luck, and it is not medical or dietary advice.",
+    "yijing_source_zh": "周易 · 繫辭",
+    "yijing_source_en": "Yijing, Xici",
+    "yijing_quote_zh": "子者，孳也，萬物孳生。",
+    "yijing_quote_en": "“Zi is zi, the sense of begetting; the ten thousand things come forth.”",
+    "yijing_zh": "圖鑒摘此語，用來記住子位與「孳生」一義，只作經典記憶，不是占斷。",
+    "yijing_en": "The plate quotes this line as a way of remembering Zi and the idea of coming-forth. It is a classical note, not a divination.",
+    "footer_zh": "生肖是民俗記憶，不是命運判詞。",
+    "footer_en": "The zodiac signs are folk memory, not a verdict of fate.",
+    "hour_note_zh": "時辰對應北京時間二十三時至一時。",
+    "hour_note_en": "The double-hour corresponds to 23:00–01:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，鼠屬水，方位取北。",
+    "direction_note_en": "On this site the Rat is placed with Water, and the direction is taken as North.",
+    "bagua": {
+      "set": true,
+      "symbol": "☵",
+      "name": "坎",
+      "meaning": "圖上寫坎為水，陷於北。按生肖與卦象的對應，把坎卦記在子鼠。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☵",
+      "name": "Kan",
+      "meaning": "The poster records Kan as water, sinking in the north. By the present correspondence of sign and trigram, Kan is kept with the Rat. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "ox": {
+    "id": "ox",
+    "order": 2,
+    "phase": "earth",
+    "tagline_zh": "農耕的同伴，穩重的形象。",
+    "tagline_en": "A companion in the fields, and an image of steady weight.",
+    "hero_alt_zh": "丑牛的形象：一頭肩負軛具的耕牛，四蹄踏實。",
+    "hero_alt_en": "The Ox: a plough ox under the yoke, standing on four firm hooves.",
+    "callouts": [
+      {
+        "title_zh": "頭角",
+        "title_en": "The horns",
+        "body_zh": "角形在紋樣裡常被寫成開墾的力氣，也留下堅韌的印象。這是圖像上的寫法，不是對性情的鑑定。",
+        "body_en": "In pattern-work the horns often stand for the strength that opens the ground, and for an impression of endurance. This is a way of drawing the image, not a judgement of temperament."
+      },
+      {
+        "title_zh": "軛具",
+        "title_en": "The yoke",
+        "body_zh": "肩上的軛，記下與人一同耕田的協作。",
+        "body_en": "The yoke on the shoulder records work shared with people in the fields."
+      },
+      {
+        "title_zh": "農具",
+        "title_en": "The plough",
+        "body_zh": "犁鋒翻土，是開墾田疇時最常見的器具。",
+        "body_en": "The plough that turns the soil is the most familiar tool in scenes of opening a field."
+      },
+      {
+        "title_zh": "四蹄",
+        "title_en": "Four hooves",
+        "body_zh": "體格與蹄步，畫成踏實的着地，用來記住穩實的行進。",
+        "body_en": "The body and the four hooves are drawn as a firm tread, a way of remembering a steady step."
+      },
+      {
+        "title_zh": "穀",
+        "title_en": "Grain",
+        "body_zh": "圖中掛着「穀」字牌，並與五穀、牛力並置。這是農事圖像裡的聯想，不是豐收的許諾。",
+        "body_en": "A tag on the plate is marked “grain”, set beside the idea of a full harvest and the ox's labour. It is a farming association, not a promise of plenty."
+      }
+    ],
+    "branch_caption_zh": "丑為地支第二位。牛排在鼠之後，是十二輪裡穩定的一位。",
+    "branch_caption_en": "Chou is the second of the earthly branches. The Ox follows the Rat, a steady figure in the twelve-year round.",
+    "habits": [
+      {
+        "title_zh": "農耕象徵",
+        "title_en": "A farming companion",
+        "img": "ox-habits.jpg",
+        "body_zh": "舊時田間畫面裡，人與牛同在犁後，是農耕社會最常見的生產同伴。",
+        "body_en": "In older pictures of the fields, a person and an ox walk together behind the plough: the most familiar working companion in a farming life."
+      },
+      {
+        "title_zh": "力氣與耐性",
+        "title_en": "Strength and staying power",
+        "img": "ox-habits2.jpg",
+        "body_zh": "圖鑒畫出雙手挽索、木槓承力的場面，用來記住負重與持久的勞動，不是用來衡量某一類人。",
+        "body_en": "The plate shows hands tightening a rope against a wooden bar, a way of remembering a load borne and work that lasts. It is not a measure of any person's character."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "歲時圖像",
+        "title_en": "Images of the farming year",
+        "img": "ox-memory.jpg",
+        "body_zh": "春耕秋收，牛伴四時勞作。這是用動物來記住季節秩序的辦法。",
+        "body_en": "Spring ploughing and the autumn harvest keep the ox beside the work of the four seasons. The animal is a way of remembering the order of the year."
+      }
+    ],
+    "legend_title_zh": "牛背傳說",
+    "legend_title_en": "The child on the ox's back",
+    "legend_img": "ox-legend.jpg",
+    "legend_zh": "童子騎牛、橫笛過村，舊時常見這種悠然的畫面，寄托返璞歸真的想像。這是形象來源，不是對性情作出鑑定。",
+    "legend_en": "A child riding home with a flute is a familiar scene in older pictures, an image of returning to a simpler pace. It is a source of the image, not a judgement of temperament.",
+    "year_name_zh": "丑牛年",
+    "year_name_en": "Year of the Ox",
+    "year_zh": "生肖紀年每十二年一輪。輪到丑位，便稱丑牛年，標記的是循環中的第二個位置。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Chou, it is called a Year of the Ox, the second place in the round.",
+    "symbols": [
+      {
+        "title_zh": "耕作夥伴",
+        "title_en": "A partner in the ploughing",
+        "img": "ox-symbol1.jpg"
+      },
+      {
+        "title_zh": "土地耕耘",
+        "title_en": "The turning of the soil",
+        "img": "ox-symbol2.jpg"
+      },
+      {
+        "title_zh": "穩重踏實",
+        "title_en": "An image of steady weight",
+        "img": "ox-symbol3.jpg"
+      },
+      {
+        "title_zh": "五穀豐登",
+        "title_en": "The association of a full harvest",
+        "img": "ox-symbol4.jpg"
+      },
+      {
+        "title_zh": "任勞擔當",
+        "title_en": "A burden taken on the shoulder",
+        "img": "ox-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "牛，耕田利器，力大而性和。",
+    "notes_quote_en": "“The ox: a tool of the plough, great in strength and even in disposition.”",
+    "notes_zh": "這是圖鑒對農具與體力的記述，用來記住耕田的形象，不是性格鑑定，也不是用藥說明。",
+    "notes_en": "The plate is recording the ox as a farming tool and a figure of strength. It is not a character study, and it is not medical advice.",
+    "yijing_source_zh": "周易 · 繫辭",
+    "yijing_source_en": "Yijing, Xici",
+    "yijing_quote_zh": "丑為土，承載萬物，生化有功。",
+    "yijing_quote_en": "“Chou is Earth: it bears the ten thousand things, and has a part in their coming-to-be.”",
+    "yijing_zh": "圖鑒用來記住丑位屬土、能夠承載的意思。本站五行歸屬亦以牛屬土。這不是命運的判詞。",
+    "yijing_en": "The plate uses this line to remember that Chou belongs to Earth and is said to bear things. This site also places the Ox with Earth. It is not a verdict of fate.",
+    "footer_zh": "動物形象，幫助人記住時間的秩序。",
+    "footer_en": "The animal image helps one remember the order of time.",
+    "hour_note_zh": "時辰對應北京時間一時至三時。",
+    "hour_note_en": "The double-hour corresponds to 01:00–03:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，牛屬土，方位取中央。",
+    "direction_note_en": "On this site the Ox is placed with Earth, and the direction is taken as the Centre.",
+    "bagua": {
+      "set": true,
+      "symbol": "☶",
+      "name": "艮",
+      "meaning": "圖上寫艮為山，止於東北。按生肖與卦象的對應，把艮卦記在丑牛。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☶",
+      "name": "Gen",
+      "meaning": "The poster records Gen as mountain, coming to rest in the northeast. By the present correspondence of sign and trigram, Gen is kept with the Ox. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "tiger": {
+    "id": "tiger",
+    "order": 3,
+    "phase": "wood",
+    "tagline_zh": "山林裡的猛獸，辟邪的紋樣。",
+    "tagline_en": "A fierce beast of the hills, and a pattern used to ward off harm.",
+    "hero_alt_zh": "寅虎的形象：一隻斑紋分明的虎，正步走出林間。",
+    "hero_alt_en": "The Tiger: a striped tiger walking forward from the trees.",
+    "callouts": [
+      {
+        "title_zh": "山林為家",
+        "title_en": "At home in the hills",
+        "body_zh": "圖鑒把它寫成棲於山林、善於隱伏的走獸。勇猛威嚴是畫面裡的氣象，不是對人的評語。",
+        "body_en": "The plate sets it in wooded hills, a beast that knows how to stay hidden. The fierce bearing belongs to the picture, not to a judgement of people."
+      },
+      {
+        "title_zh": "目光",
+        "title_en": "The gaze",
+        "body_zh": "舊圖常畫出目光銳利的一面，用來辨認這隻山林走獸的神情。",
+        "body_en": "Older pictures often mark a keen gaze, a way of recognising the look of this hill creature."
+      },
+      {
+        "title_zh": "虎掌",
+        "title_en": "The paws",
+        "body_zh": "掌大有力，行走時少有聲息，是捕獵形象裡常見的一筆。",
+        "body_en": "The paws are drawn large and sure, and the step is often remembered as almost soundless — a familiar mark in hunting scenes."
+      },
+      {
+        "title_zh": "斑紋",
+        "title_en": "The stripes",
+        "body_zh": "斑紋如山川的紋理，是虎最易辨認的標記，也常見於布帛與建築裝飾。",
+        "body_en": "The stripes, like the grain of hills, are the tiger's most recognisable mark, and they return on cloth and on carved ornament."
+      },
+      {
+        "title_zh": "門神之虎",
+        "title_en": "The tiger at the door",
+        "body_zh": "舊時門上貼虎神門畫，是一種驅邪避祟的歲時習慣。這是民俗紋樣的用途，不是對家宅的保證。",
+        "body_en": "In older households a tiger might be pasted at the door, a seasonal custom for turning harm aside. It is a use of a folk pattern, not a promise made about a house."
+      }
+    ],
+    "branch_caption_zh": "寅為地支第三位。圖鑒以子、丑、寅、卯、辰、巳這一截，標明寅虎所在的順序。",
+    "branch_caption_en": "Yin is the third of the earthly branches. The plate marks the Tiger's place in the early stretch of the cycle, after the Rat and the Ox.",
+    "habits": [
+      {
+        "title_zh": "威猛形象",
+        "title_en": "A fierce image",
+        "img": "tiger-habits.jpg",
+        "body_zh": "圖鑒畫出虎的正面與開聲的姿態，用以記住山中走獸的威儀。這是圖像的寫法，不是性格鑑定。",
+        "body_en": "The plate shows the tiger full-face, in a stance of warning, a way of remembering the bearing of a hill beast. It is a way of drawing, not a study of character."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "山林意象",
+        "title_en": "An image of the hills",
+        "img": "tiger-memory.jpg",
+        "body_zh": "山勢險峻、林深草密，是虎最常見的背景。圖鑒用這類山水，寫出它與山野的關係。",
+        "body_en": "Steep hills and deep woods are the most familiar ground behind the tiger. The plate uses this landscape to set the animal in the wild."
+      },
+      {
+        "title_zh": "紋樣常見",
+        "title_en": "A familiar pattern",
+        "img": "tiger-pattern.jpg",
+        "body_zh": "虎紋與虎形，常見於布帛、器物與建築裝飾之中，是把山中形象搬進日常生活的辦法。",
+        "body_en": "Tiger stripes and tiger forms appear on cloth, on vessels, and in architectural ornament: a way of bringing a hill image into ordinary rooms."
+      }
+    ],
+    "legend_title_zh": "民間守護",
+    "legend_title_en": "A guardian at the door",
+    "legend_img": "tiger-legend.jpg",
+    "legend_zh": "舊時門上貼虎神門畫，用來驅邪避祟、護家安寧。這是歲時與門庭的習慣，圖鑒把它寫成民間守護的記憶，不是對平安的保證。",
+    "legend_en": "Door-gods with tigers were once pasted at the entrance, a custom for turning harm aside and watching the house. The plate records it as a memory of folk protection, not a guarantee of safety.",
+    "year_name_zh": "寅虎年",
+    "year_name_en": "Year of the Tiger",
+    "year_zh": "生肖紀年每十二年一輪。輪到寅位，便稱寅虎年。寅在十二支裡排第三。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Yin, it is called a Year of the Tiger, third among the branches.",
+    "symbols": [
+      {
+        "title_zh": "山林之王",
+        "title_en": "A lord of the wooded hills",
+        "img": "tiger-symbol1.jpg"
+      },
+      {
+        "title_zh": "威猛勇武",
+        "title_en": "A stance of fierce courage",
+        "img": "tiger-symbol2.jpg"
+      },
+      {
+        "title_zh": "守護辟邪",
+        "title_en": "A pattern used to watch the door",
+        "img": "tiger-symbol3.jpg"
+      },
+      {
+        "title_zh": "力量威嚴",
+        "title_en": "An image of force and dignity",
+        "img": "tiger-symbol4.jpg"
+      },
+      {
+        "title_zh": "勇氣象徵",
+        "title_en": "A symbol of courage in ornament",
+        "img": ""
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "山中之君，紋似苓文，能鎮百獸。",
+    "notes_quote_en": "“Lord of the hills; its markings like a herbal vein; said to hold the other beasts in check.”",
+    "notes_zh": "這是圖注對山中形象與斑紋的記述，用來記住虎的位置，不是醫方，也不是對人的封號。",
+    "notes_en": "The note records a hill image and the look of the stripes. It is not a medical prescription, and it is not a title conferred on people.",
+    "yijing_source_zh": "周易 · 乾文言／文言所引",
+    "yijing_source_en": "Yijing, a remembered line",
+    "yijing_quote_zh": "雲從龍，風從虎，聖人作而萬物睹。",
+    "yijing_quote_en": "“Clouds follow the dragon, wind follows the tiger; when the sage arises, the ten thousand things are seen.”",
+    "yijing_zh": "圖鑒在「周易 · 坎卦」一欄寫下這句傳世的話，用來記住虎與風的聯想。本頁只作經典記憶，不據此占斷，也不改寫卦序。",
+    "yijing_en": "The plate places this well-known line in a Yijing panel, as a way of remembering the tiger with the wind. It is kept here as a classical note, not as a reading of a hexagram.",
+    "footer_zh": "講形象來源，不寫性格定論。",
+    "footer_en": "These notes speak of the origins of an image; they do not fix a character.",
+    "hour_note_zh": "時辰對應北京時間三時至五時。",
+    "hour_note_en": "The double-hour corresponds to 03:00–05:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，虎屬木，方位取東。",
+    "direction_note_en": "On this site the Tiger is placed with Wood, and the direction is taken as East.",
+    "bagua": {
+      "set": true,
+      "symbol": "☶",
+      "name": "艮",
+      "meaning": "圖上寫艮為山，止於東北。按生肖與卦象的對應，把艮卦記在寅虎。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☶",
+      "name": "Gen",
+      "meaning": "The poster records Gen as mountain, coming to rest in the northeast. By the present correspondence of sign and trigram, Gen is kept with the Tiger. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "rabbit": {
+    "id": "rabbit",
+    "order": 4,
+    "phase": "wood",
+    "tagline_zh": "月宮的想像，溫和的民俗。",
+    "tagline_en": "An image of the moon palace, and a gentle thread in folk memory.",
+    "hero_alt_zh": "卯兔的形象：一隻白兔坐在草間，背後是一輪滿月。",
+    "hero_alt_en": "The Rabbit: a white rabbit seated in the grass, a full moon behind it.",
+    "callouts": [
+      {
+        "title_zh": "長耳",
+        "title_en": "Long ears",
+        "body_zh": "耳長而直，圖鑒標出善聽四方，用來辨認這隻小獸的形貌。",
+        "body_en": "The ears are long and upright. The plate marks them as open to every side, a way of recognising the animal's form."
+      },
+      {
+        "title_zh": "月宮之象",
+        "title_en": "An image of the moon palace",
+        "body_zh": "搗藥的傳說，寄托着對月宮的想像。這是故事裡的畫面，不是對長生的許諾。",
+        "body_en": "The tale of pounding herbs in the moon is a way of imagining the moon palace. It is a picture from a story, not a promise of long life."
+      },
+      {
+        "title_zh": "善跳躍",
+        "title_en": "A leaping step",
+        "body_zh": "後腿強健，奔跳迅捷，是這隻草食小獸最易看見的動作。",
+        "body_en": "The hind legs are drawn strong, and the leap is quick — the most familiar motion of this small grazing animal."
+      },
+      {
+        "title_zh": "草叢棲居",
+        "title_en": "Among the grasses",
+        "body_zh": "喜食野草，棲於草本之間。圖中常見野蒿、車前與三葉的葉子，寫出它與草木的關係。",
+        "body_en": "It is shown feeding on wild herbs and living among plants. Mugwort, plantain and clover often appear beside it, a way of setting it in the grass."
+      },
+      {
+        "title_zh": "地支標記",
+        "title_en": "The mark of the branch",
+        "body_zh": "卯為地支第四位，對應清晨時分。圖鑒把時辰與這隻小獸放在一起記。",
+        "body_en": "Mao is the fourth earthly branch, and answers to the early morning. The plate remembers the animal together with that hour."
+      }
+    ],
+    "branch_caption_zh": "卯，地支第四位，對應清晨五時至七時（北京時間）。子丑寅卯這一截，標明它在十二支裡的位置。",
+    "branch_caption_en": "Mao is the fourth of the earthly branches, and answers to 05:00–07:00, Beijing time. It stands in the early stretch of the cycle.",
+    "habits": [
+      {
+        "title_zh": "草食小獸",
+        "title_en": "A small grazing animal",
+        "img": "rabbit-habits.jpg",
+        "body_zh": "圖鑒畫出野蒿、車前草與三葉草，寫明以草為食。溫和是畫面給出的印象，不是對人的性情標籤。",
+        "body_en": "The plate shows mugwort, plantain and clover, and notes a diet of herbs. Gentleness here is an impression in the picture, not a label for a person's temperament."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "民俗紋樣",
+        "title_en": "A pattern in embroidery",
+        "img": "rabbit-memory.jpg",
+        "body_zh": "兔紋入繡，常見於歲時的織物，寄托團圓美好的想像。這是紋樣裡的願望，不是對團圓的保證。",
+        "body_en": "Rabbit patterns enter embroidery and festival cloth, carrying a wish for family reunion. The wish belongs to the pattern, not to a promise."
+      },
+      {
+        "title_zh": "節令聯想",
+        "title_en": "A festival association",
+        "img": "rabbit-festival.jpg",
+        "body_zh": "正月十五元宵夜，花燈映月，也常見兔燈與湯圓的畫面，用來記住上元的節令。",
+        "body_en": "On the night of the Lantern Festival, the fifteenth of the first month, rabbit lanterns and the full moon are often set together, a way of remembering that feast."
+      }
+    ],
+    "legend_title_zh": "月兔傳說",
+    "legend_title_en": "The rabbit in the moon",
+    "legend_img": "rabbit-legend.jpg",
+    "legend_zh": "嫦娥奔月、玉兔隨行、搗藥成仙，是久傳民間的故事。圖鑒把它寫成月宮想像的來源。傳說歸傳說，觀察歸觀察。",
+    "legend_en": "Chang'e fleeing to the moon, the jade rabbit going with her, and the pounding of herbs, are long-told tales. The plate keeps them as the source of a moon-palace image. Let legend remain legend, and observation remain observation.",
+    "year_name_zh": "卯兔年",
+    "year_name_en": "Year of the Rabbit",
+    "year_zh": "生肖紀年每十二年一輪。輪到卯位，便稱卯兔年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Mao, it is called a Year of the Rabbit.",
+    "symbols": [
+      {
+        "title_zh": "草本生機",
+        "title_en": "The life of herbs",
+        "img": "rabbit-symbol1.jpg"
+      },
+      {
+        "title_zh": "月亮清輝",
+        "title_en": "The clear light of the moon",
+        "img": "rabbit-symbol2.jpg"
+      },
+      {
+        "title_zh": "靈藥長生",
+        "title_en": "Herbs of long life, in a tale",
+        "img": "rabbit-symbol3.jpg"
+      },
+      {
+        "title_zh": "團圓燈火",
+        "title_en": "Lanterns of reunion",
+        "img": "rabbit-symbol4.jpg"
+      },
+      {
+        "title_zh": "溫和吉祥",
+        "title_en": "A gentle, festive association",
+        "img": "rabbit-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "兔肉味甘，性涼，古人亦有食用記錄。",
+    "notes_quote_en": "“Rabbit meat was recorded as sweet in flavour and cooling in nature; older writers also noted it as food.”",
+    "notes_zh": "這是文獻裡對性味與食用的舊時記錄，只說明古人曾經這樣寫下，不是今日的食療或藥性建議。",
+    "notes_en": "This is a historical note on flavour and use, as older writers once recorded it. It is not dietary or medical advice for today.",
+    "yijing_source_zh": "節令札記",
+    "yijing_source_en": "A seasonal note from the plate",
+    "yijing_quote_zh": "卯時日出，萬物蘇醒，草木初萌。",
+    "yijing_quote_en": "“At the hour of Mao the sun rises; the ten thousand things stir, and the plants first put out their shoots.”",
+    "yijing_zh": "圖鑒在這一欄沒有摘錄周易原文，而寫下卯時與清晨草木的節令記憶。本頁照圖鑒原樣收錄，不另撰卦辭。",
+    "yijing_en": "The plate does not quote the Yijing in this panel. It keeps a seasonal note on the Mao hour and the first green of morning. The page follows the plate, and does not invent a hexagram line.",
+    "footer_zh": "傳說歸傳說，觀察歸觀察。",
+    "footer_en": "Let legend remain legend, and observation remain observation.",
+    "hour_note_zh": "時辰對應北京時間五時至七時。",
+    "hour_note_en": "The double-hour corresponds to 05:00–07:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，兔屬木，方位取東。",
+    "direction_note_en": "On this site the Rabbit is placed with Wood, and the direction is taken as East.",
+    "bagua": {
+      "set": true,
+      "symbol": "☳",
+      "name": "震",
+      "meaning": "圖上記震為雷，動於東方，並寫明春分卯月。因此把震卦記在兔這一支。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☳",
+      "name": "Zhen",
+      "meaning": "The poster records Zhen as thunder, moving in the east, and names the month of Mao at the spring equinox. The trigram Zhen is therefore kept with the Rabbit. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "dragon": {
+    "id": "dragon",
+    "order": 5,
+    "phase": "earth",
+    "tagline_zh": "唯一的神獸，雨水的想像。",
+    "tagline_en": "The only divine beast among the twelve, and an image of rain.",
+    "hero_alt_zh": "辰龍的形象：一條青綠色的龍，盤桓在雲氣之中。",
+    "hero_alt_en": "The Dragon: a green-blue dragon turning in the clouds.",
+    "callouts": [
+      {
+        "title_zh": "龍角",
+        "title_en": "The horns",
+        "body_zh": "角作鹿角形，圖鑒寫成祥瑞與天象相通的記號。這是紋樣裡的聯想，不是吉凶的保證。",
+        "body_en": "The horns are drawn in the shape of a deer's. The plate marks them as a sign of auspicious weather and a link with the sky. It is an association in ornament, not a promise of fortune."
+      },
+      {
+        "title_zh": "龍鱗",
+        "title_en": "The scales",
+        "body_zh": "身覆魚鱗，寓意水行與潤澤。龍是把多種動物的特徵合在一起的神獸形象。",
+        "body_en": "The body is covered in fish-like scales, a way of remembering travel through water and the wetting of the land. The dragon is a composite divine beast, not a species in nature."
+      },
+      {
+        "title_zh": "雲雨",
+        "title_en": "Cloud and rain",
+        "body_zh": "興雲布雨、滋養萬物，是龍最常見的想像。用來記住雨水與江河，不是對年成的許諾。",
+        "body_en": "Raising clouds and sending rain, and so feeding the ten thousand things, is the dragon's most familiar image. It remembers rain and rivers, and does not promise a harvest."
+      },
+      {
+        "title_zh": "神龍形象",
+        "title_en": "A composite form",
+        "body_zh": "中華傳統裡的神獸，融合多物之美：這是文化符號，不是自然物種。",
+        "body_en": "In the Chinese tradition it is a divine beast that joins the features of many creatures. It is a cultural sign, not a species in nature."
+      },
+      {
+        "title_zh": "江河之象",
+        "title_en": "An image of the rivers",
+        "body_zh": "與江河湖海相應，象徵水源的流動。圖鑒並畫出龍行水脈的示意。",
+        "body_en": "It is set in correspondence with rivers, lakes and seas, a sign of moving water. The plate also sketches the idea of a dragon travelling the waterways."
+      }
+    ],
+    "branch_caption_zh": "辰為第五位。圖鑒寫：辰為第五位，連接東方與中央。本站五行歸屬依地支，龍屬土，方位取中央；圖鑒同時記下辰在傳統方位裡偏東、通江海的說法。兩種記法並存，供辨認，不是相互否定。",
+    "branch_caption_en": "Chen is the fifth of the branches. The plate notes that Chen joins East and Centre. This site places the Dragon with Earth, and takes the direction as the Centre; the plate also records a traditional placing of Chen toward the east, in touch with rivers and the sea. Both notes are kept for recognition; they are not set against each other.",
+    "habits": [
+      {
+        "title_zh": "行雨想像",
+        "title_en": "An image of bringing rain",
+        "img": "dragon-habits.jpg",
+        "body_zh": "雲從龍起，雨隨龍降，潤澤四方。這是雨水的想像，用來記住龍與天候的關係。",
+        "body_en": "Clouds are said to rise with the dragon, and rain to fall in its wake, wetting the four quarters. It is an image of rain, a way of remembering the dragon with the weather."
+      },
+      {
+        "title_zh": "水脈象徵",
+        "title_en": "The courses of the waters",
+        "img": "",
+        "body_zh": "圖鑒以江河示意，寫下江河湖海皆龍之所行。這是地理想像與文化符號，不是對河道的實測圖。",
+        "body_en": "The plate sketches river courses and notes that rivers, lakes and seas are where the dragon travels. It is a cultural geography, not a measured map."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "龍紋圖像",
+        "title_en": "Dragon ornament",
+        "img": "dragon-pattern.jpg",
+        "body_zh": "龍紋多見於器物與建築，寄托祥瑞的想像。這是裝飾裡的願望，不是對際遇的保證。",
+        "body_en": "Dragon patterns are common on vessels and in architecture, carrying a wish for good signs. The wish belongs to the ornament, not to a promise about one's fortunes."
+      }
+    ],
+    "legend_title_zh": "神話動物",
+    "legend_title_en": "A creature of myth",
+    "legend_img": "dragon-legend.jpg",
+    "legend_zh": "能變化、能騰躍、能興雲致雨，是傳說裡反覆出現的本領。圖鑒把它寫成十二生肖裡唯一的神獸。龍是文化符號，不是自然物種。",
+    "legend_en": "The tales return to a creature that can change form, leap through the clouds, and raise rain. The plate records it as the only divine beast among the twelve. The dragon is a cultural sign, not a species in nature.",
+    "year_name_zh": "辰龍年",
+    "year_name_en": "Year of the Dragon",
+    "year_zh": "生肖紀年每十二年一輪。輪到辰位，便稱辰龍年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Chen, it is called a Year of the Dragon.",
+    "symbols": [
+      {
+        "title_zh": "祥瑞之兆",
+        "title_en": "A sign of good omen, in ornament",
+        "img": "dragon-symbol1.jpg"
+      },
+      {
+        "title_zh": "興雲布雨",
+        "title_en": "Clouds raised, rain sent",
+        "img": "dragon-symbol2.jpg"
+      },
+      {
+        "title_zh": "江河之神",
+        "title_en": "A spirit of the rivers",
+        "img": "dragon-symbol3.jpg"
+      },
+      {
+        "title_zh": "王權象徵",
+        "title_en": "A sign of royal authority, in pattern",
+        "img": "dragon-symbol4.jpg"
+      },
+      {
+        "title_zh": "文化傳承",
+        "title_en": "A form passed down in culture",
+        "img": "dragon-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "典籍記載",
+    "notes_source_en": "A note from the received books",
+    "notes_quote_zh": "鱗蟲之長，能幽能明，能細能巨，能短能長。",
+    "notes_quote_en": "“Chief of the scaled creatures: able to be hidden or visible, fine or vast, short or long.”",
+    "notes_zh": "這是舊籍對龍之變化的記述，用來記住神獸的想像，不是生物學的觀察。",
+    "notes_en": "This is how older books described the dragon's changes of form. It is a way of remembering a mythical image, not a biological observation.",
+    "yijing_source_zh": "民俗印記",
+    "yijing_source_en": "A folk imprint from the plate",
+    "yijing_quote_zh": "舞龍祈雨，祭龍敬水，世代相傳。",
+    "yijing_quote_en": "“Dragon dances to ask for rain, offerings that honour the waters: a custom handed down from generation to generation.”",
+    "yijing_zh": "圖鑒右側沒有摘錄周易原文，而記下舞龍與祭水的民俗。本頁照圖鑒收錄；「雲從龍」一語見於虎頁所引。",
+    "yijing_en": "The plate does not quote the Yijing in this panel. It records the folk customs of the dragon dance and offerings to water. A related classical line, “clouds follow the dragon,” is kept on the Tiger page.",
+    "footer_zh": "龍是文化符號，不是自然物種。",
+    "footer_en": "The dragon is a cultural sign, not a species in nature.",
+    "hour_note_zh": "時辰對應北京時間七時至九時。",
+    "hour_note_en": "The double-hour corresponds to 07:00–09:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，龍屬土，方位取中央。圖鑒並記辰在傳統方位裡偏東。",
+    "direction_note_en": "On this site the Dragon is placed with Earth, and the direction is taken as the Centre. The plate also notes a traditional placing of Chen toward the east.",
+    "bagua": {
+      "set": true,
+      "symbol": "☴",
+      "name": "巽",
+      "meaning": "圖上寫巽為風，入於東南。按生肖與卦象的對應，把巽卦記在辰龍。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☴",
+      "name": "Xun",
+      "meaning": "The poster records Xun as wind, entering in the southeast. By the present correspondence of sign and trigram, Xun is kept with the Dragon. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "snake": {
+    "id": "snake",
+    "order": 6,
+    "phase": "fire",
+    "tagline_zh": "蜿蜒的身形，隱秘的圖像。",
+    "tagline_en": "A winding form, and an image of what stays hidden.",
+    "hero_alt_zh": "巳蛇的形象：一條青綠色的蛇，在草叢間抬起頭部。",
+    "hero_alt_en": "The Snake: a green snake lifting its head among the grasses.",
+    "callouts": [
+      {
+        "title_zh": "信子",
+        "title_en": "The tongue",
+        "body_zh": "分叉的信子，用來感知氣味與震動。這是對形態的標注。",
+        "body_en": "The forked tongue is marked as a way of sensing scent and vibration. The plate is noting a feature of the form."
+      },
+      {
+        "title_zh": "鱗片",
+        "title_en": "The scales",
+        "body_zh": "覆瓦狀的鱗片，光滑而有光澤，是辨認這類走獸的表面特徵。",
+        "body_en": "The scales lie like overlapping tiles, smooth and faintly glossy: a surface by which the creature is recognised."
+      },
+      {
+        "title_zh": "蜿蜒身形",
+        "title_en": "A winding body",
+        "body_zh": "身形柔軟修長，行進時走出曲線。圖鑒把它寫成優美的軌跡，不是對人的形容。",
+        "body_en": "The body is long and supple, and the path it takes is a curve. The plate records an elegant track, not a description of a person."
+      },
+      {
+        "title_zh": "草叢隱藏",
+        "title_en": "Hidden in the grass",
+        "body_zh": "善於隱於草木，行動顯得隱秘。這是棲息習性的觀察。",
+        "body_en": "It is shown as given to hiding among plants, its movement kept out of sight. This is an observation of habitat."
+      },
+      {
+        "title_zh": "地支標記",
+        "title_en": "The mark of the branch",
+        "body_zh": "地支為巳，時在巳時，對應北京時間九時至十一時。",
+        "body_en": "The earthly branch is Si, and the double-hour is the hour of Si, 09:00–11:00, Beijing time."
+      }
+    ],
+    "branch_caption_zh": "巳排在第六，承前啟後。圖鑒另記傳統方位為東南、季節為夏初；本站五行歸屬依地支，蛇屬火，方位取南。兩種記法並存。",
+    "branch_caption_en": "Si stands sixth, carrying the count forward. The plate also notes a traditional direction of southeast and the season of early summer. This site places the Snake with Fire, and takes the direction as South. Both notes are kept.",
+    "habits": [
+      {
+        "title_zh": "蜿蜒形態",
+        "title_en": "A winding movement",
+        "img": "snake-habits.jpg",
+        "body_zh": "行進如波，沿曲線前行。圖鑒用這一筆，寫出蛇最易辨認的運動方式。",
+        "body_en": "It moves like a wave, following a curve. The plate uses this line to record the motion by which a snake is most easily recognised."
+      },
+      {
+        "title_zh": "形態與運動",
+        "title_en": "Forms of motion",
+        "img": "snake-motion.jpg",
+        "body_zh": "圖中分出直行、曲行與盤曲三種姿態，便於以形態識別，而不是以故事去指定性格。",
+        "body_en": "The plate distinguishes a straight course, a winding course, and a coiled rest, so the animal can be recognised by its form, not given a character by a tale."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "蛻皮意象",
+        "title_en": "The shedding of the skin",
+        "img": "snake-memory.jpg",
+        "body_zh": "定期蛻皮，在圖鑒裡被寫成更新與變化的象徵。這是對生物習性的觀察，上升為形象，不是對運勢轉變的許諾。",
+        "body_en": "The regular shedding of the skin is kept on the plate as an image of renewal and change. It begins as an observation of a living habit, and should not be read as a promise of a change in fortune."
+      },
+      {
+        "title_zh": "草木環境",
+        "title_en": "Among plants and fields",
+        "img": "snake-habitat.jpg",
+        "body_zh": "喜棲草叢、灌木、田野與山地。這是對棲息環境的記錄。",
+        "body_en": "It is shown among grasses, shrubs, fields and hill ground. The plate is recording a habitat."
+      }
+    ],
+    "legend_title_zh": "民俗記憶",
+    "legend_title_en": "A folk remembrance",
+    "legend_img": "snake-memory.jpg",
+    "legend_zh": "圖鑒在民俗一欄寫道：蛇常與豐收、護宅、驅邪等意象相連。這是歲時與紋樣裡的聯想，用來以故事記憶，不是對收成或家宅的保證。",
+    "legend_en": "The plate notes that the snake is often joined, in folk images, with a full harvest, with watching the house, and with turning harm aside. These are associations in festival and ornament, a way of remembering through a story, not a guarantee about a crop or a home.",
+    "year_name_zh": "巳蛇年",
+    "year_name_en": "Year of the Snake",
+    "year_zh": "生肖紀年每十二年一輪。輪到巳位，便稱巳蛇年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Si, it is called a Year of the Snake.",
+    "symbols": [
+      {
+        "title_zh": "生長更新",
+        "title_en": "Growth and renewal",
+        "img": "snake-symbol1.jpg"
+      },
+      {
+        "title_zh": "智慧隱秘",
+        "title_en": "An image of hidden knowing",
+        "img": "snake-symbol2.jpg"
+      },
+      {
+        "title_zh": "火之靈動",
+        "title_en": "The liveliness of Fire, as a seasonal attribute",
+        "img": "snake-symbol3.jpg"
+      },
+      {
+        "title_zh": "守護辟邪",
+        "title_en": "A watching, warding association",
+        "img": "snake-symbol4.jpg"
+      },
+      {
+        "title_zh": "循環往復",
+        "title_en": "A cycle that returns",
+        "img": "snake-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "蛇，性靈動，形柔而能匿，多棲草木間。",
+    "notes_quote_en": "“The snake: lively in nature, soft in form and able to hide, often living among plants.”",
+    "notes_zh": "這是圖注對形態與棲息的記述，不是性格標籤，也不是藥用說明。",
+    "notes_en": "The note records form and habitat. It is not a label of character, and it is not a medical instruction.",
+    "yijing_source_zh": "地支巳位",
+    "yijing_source_en": "The Si place, as the plate records it",
+    "yijing_quote_zh": "方向：東南。時辰：巳時（九至十一時）。五行：火。季節：夏初。",
+    "yijing_quote_en": "“Direction: southeast. Double-hour: Si (09:00–11:00). Five phases: Fire. Season: early summer.”",
+    "yijing_zh": "圖鑒在這一欄以時位表記下巳的傳統標記，沒有另摘周易原文。本站五行仍依地支屬火，方位取南，並保留圖鑒的東南與夏初記錄。",
+    "yijing_en": "The plate records Si with a time-and-place table, and does not quote the Yijing here. This site still places the Snake with Fire and takes the direction as South, while keeping the plate's notes of southeast and early summer.",
+    "footer_zh": "用形態識別，用故事記憶。",
+    "footer_en": "Recognise it by its form; remember it through a story.",
+    "hour_note_zh": "時辰對應北京時間九時至十一時。",
+    "hour_note_en": "The double-hour corresponds to 09:00–11:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，蛇屬火，方位取南。圖鑒並記傳統方位為東南。",
+    "direction_note_en": "On this site the Snake is placed with Fire, and the direction is taken as South. The plate also notes a traditional direction of southeast.",
+    "bagua": {
+      "set": true,
+      "symbol": "☴",
+      "name": "巽",
+      "meaning": "圖上寫巽為風，入於東南。按生肖與卦象的對應，把巽卦記在巳蛇。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☴",
+      "name": "Xun",
+      "meaning": "The poster records Xun as wind, entering in the southeast. By the present correspondence of sign and trigram, Xun is kept with the Snake. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "horse": {
+    "id": "horse",
+    "order": 7,
+    "phase": "fire",
+    "tagline_zh": "善跑的動物，交通的記憶。",
+    "tagline_en": "An animal made for running, and a memory of the road.",
+    "hero_alt_zh": "午馬的形象：一匹鞍韂齊備的馬，在驛路上奔馳。",
+    "hero_alt_en": "The Horse: a saddled horse in mid-gallop on a post road.",
+    "callouts": [
+      {
+        "title_zh": "鬃毛",
+        "title_en": "The mane",
+        "body_zh": "隨風飛揚，圖鑒寫成奔騰不息的印象。",
+        "body_en": "The mane is drawn flying in the wind, an impression of a run that does not easily stop."
+      },
+      {
+        "title_zh": "鞍韂",
+        "title_en": "Saddle and tack",
+        "body_zh": "鞍韂是驛旅所需，用來負載遠行。這是交通史上的器具，不是對使命的誇飾。",
+        "body_en": "Saddle and tack belong to travel on the post road, and to a load carried far. They are the gear of transport, not a flourish about destiny."
+      },
+      {
+        "title_zh": "地支 · 午",
+        "title_en": "The branch Wu",
+        "body_zh": "居正午之位，陽氣正盛。請與天干「戊」區分開：此處的午，是地支，對應生肖馬。",
+        "body_en": "It occupies the place of high noon, when yang is at its height. Do not confuse this Wu — the earthly branch, the Horse — with the heavenly stem Wu."
+      },
+      {
+        "title_zh": "蹄力",
+        "title_en": "The hooves",
+        "body_zh": "善奔跑，也能負重遠行。圖鑒用蹄力記住它的行動與耐力。",
+        "body_en": "It is drawn as a runner, and also as a bearer of loads on a long road. The plate uses the hooves to remember motion and stamina."
+      },
+      {
+        "title_zh": "路線記號",
+        "title_en": "Marks along the road",
+        "body_zh": "驛路相連，馬蹄為證。路邊的石刻與里程，是交通記憶的一部分。",
+        "body_en": "Post roads join one place to another, and the hoofprint is their evidence. Stones and mile-marks along the way are part of that memory of travel."
+      }
+    ],
+    "branch_caption_zh": "午為地支第七位。時在正午，對應北京時間十一時至十三時。此「午」為地支，不是天干的「戊」。",
+    "branch_caption_en": "Wu is the seventh earthly branch, and answers to high noon, 11:00–13:00, Beijing time. This Wu is the earthly branch, not the heavenly stem of the same Latin spelling.",
+    "habits": [
+      {
+        "title_zh": "奔跑形象",
+        "title_en": "The image of a gallop",
+        "img": "horse-habits.jpg",
+        "body_zh": "圖鑒畫出疾馳的馬群，寫成行動與速度的記憶。",
+        "body_en": "The plate shows horses at a gallop, a way of remembering motion and speed."
+      },
+      {
+        "title_zh": "古代交通",
+        "title_en": "Travel in earlier times",
+        "img": "horse-memory.jpg",
+        "body_zh": "車馬曾是主要的交通工具，通達四方。這是交通史裡的畫面。",
+        "body_en": "Carriage and horse were once a chief means of travel, reaching the four quarters. The plate is keeping a picture from the history of the road."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "驛路記憶",
+        "title_en": "Memory of the post road",
+        "img": "horse-legend.jpg",
+        "body_zh": "驛站相連，傳遞文書與信息。馬在這裡是交通與通信的同伴，不是某一個使命的象徵保證。",
+        "body_en": "Post stations once stood along the road, carrying letters and news. The horse is remembered here as a companion of travel and of messages, not as a guarantee of any particular errand."
+      }
+    ],
+    "legend_title_zh": "驛路記憶",
+    "legend_title_en": "The post road",
+    "legend_img": "horse-legend.jpg",
+    "legend_zh": "圖鑒畫出執旗騎行的驛卒與遠處的關城，用來記住文書傳遞的舊時路途。生肖在這裡連接的是時間、動物與故事。",
+    "legend_en": "The plate shows a rider with a post flag and a distant pass, a way of remembering the old roads along which letters travelled. Here the zodiac joins an hour, an animal, and a story.",
+    "year_name_zh": "午馬年",
+    "year_name_en": "Year of the Horse",
+    "year_zh": "生肖紀年每十二年一輪。輪到午位，便稱午馬年。午為正午的標記，對應北京時間十一時至十三時。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Wu — the earthly branch — it is called a Year of the Horse. Wu also marks high noon, 11:00–13:00, Beijing time.",
+    "symbols": [
+      {
+        "title_zh": "正午之時",
+        "title_en": "The hour of noon",
+        "img": "horse-symbol1.jpg"
+      },
+      {
+        "title_zh": "驛路通達",
+        "title_en": "Roads that join one place to another",
+        "img": "horse-symbol2.jpg"
+      },
+      {
+        "title_zh": "奔跑的姿態",
+        "title_en": "The stance of a gallop",
+        "img": "horse-symbol3.jpg"
+      },
+      {
+        "title_zh": "負載前行",
+        "title_en": "A load carried forward",
+        "img": "horse-symbol4.jpg"
+      },
+      {
+        "title_zh": "傳遞的使命",
+        "title_en": "The work of carrying word",
+        "img": ""
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "馬，善行遠道，助人致遠。",
+    "notes_quote_en": "“The horse: given to travelling far, and to helping a person reach a distant place.”",
+    "notes_zh": "這是圖注對遠行與助力的記述，用來記住交通裡的同伴，不是對前程的許諾。",
+    "notes_en": "The note records a companion of long travel. It is a memory of the road, not a promise about anyone's future.",
+    "yijing_source_zh": "周易 · 說卦",
+    "yijing_source_en": "Yijing, Shuogua",
+    "yijing_quote_zh": "於馬也，善行而不息。",
+    "yijing_quote_en": "“As for the horse: given to travelling, and not coming to rest.”",
+    "yijing_zh": "圖鑒在「周易 · 說卦」欄寫下這句，用來記住午位善行的形象。本頁照圖鑒收錄，只作經典記憶，不是占斷。",
+    "yijing_en": "The plate places this line under Shuogua, as a way of remembering the Horse as a traveller. It is kept here as a classical note, not as a divination.",
+    "footer_zh": "生肖連接的是時間、動物與故事。",
+    "footer_en": "The zodiac joins an hour, an animal, and a story.",
+    "hour_note_zh": "時辰對應北京時間十一時至十三時。此處「午」為地支，不是天干「戊」。",
+    "hour_note_en": "The double-hour corresponds to 11:00–13:00, Beijing time. The name Wu here is the earthly branch, not the heavenly stem.",
+    "direction_note_zh": "本站依地支五行，馬屬火，方位取南。",
+    "direction_note_en": "On this site the Horse is placed with Fire, and the direction is taken as South.",
+    "bagua": {
+      "set": true,
+      "symbol": "☲",
+      "name": "離",
+      "meaning": "圖上記離為火，明於南方，並寫明夏至午月。因此把離卦記在馬這一支。這是時辰與卦象的對應，不是性格或運勢的斷語。此處「午」為地支，不是天干「戊」。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☲",
+      "name": "Li",
+      "meaning": "The poster records Li as fire, shining in the south, and names the month of Wu at the summer solstice. The trigram Li is therefore kept with the Horse. This is a correspondence of hour and trigram, not a verdict on character or fortune. This Wu is the earthly branch, not the heavenly stem Wu (戊)."
+    }
+  },
+  "goat": {
+    "id": "goat",
+    "order": 8,
+    "phase": "earth",
+    "tagline_zh": "群居的紋樣，祭禮裡的形象。",
+    "tagline_en": "A creature of the flock, and a pattern in rites of offering.",
+    "hero_alt_zh": "未羊的形象：一隻彎角的白羊，身後是一片牧地。",
+    "hero_alt_en": "The Goat: a white, curved-horn goat, with pasture behind it.",
+    "callouts": [
+      {
+        "title_zh": "彎角",
+        "title_en": "The curved horns",
+        "body_zh": "角多呈彎曲，形態因品種而異。圖鑒另畫出彎角、螺旋與短角的分別。",
+        "body_en": "The horns are often curved, and the shape varies with the breed. The plate also distinguishes curved, spiral and short horns."
+      },
+      {
+        "title_zh": "毛被",
+        "title_en": "The fleece",
+        "body_zh": "毛被厚實，用以禦寒。這是形貌上的記錄。",
+        "body_en": "The fleece is drawn thick, a coat against the cold. The plate is recording the look of the animal."
+      },
+      {
+        "title_zh": "擅攀緣",
+        "title_en": "A gift for climbing",
+        "body_zh": "善走山坡，適應地形。這是對活動習性的觀察。",
+        "body_en": "It is shown as sure on a slope, at home on uneven ground. This is an observation of habit."
+      },
+      {
+        "title_zh": "喜群居",
+        "title_en": "Life in a flock",
+        "body_zh": "常結群活動。圖中的牧地與同伴，寫出群居的場面，不是用來要求某一類人合群。",
+        "body_en": "It is often shown moving as a flock. The pasture and the companions record a scene of living together; they are not a demand that any person be sociable."
+      },
+      {
+        "title_zh": "群居印象",
+        "title_en": "A pastoral scene",
+        "body_zh": "圖鑒在身旁畫出牧地與其他的羊，用來記住這一種常見的生活畫面。",
+        "body_en": "The plate sets other goats in the pasture beside it, a way of remembering a familiar living scene."
+      }
+    ],
+    "branch_caption_zh": "未為地支第八位，對應生肖羊。不同地區稱羊、山羊或綿羊，請按民俗語境理解。",
+    "branch_caption_en": "Wei is the eighth earthly branch, and answers to this sign. In different places the animal is called a sheep, a goat, or a ram; read it in the folk language of the place.",
+    "habits": [
+      {
+        "title_zh": "群居動物",
+        "title_en": "An animal of the flock",
+        "img": "goat-habits.jpg",
+        "body_zh": "成群活動、分工有序，是牧地裡常見的場面。圖鑒用這一筆寫出合群與守序的圖像，不是對人的訓誡。",
+        "body_en": "Moving as a flock, each to a place, is a familiar scene in pasture. The plate records an image of living together, not a lecture aimed at people."
+      },
+      {
+        "title_zh": "毛與角",
+        "title_en": "Fleece and horns",
+        "img": "goat-horns.jpg",
+        "body_zh": "角的形態因品種而異，毛亦有捲毛、半細與長毛之別。這是觀察與分類，不是品評。",
+        "body_en": "Horn-shapes vary with the breed, and the fleece may be crimped, mid-fine or long. The plate is observing and distinguishing, not ranking."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "禮儀圖像",
+        "title_en": "An image in rite",
+        "img": "goat-legend.jpg",
+        "body_zh": "羊在祭祀與禮儀的紋樣裡常見，寄托吉祥與美好的想像。這是祭禮中的形象，不是對祈願結果的保證。",
+        "body_en": "The goat appears in the patterns of offering and ceremony, carrying a wish for what is well-omened. It is an image in rite, not a guarantee about a prayer."
+      },
+      {
+        "title_zh": "文化印記",
+        "title_en": "A mark in craft",
+        "img": "goat-pattern.jpg",
+        "body_zh": "古器紋樣、剪紙與壁畫中，常見羊的形象，是把牧地裡的動物請進禮器與年畫的辦法。",
+        "body_en": "On ancient vessels, in paper-cuts and in wall painting, the goat is a familiar form: a way of bringing a pastoral animal into ritual ware and New Year pictures."
+      }
+    ],
+    "legend_title_zh": "禮儀圖像",
+    "legend_title_en": "The goat in ceremony",
+    "legend_img": "goat-legend.jpg",
+    "legend_zh": "羊在祭祀裡出現，禮器與紋樣也常取羊形。圖鑒把它寫成祭禮中的形象來源。不同地區對羊、山羊或綿羊的稱呼並不一致，請按當地民俗理解。",
+    "legend_en": "The goat appears in offerings, and ritual vessels often take its form. The plate keeps this as a source of the ceremonial image. Names differ — sheep, goat, or ram — and should be read in the folk language of the place.",
+    "year_name_zh": "未羊年",
+    "year_name_en": "Year of the Goat",
+    "year_zh": "生肖紀年每十二年一輪。輪到未位，便稱未羊年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Wei, it is called a Year of the Goat.",
+    "symbols": [
+      {
+        "title_zh": "草木生長",
+        "title_en": "The life of the grasses",
+        "img": "goat-symbol1.jpg"
+      },
+      {
+        "title_zh": "合群守序",
+        "title_en": "A scene of the flock",
+        "img": "goat-symbol2.jpg"
+      },
+      {
+        "title_zh": "祭禮供奉",
+        "title_en": "An offering in rite",
+        "img": "goat-symbol3.jpg"
+      },
+      {
+        "title_zh": "吉祥紋樣",
+        "title_en": "A festive pattern",
+        "img": "goat-symbol4.jpg"
+      },
+      {
+        "title_zh": "衣被溫暖",
+        "title_en": "The warmth of a fleece",
+        "img": "goat-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "羊，性溫，善群，宜飼，可供祭。",
+    "notes_quote_en": "“The goat: even in disposition, given to the flock, suitable to keep, and used in offering.”",
+    "notes_zh": "這是圖注對牧養與祭禮用途的舊時記錄，不是性格鑑定，也不是今日的飼養或祭祀指引。",
+    "notes_en": "The note is an older record of keeping and of ritual use. It is not a character study, and it is not an instruction for rearing or for ceremony today.",
+    "yijing_source_zh": "周易 · 繫辭",
+    "yijing_source_en": "Yijing, Xici",
+    "yijing_quote_zh": "未者，味也，萬物皆成有滋味。",
+    "yijing_quote_en": "“Wei is flavour: the ten thousand things come to completion, and have savour.”",
+    "yijing_zh": "圖鑒摘此語，用來記住未位與「味」、與萬物長成的聯想。只作經典記憶，不是占斷。",
+    "yijing_en": "The plate quotes this line as a way of remembering Wei with flavour, and with things coming to ripeness. It is a classical note, not a divination.",
+    "footer_zh": "不同地區稱羊、山羊或綿羊，請按民俗語境理解。",
+    "footer_en": "In different places this sign is called a sheep, a goat, or a ram; read it in the folk language of the place.",
+    "hour_note_zh": "時辰對應北京時間十三時至十五時。",
+    "hour_note_en": "The double-hour corresponds to 13:00–15:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，羊屬土，方位取中央。",
+    "direction_note_en": "On this site the Goat is placed with Earth, and the direction is taken as the Centre.",
+    "bagua": {
+      "set": true,
+      "symbol": "☷",
+      "name": "坤",
+      "meaning": "圖上寫坤為地，順於南。按生肖與卦象的對應，把坤卦記在未羊。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☷",
+      "name": "Kun",
+      "meaning": "The poster records Kun as earth, yielding in the south. By the present correspondence of sign and trigram, Kun is kept with the Goat. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "monkey": {
+    "id": "monkey",
+    "order": 9,
+    "phase": "metal",
+    "tagline_zh": "靈活的動作，山林的故事。",
+    "tagline_en": "Nimble movement, and stories of the wooded hills.",
+    "hero_alt_zh": "申猴的形象：一隻猴子踏着樹枝，伸手去摘柿子。",
+    "hero_alt_en": "The Monkey: a monkey on a branch, reaching toward persimmons.",
+    "callouts": [
+      {
+        "title_zh": "手敏",
+        "title_en": "Able hands",
+        "body_zh": "善於抓握，靈活取物。這是對肢體能力的觀察。",
+        "body_en": "The hands are marked as sure in their grip, and quick to take hold of a thing. The plate is noting a bodily skill."
+      },
+      {
+        "title_zh": "攀援",
+        "title_en": "Climbing",
+        "body_zh": "善攀爬，行動敏捷，是山林裡最易看見的動作。",
+        "body_en": "It is drawn as a climber, quick in its movement — the most familiar action in the trees."
+      },
+      {
+        "title_zh": "尾長",
+        "title_en": "A long tail",
+        "body_zh": "尾長而有力，有助於平衡。",
+        "body_en": "The tail is long and useful, and helps it keep its balance."
+      },
+      {
+        "title_zh": "喜果",
+        "title_en": "A liking for fruit",
+        "body_zh": "喜食果實，亦喜攀緣。圖中的柿枝，寫出它與山林食物的關係。",
+        "body_en": "It is shown as fond of fruit, and of moving through the branches. The persimmon bough on the plate sets it beside the food of the woods."
+      },
+      {
+        "title_zh": "申位",
+        "title_en": "The Shen place",
+        "body_zh": "地支第九，對應申時，北京時間十五時至十七時。",
+        "body_en": "Ninth among the earthly branches, and answers to the hour of Shen, 15:00–17:00, Beijing time."
+      }
+    ],
+    "branch_caption_zh": "申排第九，對應申時（北京時間十五時至十七時）。",
+    "branch_caption_en": "Shen stands ninth, and answers to 15:00–17:00, Beijing time.",
+    "habits": [
+      {
+        "title_zh": "攀援動作",
+        "title_en": "The act of climbing",
+        "img": "monkey-habits.jpg",
+        "body_zh": "四肢靈活，善於攀援跳躍。圖鑒用這一筆寫出山林裡的動作，不是對人的品評。",
+        "body_en": "The four limbs are drawn as supple, given to climbing and to a leap from branch to branch. The plate is recording a motion in the trees, not judging a person."
+      },
+      {
+        "title_zh": "靈巧形象",
+        "title_en": "A nimble image",
+        "img": "monkey-memory.jpg",
+        "body_zh": "舊圖常畫出它持果、模仿與張望的樣子。機敏是畫面裡的印象，來自民俗敘事，不等於人群的標籤。",
+        "body_en": "Older pictures often show it holding fruit, watching, or seeming to copy a gesture. Quickness here is an impression in the picture, and comes from folk narrative; it is not a label for a group of people."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "山林場景",
+        "title_en": "A scene in the woods",
+        "img": "monkey-scene.jpg",
+        "body_zh": "棲息山林，群居其間，顯得適應這樣的環境。這是對棲地的記錄。",
+        "body_en": "It is shown living in wooded hills, often in company, at home in that setting. The plate is recording a habitat."
+      }
+    ],
+    "legend_title_zh": "故事記憶",
+    "legend_title_en": "A memory from stories",
+    "legend_img": "monkey-legend.jpg",
+    "legend_zh": "民間故事多以猴為主角，如美猴王大鬧天宮，寫的是機智與勇敢的形象。這是敘事裡的來源，不是對某一類人的定論。",
+    "legend_en": "Folk stories often give the monkey the chief part — as in the Monkey King raising havoc in Heaven — and write an image of wit and daring. That is a source in narrative, not a verdict on any group of people.",
+    "year_name_zh": "申猴年",
+    "year_name_en": "Year of the Monkey",
+    "year_zh": "生肖紀年每十二年一輪。輪到申位，便稱申猴年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Shen, it is called a Year of the Monkey.",
+    "symbols": [
+      {
+        "title_zh": "攀援之能",
+        "title_en": "The skill of climbing",
+        "img": "monkey-symbol1.jpg"
+      },
+      {
+        "title_zh": "果實之喜",
+        "title_en": "A delight in fruit",
+        "img": "monkey-symbol2.jpg"
+      },
+      {
+        "title_zh": "山林之居",
+        "title_en": "A dwelling in the woods",
+        "img": "monkey-symbol3.jpg"
+      },
+      {
+        "title_zh": "變化之巧",
+        "title_en": "A gift for change, in a tale",
+        "img": "monkey-symbol4.jpg"
+      },
+      {
+        "title_zh": "如意之象",
+        "title_en": "The image of a wishing staff",
+        "img": "monkey-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "攀緣活潑，善摹擬，好群居。",
+    "notes_quote_en": "“Lively in the branches, given to copying, and fond of company.”",
+    "notes_zh": "這是圖注對動作與習性的記述。形象來自民俗敘事，不等於人群的標籤。",
+    "notes_en": "The note records movement and habit. The image comes from folk narrative; it is not a label for a group of people.",
+    "yijing_source_zh": "周易 · 繫辭",
+    "yijing_source_en": "Yijing, Xici",
+    "yijing_quote_zh": "變化多端，可通智。",
+    "yijing_quote_en": "“Many in its changes, and able to communicate with intelligence.”",
+    "yijing_zh": "圖鑒在「周易 · 繫辭」欄寫下這句，用來記住變化與智巧的聯想。本頁照圖鑒收錄，只作該欄的記憶，不把它說成經文原文的校定，也不是占斷。",
+    "yijing_en": "The plate places this line under Xici, as a way of remembering change and quickness of mind. It is kept as the plate wrote it, not as a critical edition of the classic, and not as a divination.",
+    "footer_zh": "形象來自民俗敘事，不等於人群的標籤。",
+    "footer_en": "The image comes from folk narrative; it is not a label for a group of people.",
+    "hour_note_zh": "時辰對應北京時間十五時至十七時。",
+    "hour_note_en": "The double-hour corresponds to 15:00–17:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，猴屬金，方位取西。",
+    "direction_note_en": "On this site the Monkey is placed with Metal, and the direction is taken as West.",
+    "bagua": {
+      "set": true,
+      "symbol": "☷",
+      "name": "坤",
+      "meaning": "圖上寫坤為地，順於南。按生肖與卦象的對應，把坤卦記在申猴。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☷",
+      "name": "Kun",
+      "meaning": "The poster records Kun as earth, yielding in the south. By the present correspondence of sign and trigram, Kun is kept with the Monkey. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "rooster": {
+    "id": "rooster",
+    "order": 10,
+    "phase": "metal",
+    "tagline_zh": "報曉的家禽，日常的時間。",
+    "tagline_en": "The household bird that announces the dawn, and a measure of ordinary time.",
+    "hero_alt_zh": "酉雞的形象：一隻冠羽鮮明的公雞，立在木樁上啼曉。",
+    "hero_alt_en": "The Rooster: a cockerel with a bright comb, standing on a post at daybreak.",
+    "callouts": [
+      {
+        "title_zh": "雞冠",
+        "title_en": "The comb",
+        "body_zh": "鮮紅挺立，是雄雞常見的特徵。",
+        "body_en": "The comb stands bright and upright, a familiar mark of the cockerel."
+      },
+      {
+        "title_zh": "喙部",
+        "title_en": "The beak",
+        "body_zh": "短而有力，用於啄食與報曉時的姿態。",
+        "body_en": "The beak is short and strong, used in feeding, and is part of the stance at the morning call."
+      },
+      {
+        "title_zh": "羽毛",
+        "title_en": "The plumage",
+        "body_zh": "色彩鮮明，也有防水的作用。這是形貌與器用的記錄。",
+        "body_en": "The colours are distinct, and the feathers also shed water. The plate is recording both the look and a practical quality."
+      },
+      {
+        "title_zh": "報曉",
+        "title_en": "The dawn call",
+        "body_zh": "黎明鳴叫，提醒日出。雞鳴曾是尋常人家辨認清晨的方法。",
+        "body_en": "It crows at first light, and so marks the sunrise. The call was once an ordinary way of knowing that morning had come."
+      },
+      {
+        "title_zh": "酉位",
+        "title_en": "The You place",
+        "body_zh": "地支第十，對應酉時，北京時間十七時至十九時。",
+        "body_en": "Tenth among the earthly branches, and answers to the hour of You, 17:00–19:00, Beijing time."
+      }
+    ],
+    "branch_caption_zh": "酉排第十，對應酉時（北京時間十七時至十九時）。圖鑒同時用晝夜的時刻表，把雞鳴放在黎明這一點上，與酉時的傍晚標記分開記：一是生活裡的報曉，一是地支的時辰。",
+    "branch_caption_en": "You stands tenth, and answers to 17:00–19:00, Beijing time. The plate also sets the crow at daybreak on a clock of the day: one memory is the dawn call of ordinary life, the other is the earthly-branch hour in the late afternoon.",
+    "habits": [
+      {
+        "title_zh": "報曉意象",
+        "title_en": "The image of daybreak",
+        "img": "rooster-habits.jpg",
+        "body_zh": "雄雞報曉，象徵新一天的開始。這是用家禽來記住日常時間的辦法。",
+        "body_en": "The cockerel's dawn call marks the beginning of a new day. It is a way of remembering ordinary time through a household bird."
+      },
+      {
+        "title_zh": "家禽生活",
+        "title_en": "Life in the yard",
+        "img": "rooster-memory.jpg",
+        "body_zh": "食穀飲水，晝出夜歸，貼近人居。這是農家院落裡最尋常的畫面。",
+        "body_en": "It feeds and drinks, goes out by day and returns at night, close to the house. This is the most ordinary scene of a farming yard."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "羽冠特徵",
+        "title_en": "Comb, wattle and spur",
+        "img": "rooster-comb.jpg",
+        "body_zh": "冠挺、肉垂、羽色與距爪，是辨認雄雞的身體標記。圖鑒把它們一一標出，便於從生活的觀察進入時間的文化。",
+        "body_en": "The upright comb, the wattle, the coloured plumage and the spur are the marks by which a cockerel is recognised. The plate sets them out one by one, so that watching ordinary life can lead into a culture of time."
+      }
+    ],
+    "legend_title_zh": "民間圖像",
+    "legend_title_en": "A folk picture",
+    "legend_img": "rooster-habits.jpg",
+    "legend_zh": "舊時門上或歲時畫裡常見雞的形象，寓守吉祥、家宅安寧。這是民俗圖像的用途，不是對家宅的保證。從生活的觀察，進入時間的文化。",
+    "legend_en": "A rooster often appears on older doors and New Year pictures, an image associated with watching the house and with festive well-wishing. It is a use of a folk picture, not a promise about a home. From watching ordinary life, one enters a culture of time.",
+    "year_name_zh": "酉雞年",
+    "year_name_en": "Year of the Rooster",
+    "year_zh": "生肖紀年每十二年一輪。輪到酉位，便稱酉雞年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on You, it is called a Year of the Rooster.",
+    "symbols": [
+      {
+        "title_zh": "提供蛋食",
+        "title_en": "A memory of eggs as food",
+        "img": "rooster-symbol1.jpg"
+      },
+      {
+        "title_zh": "羽毛用途",
+        "title_en": "A use for the feathers",
+        "img": "rooster-symbol2.jpg"
+      },
+      {
+        "title_zh": "農家夥伴",
+        "title_en": "A companion of the farmyard",
+        "img": "rooster-symbol3.jpg"
+      },
+      {
+        "title_zh": "民俗圖像",
+        "title_en": "A picture in folk art",
+        "img": "rooster-symbol4.jpg"
+      },
+      {
+        "title_zh": "歲時習俗",
+        "title_en": "A custom of the year",
+        "img": ""
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "雞鳴識時，家家常聞，古人重視。",
+    "notes_quote_en": "“The crow tells the hour; every household used to hear it, and people of earlier times took it seriously.”",
+    "notes_zh": "這是圖注對報曉與日常時間的記述，用來記住家禽在生活裡的位置。",
+    "notes_en": "The note records the dawn call and its place in ordinary time, a way of remembering the household bird in daily life.",
+    "yijing_source_zh": "民間圖像",
+    "yijing_source_en": "A folk picture from the plate",
+    "yijing_quote_zh": "門貼雞圖，寓守吉祥，家宅安寧。",
+    "yijing_quote_en": "“A rooster pasted at the door: an image of watching, of festive well-wishing, and of a quiet house.”",
+    "yijing_zh": "圖鑒右側沒有摘錄周易原文，而記下門貼雞圖的民俗。本頁照圖鑒收錄。這是紋樣裡的願望，不是對家宅的保證。",
+    "yijing_en": "The plate does not quote the Yijing in this panel. It records the custom of pasting a rooster at the door. The wish belongs to the pattern, not to a promise about a house.",
+    "footer_zh": "從生活的觀察，進入時間的文化。",
+    "footer_en": "From watching ordinary life, one enters a culture of time.",
+    "hour_note_zh": "時辰對應北京時間十七時至十九時。報曉是生活裡的清晨記憶，與酉時的傍晚標記分開來記。",
+    "hour_note_en": "The double-hour corresponds to 17:00–19:00, Beijing time. The dawn call is a morning memory of ordinary life, kept distinct from the late-afternoon earthly-branch hour.",
+    "direction_note_zh": "本站依地支五行，雞屬金，方位取西。",
+    "direction_note_en": "On this site the Rooster is placed with Metal, and the direction is taken as West.",
+    "bagua": {
+      "set": true,
+      "symbol": "☱",
+      "name": "兌",
+      "meaning": "圖上寫兌為澤，說於西。按生肖與卦象的對應，把兌卦記在酉雞。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☱",
+      "name": "Dui",
+      "meaning": "The poster records Dui as the marsh, speaking in the west. By the present correspondence of sign and trigram, Dui is kept with the Rooster. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "dog": {
+    "id": "dog",
+    "order": 11,
+    "phase": "earth",
+    "tagline_zh": "看家的同伴，門庭的記憶。",
+    "tagline_en": "A companion that watches the house, and a memory of the threshold.",
+    "hero_alt_zh": "戌狗的形象：一隻帶項圈的狗，站在宅院門檻之前。",
+    "hero_alt_en": "The Dog: a collared dog standing at the threshold of a courtyard.",
+    "callouts": [
+      {
+        "title_zh": "耳朵",
+        "title_en": "The ears",
+        "body_zh": "側聽動靜，反應敏捷。這是對警戒姿態的觀察。",
+        "body_en": "The ears are drawn turned to any sound, and quick to respond. The plate is noting a watching stance."
+      },
+      {
+        "title_zh": "項圈",
+        "title_en": "The collar",
+        "body_zh": "繫鈴識家，是主人之物的記號，也是與人共處之後留下的痕跡。",
+        "body_en": "A bell on the collar was a way of knowing the household animal, and a mark that it belonged with people."
+      },
+      {
+        "title_zh": "爪掌",
+        "title_en": "The paws",
+        "body_zh": "趾間耐走，善於奔馳，是看門與隨行時常見的腳力。",
+        "body_en": "The paws are drawn as made for walking and for a run, the footing of an animal that watches a door or goes along the road."
+      },
+      {
+        "title_zh": "門檻守護",
+        "title_en": "Watching the threshold",
+        "body_zh": "守衛家門，是舊時宅院裡最熟悉的畫面。這是生活經驗裡的職分，不是對平安的保證。",
+        "body_en": "Watching the gate is the most familiar courtyard scene. It is a role remembered from lived experience, not a guarantee of safety."
+      },
+      {
+        "title_zh": "戌位標記",
+        "title_en": "The Xu place",
+        "body_zh": "地支第十一，對應戌時，北京時間十九時至二十一時。",
+        "body_en": "Eleventh among the earthly branches, and answers to the hour of Xu, 19:00–21:00, Beijing time."
+      }
+    ],
+    "branch_caption_zh": "戌排第十一，對應戌時（北京時間十九時至二十一時）。",
+    "branch_caption_en": "Xu stands eleventh, and answers to 19:00–21:00, Beijing time.",
+    "habits": [
+      {
+        "title_zh": "看護意象",
+        "title_en": "The image of watching",
+        "img": "dog-habits.jpg",
+        "body_zh": "夜色裡守在門戶旁邊，是看家最常見的畫面。圖鑒把它寫成看護的意象，來自生活經驗，不是性格標籤。",
+        "body_en": "Standing by the door after dark is the most familiar watching scene. The plate keeps it as an image of looking after the house, drawn from lived experience, not from a label of character."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "門庭場景",
+        "title_en": "A scene at the gate",
+        "img": "dog-memory.jpg",
+        "body_zh": "傳統院落，犬守門庭，是舊時宅院最常見的布局。門額上的字樣，屬於所畫的那座宅門，不是對來者的許諾。",
+        "body_en": "A dog at the gate of a traditional courtyard is among the most familiar arrangements of an older house. Lettering on the lintel belongs to the pictured door, not to a promise made to anyone who enters."
+      },
+      {
+        "title_zh": "民俗圖像",
+        "title_en": "Pictures in folk art",
+        "img": "dog-legend.jpg",
+        "body_zh": "門神左右、石獅與歲時畫裡，也常見犬的形象。布上的泥塑或年畫，是把看門的經驗做成可懸可擺的題材。",
+        "body_en": "Door-gods, stone lions and New Year pictures also keep the dog. Clay figures and printed images turn the experience of a watching animal into something that can be set out or hung up."
+      }
+    ],
+    "legend_title_zh": "夥伴關係",
+    "legend_title_en": "A companion of the household",
+    "legend_img": "dog-memory.jpg",
+    "legend_zh": "圖鑒以主人、家人、鄰里與同伴四個位置，寫出人與犬相互信賴、共同度日的關係。這是生活經驗的記述，不是對忠誠的道德鑑定。",
+    "legend_en": "The plate sets the dog among master, household, neighbours and companions, a picture of people and dogs spending their days in trust. It is a record of lived experience, not a moral judgement about loyalty.",
+    "year_name_zh": "戌狗年",
+    "year_name_en": "Year of the Dog",
+    "year_zh": "生肖紀年每十二年一輪。輪到戌位，便稱戌狗年。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Xu, it is called a Year of the Dog.",
+    "symbols": [
+      {
+        "title_zh": "家門守護",
+        "title_en": "Watching the household door",
+        "img": "dog-symbol1.jpg"
+      },
+      {
+        "title_zh": "鈴聲識家",
+        "title_en": "A bell that tells the house",
+        "img": "dog-symbol2.jpg"
+      },
+      {
+        "title_zh": "足跡留痕",
+        "title_en": "A print left on the ground",
+        "img": "dog-symbol3.jpg"
+      },
+      {
+        "title_zh": "餵養夥伴",
+        "title_en": "A companion that is fed",
+        "img": "dog-symbol4.jpg"
+      },
+      {
+        "title_zh": "歲時看家",
+        "title_en": "Watching the house through the year",
+        "img": "dog-symbol5.jpg"
+      },
+      {
+        "title_zh": "石犬鎮宅",
+        "title_en": "A stone dog at the house, in ornament",
+        "img": "dog-symbol6.jpg"
+      }
+    ],
+    "notes_source_zh": "古以關邪",
+    "notes_source_en": "An older note from the plate",
+    "notes_quote_zh": "古以關邪，古門安寧。",
+    "notes_quote_en": "“In earlier times it was used to bar what was harmful, and the old door was thought to rest in peace.”",
+    "notes_zh": "這是圖鑒左側的舊注，記錄犬在門庭想像裡的位置。這是生活經驗的遺跡，不是對家宅的保證。",
+    "notes_en": "This is the older note on the left of the plate, recording the dog's place in the imagination of the threshold. It is a remnant of lived experience, not a guarantee about a house.",
+    "yijing_source_zh": "時位札記",
+    "yijing_source_en": "A note of time spent together",
+    "yijing_quote_zh": "犬通人性，與共度時。",
+    "yijing_quote_en": "“The dog is close to human feeling, and shares the hours of a life.”",
+    "yijing_zh": "圖鑒右側沒有摘錄周易原文，而記下人與犬共度時日的印象。本頁照圖鑒收錄。",
+    "yijing_en": "The plate does not quote the Yijing in this panel. It keeps the impression of a dog sharing the hours of a human life. The page follows the plate.",
+    "footer_zh": "動物形象，承載的是生活經驗。",
+    "footer_en": "The animal image carries a lived experience.",
+    "hour_note_zh": "時辰對應北京時間十九時至二十一時。",
+    "hour_note_en": "The double-hour corresponds to 19:00–21:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，狗屬土，方位取中央。",
+    "direction_note_en": "On this site the Dog is placed with Earth, and the direction is taken as the Centre.",
+    "bagua": {
+      "set": true,
+      "symbol": "☰",
+      "name": "乾",
+      "meaning": "按生肖與卦象的對應，把乾卦記在戌狗。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☰",
+      "name": "Qian",
+      "meaning": "By the present correspondence of sign and trigram, Qian is kept with the Dog. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  },
+  "pig": {
+    "id": "pig",
+    "order": 12,
+    "phase": "water",
+    "tagline_zh": "牲畜的收尾，豐收的想像。",
+    "tagline_en": "The last of the domestic animals in the cycle, and an image of harvest.",
+    "hero_alt_zh": "亥豬的形象：一頭花斑的豬，站在糧倉與飼料盆旁邊。",
+    "hero_alt_en": "The Pig: a spotted pig standing beside a granary and a trough of feed.",
+    "callouts": [
+      {
+        "title_zh": "耳朵",
+        "title_en": "The ears",
+        "body_zh": "耳大下垂，聽覺靈敏。這是形貌上的標注。",
+        "body_en": "The ears are large and hang down, and are marked as sharp of hearing. The plate is noting a feature of the form."
+      },
+      {
+        "title_zh": "鼻吻",
+        "title_en": "The snout",
+        "body_zh": "鼻端發達，善於拱土覓食。",
+        "body_en": "The snout is drawn strong, and used for rooting in the ground."
+      },
+      {
+        "title_zh": "飼料",
+        "title_en": "The feed",
+        "body_zh": "雜食為主，糧食副食。盆中的飼料，寫出它與農耕生活的關係。",
+        "body_en": "It is shown as eating a mixed feed, with grain as a part of the trough. The dish of feed sets it beside a farming life."
+      },
+      {
+        "title_zh": "糧倉",
+        "title_en": "The granary",
+        "body_zh": "民間飼養，常與收成相關。圖中「豐」字是歲時的聯想，不是對富足的許諾。",
+        "body_en": "Household rearing is often remembered beside the harvest. The character for plenty on the granary is a seasonal association, not a promise of wealth."
+      },
+      {
+        "title_zh": "亥位",
+        "title_en": "The Hai place",
+        "body_zh": "地支最後一位，收尾之象；對應亥時，北京時間二十一至二十三時。",
+        "body_en": "Last of the earthly branches, an image of closing the round; it answers to the hour of Hai, 21:00–23:00, Beijing time."
+      }
+    ],
+    "branch_caption_zh": "亥排在最後，是收尾之位；後面接着子，又是下一輪的起點。亥為終點，亦為起點前一位。",
+    "branch_caption_en": "Hai stands last, a place of closing; after it comes Zi, and the next round begins. Hai is the end, and also the place just before a new start.",
+    "habits": [
+      {
+        "title_zh": "家畜形象",
+        "title_en": "A household animal",
+        "img": "pig-habits.jpg",
+        "body_zh": "家畜常見，供給日常生活。圖鑒把它寫成農家庭院裡的一位。",
+        "body_en": "It is a familiar household animal, kept as part of ordinary life. The plate sets it in the farmyard."
+      },
+      {
+        "title_zh": "糧食記憶",
+        "title_en": "A memory of grain",
+        "img": "pig-grain.jpg",
+        "body_zh": "糧食飼養，連結農耕生活。盆中的穀與玉米，是這一聯想最直接的畫面。",
+        "body_en": "Fed on grain, it is joined to a farming life. The bowl of cereal and the ears of maize are the most direct picture of that association."
+      }
+    ],
+    "memory_title_zh": "民間記憶",
+    "memory_title_en": "Folk memory",
+    "memory": [
+      {
+        "title_zh": "豐收聯想",
+        "title_en": "An association of harvest",
+        "img": "pig-memory.jpg",
+        "body_zh": "與收成、富足的民俗想像相關。籃中的穀、瓜與「豐」字，是歲時的願望，不是對財富的保證。",
+        "body_en": "It is joined, in folk imagination, with harvest and with plenty. Grain, gourds and the character for abundance are wishes of the season, not a guarantee of wealth."
+      }
+    ],
+    "legend_title_zh": "循環再起",
+    "legend_title_en": "The round begins again",
+    "legend_img": "pig-legend.jpg",
+    "legend_zh": "一輪結束，回到起點，繼續循環。圖鑒畫出亥豬與子鼠的銜接：十二輪完，回到子鼠，重新開始。",
+    "legend_en": "When one round ends, the count returns to the start and goes on. The plate shows Hai the Pig joined to Zi the Rat: when the twelve have run their course, one returns to the Rat and begins again.",
+    "year_name_zh": "亥豬年",
+    "year_name_en": "Year of the Pig",
+    "year_zh": "生肖紀年每十二年一輪。輪到亥位，便稱亥豬年，也是這一輪的收尾。",
+    "year_en": "The animal-year cycle turns once every twelve years. When the count falls on Hai, it is called a Year of the Pig, and the round comes to its close.",
+    "symbols": [
+      {
+        "title_zh": "豐足之意",
+        "title_en": "The idea of plenty, in a festival sign",
+        "img": ""
+      },
+      {
+        "title_zh": "家畜供養",
+        "title_en": "A household animal that feeds a life",
+        "img": "pig-symbol2.jpg"
+      },
+      {
+        "title_zh": "糧倉記憶",
+        "title_en": "A memory of the granary",
+        "img": "pig-symbol3.jpg"
+      },
+      {
+        "title_zh": "五穀收成",
+        "title_en": "The gathering of the grains",
+        "img": "pig-symbol4.jpg"
+      },
+      {
+        "title_zh": "年節圖像",
+        "title_en": "A New Year picture",
+        "img": "pig-symbol5.jpg"
+      }
+    ],
+    "notes_source_zh": "本草拾遺",
+    "notes_source_en": "Notes in the materia-medica manner",
+    "notes_quote_zh": "豬肉味甘，補虛消燥，為常見食材。",
+    "notes_quote_en": "“Pork was recorded as sweet in flavour, said to supplement depletion and ease dryness, and treated as a common food.”",
+    "notes_zh": "這是舊時本草對性味與食用的記錄，只說明文獻裡曾經這樣寫下，不是今日的食療或藥性建議。",
+    "notes_en": "This is a historical materia-medica note on flavour and use, as older writers once recorded it. It is not dietary or medical advice for today.",
+    "yijing_source_zh": "歲時札記",
+    "yijing_source_en": "A seasonal note from the plate",
+    "yijing_quote_zh": "冬盡春來，一陽初生，循環往復。",
+    "yijing_quote_en": "“When winter is spent and spring arrives, a first yang is born, and the cycle turns again.”",
+    "yijing_zh": "圖鑒在這一欄沒有摘錄周易原文，而寫下冬盡春來、循環往復的節令記憶，與十二輪回到子位相呼應。",
+    "yijing_en": "The plate does not quote the Yijing in this panel. It keeps a seasonal note: winter spent, spring arriving, the cycle turning again — in keeping with the return from Hai to Zi.",
+    "footer_zh": "十二輪完，回到子鼠，重新開始。",
+    "footer_en": "When the twelve have run their course, one returns to the Rat and begins again.",
+    "hour_note_zh": "時辰對應北京時間二十一時至二十三時。",
+    "hour_note_en": "The double-hour corresponds to 21:00–23:00, Beijing time.",
+    "direction_note_zh": "本站依地支五行，豬屬水，方位取北。",
+    "direction_note_en": "On this site the Pig is placed with Water, and the direction is taken as North.",
+    "bagua": {
+      "set": true,
+      "symbol": "☰",
+      "name": "乾",
+      "meaning": "按生肖與卦象的對應，把乾卦記在亥豬。這是時辰與卦象的對應，不是性格或運勢的斷語。"
+    },
+    "bagua_en": {
+      "set": true,
+      "symbol": "☰",
+      "name": "Qian",
+      "meaning": "By the present correspondence of sign and trigram, Qian is kept with the Pig. This is a correspondence of hour and trigram, not a verdict on character or fortune."
+    }
+  }
+}

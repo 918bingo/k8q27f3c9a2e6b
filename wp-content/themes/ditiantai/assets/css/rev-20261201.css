@@ -1,0 +1,219 @@
+/* rev-20261201-t219 — founder layout/copy pass, 2026-12-01.
+   Enqueued after boutique-finish. Do not shrink the desktop home luopan.
+   Do not restyle 六爻 or the temple hall. */
+
+/* 1. Remove entry/item numbers site-wide (01–06, 其一, The first, …). */
+.card-index { display: none !important; }
+
+/* 3 / 4. Remove decorative five-phase sticker rings/rows. Keep in-card
+   illustrations and the 五行簡介 type cards. */
+.sc-wuxing-ring,
+.sc-wuxing-row { display: none !important; }
+body.practice-template .sc-hero-visual,
+body.elements-template .sc-hero-visual { display: none !important; }
+body.practice-template .sc-hero-grid,
+body.elements-template .wuse-top-grid {
+  grid-template-columns: 1fr;
+}
+
+/* 4. Outfit: 五行簡介 is now above the form. Hide empty/example results
+   so they do not occupy the main column before a real submit. */
+body.elements-template #result-card[hidden] { display: none !important; }
+body.elements-template #result-card[hidden] + * { }
+body.elements-template .inquiry-grid:has(#result-card[hidden]) {
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+}
+body.elements-template section.types { padding-top: 8px; padding-bottom: 8px; }
+
+/* Additional 1. Palmistry: do not pin a bar over 自述年齡. Keep an in-form
+   submit near the first checklist so it stays on the first screen. */
+body.palmistry-template .palm-actions {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 16px 0 8px;
+  background: transparent;
+  border-top: 0;
+  box-shadow: none;
+}
+body.palmistry-template .palm-actions-early {
+  padding: 4px 0 12px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.35);
+  flex-wrap: nowrap;
+}
+@media (max-width: 560px) {
+  body.palmistry-template .palm-actions-early {
+    gap: 8px;
+    padding: 2px 0 10px;
+  }
+  body.palmistry-template .palm-actions-early .btn,
+  body.palmistry-template .palm-actions-early .btn-ghost {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+body.palmistry-template .outline-body,
+body.palmistry-template .palm-page,
+body.palmistry-template .palm-form {
+  padding-bottom: 0;
+}
+
+/* Additional 2. Placement: lift the short-desktop hero so the 520×504
+   frame and 504 drawing face fit under 756/800 with the pack banner.
+   Do not change the compass drawing size here. */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.placement-template .page-hero,
+  body.placement-template .sc-hero { padding: 2px 0 0; }
+  body.placement-template .page-hero h1,
+  body.placement-template .sc-hero h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  body.placement-template .page-hero .lede,
+  body.placement-template .sc-hero .lede {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+  body.placement-template .sc-hero-visual { display: none !important; }
+  body.placement-template .sc-hero-grid { grid-template-columns: 1fr; gap: 0; }
+  body.placement-template .work { padding-top: 0; padding-bottom: 8px; }
+  body.placement-template .work-grid { gap: 8px 24px; }
+
+  body.lang-en.placement-template .page-hero h1,
+  body.lang-en.placement-template .sc-hero h1 { font-size: 26px; margin-bottom: 0; }
+  body.lang-en.placement-template .page-hero .lede,
+  body.lang-en.placement-template .sc-hero .lede { font-size: 13px; line-height: 1.3; }
+}
+
+
+/* Additional 3. Home 390: enlarge the mobile plate past 210px, keeping
+   lede + 開始定位 / Begin orientation on the 844 first screen. Desktop
+   520×520 is untouched (these rules are max-width 560 only). */
+@media (max-width: 560px) {
+  body.home-template .hero .lede { margin: 2px 0 2px; }
+  body.home-template .hero .actions { margin: 0 0 2px; }
+  body.home-template .luopan-stage { margin: 0 auto; }
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap svg {
+    width: 300px;
+    max-width: 300px;
+    height: auto;
+  }
+  body.lang-en.home-template .hero .lede {
+    font-size: 11.5px;
+    line-height: 1.28;
+    margin: 2px 0 2px;
+  }
+}
+
+/* 7. 2027 zodiac directory: twelve marks on a circle, hover bounce,
+   less vertical space than the 6×2 grid. Assets live in
+   assets/img/shengxiao-wheel/ (sketch line-art, not painted photos). */
+body.shengxiao-template .sx-marks-circle {
+  display: block;
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 8px auto 16px;
+  min-height: 0;
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.shengxiao-template .sx-hero { padding-bottom: 4px; }
+  body.shengxiao-template .sx-intro { padding-top: 0; padding-bottom: 12px; }
+  body.shengxiao-template .sx-intro-line { margin-bottom: 8px; }
+  body.shengxiao-template .sx-marks-circle { width: min(340px, 100%); margin: 4px auto 12px; }
+}
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%)
+    rotate(calc(var(--i) * 30deg))
+    translateY(-155%)
+    rotate(calc(var(--i) * -30deg));
+  transform-origin: center;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+  background: transparent;
+  border: 0;
+}
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible {
+  transform: translate(-50%, -50%)
+    rotate(calc(var(--i) * 30deg))
+    translateY(-168%)
+    rotate(calc(var(--i) * -30deg))
+    scale(1.14);
+  z-index: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.shengxiao-template .sx-marks-circle .sx-frame {
+    transition: none;
+  }
+}
+@media (max-width: 560px) {
+  body.shengxiao-template .sx-marks-circle {
+    width: min(360px, 100%);
+    margin: 8px auto 16px;
+  }
+  body.shengxiao-template .sx-marks-circle .sx-frame { width: 20%; }
+  body.shengxiao-template .sx-marks-circle .sx-frame-caption { font-size: 11px; }
+}
+
+/* Visual quality for the public shell, home, and Daily Auspicious Outlook.
+   These rules must not change first-screen geometry (header stays 80px;
+   home 390 plate, placement 504, and palm early-submit are untouched). */
+header a:focus-visible,
+.lang a:focus-visible,
+.lang button:focus-visible,
+.consult-strip a:focus-visible,
+footer a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+body.home-template .entries .card,
+body.practice-template .practice-grid .card,
+body.practice-template .practice-grid .sc-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+body.home-template .entries .card:hover,
+body.home-template .entries .card:focus-visible,
+body.practice-template .practice-grid .card:hover,
+body.practice-template .practice-grid .card:focus-visible,
+body.practice-template .practice-grid .sc-card:hover,
+body.practice-template .practice-grid .sc-card:focus-visible {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 1px rgba(198, 161, 91, 0.35);
+}

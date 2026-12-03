@@ -1,0 +1,43 @@
+/* 780 visual-spec: homepage entry cards, including 賽博拜廟 / Cyber Temple.
+   Enqueue after home.css, or merge these rules into home.css.
+   Applies to all four .entries .card items so the row stays one language of component.
+   Product-catalog 3-column rules do not apply here (this is the four site entries).
+*/
+
+.entries { padding: 80px 0 96px; }
+.entry-grid { gap: 24px; }
+.card {
+  display: block;
+  padding: 32px 28px 32px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  border-radius: 2px;
+  min-height: 220px;
+  transition: border-color .2s ease;
+}
+.card:hover { border-color: var(--gold-dim); }
+.card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.card h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+@media (max-width: 900px) {
+  .entries { padding: 48px 0 64px; }
+  .entry-grid { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .entries { padding: 36px 0 52px; }
+  .card {
+    padding: 20px 20px 24px;
+    min-height: 0;
+  }
+}

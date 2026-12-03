@@ -1,0 +1,349 @@
+.page-hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+    .kicker {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--gold-dim);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 52px;
+      line-height: 1.22;
+      letter-spacing: 0.08em;
+      margin-bottom: 22px;
+      color: var(--ink);
+    }
+    .lede {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 34em;
+      line-height: 1.85;
+      margin-bottom: 28px;
+      text-wrap: pretty;
+    }
+    .rule {
+      max-width: 42em;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--ink);
+      border-left: 1px solid var(--gold-dim);
+      padding: 4px 0 4px 18px;
+    }
+    .nobr { white-space: nowrap; }
+
+    .tiers { padding: 64px 0 24px; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 42em;
+      text-wrap: pretty;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .tier-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      padding: 28px 24px 32px;
+      border-radius: 2px;
+    }
+    .tier-card .card-index {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .tier-card h3 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 24px;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+    .tier-card .theme {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .tier-card .lead {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 22px;
+      text-wrap: pretty;
+    }
+    .fact + .fact { margin-top: 16px; }
+    .fact h4 {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .fact p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+    .price-note {
+      margin-top: auto;
+      padding-top: 22px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .tier-links {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .link-quiet {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 2px;
+    }
+    .link-quiet:hover { color: var(--gold); }
+
+    .consult-section { padding: 40px 0 24px; }
+    .consult-panel {
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      padding: 32px 28px 36px;
+    }
+    .consult-panel h2 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+    }
+    .consult-lead {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      max-width: 46em;
+      text-wrap: pretty;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 24px;
+    }
+    fieldset { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field-wide { grid-column: 1 / -1; }
+    .field label,
+    .seat-legend {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 8px;
+      float: none;
+      width: 100%;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.6;
+      border-radius: 2px;
+      outline: none;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold-dim);
+    }
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--muted); opacity: 0.8; }
+    .seats {
+      display: grid;
+      gap: 10px;
+    }
+    .seat {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+    .seat:hover { border-color: var(--gold-dim); }
+    .seat:has(input:checked) { border-color: var(--gold); }
+    .seat input {
+      accent-color: var(--gold);
+      width: 14px;
+      height: 14px;
+    }
+    .form-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+    .submit {
+      border: 0;
+      border-bottom: 1px solid var(--gold);
+      padding: 4px 0 3px;
+      cursor: pointer;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .submit:hover { color: var(--gold); }
+    .form-hint {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .form-error {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--ink);
+      border-left: 1px solid var(--gold-dim);
+      padding: 4px 0 4px 14px;
+    }
+    .confirm {
+      border: 1px solid var(--gold-dim);
+      padding: 24px 22px;
+      margin-top: 8px;
+    }
+    .confirm h3 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+    .confirm p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 42em;
+    }
+    .is-hidden { display: none !important; }
+
+    .safety { padding: 40px 0 24px; }
+    .safety h2 {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      margin-bottom: 16px;
+    }
+    .safety-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px 24px;
+    }
+    .safety-list p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      text-wrap: pretty;
+    }
+    .disclaimer {
+      margin: 28px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.85;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+
+    footer { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+    footer .wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-brand {
+      font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+      letter-spacing: 0.28em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .foot-links { display: flex; gap: 22px; }
+    .foot-links a:hover,
+    .foot-links a.current { color: var(--gold); }
+    .brand-full { font: inherit; letter-spacing: inherit; }
+
+    @media (max-width: 900px) {
+      .wrap { width: calc(100% - 40px); }
+      header nav { display: none; }
+      .consult { display: none; }
+      .menu { display: block; }
+      h1 { font-size: 36px; }
+      .page-hero { padding: 36px 0 40px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .safety-list { grid-template-columns: 1fr; }
+      .tiers { padding: 40px 0 16px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 32px); }
+      header { height: 56px; }
+      header .wrap { height: 56px; gap: 12px; }
+      .brand-full { display: none; }
+      .brand-name {
+        font-size: 22px;
+        letter-spacing: 0.18em;
+        color: var(--gold);
+        padding-top: 1px;
+      }
+      .lang { display: none; }
+      .gua { display: none; }
+      .page-hero { padding: 24px 0 28px; }
+      h1 { font-size: 32px; letter-spacing: 0.06em; margin-bottom: 16px; }
+      .kicker { margin-bottom: 16px; }
+      .lede { font-size: 15px; margin-bottom: 20px; max-width: none; line-height: 1.75; }
+      .lede br { display: none; }
+      .rule { font-size: 13px; padding-left: 14px; }
+      .tier-card { padding: 22px 18px 24px; }
+      .tier-card h3 { font-size: 22px; }
+      .consult-panel { padding: 24px 18px 28px; }
+      .seat { width: 100%; }
+      footer .wrap { flex-direction: column; }
+      .foot-links { flex-wrap: wrap; gap: 14px 18px; }
+    }
+  

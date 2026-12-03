@@ -1,0 +1,750 @@
+:root {
+  --bg: #0b0b0b;
+  --bg-raised: #12110e;
+  --ink: #efe6d2;
+  --muted: #9a8f7a;
+  --line: #2a261c;
+  --gold: #c6a15b;
+  --gold-hover: #d4b36c;
+  --gold-dim: #8a7344;
+  --on-gold: #0b0b0b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans CJK TC", "Noto Sans CJK", "Noto Sans CJK SC", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body { overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+.wrap { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+
+header {
+  height: 80px;
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.gua { stroke: var(--gold); fill: none; display: block; }
+.brand-name {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-size: 20px;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  padding-top: 2px;
+  color: var(--ink);
+}
+nav {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+nav a:hover { color: var(--gold); }
+nav a.current { color: var(--gold); }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+.lang { display: flex; gap: 8px; color: var(--muted); }
+.lang .current { color: var(--gold); }
+.lang .sep { color: var(--line); }
+.consult {
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 1px;
+}
+.consult:hover { color: var(--gold); }
+.menu { display: none; width: 28px; height: 28px; border: 0; background: transparent; padding: 6px 4px; cursor: pointer; }
+.menu span { display: block; height: 1px; background: var(--ink); margin: 5px 0; }
+
+.app-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 11, 0.92);
+  z-index: 40;
+  padding: 88px 28px 40px;
+}
+.app-menu.is-open { display: block; }
+.app-menu nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.app-menu nav a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.app-menu nav a:hover,
+.app-menu nav a.current { color: var(--gold); }
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--gold-dim);
+  margin-bottom: 24px;
+}
+h1 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.22;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+.lede {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 32em;
+  line-height: 1.85;
+  margin-bottom: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  padding: 14px 28px;
+  border-radius: 2px;
+  min-width: 148px;
+}
+.btn:hover { background: var(--gold-hover); }
+.link-quiet {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 2px;
+}
+.link-quiet:hover { color: var(--gold); }
+
+.consult-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0;
+}
+.consult-strip .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.consult-strip p { font-size: 18px; letter-spacing: 0.06em; }
+.consult-strip span { color: var(--muted); margin-left: 0.6em; font-size: 15px; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  padding: 12px 26px;
+  min-width: 132px;
+  border-radius: 2px;
+}
+.btn-ghost:hover { background: var(--gold); color: var(--on-gold); }
+
+footer { padding: 40px 0 48px; }
+footer .wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.foot-brand {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  letter-spacing: 0.28em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.foot-links { display: flex; gap: 22px; }
+.foot-links a:hover { color: var(--gold); }
+
+/* ---- 術數工具 ---- */
+.tools-hero {
+  padding: 64px 0 28px;
+}
+.tools-hero .lede { margin-bottom: 0; }
+.tools-dir { padding: 12px 0 72px; }
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 28px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  min-height: 236px;
+  transition: border-color .2s ease;
+}
+.tool-card:hover { border-color: var(--gold-dim); }
+.card-index {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.tool-card h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+.tool-sub {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold-dim);
+  margin-bottom: 12px;
+}
+.tool-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  flex: 1;
+}
+.tool-card .link-quiet { align-self: flex-start; }
+.tools-note {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 46em;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+/* ---- 拜廟 (slug: sanctum) ---- */
+.sanctum {
+  position: relative;
+  padding: 72px 0 88px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow: hidden;
+}
+.sanctum::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 780px;
+  height: 780px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(198, 161, 91, 0.06) 0%, rgba(198, 161, 91, 0.02) 38%, transparent 68%);
+  pointer-events: none;
+}
+.sanctum .wrap { position: relative; }
+.sanctum .kicker { margin-bottom: 36px; }
+.sanctum-mark {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sanctum-mark svg { display: block; width: 120px; height: 120px; }
+.sanctum h1 { margin-bottom: 20px; }
+.sanctum .lede {
+  margin: 0 auto 48px;
+  max-width: 28em;
+}
+.practice-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 56px;
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.practice-row a {
+  padding: 0 18px;
+  color: var(--ink);
+  position: relative;
+}
+.practice-row a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 12px;
+  background: var(--gold-dim);
+  transform: translateY(-50%);
+  opacity: 0.7;
+}
+.practice-row a:hover { color: var(--gold); }
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  text-align: left;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.offer-card {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 28px 24px 32px;
+  min-height: 168px;
+  transition: border-color .2s ease;
+}
+.offer-card:hover { border-color: var(--gold-dim); }
+.offer-card h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+}
+.offer-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ---- 商店 ---- */
+.shop-hero { padding: 64px 0 36px; }
+.shop-hero .lede { max-width: 30em; }
+.shop-note {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--gold-dim);
+}
+.shop-dir { padding: 8px 0 80px; }
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.shop-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px 32px 32px 28px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  min-height: 200px;
+  transition: border-color .2s ease;
+}
+.shop-card:hover { border-color: var(--gold-dim); }
+.shop-ico {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.shop-ico svg { width: 96px; height: 96px; display: block; }
+.shop-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  min-height: 0;
+}
+.shop-card h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.shop-card .tool-sub { margin-bottom: 10px; }
+.shop-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.shop-card .link-quiet { align-self: flex-start; }
+
+/* ---- 關於 ---- */
+.about-hero {
+  padding: 80px 0 72px;
+  border-bottom: 1px solid var(--line);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.about-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.about-mark svg { display: block; width: 120px; height: 174px; }
+.about-caption {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+}
+.about-copy .lede { max-width: 36em; margin-bottom: 26px; }
+.about-copy .lede + .lede { margin-bottom: 0; }
+.about-privacy {
+  padding: 56px 0 72px;
+}
+.privacy-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  padding: 36px 40px 40px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.privacy-panel h2 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  padding-top: 4px;
+}
+.privacy-panel p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 46em;
+}
+
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 40px); }
+  header nav { display: none; }
+  .consult { display: none; }
+  .menu { display: block; }
+  h1 { font-size: 36px; }
+  .tool-grid { grid-template-columns: 1fr 1fr; }
+  .shop-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; justify-items: center; }
+  .about-copy { text-align: left; width: 100%; }
+  .about-hero { padding: 48px 0 48px; }
+  .privacy-panel { grid-template-columns: 1fr; gap: 14px; padding: 28px 24px 32px; }
+  .consult-strip .wrap { flex-direction: column; align-items: flex-start; }
+  .offer-grid { grid-template-columns: 1fr; }
+  .sanctum { padding: 48px 0 64px; }
+  .tools-hero { padding: 40px 0 20px; }
+  .shop-hero { padding: 40px 0 24px; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  header { height: 56px; }
+  header .wrap { height: 56px; gap: 12px; }
+  .brand-full { display: none; }
+  .brand-name {
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    padding-top: 1px;
+  }
+  .lang { display: none; }
+  .gua { display: none; }
+  h1 {
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    line-height: 1.28;
+  }
+  .kicker { margin-bottom: 16px; }
+  .lede {
+    font-size: 15px;
+    max-width: none;
+    line-height: 1.75;
+  }
+  .lede br { display: none; }
+  .tools-hero { padding: 28px 0 16px; }
+  .tools-dir { padding: 4px 0 56px; }
+  .tool-grid { grid-template-columns: 1fr; gap: 12px; }
+  .tool-card {
+    min-height: 0;
+    padding: 20px 18px 22px;
+  }
+  .card-index { margin-bottom: 12px; }
+  .shop-hero { padding: 28px 0 20px; }
+  .shop-dir { padding: 0 0 56px; }
+  .shop-card {
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 20px 18px 22px;
+    min-height: 0;
+    align-items: center;
+  }
+  .shop-ico { width: 72px; height: 72px; }
+  .shop-ico svg { width: 64px; height: 64px; }
+  .sanctum { padding: 36px 0 52px; }
+  .sanctum .kicker { margin-bottom: 24px; }
+  .sanctum-mark { width: 96px; height: 96px; margin-bottom: 24px; }
+  .sanctum-mark svg { width: 96px; height: 96px; }
+  .sanctum .lede { margin-bottom: 32px; }
+  .practice-row {
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    gap: 10px 0;
+    margin-bottom: 36px;
+  }
+  .practice-row a { padding: 4px 12px; }
+  .about-hero { padding: 36px 0 40px; }
+  .about-mark svg { width: 88px; height: 128px; }
+  .about-privacy { padding: 36px 0 56px; }
+  footer .wrap { flex-direction: column; }
+  .foot-links { flex-wrap: wrap; gap: 14px 18px; }
+  .btn, .btn-ghost { width: 100%; min-height: 48px; }
+}
+
+/* Language switcher links + mobile drawer language row */
+.lang a { color: var(--muted); }
+.lang a:hover { color: var(--gold); }
+.lang a.current { color: var(--gold); pointer-events: none; }
+.app-menu .lang-row {
+  display: none;
+  margin-top: 28px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  align-items: center;
+  gap: 8px;
+  font-family: "Noto Sans CJK TC", "Noto Sans CJK", sans-serif;
+}
+.app-menu.is-open .lang-row { display: flex; }
+.app-menu .lang-row a {
+  border-bottom: 0;
+  padding: 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.app-menu .lang-row .current { color: var(--gold); }
+body.home-template .app-menu nav a.current,
+nav a.current { color: var(--gold); }
+
+
+/* Demo checkout (preview only, no charge) */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  padding: 14px 28px;
+  border-radius: 2px;
+  min-width: 148px;
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.dtt-checkout {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(11, 11, 11, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.dtt-checkout[hidden] { display: none !important; }
+.dtt-checkout-panel {
+  width: min(32rem, 100%);
+  background: var(--bg-raised, #161410);
+  border: 1px solid var(--gold);
+  padding: 32px 28px 28px;
+  color: var(--ink);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+.dtt-checkout-kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+.dtt-checkout-panel h3 {
+  font-family: "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  margin: 0 0 14px;
+}
+.dtt-checkout-copy {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.dtt-checkout-item-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+.dtt-checkout-item {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+.dtt-checkout-price {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin: 0 0 22px;
+}
+.dtt-checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body.dtt-checkout-open { overflow: hidden; }
+.dtt-sample-flag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim, #8a7344);
+  padding: 3px 8px;
+  margin: 0 0 14px;
+}
+.dtt-brand-line {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+
+/* ---- 780 visual pass (follows 780-work/jijian/visual-spec.md) ---- */
+:focus { outline: none; }
+:focus-visible { box-shadow: 0 0 0 1px var(--gold); }
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled { opacity: 0.4; }
+
+@media (max-width: 560px) {
+  .wrap { width: min(1160px, calc(100% - 40px)); }
+}
+
+.btn,
+.btn-ghost {
+  min-height: 44px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.btn:focus-visible,
+.btn-ghost:focus-visible,
+.link-quiet:focus-visible {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.tool-card,
+.offer-card,
+.shop-card,
+.privacy-panel {
+  border-radius: 2px;
+}
+.tool-card,
+.shop-card { padding: 32px; }
+.offer-card { padding: 28px 24px 32px; }
+
+.tool-card:hover,
+.offer-card:hover,
+.shop-card:hover {
+  border-color: var(--gold-dim);
+  box-shadow: none;
+  transform: none;
+}
+
+input.ctrl,
+select.ctrl,
+textarea.ctrl,
+.ctrl {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 14px;
+  min-height: 44px;
+}
+input.ctrl:focus,
+select.ctrl:focus,
+textarea.ctrl:focus,
+.ctrl:focus,
+input.ctrl:focus-visible,
+select.ctrl:focus-visible,
+textarea.ctrl:focus-visible,
+.ctrl:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+img { max-width: 100%; height: auto; }
+
+.tools-hero,
+.shop-hero { padding: 80px 0 48px; }
+.tools-dir { padding: 12px 0 96px; }
+.shop-dir { padding: 8px 0 96px; }
+.sanctum { padding: 80px 0 96px; }
+.about-hero { padding: 80px 0 96px; }
+
+@media (max-width: 900px) {
+  .tools-hero,
+  .shop-hero,
+  .sanctum,
+  .about-hero { padding: 48px 0 64px; }
+  h1 { font-size: 42px; }
+  .tools-dir,
+  .shop-dir { padding-bottom: 64px; }
+}
+@media (max-width: 560px) {
+  .tools-hero,
+  .shop-hero,
+  .sanctum,
+  .about-hero { padding: 36px 0 52px; }
+  h1 { font-size: 34px; }
+  .btn { width: 100%; }
+  .tools-dir,
+  .shop-dir { padding-bottom: 52px; }
+}

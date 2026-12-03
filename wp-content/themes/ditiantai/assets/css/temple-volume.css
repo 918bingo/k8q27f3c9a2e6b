@@ -1,0 +1,129 @@
+/* 賽博拜廟 / Cyber Temple — volume layer (rev-20261202-t252)
+   Enqueue after dtt-temple-atmosphere (priority ≥ 129).
+
+   CSS is only for enter/hover chrome and a 390 preview-bar clearance.
+   The volumetric light core and participating air live in temple-volume.js.
+   Do not add another vignette, wash, or particle overlay here.
+
+   Still suppress site-comfort's lift + gold drop shadow.
+   Tokens and families stay with the packing theme. No #F5B0CF, no HK Grotesk.
+   Does not retouch copy, ritual markup, or 3D models.
+*/
+
+body.sanctum-template .temple-app {
+  --temple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --temple-hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Re-assert quiet hover: warm wash, no lift, no gold drop shadow. */
+body.sanctum-template .temple-tool button,
+body.sanctum-template .temple-sub,
+body.sanctum-template .temple-mute,
+body.sanctum-template .temple-wish-cancel,
+body.sanctum-template .temple-wish-set,
+body.sanctum-template .temple-offer-actions button,
+body.sanctum-template .temple-enter-retry {
+  transition:
+    color 0.48s var(--temple-hover-ease),
+    background 0.48s var(--temple-hover-ease),
+    border-color 0.48s var(--temple-hover-ease),
+    box-shadow 0.48s var(--temple-hover-ease),
+    filter 0.48s var(--temple-hover-ease);
+}
+
+body.sanctum-template .temple-tool button:hover,
+body.sanctum-template .temple-sub:hover,
+body.sanctum-template .temple-mute:hover,
+body.sanctum-template .temple-wish-cancel:hover,
+body.sanctum-template .temple-offer-actions button:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: rgba(198, 161, 91, 0.10);
+  filter: none;
+}
+
+body.sanctum-template .temple-tool button.is-on:hover,
+body.sanctum-template .temple-tool button[aria-pressed="true"]:hover,
+body.sanctum-template .temple-sub[aria-pressed="true"]:hover,
+body.sanctum-template .temple-mute[aria-pressed="true"]:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--gold);
+  color: var(--on-gold);
+  border-color: var(--gold);
+}
+
+body.sanctum-template .temple-wish-set:hover,
+body.sanctum-template .temple-enter-retry:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  filter: brightness(1.06);
+}
+
+/*
+  390 residual: the official preview bar is sticky and wraps to two lines,
+  while .temple-app is sized as 100dvh minus the site header only. The
+  dock's second tool row (許願 / 隨喜 / 供奉 / 靜坐) is clipped. Shrink
+  the app into the remaining viewport and tighten dock clearance only.
+  Ritual grid, button ids, and labels stay unchanged. Hit area ≥ 44px.
+*/
+@media (max-width: 430px) {
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-app {
+    height: calc(100dvh - 56px - 62px);
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-dock {
+    bottom: 8px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-bow-note {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-dock-tools {
+    gap: 6px;
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-tool {
+    gap: 4px;
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-app {
+    --temple-dock-clearance: 220px;
+  }
+}
+
+
+@media (min-width: 431px) and (max-width: 900px) {
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-app {
+    height: calc(100dvh - 80px - 12px);
+  }
+  body.sanctum-template:has(#dtt-preview-admin-bar) .temple-dock {
+    bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.sanctum-template .temple-tool button,
+  body.sanctum-template .temple-sub,
+  body.sanctum-template .temple-mute,
+  body.sanctum-template .temple-wish-cancel,
+  body.sanctum-template .temple-wish-set,
+  body.sanctum-template .temple-offer-actions button,
+  body.sanctum-template .temple-enter-retry {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body.sanctum-template .temple-tool button:hover,
+  body.sanctum-template .temple-sub:hover,
+  body.sanctum-template .temple-mute:hover,
+  body.sanctum-template .temple-wish-cancel:hover,
+  body.sanctum-template .temple-wish-set:hover,
+  body.sanctum-template .temple-offer-actions button:hover,
+  body.sanctum-template .temple-enter-retry:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

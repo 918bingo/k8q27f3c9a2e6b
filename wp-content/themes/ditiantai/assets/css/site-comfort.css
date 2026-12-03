@@ -1,0 +1,898 @@
+/* Site-comfort: first-screen atmosphere, depth, and hover for home,
+   daily practice, shop, consult, and temple chrome.
+   Tokens follow the accepted black-gold system. Do not restyle 六爻
+   or the already-accepted oracles tools pages. */
+
+/* ---------- Shared atmosphere ---------- */
+body.home-template .hero,
+body.practice-template .practice-hero,
+body.placement-template .page-hero,
+body.elements-template .page-hero,
+body.daily-template .page-hero,
+body.shop-template .shop-hero,
+body.is-shop .shop-hero,
+body.is-shop .shop-sub-hero,
+body.is-shop .pdp,
+body.consult-template .page-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+body.home-template .hero::before,
+body.practice-template .practice-hero::before,
+body.consult-template .page-hero::before,
+body.shop-template .shop-hero::before,
+body.is-shop .shop-hero::before,
+body.placement-template .page-hero::before,
+body.elements-template .page-hero::before,
+body.daily-template .page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 78% 48%, rgba(198, 161, 91, 0.18), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 12% 85%, rgba(198, 161, 91, 0.07), transparent 55%),
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(198, 161, 91, 0.05), transparent 50%);
+}
+
+html[data-theme="light"] body.home-template .hero::before,
+html[data-theme="light"] body.practice-template .practice-hero::before,
+html[data-theme="light"] body.consult-template .page-hero::before,
+html[data-theme="light"] body.shop-template .shop-hero::before,
+html[data-theme="light"] body.is-shop .shop-hero::before,
+html[data-theme="light"] body.placement-template .page-hero::before,
+html[data-theme="light"] body.elements-template .page-hero::before,
+html[data-theme="light"] body.daily-template .page-hero::before {
+  background:
+    radial-gradient(ellipse 70% 80% at 78% 48%, rgba(198, 161, 91, 0.14), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 12% 85%, rgba(198, 161, 91, 0.06), transparent 55%);
+}
+
+body.home-template .hero > *,
+body.practice-template .practice-hero > *,
+body.consult-template .page-hero > *,
+body.shop-template .shop-hero > *,
+body.is-shop .shop-hero > *,
+body.placement-template .page-hero > *,
+body.elements-template .page-hero > *,
+body.daily-template .page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gold well behind a stage visual */
+.sc-halo {
+  position: absolute;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(198, 161, 91, 0.28), rgba(198, 161, 91, 0.06) 42%, transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+  animation: sc-breathe 8s ease-in-out infinite;
+}
+@keyframes sc-breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* ---------- Buttons: lift and gold glow ---------- */
+body.home-template .btn,
+body.practice-template .btn,
+body.consult-template .btn,
+body.consult-template .submit,
+body.shop-template .btn,
+body.is-shop .btn,
+body.placement-template .btn,
+body.elements-template .btn,
+body.daily-template .btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.2s ease;
+}
+body.home-template .btn:hover,
+body.practice-template .btn:hover,
+body.consult-template .btn:hover,
+body.consult-template .submit:hover,
+body.shop-template .btn:hover,
+body.is-shop .btn:hover,
+body.placement-template .btn:hover,
+body.elements-template .btn:hover,
+body.daily-template .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(198, 161, 91, 0.32);
+}
+body.home-template .btn-ghost,
+body.consult-template .btn-ghost,
+body.is-shop .btn-ghost,
+body.practice-template .btn-ghost {
+  transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.22s ease;
+}
+body.home-template .btn-ghost:hover,
+body.consult-template .btn-ghost:hover,
+body.is-shop .btn-ghost:hover,
+body.practice-template .btn-ghost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(198, 161, 91, 0.18);
+}
+
+/* Consult submit uses existing .submit hook; give it the gold button look. */
+body.consult-template .consult-panel .submit {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  padding: 14px 28px;
+  border-radius: 2px;
+  min-width: 148px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* ---------- Cards: lift, gold edge, media zoom ---------- */
+body.home-template .entries .card,
+body.practice-template .practice-grid .card,
+body.is-shop .shop-card,
+body.is-shop .shelf-card,
+body.is-shop .product-card,
+body.elements-template .type-card,
+body.daily-template .diet-hist-card,
+body.consult-template .seat {
+  transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+}
+body.home-template .entries .card:hover,
+body.practice-template .practice-grid .card:hover,
+body.is-shop .shop-card:hover,
+body.is-shop .shelf-card:hover,
+body.is-shop .product-card:hover,
+body.elements-template .type-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(198, 161, 91, 0.4),
+    0 8px 28px rgba(198, 161, 91, 0.12);
+}
+html[data-theme="light"] body.home-template .entries .card:hover,
+html[data-theme="light"] body.practice-template .practice-grid .card:hover,
+html[data-theme="light"] body.is-shop .shop-card:hover,
+html[data-theme="light"] body.is-shop .shelf-card:hover,
+html[data-theme="light"] body.elements-template .type-card:hover {
+  box-shadow:
+    0 16px 32px rgba(40, 32, 16, 0.12),
+    0 0 0 1px rgba(198, 161, 91, 0.45);
+}
+
+body.is-shop .shop-card .shop-ico,
+body.is-shop .shelf-card img,
+body.is-shop .shelf-card svg,
+body.is-shop .product-card img,
+body.is-shop .product-card svg,
+body.is-shop .pdp-visual svg,
+body.is-shop .pdp-visual img,
+body.practice-template .sc-card-media img,
+body.elements-template .type-card img {
+  transition: transform 0.45s ease;
+}
+body.is-shop .shop-card:hover .shop-ico,
+body.is-shop .shelf-card:hover img,
+body.is-shop .shelf-card:hover svg,
+body.is-shop .product-card:hover img,
+body.is-shop .product-card:hover svg,
+body.practice-template .card:hover .sc-card-media img,
+body.elements-template .type-card:hover img {
+  transform: scale(1.06);
+}
+
+/* ---------- Home: keep the luopan large; give it depth ---------- */
+body.home-template .hero {
+  min-height: 0;
+  padding: 40px 0 36px;
+}
+body.home-template .hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 28em;
+  margin-bottom: 22px;
+}
+body.home-template .hero h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+body.home-template .luopan-stage {
+  position: relative;
+  isolation: isolate;
+}
+body.home-template .luopan-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4% 2%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(198, 161, 91, 0.32), rgba(198, 161, 91, 0.08) 40%, transparent 68%);
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+  animation: sc-breathe 9s ease-in-out infinite;
+}
+body.home-template .luopan-stage::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(10px);
+  z-index: 0;
+  pointer-events: none;
+}
+body.home-template .luopan-wrap {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 24px rgba(198, 161, 91, 0.22));
+}
+body.home-template .entries {
+  padding: 28px 0 80px;
+}
+body.home-template .consult-strip {
+  position: relative;
+}
+
+/* ---------- Practice directory ---------- */
+body.practice-template .practice-hero {
+  padding: 40px 0 24px;
+}
+body.practice-template .practice-hero h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+body.practice-template .practice-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 28em;
+  margin-bottom: 0;
+}
+body.practice-template .sc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(16em, 22em);
+  gap: 32px 40px;
+  align-items: center;
+}
+body.practice-template .sc-hero-visual {
+  position: relative;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+body.practice-template .sc-wuxing-ring {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  height: 220px;
+}
+body.practice-template .sc-wuxing-ring::before {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.32);
+  box-shadow:
+    0 0 28px rgba(198, 161, 91, 0.14),
+    inset 0 0 22px rgba(198, 161, 91, 0.08);
+  pointer-events: none;
+}
+body.practice-template .sc-wuxing-ring img {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(198, 161, 91, 0.35));
+}
+/* 五行相生 around the ring: wood, fire, earth, metal, water */
+body.practice-template .sc-wuxing-ring img:nth-child(2) { left: 78px; top: 0; }       /* mu top */
+body.practice-template .sc-wuxing-ring img:nth-child(4) { left: 154px; top: 53px; }   /* huo */
+body.practice-template .sc-wuxing-ring img:nth-child(5) { left: 125px; top: 143px; }  /* tu */
+body.practice-template .sc-wuxing-ring img:nth-child(1) { left: 31px; top: 143px; }   /* jin */
+body.practice-template .sc-wuxing-ring img:nth-child(3) { left: 2px; top: 53px; }     /* shui */
+body.practice-template .practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 8px 0 48px;
+}
+body.practice-template .practice-grid .card {
+  padding: 0 0 22px;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+body.practice-template .sc-card-media {
+  height: 132px;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+body.practice-template .sc-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+body.practice-template .practice-grid .card-index,
+body.practice-template .practice-grid h2,
+body.practice-template .practice-grid p {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+body.practice-template .practice-grid .card-index { margin-top: 16px; }
+body.practice-template .sc-legal {
+  margin: 0 0 56px;
+  border: 1px solid var(--line);
+  padding: 10px 16px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+body.practice-template .sc-legal summary {
+  cursor: pointer;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  list-style: none;
+}
+body.practice-template .sc-legal summary::-webkit-details-marker { display: none; }
+body.practice-template .sc-legal[open] summary { margin-bottom: 8px; }
+
+/* ---------- Shop ---------- */
+body.is-shop .shop-hero,
+body.is-shop .shop-hero.shop-hero-stage,
+body.is-shop .shop-sub-hero,
+body.is-shop .pdp {
+  padding: 36px 0 24px;
+}
+body.is-shop .shop-hero h1,
+body.is-shop .shop-sub-hero h1,
+body.lang-zh .shop-hero h1,
+body.lang-zh .shop-hero.shop-hero-stage h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+body.is-shop .shop-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+body.is-shop .shop-hero-visual {
+  position: relative;
+  isolation: isolate;
+}
+body.is-shop .shop-hero-stage-art {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(198, 161, 91, 0.16), transparent 62%);
+  box-shadow:
+    inset 0 0 80px rgba(198, 161, 91, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.35);
+}
+body.is-shop .shop-hero-stage-art svg {
+  filter: drop-shadow(0 12px 28px rgba(198, 161, 91, 0.22));
+  animation: sc-float 7s ease-in-out infinite;
+}
+@keyframes sc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+body.is-shop .shop-hero + .shop-block,
+body.is-shop .shop-hero + .shop-dir,
+body.is-shop .shop-hero + .shop-catalogue {
+  padding-top: 16px;
+}
+body.is-shop .shop-block { padding-top: 36px; }
+body.is-shop .shop-note.sc-legal,
+body.is-shop details.sc-legal {
+  margin-top: 14px;
+  max-width: 36em;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+body.is-shop details.sc-legal summary {
+  cursor: pointer;
+  color: var(--gold-dim);
+  letter-spacing: 0.06em;
+  list-style: none;
+}
+body.is-shop details.sc-legal summary::-webkit-details-marker { display: none; }
+body.is-shop details.sc-legal[open] summary { margin-bottom: 6px; }
+
+/* ---------- Consult: form first, visual beside ---------- */
+body.consult-template .page-hero {
+  padding: 36px 0 16px;
+}
+body.consult-template .page-hero h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+body.consult-template .page-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 32em;
+  margin-bottom: 0;
+}
+body.consult-template .consult-section {
+  padding: 8px 0 72px;
+}
+body.consult-template .consult-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14em, 20em);
+  gap: 28px 36px;
+  align-items: start;
+}
+body.consult-template .consult-panel {
+  margin-top: 0;
+}
+body.consult-template .consult-panel h2 {
+  margin-bottom: 8px;
+}
+body.consult-template .consult-lead {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+body.consult-template .consult-visual {
+  position: relative;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+body.consult-template .consult-visual img,
+body.consult-template .consult-visual svg {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 260px);
+  height: auto;
+  filter: drop-shadow(0 8px 28px rgba(198, 161, 91, 0.3));
+  animation: sc-float 8s ease-in-out infinite;
+}
+body.consult-template .page-hero .rule,
+body.consult-template .sc-legal {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+body.consult-template details.sc-legal summary {
+  cursor: pointer;
+  color: var(--gold);
+  list-style: none;
+  letter-spacing: 0.06em;
+}
+body.consult-template details.sc-legal summary::-webkit-details-marker { display: none; }
+body.consult-template .seat:hover {
+  border-color: var(--gold);
+}
+
+/* ---------- Placement / elements / daily ---------- */
+body.placement-template .page-hero,
+body.elements-template .page-hero,
+body.daily-template .page-hero {
+  padding: 32px 0 16px;
+}
+body.placement-template .page-hero h1,
+body.elements-template .page-hero h1,
+body.daily-template .page-hero h1 {
+  font-size: 40px;
+  line-height: 1.22;
+  margin-bottom: 12px;
+}
+body.placement-template .page-hero .lede,
+body.elements-template .page-hero .lede,
+body.daily-template .page-hero .lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 32em;
+  margin-bottom: 0;
+}
+body.placement-template .page-hero .rule { display: none; } /* moved into details in the template when present; hide leftover */
+body.placement-template .work { padding-top: 8px; }
+body.placement-template .howto,
+body.placement-template .usage-notes {
+  padding-top: 28px;
+}
+body.elements-template .inquiry { padding-top: 8px; }
+body.elements-template .types { padding-top: 36px; }
+body.daily-template .diet-tomorrow { padding-top: 8px; }
+
+body.placement-template .sc-hero-grid,
+body.elements-template .sc-hero-grid,
+body.daily-template .sc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14em, 20em);
+  gap: 24px 32px;
+  align-items: center;
+}
+body.placement-template .sc-hero-visual,
+body.elements-template .sc-hero-visual,
+body.daily-template .sc-hero-visual {
+  position: relative;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+}
+body.placement-template .sc-hero-visual img,
+body.daily-template .sc-hero-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 24px rgba(198, 161, 91, 0.12);
+}
+body.elements-template .sc-wuxing-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+body.elements-template .sc-wuxing-row img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(198, 161, 91, 0.25));
+}
+
+/* ---------- Sanctum: chrome only, hall stays bright ---------- */
+body.sanctum-template .temple-top {
+  gap: 10px;
+}
+body.sanctum-template .temple-top .kicker {
+  letter-spacing: 0.14em;
+}
+body.sanctum-template .temple-hint {
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 42em;
+}
+body.sanctum-template .temple-tool button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+body.sanctum-template .temple-tool button:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(198, 161, 91, 0.22);
+}
+
+/* ---------- Short desktop: 1280×800 and official-pack 756 ---------- */
+@media (min-width: 901px) and (max-height: 860px) {
+  body.home-template .hero { padding: 24px 0 20px; }
+  body.home-template .hero h1 { font-size: 38px; margin-bottom: 10px; }
+  body.home-template .hero .lede { margin-bottom: 16px; font-size: 16px; }
+  body.home-template .hero-grid { gap: 24px 36px; }
+  body.home-template .entries { padding-top: 16px; }
+
+  body.practice-template .practice-hero { padding: 24px 0 16px; }
+  body.practice-template .practice-hero h1 { font-size: 36px; margin-bottom: 8px; }
+  body.practice-template .sc-hero-visual { min-height: 180px; }
+  body.practice-template .sc-wuxing-ring { width: 190px; height: 190px; transform: scale(0.9); transform-origin: center; }
+  body.practice-template .practice-grid { padding-top: 4px; }
+  body.practice-template .sc-card-media { height: 110px; }
+
+  body.is-shop .shop-hero,
+  body.is-shop .shop-hero.shop-hero-stage,
+  body.is-shop .shop-sub-hero,
+  body.is-shop .pdp { padding: 24px 0 16px; }
+  body.is-shop .shop-hero h1,
+  body.lang-zh .shop-hero h1,
+  body.lang-zh .shop-hero.shop-hero-stage h1 { font-size: 36px; margin-bottom: 10px; }
+
+  body.consult-template .page-hero { padding: 24px 0 8px; }
+  body.consult-template .page-hero h1 { font-size: 36px; }
+
+  body.placement-template .page-hero,
+  body.elements-template .page-hero,
+  body.daily-template .page-hero { padding: 22px 0 10px; }
+  body.placement-template .page-hero h1,
+  body.elements-template .page-hero h1,
+  body.daily-template .page-hero h1 { font-size: 34px; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  body.practice-template .sc-hero-grid,
+  body.consult-template .consult-layout,
+  body.placement-template .sc-hero-grid,
+  body.elements-template .sc-hero-grid,
+  body.daily-template .sc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body.practice-template .practice-grid { grid-template-columns: 1fr; }
+  body.practice-template .sc-hero-visual { min-height: 160px; }
+  body.consult-template .consult-visual { order: -1; min-height: 160px; }
+  body.home-template .hero { padding: 28px 0 24px; }
+}
+
+@media (max-width: 560px) {
+  body.home-template .hero h1,
+  body.practice-template .practice-hero h1,
+  body.consult-template .page-hero h1,
+  body.is-shop .shop-hero h1,
+  body.lang-zh .shop-hero h1 { font-size: 30px; }
+  body.practice-template .sc-card-media { height: 120px; }
+  body.home-template .entries .card:hover,
+  body.practice-template .practice-grid .card:hover,
+  body.is-shop .shop-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-halo,
+  body.home-template .luopan-stage::before,
+  body.is-shop .shop-hero-stage-art svg,
+  body.consult-template .consult-visual img,
+  body.consult-template .consult-visual svg {
+    animation: none !important;
+  }
+  body.home-template .btn,
+  body.practice-template .btn,
+  body.consult-template .btn,
+  body.consult-template .submit,
+  body.is-shop .btn,
+  body.home-template .entries .card,
+  body.practice-template .practice-grid .card,
+  body.is-shop .shop-card,
+  body.is-shop .shelf-card,
+  body.is-shop .product-card,
+  body.elements-template .type-card,
+  body.is-shop .shop-card .shop-ico,
+  body.is-shop .shelf-card img,
+  body.is-shop .shelf-card svg,
+  body.practice-template .sc-card-media img,
+  body.elements-template .type-card img,
+  body.sanctum-template .temple-tool button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+body.elements-template .wuse-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14em, 20em);
+  gap: 24px 32px;
+  align-items: center;
+}
+body.elements-template .wuse-top-grid .paywall[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  body.elements-template .wuse-top-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ---- Completeness pass: first-screen CTA / form / shelf ---- */
+
+/* Shop landing art was 4:5 and swallowed the fold; keep glow, let the shelf peek. */
+@media (min-width: 901px) {
+  body.shop-template .shop-hero-stage-art,
+  body.is-shop.shop-template .shop-hero-stage-art,
+  body.is-shop .shop-hero .shop-hero-stage-art {
+    aspect-ratio: 1 / 1;
+    max-height: 400px;
+  }
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.is-shop .shop-hero .shop-hero-stage-art {
+    aspect-ratio: 5 / 4;
+    max-height: 360px;
+  }
+  body.is-shop .shop-hero .shop-hero-stage-art svg { max-height: 300px; }
+}
+
+/* Consult: compact so topics + submit sit on 1280×756; form first on the phone. */
+body.consult-template .consult-panel {
+  padding: 20px 22px 22px;
+}
+body.consult-template .consult-lead {
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+body.consult-template .form-grid { gap: 12px 20px; }
+body.consult-template .field label,
+body.consult-template .seat-legend { margin-bottom: 4px; }
+body.consult-template .field textarea {
+  min-height: 72px;
+  height: 72px;
+  padding: 10px 12px;
+}
+body.consult-template .seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body.consult-template .seat {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+body.consult-template .form-actions { margin-top: 14px; }
+body.consult-template .consult-panel .submit {
+  padding: 12px 24px;
+  min-height: 40px;
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.consult-template .consult-visual img {
+    width: min(100%, 220px);
+  }
+  body.consult-template .consult-visual { min-height: 200px; padding: 8px; }
+}
+@media (max-width: 900px) {
+  body.consult-template .consult-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  body.consult-template .consult-visual {
+    order: -1;
+    min-height: 0;
+    padding: 0 0 8px;
+  }
+  body.consult-template .consult-visual img {
+    width: min(38vw, 132px);
+  }
+  body.consult-template .seats { grid-template-columns: 1fr; }
+}
+
+/* Elements: date fields must clear the 1280 fold. */
+body.elements-template .page-hero .form-intro { display: none; }
+body.elements-template .panel-lead {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.elements-template .inquiry .panel .hint { display: none; }
+  body.elements-template .inquiry-grid { gap: 16px 24px; }
+  body.elements-template .sc-wuxing-row img { width: 52px; height: 52px; }
+  body.elements-template .wuse-top-grid { gap: 12px 24px; }
+}
+
+/* Light press on touch devices */
+@media (hover: none) {
+  body.home-template .btn:active,
+  body.practice-template .btn:active,
+  body.consult-template .btn:active,
+  body.consult-template .submit:active,
+  body.is-shop .btn:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 900px) {
+  body.elements-template .inquiry .panel .hint { display: none; }
+  body.elements-template .panel-lead { display: none; }
+  body.elements-template .sc-wuxing-row img { width: 48px; height: 48px; }
+  body.elements-template .page-hero { padding: 20px 0 8px; }
+  body.elements-template .sc-hero-visual { min-height: 0; padding: 4px 0 0; }
+}
+
+
+
+/* ---- sc3: crystals collection, first-row drawing + title on 1280×756 ---- */
+body.crystals-template .shop-sub-hero {
+  padding: 10px 0 6px;
+}
+body.crystals-template .shop-sub-hero .kicker {
+  margin-bottom: 4px;
+}
+body.crystals-template .shop-sub-hero h1,
+body.lang-zh.crystals-template .shop-sub-hero h1,
+body.crystals-template.lang-zh .shop-sub-hero h1 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+body.crystals-template .shop-sub-hero .lede {
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 52em;
+  margin-bottom: 0;
+}
+body.crystals-template .shop-sub-hero .shop-note {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+body.crystals-template .shop-sub-hero + .shop-catalogue {
+  padding-top: 6px;
+}
+body.crystals-template .shop-filters {
+  margin: 0 0 10px;
+}
+body.crystals-template .filter-row {
+  margin-bottom: 4px;
+  gap: 6px 10px;
+  align-items: center;
+  grid-template-columns: 5.5em 1fr;
+}
+body.crystals-template .filter-label {
+  padding-top: 0;
+  font-size: 11px;
+}
+body.crystals-template .filter-chips {
+  gap: 5px;
+}
+body.crystals-template .filter-chip {
+  padding: 3px 8px;
+  font-size: 12px;
+  min-height: 0;
+  line-height: 1.3;
+}
+/* Honor the ratio: drawings were stretching the frame past aspect-ratio. */
+body.crystals-template .shop-catalogue .piece-art {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  position: relative;
+}
+body.crystals-template .shop-catalogue .piece-art svg {
+  position: absolute;
+  inset: 0;
+  width: 78%;
+  height: 78%;
+  margin: auto;
+}
+body.crystals-template .shop-catalogue .piece-meta {
+  padding: 8px 12px 10px;
+}
+body.crystals-template .shop-catalogue .piece-tags {
+  margin: 0 0 2px;
+}
+body.crystals-template .shop-catalogue .piece-meta h2 {
+  font-size: 16px;
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+body.crystals-template .shop-catalogue .piece-short {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 13px;
+}
+body.crystals-template .shop-catalogue .piece-grid,
+body.crystals-template .shop-catalogue .piece-grid.shelf-4 {
+  gap: 16px 18px;
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  body.crystals-template .shop-sub-hero { padding: 8px 0 4px; }
+  body.crystals-template .shop-sub-hero h1,
+  body.lang-zh.crystals-template .shop-sub-hero h1,
+  body.crystals-template.lang-zh .shop-sub-hero h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 900px) {
+  body.crystals-template .shop-sub-hero { padding: 18px 0 10px; }
+  body.crystals-template .shop-sub-hero h1,
+  body.lang-zh.crystals-template .shop-sub-hero h1 {
+    font-size: 28px;
+  }
+  body.crystals-template .shop-catalogue .piece-art { aspect-ratio: 3 / 2; }
+}

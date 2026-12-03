@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+    <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2b2418">
+
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Wonderful · Six-line debug</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="is-liuyao-prelude-open">
+
+  <div id="dtt-liuyao-prelude" class="dtt-liuyao-prelude is-open" role="dialog" aria-modal="true" aria-labelledby="dtt-liuyao-prelude-title" aria-describedby="dtt-liuyao-prelude-body">
+    <div class="dtt-liuyao-prelude-backdrop" aria-hidden="true"></div>
+    <div class="dtt-liuyao-prelude-panel" role="document">
+      <p class="dtt-liuyao-prelude-kicker" id="dtt-liuyao-prelude-title">
+        <span class="dtt-liuyao-prelude-book" aria-hidden="true"></span>
+        <span>Before you begin</span>
+      </p>
+      <p class="dtt-liuyao-prelude-body" id="dtt-liuyao-prelude-body">Please settle your mind, then silently repeat your question three times.</p>
+      <button type="button" class="dtt-liuyao-prelude-close" id="prelude-close">Close</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <p class="brand">Wonderful · Six-line debug</p>
+    <a class="lang-link" href="index.html" hreflang="zh-Hant" lang="zh-Hant">繁中</a>
+  </header>
+
+  <main class="wrap">
+    <h1 class="visually-hidden">Wonderful six-line debug</h1>
+    <p class="ritual-kicker">
+      <span class="kicker-book" aria-hidden="true"></span>
+      <span class="kicker-text">Please settle your mind, then silently repeat your question three times.</span>
+    </p>
+
+    <div class="turtle-stage" id="turtle-stage">
+      <div class="trigram-ring" aria-hidden="true">
+        <span class="ring-circle ring-circle-outer"></span>
+        <span class="ring-circle ring-circle-inner"></span>
+        <span class="ring-label ring-trigram" style="--a: 0">Li</span>
+        <span class="ring-label ring-trigram" style="--a: 45">Kun</span>
+        <span class="ring-label ring-trigram" style="--a: 90">Dui</span>
+        <span class="ring-label ring-trigram" style="--a: 135">Qian</span>
+        <span class="ring-label ring-trigram" style="--a: 180">Kan</span>
+        <span class="ring-label ring-trigram" style="--a: 225">Gen</span>
+        <span class="ring-label ring-trigram" style="--a: 270">Zhen</span>
+        <span class="ring-label ring-trigram" style="--a: 315">Xun</span>
+        <span class="ring-label ring-branch" style="--a: 0">Wu</span>
+        <span class="ring-label ring-branch" style="--a: 30">Wei</span>
+        <span class="ring-label ring-branch" style="--a: 60">Shen</span>
+        <span class="ring-label ring-branch" style="--a: 90">You</span>
+        <span class="ring-label ring-branch" style="--a: 120">Xu</span>
+        <span class="ring-label ring-branch" style="--a: 150">Hai</span>
+        <span class="ring-label ring-branch" style="--a: 180">Zi</span>
+        <span class="ring-label ring-branch" style="--a: 210">Chou</span>
+        <span class="ring-label ring-branch" style="--a: 240">Yin</span>
+        <span class="ring-label ring-branch" style="--a: 270">Mao</span>
+        <span class="ring-label ring-branch" style="--a: 300">Chen</span>
+        <span class="ring-label ring-branch" style="--a: 330">Si</span>
+      </div>
+      <div class="turtle-shell" id="turtle-shell">
+        <img class="turtle-art" src="img/turtle-cutout-tai-t266.png" alt="">
+      </div>
+      <div class="coin-row" aria-hidden="true">
+        <span class="ritual-coin is-tails" style="--coin-rot: -16deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+        <span class="ritual-coin is-heads" style="--coin-rot: 8deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+        <span class="ritual-coin is-tails" style="--coin-rot: 14deg">
+          <span class="coin-disc">
+            <img class="face-obverse" src="img/coin-obverse.png" alt="">
+            <img class="face-reverse" src="img/coin-reverse.png" alt="">
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <p class="turtle-action">
+      <span class="action-rule" aria-hidden="true"></span>
+      <span class="action-text">Shake once for each line</span>
+      <span class="action-rule" aria-hidden="true"></span>
+    </p>
+
+    <div class="setup" id="setup">
+      <div class="setup-fields">
+        <span class="field-label">Method</span>
+        <p class="method-static" aria-label="Casting method">Three-coin method</p>
+        <details class="extra-fields">
+          <summary>Question and debug seed (optional)</summary>
+          <label class="field-label" for="question">Your question (optional)</label>
+          <textarea class="ctrl" id="question" name="question" rows="2" maxlength="200" placeholder="One matter only. It is used for this session and is not sent away."></textarea>
+          <label class="field-label" for="seed">Debug seed (optional)</label>
+          <input class="ctrl" id="seed" name="seed" type="text" maxlength="80" placeholder="Leave blank to generate one; the same seed replays the same hexagram" autocomplete="off">
+        </details>
+        <p class="hint">The main path is shake: one shake, one line, first line to the top. If the sensor is not authorised, or this page is not HTTPS, use the tap fallback.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="cast-actions">
+        <button type="button" class="btn btn-primary" id="btn-enable">Enable shake</button>
+        <div id="fallback-box">
+          <button type="button" class="btn btn-fallback" id="btn-fallback">Tap to cast one line</button>
+        </div>
+      </div>
+      <button type="button" class="btn is-hidden" id="btn-again">Cast again</button>
+    </div>
+    <p class="sound-hint" id="sound-hint">When you shake or tap to cast a line, this page plays the site coin or turtle-shell sound.</p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="cast-progress is-hidden" id="cast-progress" aria-live="polite"></p>
+    <ol class="ritual-yao is-hidden" id="ritual-yao">
+      <li class="ritual-yao-row is-empty" data-line="6"><span class="yao-idx">Line 6</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="5"><span class="yao-idx">Line 5</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="4"><span class="yao-idx">Line 4</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="3"><span class="yao-idx">Line 3</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="2"><span class="yao-idx">Line 2</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+      <li class="ritual-yao-row is-empty" data-line="1"><span class="yao-idx">Line 1</span><span class="yao-mark" aria-hidden="true"></span><span class="yao-name"></span></li>
+    </ol>
+    <p class="hex-announce is-hidden" id="hex-announce"></p>
+    <section class="result is-hidden" id="result"></section>
+
+    <aside class="liuyao-paid-gate is-hidden" id="dtt-liuyao-paid-gate">
+      <p class="dtt-checkout-kicker">Paid content</p>
+      <h3>Paid consultation for a closer reading</h3>
+      <p>The hexagram and the classical text are already shown on this page. If you would like someone to look at this session with you, you may leave a request after a demo payment. This preview does not take payment, will not charge you, and will not send email. After you confirm the demo payment, you may leave a contact method and the question. The hexagram of this session is attached automatically. A person will reply later.</p>
+      <div class="dtt-after-buy dtt-liuyao-offer-t266">
+        <p class="dtt-liuyao-offer-price">One consultation US$99.99</p>
+        <p class="dtt-liuyao-offer-terms">This order is for a virtual product: digital consultation content, not a physical item. After purchase, refunds are not available.</p>
+        <p class="dtt-liuyao-offer-demo">This only demonstrates the purchase steps in preview. There is no card field.</p>
+        <label class="dtt-liuyao-offer-confirm" for="dtt-liuyao-virtual-confirm">
+          <input type="checkbox" id="dtt-liuyao-virtual-confirm" name="dtt_liuyao_virtual_confirm" value="1" autocomplete="off">
+          <span>I confirm this order is for a virtual product and that refunds are not available after purchase.</span>
+        </label>
+      </div>
+      <button type="button" class="btn dtt-unlock-btn" id="liuyao-unlock-btn">Try a demo payment (no charge)</button>
+      <p class="dtt-unlock-error is-hidden" id="liuyao-unlock-error" hidden></p>
+    </aside>
+    <div class="dtt-checkout is-hidden" id="liuyao-checkout" hidden>
+      <div class="dtt-checkout-panel" role="dialog" aria-modal="true" aria-labelledby="liuyao-checkout-title">
+        <p class="dtt-checkout-kicker">Demo checkout · no charge</p>
+        <h3 id="liuyao-checkout-title">Confirm this demo payment</h3>
+        <p class="dtt-checkout-copy">This is only a preview demonstration. It will not charge you, will not send email, and will not store any payment details. There is no card field on this page. This order is for a virtual product. After purchase, refunds are not available.</p>
+        <p class="dtt-checkout-item-label">What this demo will open</p>
+        <p class="dtt-checkout-item">Paid consultation for a closer reading, with this session's hexagram attached.</p>
+        <p class="dtt-checkout-price">One consultation US$99.99</p>
+        <div class="dtt-checkout-actions">
+          <button type="button" class="btn" id="liuyao-confirm-pay">Confirm demo payment</button>
+          <button type="button" class="btn-ghost" id="liuyao-cancel-pay">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="liuyao-paid-done is-hidden" id="liuyao-paid-done" role="status"></div>
+  </main>
+
+  <audio id="audio-coin" src="audio/liuyao-coin.wav" preload="auto" playsinline></audio>
+  <audio id="audio-shell" src="audio/liuyao-shell.wav" preload="auto" playsinline></audio>
+  <script src="data/hexagrams.js"></script>
+  <script src="js/liuyao-engine.js"></script>
+  <script src="js/liuyao-mobile.js"></script>
+</body>
+</html>

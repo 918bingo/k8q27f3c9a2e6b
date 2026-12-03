@@ -1,0 +1,632 @@
+/* rev-20261202-t252
+   Deeper spatial light and object-like surfaces on the public
+   black-gold shell, plus a thicker, more tilted home luopan.
+
+   This is not another tiled grain, and not a heavier gold stroke.
+   t244 already dropped the wallpaper grain; this layer pushes the
+   same idea: light occupies air, titles and cards sit in that light,
+   the luopan is a plate with a rim and a floor shadow.
+
+   Do not change protected first-screen geometry (header, luopan
+   520/300, date fields, Enter footer, placement 504).
+   Do not restyle 六爻, temple hall, shop shelf, or .sx-marks.
+   Fonts remain Alice / Hanken Grotesk / Noto Serif TC / Noto Sans TC.
+   Colors remain #0b0b0b / #c6a15b / #efe6d2. No pink, no HK Grotesk.
+   English five-phase name stays Metal.
+*/
+
+/* ========================================================================
+   0. Motion tokens — silkier than t244, still no overshoot
+   ======================================================================== */
+html {
+  --dtt-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dtt-ease-out: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --dtt-dur: 0.44s;
+  --dtt-dur-move: 0.68s;
+}
+
+/* ========================================================================
+   1. Atmosphere — deeper void, a clearer key, air only in the light
+   The dust PNG is masked to the light volumes; it is not a page tile.
+   ======================================================================== */
+html[data-theme="dark"] body.home-template,
+html[data-theme="dark"] body.practice-template,
+html[data-theme="dark"] body.tools-template,
+html[data-theme="dark"] body.elements-template,
+html[data-theme="dark"] body.bazi-template,
+html[data-theme="dark"] body.shengxiao-template,
+html[data-theme="dark"] body.shengxiao-profile-template,
+html[data-theme="dark"] body.palmistry-template,
+html[data-theme="dark"] body.placement-template,
+html[data-theme="dark"] body.daily-template,
+html[data-theme="dark"] body.consult-template,
+html[data-theme="dark"] body.membership-template,
+html[data-theme="dark"] body.feixing-template,
+html:not([data-theme]) body.home-template,
+html:not([data-theme]) body.practice-template,
+html:not([data-theme]) body.tools-template,
+html:not([data-theme]) body.elements-template,
+html:not([data-theme]) body.bazi-template,
+html:not([data-theme]) body.shengxiao-template,
+html:not([data-theme]) body.shengxiao-profile-template,
+html:not([data-theme]) body.palmistry-template,
+html:not([data-theme]) body.placement-template,
+html:not([data-theme]) body.daily-template,
+html:not([data-theme]) body.consult-template,
+html:not([data-theme]) body.membership-template,
+html:not([data-theme]) body.feixing-template {
+  background-color: #0b0b0b;
+  background-image:
+    radial-gradient(ellipse 92% 64% at 12% -16%, rgba(239, 230, 210, 0.22), transparent 58%),
+    radial-gradient(ellipse 50% 44% at 6% 18%, rgba(198, 161, 91, 0.12), transparent 62%),
+    radial-gradient(ellipse 36% 70% at 8% 0%, rgba(239, 230, 210, 0.08), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 100% 0%, rgba(0, 0, 0, 0.5), transparent 56%),
+    radial-gradient(ellipse 90% 80% at 100% 118%, rgba(0, 0, 0, 0.82), transparent 58%),
+    radial-gradient(ellipse 58% 46% at 0% 100%, rgba(0, 0, 0, 0.5), transparent 54%);
+  background-repeat: no-repeat;
+  background-size: 100% 96vh, 64% 68vh, 40% 80vh, 56% 52vh, 94% 80vh, 62% 52vh;
+  background-attachment: scroll;
+}
+
+html[data-theme="dark"] body.home-template .hero,
+html:not([data-theme]) body.home-template .hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 62% 84% at 80% 38%, rgba(239, 230, 210, 0.26), rgba(198, 161, 91, 0.10) 34%, transparent 68%),
+    radial-gradient(ellipse 28% 42% at 72% 16%, rgba(239, 230, 210, 0.34), transparent 58%),
+    radial-gradient(ellipse 60% 56% at 16% 14%, rgba(239, 230, 210, 0.22), transparent 64%),
+    radial-gradient(ellipse 42% 34% at 0% 0%, rgba(198, 161, 91, 0.14), transparent 70%);
+}
+
+/* Air in the light only — a self-drawn dust, masked to the two pools. */
+html[data-theme="dark"] body.home-template .hero::after,
+html:not([data-theme]) body.home-template .hero::after {
+  content: "";
+  position: absolute;
+  inset: -6% -4% -10% -8%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    url("../img/rev1252-air.png") 78% 28% / min(920px, 70vw) min(920px, 70vw) no-repeat,
+    url("../img/rev1252-air.png") 8% 8% / min(640px, 55vw) min(640px, 55vw) no-repeat;
+  -webkit-mask-image:
+    radial-gradient(ellipse 58% 70% at 78% 38%, #000 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 16% 16%, #000 0%, transparent 70%);
+  mask-image:
+    radial-gradient(ellipse 58% 70% at 78% 38%, #000 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 16% 16%, #000 0%, transparent 70%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+  opacity: 0.9;
+}
+
+html[data-theme="dark"] body.home-template .hero .wrap,
+html:not([data-theme]) body.home-template .hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] body.practice-template .practice-hero,
+html[data-theme="dark"] body.tools-template .tools-hero,
+html[data-theme="dark"] body.elements-template .sc-hero,
+html[data-theme="dark"] body.bazi-template .bazi-hero,
+html[data-theme="dark"] body.consult-template .consult-hero,
+html:not([data-theme]) body.practice-template .practice-hero,
+html:not([data-theme]) body.tools-template .tools-hero,
+html:not([data-theme]) body.elements-template .sc-hero,
+html:not([data-theme]) body.bazi-template .bazi-hero,
+html:not([data-theme]) body.consult-template .consult-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 90% at 8% -10%, rgba(239, 230, 210, 0.18), transparent 58%),
+    radial-gradient(ellipse 36% 50% at 18% 0%, rgba(198, 161, 91, 0.10), transparent 60%),
+    radial-gradient(ellipse 44% 52% at 96% 12%, rgba(0, 0, 0, 0.4), transparent 64%);
+}
+
+html[data-theme="dark"] body.home-template .hero h1,
+html[data-theme="dark"] body.practice-template .practice-hero h1,
+html[data-theme="dark"] body.tools-template .tools-hero h1,
+html[data-theme="dark"] body.elements-template .sc-hero h1,
+html[data-theme="dark"] body.bazi-template .bazi-hero h1,
+html[data-theme="dark"] body.consult-template .consult-hero h1,
+html:not([data-theme]) body.home-template .hero h1,
+html:not([data-theme]) body.practice-template .practice-hero h1,
+html:not([data-theme]) body.tools-template .tools-hero h1,
+html:not([data-theme]) body.elements-template .sc-hero h1,
+html:not([data-theme]) body.bazi-template .bazi-hero h1,
+html:not([data-theme]) body.consult-template .consult-hero h1 {
+  text-shadow:
+    0 0 36px rgba(239, 230, 210, 0.28),
+    0 0 90px rgba(198, 161, 91, 0.14),
+    0 1px 0 rgba(239, 230, 210, 0.16);
+}
+
+html[data-theme="dark"] body.home-template .hero .lede,
+html[data-theme="dark"] body.practice-template .practice-hero .lede,
+html[data-theme="dark"] body.tools-template .tools-hero .lede,
+html:not([data-theme]) body.home-template .hero .lede,
+html:not([data-theme]) body.practice-template .practice-hero .lede,
+html:not([data-theme]) body.tools-template .tools-hero .lede {
+  text-shadow: 0 0 28px rgba(239, 230, 210, 0.10);
+}
+
+/* Larger pool behind the home title so type sits in the key. */
+html[data-theme="dark"] body.home-template .hero-copy,
+html:not([data-theme]) body.home-template .hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+html[data-theme="dark"] body.home-template .hero-copy::before,
+html:not([data-theme]) body.home-template .hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -36% -28% -50% -40%;
+  background:
+    radial-gradient(ellipse 72% 62% at 28% 26%, rgba(239, 230, 210, 0.28), rgba(198, 161, 91, 0.08) 48%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(14px);
+}
+
+html[data-theme="dark"] header,
+html:not([data-theme]) header {
+  background: linear-gradient(180deg, rgba(16, 15, 13, 0.96), rgba(11, 11, 11, 0.9));
+  box-shadow: 0 1px 0 rgba(198, 161, 91, 0.18), 0 22px 48px rgba(0, 0, 0, 0.22);
+}
+
+/* ========================================================================
+   2. Cards as objects in the same light — not a uniform gold box
+   Padding, type, and the Enter footer row stay as they are.
+   Shop shelf cards and .sx-marks are not selected.
+   ======================================================================== */
+html[data-theme="dark"] body.home-template .entries .card,
+html[data-theme="dark"] body.practice-template .practice-grid .card,
+html[data-theme="dark"] body.tools-template .tool-card,
+html:not([data-theme]) body.home-template .entries .card,
+html:not([data-theme]) body.practice-template .practice-grid .card,
+html:not([data-theme]) body.tools-template .tool-card {
+  overflow: visible;
+  background:
+    linear-gradient(148deg, rgba(239, 230, 210, 0.20) 0%, rgba(239, 230, 210, 0.06) 24%, transparent 52%),
+    linear-gradient(180deg, rgba(28, 24, 18, 0.98), rgba(8, 8, 8, 0.99));
+  border-color: transparent;
+  border-top-color: rgba(239, 230, 210, 0.28);
+  border-left-color: rgba(198, 161, 91, 0.22);
+  border-right-color: rgba(40, 32, 18, 0.9);
+  border-bottom-color: rgba(16, 12, 8, 0.95);
+  box-shadow:
+    inset 1px 1px 0 rgba(239, 230, 210, 0.22),
+    inset -18px -26px 36px rgba(0, 0, 0, 0.46),
+    0 1px 0 rgba(28, 22, 12, 0.9),
+    0 3px 0 0 rgba(10, 8, 4, 0.95),
+    16px 28px 42px rgba(0, 0, 0, 0.58),
+    6px 12px 18px rgba(0, 0, 0, 0.32);
+  transition:
+    border-color var(--dtt-dur) var(--dtt-ease),
+    box-shadow var(--dtt-dur) var(--dtt-ease),
+    background var(--dtt-dur) var(--dtt-ease),
+    transform var(--dtt-dur) var(--dtt-ease);
+}
+
+html[data-theme="dark"] body.home-template .entries .card::before,
+html[data-theme="dark"] body.tools-template .tool-card::before,
+html[data-theme="dark"] body.practice-template .practice-grid .card::before,
+html:not([data-theme]) body.home-template .entries .card::before,
+html:not([data-theme]) body.tools-template .tool-card::before,
+html:not([data-theme]) body.practice-template .practice-grid .card::before {
+  background:
+    radial-gradient(ellipse 100% 80% at 6% -4%, rgba(239, 230, 210, 0.22), transparent 56%);
+  transform: none;
+  opacity: 1;
+  border-radius: inherit;
+  transition: opacity var(--dtt-dur) var(--dtt-ease);
+}
+
+html[data-theme="dark"] body.home-template .entries .card:hover::before,
+html[data-theme="dark"] body.home-template .entries .card:focus-visible::before,
+html[data-theme="dark"] body.tools-template .tool-card:hover::before,
+html[data-theme="dark"] body.tools-template .tool-card:focus-visible::before,
+html[data-theme="dark"] body.practice-template .practice-grid .card:hover::before,
+html[data-theme="dark"] body.practice-template .practice-grid .card:focus-visible::before,
+html:not([data-theme]) body.home-template .entries .card:hover::before,
+html:not([data-theme]) body.home-template .entries .card:focus-visible::before,
+html:not([data-theme]) body.tools-template .tool-card:hover::before,
+html:not([data-theme]) body.tools-template .tool-card:focus-visible::before,
+html:not([data-theme]) body.practice-template .practice-grid .card:hover::before,
+html:not([data-theme]) body.practice-template .practice-grid .card:focus-visible::before {
+  transform: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 110% 86% at 6% -4%, rgba(239, 230, 210, 0.30), transparent 58%);
+}
+
+html[data-theme="dark"] body.home-template .entries .card:hover,
+html[data-theme="dark"] body.home-template .entries .card:focus-visible,
+html[data-theme="dark"] body.practice-template .practice-grid .card:hover,
+html[data-theme="dark"] body.practice-template .practice-grid .card:focus-visible,
+html[data-theme="dark"] body.tools-template .tool-card:hover,
+html[data-theme="dark"] body.tools-template .tool-card:focus-visible,
+html:not([data-theme]) body.home-template .entries .card:hover,
+html:not([data-theme]) body.home-template .entries .card:focus-visible,
+html:not([data-theme]) body.practice-template .practice-grid .card:hover,
+html:not([data-theme]) body.practice-template .practice-grid .card:focus-visible,
+html:not([data-theme]) body.tools-template .tool-card:hover,
+html:not([data-theme]) body.tools-template .tool-card:focus-visible {
+  border-top-color: rgba(239, 230, 210, 0.42);
+  border-left-color: rgba(198, 161, 91, 0.34);
+  box-shadow:
+    inset 1px 1px 0 rgba(239, 230, 210, 0.28),
+    inset -18px -26px 36px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(28, 22, 12, 0.9),
+    0 3px 0 0 rgba(10, 8, 4, 0.95),
+    18px 34px 52px rgba(0, 0, 0, 0.62),
+    8px 14px 20px rgba(0, 0, 0, 0.34);
+  transform: translateY(-2px);
+}
+
+/* A shared floor under the home cards, so they sit in one pool of light. */
+html[data-theme="dark"] body.home-template .entry-grid,
+html:not([data-theme]) body.home-template .entry-grid {
+  position: relative;
+}
+html[data-theme="dark"] body.home-template .entry-grid::before,
+html:not([data-theme]) body.home-template .entry-grid::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -10%;
+  height: 36%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.55), transparent 70%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+html[data-theme="dark"] body.elements-template .inquiry .panel,
+html[data-theme="dark"] body.bazi-template .bazi-panel,
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry .panel,
+html:not([data-theme]) body.elements-template .inquiry .panel,
+html:not([data-theme]) body.bazi-template .bazi-panel,
+html:not([data-theme]) body.shengxiao-template .sx-inquiry .panel {
+  background:
+    linear-gradient(150deg, rgba(239, 230, 210, 0.10) 0%, transparent 44%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.22);
+  box-shadow:
+    inset 1px 1px 0 rgba(239, 230, 210, 0.12),
+    12px 22px 36px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="dark"] body.home-template .hero .btn,
+html:not([data-theme]) body.home-template .hero .btn {
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(239, 230, 210, 0.38);
+  transition:
+    background var(--dtt-dur) var(--dtt-ease),
+    box-shadow var(--dtt-dur) var(--dtt-ease),
+    transform var(--dtt-dur) var(--dtt-ease),
+    color var(--dtt-dur) var(--dtt-ease);
+}
+html[data-theme="dark"] body.home-template .hero .btn:hover,
+html[data-theme="dark"] body.home-template .hero .btn:focus-visible,
+html:not([data-theme]) body.home-template .hero .btn:hover,
+html:not([data-theme]) body.home-template .hero .btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(239, 230, 210, 0.48),
+    0 0 28px rgba(198, 161, 91, 0.2);
+}
+
+html[data-theme="dark"] body.elements-template .types .type-card,
+html[data-theme="dark"] body.elements-template .type-card,
+html:not([data-theme]) body.elements-template .types .type-card,
+html:not([data-theme]) body.elements-template .type-card {
+  border-color: rgba(198, 161, 91, 0.22);
+  box-shadow: inset 1px 1px 0 rgba(239, 230, 210, 0.10), 10px 18px 30px rgba(0, 0, 0, 0.32);
+}
+
+.consult-strip {
+  border-top-color: rgba(198, 161, 91, 0.2);
+  background: linear-gradient(180deg, rgba(198, 161, 91, 0.05), rgba(0, 0, 0, 0.28) 82%);
+}
+
+/* Mild plate tilt on wide desktops only — not on 390, where the
+   first screen is tight and Enter must stay put. */
+@media (min-width: 901px) {
+  html[data-theme="dark"] body.home-template .entry-grid,
+  html:not([data-theme]) body.home-template .entry-grid,
+  html[data-theme="dark"] body.practice-template .practice-grid,
+  html:not([data-theme]) body.practice-template .practice-grid,
+  html[data-theme="dark"] body.tools-template .tools-grid,
+  html:not([data-theme]) body.tools-template .tools-grid {
+    perspective: 1800px;
+    perspective-origin: 40% 0%;
+  }
+  html[data-theme="dark"] body.home-template .entries .card,
+  html:not([data-theme]) body.home-template .entries .card,
+  html[data-theme="dark"] body.practice-template .practice-grid .card,
+  html:not([data-theme]) body.practice-template .practice-grid .card,
+  html[data-theme="dark"] body.tools-template .tool-card,
+  html:not([data-theme]) body.tools-template .tool-card {
+    transform: rotateX(4deg) rotateY(-1.6deg);
+    transform-style: preserve-3d;
+  }
+  html[data-theme="dark"] body.home-template .entries .card:hover,
+  html[data-theme="dark"] body.home-template .entries .card:focus-visible,
+  html:not([data-theme]) body.home-template .entries .card:hover,
+  html:not([data-theme]) body.home-template .entries .card:focus-visible,
+  html[data-theme="dark"] body.practice-template .practice-grid .card:hover,
+  html[data-theme="dark"] body.practice-template .practice-grid .card:focus-visible,
+  html:not([data-theme]) body.practice-template .practice-grid .card:hover,
+  html:not([data-theme]) body.practice-template .practice-grid .card:focus-visible,
+  html[data-theme="dark"] body.tools-template .tool-card:hover,
+  html[data-theme="dark"] body.tools-template .tool-card:focus-visible,
+  html:not([data-theme]) body.tools-template .tool-card:hover,
+  html:not([data-theme]) body.tools-template .tool-card:focus-visible {
+    transform: rotateX(3deg) rotateY(-1.2deg) translateY(-3px);
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-theme="dark"] body.home-template .entries .card:hover,
+  html[data-theme="dark"] body.home-template .entries .card:focus-visible,
+  html[data-theme="dark"] body.practice-template .practice-grid .card:hover,
+  html[data-theme="dark"] body.practice-template .practice-grid .card:focus-visible,
+  html[data-theme="dark"] body.tools-template .tool-card:hover,
+  html[data-theme="dark"] body.tools-template .tool-card:focus-visible,
+  html:not([data-theme]) body.home-template .entries .card:hover,
+  html:not([data-theme]) body.home-template .entries .card:focus-visible,
+  html:not([data-theme]) body.practice-template .practice-grid .card:hover,
+  html:not([data-theme]) body.practice-template .practice-grid .card:focus-visible,
+  html:not([data-theme]) body.tools-template .tool-card:hover,
+  html:not([data-theme]) body.tools-template .tool-card:focus-visible,
+  html[data-theme="dark"] body.home-template .hero .btn:hover,
+  html[data-theme="dark"] body.home-template .hero .btn:focus-visible,
+  html:not([data-theme]) body.home-template .hero .btn:hover,
+  html:not([data-theme]) body.home-template .hero .btn:focus-visible {
+    transform: none;
+  }
+}
+
+/* Silkier enter (overrides t244 timing). First-screen items still
+   settle well before a typical capture hold. */
+html.dtt-motion-ready body.home-template .hero-copy,
+html.dtt-motion-ready body.home-template .entries .card,
+html.dtt-motion-ready body.practice-template .practice-hero h1,
+html.dtt-motion-ready body.practice-template .practice-hero .lede,
+html.dtt-motion-ready body.practice-template .practice-grid .card,
+html.dtt-motion-ready body.tools-template .tools-hero,
+html.dtt-motion-ready body.tools-template .tool-card {
+  transition:
+    opacity 0.7s var(--dtt-ease-out),
+    transform 0.7s var(--dtt-ease-out);
+}
+html.dtt252-ready body.home-template .entries .card:nth-child(1),
+html.dtt252-ready body.practice-template .practice-grid .card:nth-child(1),
+html.dtt252-ready body.tools-template .tool-card:nth-child(1) { transition-delay: 0.03s; }
+html.dtt252-ready body.home-template .entries .card:nth-child(2),
+html.dtt252-ready body.practice-template .practice-grid .card:nth-child(2),
+html.dtt252-ready body.tools-template .tool-card:nth-child(2) { transition-delay: 0.07s; }
+html.dtt252-ready body.home-template .entries .card:nth-child(3),
+html.dtt252-ready body.practice-template .practice-grid .card:nth-child(3),
+html.dtt252-ready body.tools-template .tool-card:nth-child(3) { transition-delay: 0.11s; }
+html.dtt252-ready body.home-template .entries .card:nth-child(4),
+html.dtt252-ready body.practice-template .practice-grid .card:nth-child(4),
+html.dtt252-ready body.tools-template .tool-card:nth-child(4) { transition-delay: 0.15s; }
+html.dtt252-ready body.tools-template .tool-card:nth-child(5) { transition-delay: 0.18s; }
+html.dtt252-ready body.tools-template .tool-card:nth-child(6) { transition-delay: 0.21s; }
+
+html.dtt-motion-static body.home-template .entries .card,
+html.dtt252-static body.home-template .entries .card,
+html.dtt-motion-static body.practice-template .practice-grid .card,
+html.dtt-motion-static body.tools-template .tool-card {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dtt-motion-ready body.home-template .entries .card,
+  html.dtt-motion-ready body.practice-template .practice-grid .card,
+  html.dtt-motion-ready body.tools-template .tool-card,
+  html[data-theme="dark"] body.home-template .entries .card:hover,
+  html[data-theme="dark"] body.practice-template .practice-grid .card:hover,
+  html[data-theme="dark"] body.tools-template .tool-card:hover,
+  html:not([data-theme]) body.home-template .entries .card:hover,
+  html:not([data-theme]) body.practice-template .practice-grid .card:hover,
+  html:not([data-theme]) body.tools-template .tool-card:hover {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================================================
+   3. Home luopan — thicker plate, stronger floor, 22deg tilt
+   Layout size stays 520×520 / 300×300. No globe, stars, or brand.
+   filter stays off the wrap (box-shadow + CSS layers only).
+   ======================================================================== */
+body.home-template .luopan-stage {
+  perspective: 880px;
+  perspective-origin: 50% 32%;
+}
+
+body.home-template .luopan-stage::before {
+  content: "";
+  position: absolute;
+  inset: -14% -10% -8% -16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 50% 44% at 28% 18%, rgba(239, 230, 210, 0.58), transparent 56%),
+    radial-gradient(ellipse 68% 64% at 46% 42%, rgba(198, 161, 91, 0.32), rgba(198, 161, 91, 0.08) 50%, transparent 72%);
+  filter: blur(28px);
+  z-index: 0;
+  pointer-events: none;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+body.home-template .luopan-stage::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 2%;
+  bottom: -10%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 55% 50%, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35) 40%, transparent 76%);
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+  transform: none;
+}
+
+body.home-template .sc-halo {
+  inset: -8% -4% 0 -10%;
+  background:
+    radial-gradient(ellipse 50% 40% at 26% 16%, rgba(239, 230, 210, 0.5), transparent 58%),
+    radial-gradient(circle at 50% 46%, rgba(198, 161, 91, 0.24), transparent 68%);
+  filter: blur(22px);
+  animation: none;
+  opacity: 1;
+}
+
+body.home-template .luopan-wrap {
+  transform-style: preserve-3d;
+  filter: none;
+  border-radius: 50%;
+  box-shadow:
+    0 3px 0 1px rgba(24, 18, 8, 0.96),
+    0 9px 0 -1px rgba(90, 70, 32, 0.5),
+    22px 46px 56px rgba(0, 0, 0, 0.66),
+    0 0 48px rgba(198, 161, 91, 0.2);
+}
+
+body.home-template .luopan-wrap > svg#luopan-svg {
+  transform: rotateX(22deg);
+  transform-style: preserve-3d;
+}
+
+body.home-template .luopan-layer-stack,
+body.home-template .luopan-tianxin,
+body.home-template .luopan-spec {
+  transform: translateX(-50%) rotateX(22deg);
+  transform-style: preserve-3d;
+}
+
+body.home-template .luopan-slab {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: inherit;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateX(-50%) rotateX(22deg) translateZ(-14px) translateY(11px) scale(0.995);
+  background: linear-gradient(90deg, rgba(198, 161, 91, 0.42) 0%, rgba(36, 26, 12, 0.98) 38%, rgba(6, 4, 2, 1) 100%);
+  box-shadow: 0 0 0 1px rgba(80, 62, 28, 0.35);
+}
+
+body.home-template .luopan-wrap::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 2%;
+  bottom: -12%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 60% 50%, rgba(0, 0, 0, 0.58), transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(8px);
+}
+
+body.home-template .luopan-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotateX(22deg);
+  background:
+    radial-gradient(ellipse 48% 34% at 28% 18%, rgba(239, 230, 210, 0.24), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 50% 50%, transparent 56%, rgba(198, 161, 91, 0.16) 74%, transparent 82%),
+    radial-gradient(ellipse 42% 38% at 74% 80%, rgba(0, 0, 0, 0.36), transparent 60%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.28),
+    inset 0 -20px 32px rgba(0, 0, 0, 0.36);
+  mix-blend-mode: soft-light;
+}
+
+body.home-template .luopan-spec {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: inherit;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 46% 32% at 28% 18%, rgba(239, 230, 210, 0.26), transparent 58%),
+    radial-gradient(ellipse 70% 70% at 50% 50%, transparent 56%, rgba(198, 161, 91, 0.16) 74%, transparent 82%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.28),
+    inset 0 -20px 34px rgba(0, 0, 0, 0.36);
+  mix-blend-mode: soft-light;
+}
+
+body.home-template .luopan-stage .luopan-ground {
+  position: absolute;
+  left: 16%;
+  right: 0;
+  bottom: -10%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 58% 50%, rgba(0, 0, 0, 0.8), transparent 74%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.home-template .luopan-stage .sound-toggle {
+  z-index: 5;
+}
+
+body.home-template .luopan-wrap svg,
+body.home-template .luopan-wrap canvas,
+body.home-template .luopan-wrap img,
+body.home-template .luopan-wrap object,
+body.home-template .luopan-wrap {
+  filter: none !important;
+}
+
+.luopan-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  body.home-template .luopan-stage {
+    perspective: 760px;
+  }
+  body.home-template .luopan-stage::after,
+  body.home-template .luopan-stage .luopan-ground {
+    bottom: -4%;
+    height: 18%;
+  }
+}

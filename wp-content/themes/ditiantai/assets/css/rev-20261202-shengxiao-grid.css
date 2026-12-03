@@ -1,0 +1,144 @@
+/* 2026-12-02: cancel the uneven circular zodiac directory.
+   Restore a compact 2×6 card grid with the shengxiao-wheel sketch marks.
+   Do not restyle 六爻, temple, or identification marks on other pages.
+   Painted assets in assets/img/shengxiao/ are untouched. */
+
+body.shengxiao-template .sx-marks,
+body.shengxiao-template .sx-marks.sx-marks-circle {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 8px 0 28px;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  position: static;
+  overflow: visible;
+}
+
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  margin: 0;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: none;
+  transform-origin: center;
+  z-index: auto;
+  border-radius: 2px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Circle CSS had zeroed the card border. Restore phase frames from shengxiao-frames.css. */
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  border-width: 1px;
+  border-style: solid;
+}
+
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  width: 88px;
+  height: 88px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: transparent;
+}
+
+body.shengxiao-template .sx-marks .sx-frame-caption,
+body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
+  max-width: 100%;
+  hyphens: manual;
+}
+
+/* Slight hover only: no spring, no radial pop, no gold-layer bounce.
+   Phase-coloured frames stay. A dim gold edge is added on top of the phase hover. */
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible {
+  transform: scale(1.03);
+  z-index: 2;
+  outline: none;
+  border-color: var(--gold-dim, #8a7344);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks-circle .sx-frame,
+  body.shengxiao-template .sx-frame img {
+    transition: border-color 0.2s ease;
+  }
+  body.shengxiao-template .sx-marks .sx-frame:hover,
+  body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+  body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+  body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible,
+  body.shengxiao-template .sx-frame:hover img,
+  body.shengxiao-template .sx-frame:focus-visible img {
+    transform: none;
+  }
+}
+
+/* Keep two rows of six down to phone width so captions stay under their own card. */
+@media (max-width: 900px) {
+  body.shengxiao-template .sx-marks,
+  body.shengxiao-template .sx-marks.sx-marks-circle {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px 8px;
+    margin: 8px 0 24px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks-circle .sx-frame {
+    padding: 10px 4px 8px;
+    gap: 6px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-marks-circle .sx-frame img {
+    width: 64px;
+    height: 64px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-caption,
+  body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 560px) {
+  body.shengxiao-template .sx-marks,
+  body.shengxiao-template .sx-marks.sx-marks-circle {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px 6px;
+    margin: 6px 0 20px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks-circle .sx-frame {
+    padding: 8px 2px 6px;
+    gap: 4px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-marks-circle .sx-frame img {
+    width: 44px;
+    height: 44px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-caption,
+  body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+}

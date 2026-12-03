@@ -1,0 +1,359 @@
+/* wuse-placement-t266 — attire result + placement howto + demo-purchase modals.
+   Palette and type unchanged. No pink, no urgency ornament. */
+
+/* 1–2. Hide the four-pillar block and the method paragraph (ZH and EN). */
+body.elements-template .pillars,
+body.elements-template #result-pillars,
+body.elements-template #color-from-day,
+body.elements-template .method-note,
+body.elements-template #method-note {
+  display: none !important;
+}
+
+/* Result is paid: keep it hidden until a demo purchase is confirmed. */
+body.elements-template:not(.t266-outfit-paid) #result-card {
+  display: none !important;
+}
+
+/* 5. Howto sits in the left form column, form width, under the button. */
+body.placement-template .panel .usage-panel.t266-howto-slot,
+body.placement-template .panel .usage-panel {
+  margin-top: 1.35rem;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line, #2a261c);
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  max-width: 100%;
+}
+body.placement-template .panel .usage-panel h2 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+body.placement-template .panel .usage-panel ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+body.placement-template .panel .usage-panel li {
+  color: var(--muted, #9a8f7a);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 0.45rem;
+}
+body.placement-template .panel .usage-panel .preview-flag {
+  display: none;
+}
+
+/* Paid result rows: hide unpurchased keys. */
+body.placement-template #result-card .kv[data-t266-pos] {
+  display: none;
+}
+body.placement-template.t266-pos-home #result-card .kv[data-t266-pos="home"],
+body.placement-template.t266-pos-wealth #result-card .kv[data-t266-pos="wealth"],
+body.placement-template.t266-pos-avoid #result-card .kv[data-t266-pos="avoid"] {
+  display: block;
+}
+body.placement-template.t266-place-paid #dtt-result-placeholder {
+  display: none;
+}
+
+/* Demo-purchase modal */
+.t266-modal[hidden] { display: none !important; }
+.t266-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.t266-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 11, 0.72);
+}
+.t266-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(32rem, 100%);
+  max-height: min(90vh, 40rem);
+  overflow: auto;
+  background: var(--bg-raised, #12110e);
+  color: var(--ink, #efe6d2);
+  border: 1px solid var(--gold, #c6a15b);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  padding: 1.5rem 1.4rem 1.35rem;
+}
+.t266-modal-dialog h2 {
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", Alice, serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  color: var(--ink, #efe6d2);
+  margin: 0 0 0.75rem;
+}
+body.lang-en .t266-modal-dialog h2,
+body.en .t266-modal-dialog h2 {
+  font-family: Alice, "Noto Serif TC", serif;
+  letter-spacing: 0;
+}
+.t266-modal-dialog p,
+.t266-modal-note,
+.t266-modal-legal {
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "Hanken Grotesk", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted, #9a8f7a);
+  margin: 0 0 0.85rem;
+}
+.t266-plans {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 1rem;
+}
+.t266-plan {
+  display: block;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #2a261c);
+  background: #0b0b0b;
+  color: var(--ink, #efe6d2);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.t266-plan:hover,
+.t266-plan:focus-visible {
+  border-color: var(--gold-dim, #8a7344);
+  outline: none;
+}
+.t266-plan.is-on,
+.t266-plan[aria-checked="true"] {
+  border-color: var(--gold, #c6a15b);
+  box-shadow: inset 0 0 0 1px rgba(198, 161, 91, 0.45);
+}
+.t266-plan .t266-plan-name {
+  display: block;
+  color: var(--ink, #efe6d2);
+}
+.t266-plan .t266-plan-price {
+  display: block;
+  color: var(--gold, #c6a15b);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+.t266-sub {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 1rem;
+}
+.t266-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+.t266-modal-actions .btn,
+.t266-confirm {
+  appearance: none;
+  border: 0;
+  background: var(--gold, #c6a15b);
+  color: #0b0b0b;
+  font: inherit;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+}
+.t266-confirm:hover,
+.t266-confirm:focus-visible {
+  background: var(--gold-hover, #d4b36c);
+  outline: none;
+}
+.t266-cancel {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #9a8f7a);
+  font: inherit;
+  cursor: pointer;
+  padding: 0.45rem 0.2rem;
+}
+.t266-cancel:hover,
+.t266-cancel:focus-visible {
+  color: var(--ink, #efe6d2);
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .t266-modal-dialog {
+    padding: 1.2rem 1rem 1.1rem;
+  }
+  .t266-modal-dialog h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Hide the older “price to be announced” demo-gate, now replaced by the t266 modal. */
+body.elements-template #dtt-paid-gate,
+body.placement-template #dtt-paid-gate {
+  display: none !important;
+}
+
+.t266-modal-dialog {
+  padding: 1.2rem 1.2rem 1.1rem;
+  max-height: min(86vh, 36rem);
+}
+.t266-modal-dialog h2 { margin-bottom: 0.5rem; font-size: 1.35rem; }
+.t266-modal-dialog p,
+.t266-modal-legal { margin-bottom: 0.55rem; }
+.t266-plans { margin-bottom: 0.65rem; gap: 6px; }
+.t266-plan { padding: 8px 10px; }
+.t266-sub { margin-bottom: 0.65rem; }
+
+body.placement-template #baishui-paywall,
+body.placement-template #dtt-email-draft.t266-email-hidden {
+  display: none !important;
+}
+
+.t266-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.t266-sub-row .t266-plan {
+  flex: 1 1 30%;
+  min-width: 5.5rem;
+}
+
+/* Keep legal + confirm in view under the preview banner. */
+.t266-modal {
+  padding: 56px 16px 16px;
+  align-items: center;
+}
+.t266-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+  overflow: hidden;
+  padding-bottom: 0.85rem;
+}
+.t266-modal-body {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.t266-modal-footer {
+  flex: 0 0 auto;
+  padding-top: 0.4rem;
+  margin-top: 0.15rem;
+  border-top: 1px solid var(--line, #2a261c);
+}
+.t266-modal-footer .t266-modal-legal {
+  margin-bottom: 0.45rem;
+}
+
+/* Space name + home-seat degree slots in the placement modal. */
+.t266-modal-dialog {
+  width: min(34rem, 100%);
+}
+.t266-pick-lead {
+  margin-bottom: 0.55rem;
+}
+.t266-slot {
+  border: 1px solid var(--line, #2a261c);
+  padding: 8px 10px 10px;
+  margin: 0 0 8px;
+  background: #0b0b0b;
+}
+.t266-slot-title {
+  margin: 0 0 6px;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "Hanken Grotesk", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink, #efe6d2);
+}
+body.lang-en .t266-slot-title,
+body.en .t266-slot-title {
+  font-family: "Hanken Grotesk", "Noto Sans TC", sans-serif;
+  letter-spacing: 0;
+}
+.t266-field {
+  margin: 0 0 8px;
+}
+.t266-field:last-child {
+  margin-bottom: 0;
+}
+.t266-field label {
+  display: block;
+  margin: 0 0 4px;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "Hanken Grotesk", sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted, #9a8f7a);
+}
+body.lang-en .t266-field label,
+body.en .t266-field label {
+  font-family: "Hanken Grotesk", "Noto Sans TC", sans-serif;
+}
+.t266-ctrl,
+.t266-field select,
+.t266-field input[type="text"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #12110e;
+  color: var(--ink, #efe6d2);
+  border: 1px solid var(--line, #2a261c);
+  padding: 6px 8px;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", "Hanken Grotesk", sans-serif;
+  font-size: 0.92rem;
+}
+body.lang-en .t266-ctrl,
+body.lang-en .t266-field select,
+body.lang-en .t266-field input[type="text"],
+body.en .t266-ctrl {
+  font-family: "Hanken Grotesk", "Noto Sans TC", sans-serif;
+}
+.t266-slot-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.t266-preset {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line, #2a261c);
+  color: var(--ink, #efe6d2);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.t266-preset:hover,
+.t266-preset:focus-visible {
+  border-color: var(--gold-dim, #8a7344);
+  outline: none;
+}
+.t266-preset.is-on {
+  border-color: var(--gold, #c6a15b);
+  color: var(--gold, #c6a15b);
+}
+
+.t266-slot-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 8px;
+}
+.t266-slot {
+  padding: 6px 8px 8px;
+  margin-bottom: 6px;
+}
+@media (max-width: 560px) {
+  .t266-slot-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.t266-modal-body { padding-bottom: 0.65rem; }

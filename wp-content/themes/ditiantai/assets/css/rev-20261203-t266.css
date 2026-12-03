@@ -1,0 +1,254 @@
+/* rev-20261203-t266
+ * Four home-only fixes. Do not restyle 六爻, temple, shop, or shengxiao.
+ * Do not shrink the 520 / 300 layout box. Annotation boxes in the
+ * founder screenshot are not part of the page.
+ */
+
+/* ========================================================================
+   12. Home kicker: dim gold (#8a7344) sat on a washed olive pool
+       (t252 hero light at 16% 14% / 0% 0%). Raise the type and quiet
+       that corner. Do not change the copy.
+   ======================================================================== */
+
+html[data-theme="dark"] body.home-template .hero,
+html:not([data-theme]) body.home-template .hero {
+  background:
+    radial-gradient(ellipse 62% 84% at 84% 42%, rgba(239, 230, 210, 0.14), rgba(198, 161, 91, 0.06) 36%, transparent 70%),
+    radial-gradient(ellipse 26% 38% at 76% 18%, rgba(239, 230, 210, 0.14), transparent 58%),
+    radial-gradient(ellipse 48% 46% at 16% 14%, rgba(239, 230, 210, 0.04), transparent 64%),
+    radial-gradient(ellipse 34% 28% at 0% 0%, rgba(198, 161, 91, 0.03), transparent 70%);
+}
+
+body.home-template .hero::before {
+  background:
+    radial-gradient(ellipse 58% 72% at 86% 44%, rgba(198, 161, 91, 0.12), transparent 64%),
+    radial-gradient(ellipse 28% 40% at 6% 14%, rgba(198, 161, 91, 0.03), transparent 58%),
+    radial-gradient(ellipse 80% 50% at 40% 110%, rgba(198, 161, 91, 0.05), transparent 55%),
+    radial-gradient(ellipse 100% 40% at 50% -8%, rgba(239, 230, 210, 0.03), transparent 50%);
+}
+
+body.home-template .hero .kicker {
+  color: #efe6d2;
+  text-shadow: 0 1px 2px rgba(11, 11, 11, 0.72);
+}
+
+/* ========================================================================
+   13–15. Rework after 旺财 01:33 review.
+   12 / 14 stay: kicker contrast, no canvas-bitmap clip, padding, overflow.
+   13: take the left gold crescent off the face ticks.
+   15: a readable side-on volume (stronger rotateY + a left-side coin wall),
+       not a frontal dark stroke. Layout box stays 520 / 300. Do not
+       increase the canvas face inset.
+   ======================================================================== */
+
+/* Keep the plate size lock from t262 / first t266 pass.
+   The layout box stays 520 / 300. The view canvas may be larger
+   so the near-side wall can paint past the old pad; JS sizes and
+   centres it, and the face stays the same visual size. */
+@media (min-width: 901px) {
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap > svg {
+    width: 520px;
+    height: 520px;
+    max-width: 520px;
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.home-template .luopan-wrap,
+  body.home-template .luopan-wrap > svg {
+    width: 300px;
+    height: 300px;
+    max-width: 300px;
+    max-height: 300px;
+  }
+}
+
+body.home-template canvas.luopan-view {
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+
+body.home-template .luopan-stage,
+body.home-template .hero,
+body.home-template .hero-grid,
+body.home-template .luopan-wrap,
+body.home-template .luopan-layer-stack {
+  overflow: visible;
+}
+
+body.home-template .luopan-stage {
+  /* Longer perspective so a modest leftover tilt is not cancelled
+     by near-edge magnification the way 900px cancelled the 28deg pitch. */
+  perspective: 2000px;
+  perspective-origin: 50% 40%;
+}
+
+/* Keep bloom behind the plate. Do not let it spill as a detached
+   grey arc on the right of the face (02:23 review). */
+body.home-template .luopan-stage::before {
+  inset: 12% 14% 18% 12%;
+  background:
+    radial-gradient(ellipse 36% 28% at 56% 18%, rgba(239, 230, 210, 0.08), transparent 58%),
+    radial-gradient(ellipse 50% 48% at 50% 44%, rgba(198, 161, 91, 0.04), transparent 70%);
+  filter: blur(20px);
+  opacity: 0.45;
+}
+
+body.home-template .sc-halo {
+  /* Was extending past the right rim and unrotated, so a soft grey
+     ring sat to the right of the plate with a visible gap. Pull it
+     inside and quiet it; do not retouch the accepted left limb. */
+  inset: 14% 16% 20% 14%;
+  background:
+    radial-gradient(ellipse 36% 28% at 50% 20%, rgba(239, 230, 210, 0.05), transparent 58%),
+    radial-gradient(circle at 50% 48%, rgba(198, 161, 91, 0.03), transparent 68%);
+  filter: blur(16px);
+  opacity: 0.28;
+}
+
+body.home-template .luopan-wrap {
+  transform-style: preserve-3d;
+  overflow: visible !important;
+  filter: none;
+  /* Chrome clips 3D descendants to a circular border-radius even when
+     overflow is visible. That hid the enlarged bottom wall (only a
+     4-5px sliver survived outside the gold). Drop the radius so the
+     bronze annulus can paint past the face. Drop the box-shadow so
+     the 520 square does not cast a square grey halo. */
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
+}
+
+/* 15 (02:23): the 28deg/10deg pitch DID reach canvas.luopan-view via
+   .luopan-layer-stack (computed matrix3d, compositor=canvas). The
+   rings still looked nearly circular because stage perspective 900px
+   enlarged the near edge and cancelled most of the foreshortening.
+   Fix: squash the face-bearing stack itself with scaleY (applied after
+   a modest tilt) so the concentric rings are clearly a slight ellipse,
+   target aspect about 1.08-1.15. Layout box width/height stay 520/300. */
+body.home-template .luopan-wrap > svg#luopan-svg {
+  transform: scaleY(0.90) rotateX(12deg) rotateY(4deg);
+  transform-style: preserve-3d;
+}
+
+body.home-template .luopan-layer-stack,
+body.home-template .luopan-tianxin,
+body.home-template .luopan-spec {
+  transform: translateX(-50%) scaleY(0.90) rotateX(12deg) rotateY(4deg);
+  transform-style: preserve-3d;
+}
+
+/* Face light lives on the near (right-upper) side, not the left ticks.
+   Clip both overlays to the gold (radius ~45.3% of the 520/300 box)
+   so their inset bottom shadow cannot cut a dark arc through the
+   bronze wall that now sits outside the gold, inside the wrap. */
+body.home-template .luopan-wrap::after {
+  transform: scaleY(0.90) rotateX(12deg) rotateY(4deg);
+  clip-path: circle(45.3%);
+  background:
+    radial-gradient(ellipse 32% 24% at 62% 18%, rgba(239, 230, 210, 0.07), transparent 58%),
+    radial-gradient(ellipse 26% 70% at 10% 50%, rgba(0, 0, 0, 0.32), transparent 68%),
+    radial-gradient(ellipse 72% 72% at 50% 50%, transparent 74%, rgba(198, 161, 91, 0.04) 88%, transparent 94%),
+    radial-gradient(ellipse 36% 34% at 80% 78%, rgba(0, 0, 0, 0.26), transparent 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.16);
+  mix-blend-mode: normal;
+}
+
+body.home-template .luopan-spec {
+  clip-path: circle(45.3%);
+  background:
+    radial-gradient(ellipse 32% 24% at 62% 18%, rgba(239, 230, 210, 0.06), transparent 58%),
+    radial-gradient(ellipse 26% 70% at 10% 50%, rgba(0, 0, 0, 0.28), transparent 68%),
+    radial-gradient(ellipse 72% 72% at 50% 50%, transparent 74%, rgba(198, 161, 91, 0.04) 88%, transparent 94%);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.10),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.16);
+  mix-blend-mode: normal;
+}
+
+/* Near-edge wall: slab stays BEHIND the canvas (z-index 0) and
+   does not paint a second bronze ring. The only side wall is the
+   radial annulus in paintCanvas, on an expanded view canvas.
+   Face pose unchanged; no extra translateY. */
+body.home-template .luopan-slab {
+  transform-style: preserve-3d;
+  transform: translateX(-50%) scaleY(0.90) rotateX(12deg) rotateY(4deg);
+  top: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  max-width: none;
+  max-height: none;
+  z-index: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 50%;
+}
+
+/* Old depth-disc layers would reintroduce a near-black or offset edge. */
+body.home-template .luopan-slab::before,
+body.home-template .luopan-slab::after {
+  content: none;
+}
+
+/* Ground shadow stays under the plate, not as a clipping lid. */
+body.home-template .luopan-wrap::before {
+  left: 10%;
+  right: 6%;
+  bottom: -10%;
+  height: 24%;
+  filter: blur(10px);
+  background: radial-gradient(ellipse at 58% 50%, rgba(0, 0, 0, 0.5), transparent 74%);
+}
+
+@media (min-width: 901px) {
+  body.home-template .hero {
+    padding-bottom: 56px;
+  }
+  body.home-template .luopan-stage {
+    padding-bottom: 48px;
+    overflow: visible;
+    box-sizing: content-box;
+  }
+  body.home-template .luopan-stage::after,
+  body.home-template .luopan-stage .luopan-ground {
+    bottom: 8px;
+    height: 20%;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 770px) {
+  body.home-template .hero {
+    padding-bottom: 48px;
+  }
+  body.home-template .luopan-stage {
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.home-template .hero {
+    padding-bottom: 22px;
+  }
+  body.home-template .luopan-stage {
+    margin: 0 auto 0;
+    padding-bottom: 32px;
+    overflow: visible;
+    box-sizing: content-box;
+  }
+  body.home-template .luopan-stage::after,
+  body.home-template .luopan-stage .luopan-ground {
+    bottom: 6px;
+    height: 16%;
+  }
+  body.home-template .luopan-wrap::before {
+    bottom: 0;
+  }
+}

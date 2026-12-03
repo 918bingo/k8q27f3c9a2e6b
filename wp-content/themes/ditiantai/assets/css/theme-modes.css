@@ -1,0 +1,536 @@
+/* 旺得福 / Wonderful — sitewide light/dark tokens, type, and reading rhythm.
+   Derivative of our black-gold system. Inspired by Moon Omens’ spacing and
+   readability only — no copied assets, pink accents, or HK Grotesk. */
+
+/* -------------------------------------------------------------------------- */
+/* Tokens                                                                      */
+/* -------------------------------------------------------------------------- */
+:root,
+html[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --bg-raised: #12110e;
+  --bg-soft: #161410;
+  --ink: #efe6d2;
+  --muted: #9a8f7a;
+  --line: #2a261c;
+  --gold: #c6a15b;
+  --gold-hover: #d4b36c;
+  --gold-dim: #8a7344;
+  --on-gold: #0b0b0b;
+  --overlay: rgba(11, 11, 11, 0.92);
+  --overlay-soft: rgba(11, 11, 11, 0.72);
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --control-bg: #0b0b0b;
+  --placeholder: #5e5748;
+  --gold-wash: rgba(198, 161, 91, 0.08);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #fcfcfc;
+  --bg-raised: #ffffff;
+  --bg-soft: #fafafa;
+  --ink: #11181b;
+  --muted: #5a5448;
+  --line: #e4dfd4;
+  --gold: #8a6b30;
+  --gold-hover: #6f5424;
+  --gold-dim: #7a6230;
+  --on-gold: #0b0b0b;
+  --overlay: rgba(252, 252, 252, 0.96);
+  --overlay-soft: rgba(250, 250, 250, 0.88);
+  --shadow: 0 18px 48px rgba(17, 24, 27, 0.08);
+  --control-bg: #ffffff;
+  --placeholder: #7a7366;
+  --gold-wash: rgba(138, 107, 48, 0.08);
+  color-scheme: light;
+}
+
+html[lang="zh-Hant"] {
+  --font-serif: "Noto Serif TC", "Noto Serif CJK TC", "Noto Serif CJK", serif;
+  --font-sans: "Noto Sans TC", "Noto Sans CJK TC", "Noto Sans CJK", "Noto Sans CJK SC", sans-serif;
+}
+
+html[lang="en"] {
+  --font-serif: "Alice", "Noto Serif TC", "Noto Serif CJK TC", serif;
+  --font-sans: "Hanken Grotesk", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: inherit;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+/* Headings and brand marks: language-appropriate serif (Alice on EN, Noto Serif TC on ZH). */
+h1, h2, h3, h4, h5, h6,
+.brand-name, .foot-brand, .app-menu nav, .practice-row,
+.tool-card h2, .shop-card h2, .offer-card h2, .privacy-panel h2,
+.card h2, .panel h2, .section-head h2, .legal-body h2,
+.practice-card h3, .today-panel h2, .safety h2,
+.diet-feature h2, .diet-hist-panel h3, .diet-hist-title, .dtt-offer-date,
+.bazi-panel h2, .pillar-cell .pv, .result-line, .chart-block h3, .chart-table td:last-child,
+.compass-copy h2, .fx-copy h2, .fx-months h2, .fx-read-title, .fx-dir, .fx-num,
+.liuyao-panel h2, .hex-line,
+.tier-card h3, .consult-panel h2, .confirm h3,
+.howto h2, .result h2, .table-wrap h2, .kv .v, .verdict,
+.usage-panel h2, .diagram-slots .section-head h2, .paywall h3,
+.dtt-checkout-panel h3, .sxp-head h1, .sxp-facts dd,
+.sx-frame figcaption, .sx-frame .sx-frame-caption, .sx-wuxing-note h3,
+.cat-body h2, .modal h2, .shop-sec-title, .phase-card h3, .shop-entry-panel h2,
+.note-card h2, .phase-head h2, .piece-meta h2, .pdp-note h2, .guide-block h2,
+.temple-wish h2, .temple-panel h2, .temple-sit-time,
+.outline-panel h2, .type-card h3, .pillar, .civil-day-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+body.lang-en,
+body.lang-en button,
+body.lang-en input,
+body.lang-en select,
+body.lang-en textarea {
+  font-family: var(--font-sans);
+}
+
+body.lang-en h1,
+body.lang-en h2,
+body.lang-en h3,
+body.lang-en h4,
+body.lang-en .foot-brand,
+body.lang-en .app-menu nav,
+body.lang-en .brand-name,
+body.lang-en .pillar,
+body.lang-en .panel h2,
+body.lang-en .section-head h2,
+body.lang-en .card h2,
+body.lang-en .tool-card h2,
+body.lang-en .shop-card h2,
+body.lang-en .offer-card h2,
+body.lang-en .practice-row {
+  font-family: var(--font-serif);
+}
+
+/* English titles stay modestly tracked; avoid a poster-like all-caps wall. */
+body.lang-en h1 { letter-spacing: 0.02em; }
+body.lang-en .brand-name { letter-spacing: 0.08em; }
+
+/* -------------------------------------------------------------------------- */
+/* Header, toggle, airier navigation                                           */
+/* -------------------------------------------------------------------------- */
+header {
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+header nav {
+  gap: 40px;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+
+.theme-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+}
+
+.theme-toggle:focus { outline: none; }
+.theme-toggle:focus-visible { box-shadow: 0 0 0 1px var(--gold); }
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon { display: none; }
+
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+/* Default before the boot script runs: dark. */
+html:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+
+.app-menu {
+  background: var(--overlay);
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reading rhythm (both modes)                                                 */
+/* -------------------------------------------------------------------------- */
+.lede,
+.sx-intro p,
+.sx-para,
+.sx-prose,
+.legal-body p,
+.legal-body li,
+.privacy-panel p,
+.about-copy .lede,
+.panel-lead,
+.result-body,
+.locked-body,
+.outline-body p,
+.sxp-intro,
+.sxp-prose,
+.sxp-body,
+.diet-note,
+.wuse-intro .lede,
+.consult-strip p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.lede,
+.sx-intro p,
+.sx-para,
+.sx-prose,
+.legal-body p,
+.legal-body .legal-panel,
+.privacy-panel p,
+.about-copy .lede,
+.panel-lead,
+.result-body,
+.outline-body,
+.sxp-intro,
+.sxp-prose {
+  max-width: 38em;
+}
+
+.legal-body .legal-panel { max-width: 38em; }
+
+.sx-intro p,
+.sx-para {
+  max-width: 38em;
+}
+
+/* Long-form tool and 图鉴 result copy: a calmer measure than a full-bleed column. */
+.sx-result .sx-prose,
+.sx-result .sx-para,
+#result-card .result-body,
+.bazi-panel .result-line,
+.panel .result-body,
+.diet-hist-panel p,
+.today-panel p,
+.practice-card p {
+  line-height: 1.55;
+}
+
+.today-panel p,
+.panel p,
+.detail-section .panel p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Forms, cards, buttons, gates — token-driven in both modes                   */
+/* -------------------------------------------------------------------------- */
+input.ctrl, select.ctrl, textarea.ctrl, .ctrl,
+input, select, textarea {
+  background: var(--control-bg);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+input.ctrl::placeholder,
+select.ctrl::placeholder,
+textarea.ctrl::placeholder,
+.ctrl::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.panel,
+.tool-card,
+.shop-card,
+.practice-card,
+.offer-card,
+.privacy-panel,
+.legal-panel,
+.tier-card,
+.note-card,
+.piece-card,
+.modal,
+.dtt-checkout-panel,
+.paywall,
+.consult-panel,
+.usage-panel,
+.bazi-panel,
+.liuyao-panel,
+.outline-panel,
+.temple-panel,
+.temple-wish,
+.sx-layout .panel {
+  background: var(--bg-raised);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.offer-card { background: transparent; }
+
+.btn { background: var(--gold); color: var(--on-gold); }
+.btn:hover { background: var(--gold-hover); color: var(--on-gold); }
+.btn-ghost { border-color: var(--gold); color: var(--gold); }
+.btn-ghost:hover { background: var(--gold); color: var(--on-gold); }
+
+/* -------------------------------------------------------------------------- */
+/* Light-mode surface overrides for hardcoded dark hexes                       */
+/* Do not invert the 赛博拜庙 hall scene, or 风水组 five-phase frame interiors. */
+/* -------------------------------------------------------------------------- */
+html[data-theme="light"] .piece-card { background: var(--bg-raised); }
+
+html[data-theme="light"] .diet-menu {
+  border-color: color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: var(--gold-wash);
+}
+
+html[data-theme="light"] .diet-menu-title { color: var(--gold); }
+html[data-theme="light"] .diet-menu-sep { color: var(--gold-dim); }
+
+html[data-theme="light"] .sx-para.is-related {
+  background: var(--gold-wash);
+  border-left-color: var(--gold);
+}
+
+/* Eight-character / tool interiors that used near-black fills */
+html[data-theme="light"] .pillar-cell,
+html[data-theme="light"] .chart-block,
+html[data-theme="light"] .chart-table,
+html[data-theme="light"] .bazi-panel,
+html[data-theme="light"] .result,
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] .fx-table,
+html[data-theme="light"] .fx-compass,
+html[data-theme="light"] .diagram,
+html[data-theme="light"] .paywall,
+html[data-theme="light"] .dtt-checkout-panel,
+html[data-theme="light"] .dtt-unlock,
+html[data-theme="light"] .membership-card,
+html[data-theme="light"] .shop-subnav,
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .birth-date-pop,
+html[data-theme="light"] .bd-panel {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+html[data-theme="light"] .fx-cell,
+html[data-theme="light"] .fx-table tr.is-emphasis td {
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+
+html[data-theme="light"] .fx-cell.is-quiet .fx-num { color: var(--gold-dim); }
+
+/* Placement / shop hard-coded stage fills */
+html[data-theme="light"] .stage,
+html[data-theme="light"] .preview-stage,
+html[data-theme="light"] .bracelet-stage,
+html[data-theme="light"] .piece-frame,
+html[data-theme="light"] .shop-subnav {
+  background: var(--bg-soft);
+}
+
+/* Paid-preview gates must stay readable */
+html[data-theme="light"] .paywall,
+html[data-theme="light"] .dtt-checkout-panel,
+html[data-theme="light"] .dtt-unlock,
+html[data-theme="light"] .locked,
+html[data-theme="light"] .gate {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="light"] .dtt-unlock-error { color: #8b2c24; }
+
+/* Birth-date popover */
+html[data-theme="light"] .birth-date-pop,
+html[data-theme="light"] .bd-menu,
+html[data-theme="light"] .bd-list {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* Temple chrome and forms follow the theme; the hall stays 白日敞亮. */
+html[data-theme="light"] body.sanctum-template header,
+html[data-theme="light"] body.temple-template header {
+  background: var(--bg);
+}
+
+html[data-theme="light"] .temple-wish,
+html[data-theme="light"] .temple-panel,
+html[data-theme="light"] .temple-toast,
+html[data-theme="light"] .temple-dock,
+html[data-theme="light"] .temple-bar,
+html[data-theme="light"] .temple-tool {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+html[data-theme="light"] {
+  --temple-overlay: rgba(252, 252, 252, 0.92);
+}
+
+/* Catch leftover near-black panel fills without touching illustration frames. */
+html[data-theme="light"] .panel,
+html[data-theme="light"] .today-panel,
+html[data-theme="light"] .safety,
+html[data-theme="light"] .consult-strip {
+  background-color: var(--bg-raised);
+}
+
+html[data-theme="light"] .consult-strip {
+  background: var(--bg-soft);
+}
+
+html[data-theme="light"] footer {
+  color: var(--muted);
+}
+
+/* Shop pieces and filters */
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .chip {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="light"] .filter-chip.is-on,
+html[data-theme="light"] .chip.is-on,
+html[data-theme="light"] .chip[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-wash);
+}
+
+/* Header / footer remain solid, never ivory-on-white. */
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .foot-brand,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3 {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  /* Packed shared.css / daily.css / wuse.css / placement.css / membership.css
+     hide .brand-full at this breakpoint, leaving only 「泰」/ “Tai”.
+     Restore the full wordmark for this comfort pass. Tighten tracking so it
+     sits with the theme toggle; do not bring back gua, language, or consult. */
+  header .brand-name .brand-full {
+    display: inline;
+  }
+  header .brand-name {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  body.lang-en header .brand-name {
+    letter-spacing: 0.04em;
+  }
+  html[data-theme="light"] header .brand-name { color: var(--gold); }
+
+  header nav { gap: 24px; }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* 780 identification marks — painted tujian cutouts, not ivory line art.
+   Merge the comment + rules into theme-modes.css (replace the existing
+   “Identification drawings are ivory line art…” block around lines 489–502).
+   Do not invert or recolor the marks. Keep the dark well in both modes
+   so the painted animals sit on #0b0b0b. Five-phase frame borders stay
+   with the 风水组 system (shengxiao-frames.css). */
+
+.sx-frame img {
+  background: #0b0b0b;
+  object-fit: contain;
+  filter: none;
+}
+
+html[data-theme="light"] .sx-frame {
+  background: #12110e;
+  color: #efe6d2;
+}
+
+html[data-theme="light"] .sx-frame figcaption,
+html[data-theme="light"] .sx-frame .sx-frame-caption {
+  color: #efe6d2;
+}
+
+
+/* .temple-app redefines --temple-overlay locally; override that in light mode
+   so hints, toasts and the dock stay readable (near-black ink on a dark
+   overlay would fail). The 3D hall itself is unchanged. */
+html[data-theme="light"] .temple-app {
+  --temple-overlay: rgba(252, 252, 252, 0.94);
+  background: #0b0b0b;
+}
+html[data-theme="light"] .temple-hint,
+html[data-theme="light"] .temple-toast,
+html[data-theme="light"] .temple-guide,
+html[data-theme="light"] .temple-enter,
+html[data-theme="light"] .temple-dock {
+  background: var(--temple-overlay);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+html[data-theme="light"] .temple-hint,
+html[data-theme="light"] .temple-toast {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}

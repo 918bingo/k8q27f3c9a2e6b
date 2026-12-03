@@ -1,0 +1,776 @@
+{
+  "year": 2027,
+  "order": [
+    "rat",
+    "ox",
+    "tiger",
+    "rabbit",
+    "dragon",
+    "snake",
+    "horse",
+    "goat",
+    "monkey",
+    "rooster",
+    "dog",
+    "pig"
+  ],
+  "animals": {
+    "rat": {
+      "zhi": "子",
+      "bio_zh": "鼠居十二地支之首，對應子時，自夜裡二十三時至一時。民俗裡常把它寫成夜間出沒的小獸：耳聰須敏，善於藏匿，也和糧倉、積蓄的記憶連在一起。民間賽跑傳說裡，鼠因機敏而排在最前，這是故事裡的形象來源，不是對哪一類人的定論。地支關係上，子與申猴、辰龍三合，與丑牛六合，與午馬相衝。舊時圖像多把它看作豐收的伴侶、夜行的生靈，也用來形容穿壁而行、積蓄有餘。",
+      "bio_en": "The Rat stands first among the twelve earthly branches, and answers to the hour of Zi, from 23:00 to 01:00. In folk memory it is a small night-going creature: sharp of ear and whisker, given to hiding, and often recalled beside the granary and stores of grain. In the well-known race tale it finishes first by quickness; that is a source of the image, not a verdict on any person. In the branch relations, Zi forms a three-harmony with Shen the Monkey and Chen the Dragon, a six-harmony with Chou the Ox, and clashes with Wu the Horse (the earthly branch, not the stem Wu). Older pictures keep it as a companion of the harvest and a spirit of the night, and as one that slips through walls and stores what is left over.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 4,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 3,
+      "year_name_zh": "咸池桃花年 · 思索學習與投資之年",
+      "year_name_en": "A Xianchi Peach Blossom year, and a year for thought, study, and investment",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬鼠者，本年運氣居第四，桃花居第三。今年為咸池桃花之年。有桃花，往往意味交際應酬較多、人緣較順，間接亦有助於事業。已有穩定感情，或已經婚者，宜加留意：咸池桃花容易演成三角關係。",
+          "en": "For those born in the Year of the Rat, overall fortune ranks fourth this year, and Peach Blossom ranks third. This is a Xianchi (Salt-Pool) Peach Blossom year. Peach Blossom often means more social occasions and smoother connections, which can be of indirect help in work. Those already in a steady partnership, or already married, should take care: Xianchi Peach Blossom can more readily turn into a triangular entanglement."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "今年亦可稱為思索、學習與投資之年。秋冬天出世者，可嘗試新的投資。",
+          "en": "The year may also be read as one for thought, study, and investment. Those born in autumn or winter may try a new investment."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，宜讀書學習，或購置實物，而不宜投資或經營生意。",
+          "en": "Those born in spring or summer are better advised to study, or to purchase tangible things, and not to invest or go into business this year."
+        },
+        {
+          "season": null,
+          "zh": "吉星為月德，有逢凶化吉之助。凶星為空亡，容易有小破財。咸池桃花星在，須防三角關係。",
+          "en": "The auspicious star is Yue De, which may turn difficulty aside. The inauspicious star is the Void Star (Kong Wang), which can bring small losses of money. With the Xianchi Peach Blossom star present, a triangular entanglement should be guarded against."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "月德",
+          "note_zh": "逢凶化吉",
+          "name_en": "Yue De",
+          "note_en": "May turn difficulty aside"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "空亡",
+          "note_zh": "容易小破財",
+          "name_en": "Void Star (Kong Wang)",
+          "note_en": "May bring small losses of money"
+        },
+        {
+          "name_zh": "咸池桃花",
+          "note_zh": "須防三角關係",
+          "name_en": "Xianchi / Salt-Pool Peach Blossom",
+          "note_en": "Guard against a triangular entanglement"
+        }
+      ]
+    },
+    "ox": {
+      "zhi": "丑",
+      "bio_zh": "牛是農耕裡常見的夥伴，對應丑時，自一時至三時。頭上的角，在紋樣裡常被寫成堅韌；四蹄穩實，軛具則記下它與人一同耕田的協作。力能負重、耐力持久，也是舊時農事圖像裡反覆出現的印象。生肖紀年每十二年一輪，丑牛是其中穩定的一位。地支關係上，丑與巳蛇、酉雞三合，與子鼠六合，與未羊相衝。民俗多把它看作耕作的夥伴、土地耕耘與五穀豐登的記號；丑為土，土能承載萬物。這些都是形象來源，不是性格鑑定。",
+      "bio_en": "The Ox is remembered as a partner in farming, and answers to the hour of Chou, from 01:00 to 03:00. Its horns often stand, in pattern-work, for endurance; its four hooves for a firm step, and the yoke for the shared labour of the plough. Strength enough to bear a load, and stamina that lasts, return again and again in older farming pictures. The zodiac year turns once every twelve years, and the Ox of Chou is a steady figure in that round. In the branch relations, Chou forms a three-harmony with Si the Snake and You the Rooster, a six-harmony with Zi the Rat, and clashes with Wei the Goat. Folk images keep it as a companion of tillage, and as a sign of worked earth and a full harvest. Chou belongs to Earth, which is said to bear all things. These are sources of the image, not a judgement of character.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 11,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 11,
+      "year_name_zh": "衝太歲 · 兩極分化之年",
+      "year_name_en": "A year of clashing with Tai Sui, tending toward extremes",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬牛者衝太歲，本年運氣與桃花均居第十一。衝太歲是兩極分化：氣運順者，可極端轉好；氣運衰者，亦可極端轉衰。",
+          "en": "Those born in the Year of the Ox clash with Tai Sui. Both overall fortune and Peach Blossom rank eleventh this year. A clash with Tai Sui tends toward extremes: those already in a favourable current may turn sharply better; those already in decline may turn sharply worse."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，本年或有新的機會，可放膽嘗試。",
+          "en": "Those born in autumn or winter may find new openings this year, and may try more boldly."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，宜守不宜攻。今年不宜主動出擊，可待二〇二八年秋天之後，再徐徐轉好。",
+          "en": "Those born in spring or summer are better advised to hold their ground than to press forward. This is not a year for taking the initiative; it is better to wait until after the autumn of 2028, when matters may improve by degrees."
+        },
+        {
+          "season": null,
+          "zh": "感情之事，結婚、懷孕與分開，都可能受衝太歲牽動；單身者反而較為有利。若需遷居，不必刻意挑選方向，只是大門不宜正對廁所或廚房，以免影響一家起居。",
+          "en": "In matters of the heart, marriage, pregnancy, and separation may all be stirred by the clash with Tai Sui; those who are single may find the year comparatively favourable. If you move house, there is no need to choose a direction with special care, only that the main door should not face a lavatory or a kitchen, lest the household as a whole be affected."
+        },
+        {
+          "season": null,
+          "zh": "吉星為月德，有逢凶化吉之助。凶星為空亡，破財較大；又因衝太歲，開銷亦容易增加。",
+          "en": "The auspicious star is Yue De, which may turn difficulty aside. The inauspicious star is the Void Star, and losses of money may be more considerable; because of the clash with Tai Sui, spending also tends to increase."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "月德",
+          "note_zh": "逢凶化吉",
+          "name_en": "Yue De",
+          "note_en": "May turn difficulty aside"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "空亡",
+          "note_zh": "破財較大；衝太歲亦容易多用錢",
+          "name_en": "Void Star (Kong Wang)",
+          "note_en": "Losses may be more considerable; the clash with Tai Sui also tends to increase spending"
+        }
+      ]
+    },
+    "tiger": {
+      "zhi": "寅",
+      "bio_zh": "虎是山林裡的猛獸，也是常見的辟邪紋樣，對應寅時，自三時至五時。民俗圖像裡，它以山林為家，目光炯炯，掌力清楚，斑紋如王者標記。舊時門上貼虎，或與門神題材同出，意在鎮宅守護，不是對某人脾氣的描述。虎為生肖第三。地支關係上，寅與午馬、戌狗三合，與亥豬六合，與申猴相衝。人們常借它來寫山林之王、威猛勇武、守護辟邪與勇氣的象徵。這裡只講形象從何處來，不下性格定論。",
+      "bio_en": "The Tiger is a great beast of the mountain forest, and a familiar pattern used to ward off harm. It answers to the hour of Yin, from 03:00 to 05:00. In folk pictures its home is the woodland; the gaze is bright, the paws are strong, and the stripes are read as a royal mark. Older households pasted a tiger at the door, or set it beside door-god subjects, as a charm to guard the house — not as a description of anyone's temper. The Tiger is the third of the twelve signs. In the branch relations, Yin forms a three-harmony with Wu the Horse and Xu the Dog, a six-harmony with Hai the Pig, and clashes with Shen the Monkey. The image is borrowed for the lord of the hills, for martial might, for protection against harm, and for courage. What follows is the origin of that image, not a verdict on character.",
+      "luck_kind_zh": "財運",
+      "luck_kind_en": "Wealth",
+      "luck_rank": 3,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 2,
+      "year_name_zh": "辛苦得財年",
+      "year_name_en": "A year of wealth earned by hard work",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬虎者，本年財運居第三，桃花居第二。今年並非坐享其成的財運之年，而是辛苦得財之年。多勞多得的工作，如律師、醫生、會計師、設計師一類，今年較為有利；受薪任職者，所得除去車資與工錢，或所餘有限。",
+          "en": "For those born in the Year of the Tiger, wealth ranks third this year, and Peach Blossom ranks second. This is not a year in which money arrives of itself, but a year of wealth earned by hard work. Occupations rewarded in proportion to labour — the law, medicine, accountancy, design, and the like — are more favoured; those in salaried posts may find that, after fares and ordinary wages, little remains in hand."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，本年較為有利。",
+          "en": "Those born in autumn or winter are more favoured this year."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，運氣平平；然有桃花相助、人緣較順，仍可稍增其力。",
+          "en": "For those born in spring or summer, the year's fortune is ordinary; yet Peach Blossom and helpful connections may still lend a little strength."
+        },
+        {
+          "season": null,
+          "zh": "吉星有龍德、紫微、天喜，貴人多有輔助。凶星為亡神，容易遺失物件，鑰匙與信用卡須特別留意。",
+          "en": "The auspicious stars are Long De, Zi Wei, and Tian Xi, and helpful people are at hand. The inauspicious star is Wang Shen, which makes it easier to mislay things; keys and bank cards should be watched with particular care."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "龍德",
+          "note_zh": "貴人輔助",
+          "name_en": "Long De",
+          "note_en": "Help from benefactors"
+        },
+        {
+          "name_zh": "紫微",
+          "note_zh": "貴人輔助",
+          "name_en": "Zi Wei",
+          "note_en": "Help from benefactors"
+        },
+        {
+          "name_zh": "天喜",
+          "note_zh": "貴人輔助",
+          "name_en": "Tian Xi",
+          "note_en": "Help from benefactors"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "亡神",
+          "note_zh": "容易失物；鑰匙與信用卡宜留意",
+          "name_en": "Wang Shen",
+          "note_en": "Things are more easily mislaid; watch keys and bank cards"
+        }
+      ]
+    },
+    "rabbit": {
+      "zhi": "卯",
+      "bio_zh": "兔常與月宮的想像連在一起，形象溫和，對應卯時，自清晨五時至七時。長耳被寫成靈敏，善跳躍，多棲於草叢。卯是地支第四位，正當清晨。月兔的傳說、元宵花燈與圓月，都把兔子帶進團圓和希望的歲時記憶裡。地支關係上，卯與亥豬、未羊三合，與戌狗六合，與酉雞相衝。民俗裡，它也連著草本的生機、月亮的清輝、靈藥長生與燈火團圓。傳說歸傳說，觀察歸觀察，二者不必混為一談。",
+      "bio_en": "The Rabbit is often joined, in the imagination, to the Moon Palace, and is remembered as a gentle folk image. It answers to the hour of Mao, from 05:00 to 07:00. The long ears are drawn as keen, the body as given to leaping, and its dwelling as the grass. Mao is the fourth earthly branch, and falls in the early morning. Tales of the moon rabbit, and the lanterns and full moon of the Lantern Festival, bring the animal into seasonal memories of reunion and hope. In the branch relations, Mao forms a three-harmony with Hai the Pig and Wei the Goat, a six-harmony with Xu the Dog, and clashes with You the Rooster. Folk speech also ties it to the life of plants, to clear moonlight, to the elixir of long life, and to lanterns lit for a gathering. Legend may be kept as legend, and natural observation as observation; the two need not be treated as one.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 6,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 5,
+      "year_name_zh": "中游之年 · 舊緣可成",
+      "year_name_en": "A middle-ranking year, in which earlier attachments may come to fruition",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬兔者為中游生肖，本年運氣居第六，桃花居第五。今年並非桃花之年，感情卻較為穩定。舊年桃花年所結識的異性，若一路發展下去，今年較容易成事。",
+          "en": "Those born in the Year of the Rabbit stand in the middle ranks: overall fortune is sixth this year, and Peach Blossom fifth. This is not a Peach Blossom year, yet feelings tend to be more settled. An attachment begun with someone met in last year's Peach Blossom year, if it continues to grow, is more likely to come to something this year."
+        },
+        {
+          "season": null,
+          "zh": "對原本單身、今年才想開始一段感情的人，助力不大。若舊年已有心儀之人而尚未成事，今年仍可把握，尤以農曆五月與十一月兩個桃花月為宜。",
+          "en": "For those who have been single, and who only this year hope to begin an attachment, the year offers little extra help. If someone already held in mind last year has not yet come to a formal understanding, the chance may still be taken up, especially in the two Peach Blossom months: the fifth and the eleventh months of the lunar calendar."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "財運方面，秋冬天出世者可積極爭取。",
+          "en": "In matters of wealth, those born in autumn or winter may press their claim more actively."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，有貴人輔助，於財運亦較有利。",
+          "en": "Those born in spring or summer also stand to benefit in wealth, with help from benefactors."
+        },
+        {
+          "season": null,
+          "zh": "吉星較多，有金貴、財帛、天解與解神等。凶星為浮沉。整體仍屬中游。",
+          "en": "There are many auspicious stars, including Jin Gui, Cai Bo, Tian Jie, and Jie Shen. The inauspicious star is Fu Chen (the star of rise and fall). Taken as a whole, the year remains in the middle ranks."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "金貴",
+          "note_zh": "吉星之一",
+          "name_en": "Jin Gui",
+          "note_en": "Among the auspicious stars"
+        },
+        {
+          "name_zh": "財帛",
+          "note_zh": "吉星之一",
+          "name_en": "Cai Bo",
+          "note_en": "Among the auspicious stars"
+        },
+        {
+          "name_zh": "天解／解神",
+          "note_zh": "吉星之一",
+          "name_en": "Tian Jie / Jie Shen",
+          "note_en": "Among the auspicious stars"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "浮沉",
+          "note_zh": "整體仍屬中游",
+          "name_en": "Fu Chen",
+          "note_en": "The year as a whole remains in the middle ranks"
+        }
+      ]
+    },
+    "dragon": {
+      "zhi": "辰",
+      "bio_zh": "龍是十二生肖裡唯一的神獸，多與雲雨、江河的想像連在一起，對應辰時，自上午七時至九時。龍角、龍鱗、興雲布雨，是常見的圖像；行雨與龍紋，也反覆出現在器物與建築上。圖鑑把辰位寫在東方、通向江海；按本站採用的地支五行，龍屬土，土居中央。二者並記，並不互相取代。龍是文化符號，不是自然界的物種。民俗常借它來寫祥瑞之兆、江河之神、王權象徵與文化傳承，而不是對某一年運的許諾。",
+      "bio_en": "The Dragon is the only mythical creature among the twelve signs, and is often imagined with clouds, rain, and rivers. It answers to the hour of Chen, from 07:00 to 09:00. Horns, scales, and the raising of cloud and rain are familiar pictures; the bringing of rain, and the dragon pattern itself, return on vessels and buildings. The illustrated notes place Chen toward the East, in conversation with rivers and seas; by the earthly-branch five phases used on this site, the Dragon belongs to Earth, which sits at the Center. Both remarks are kept; neither replaces the other. The Dragon is a cultural emblem, not a species in nature. Folk images borrow it for an auspicious omen, for a spirit of the rivers, for royal authority, and for a line of cultural memory — not as a promise about the fortune of a given year.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 8,
+      "peach_kind_zh": null,
+      "peach_kind_en": null,
+      "peach_rank": null,
+      "year_name_zh": "權力地位提升年",
+      "year_name_en": "A year in which rank and standing may rise",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬龍者，本年運氣居第八。今年稱為權力地位提升之年。",
+          "en": "For those born in the Year of the Dragon, overall fortune ranks eighth this year. The year is called one in which rank and standing may rise."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，若得升職，財運往往隨之增加。",
+          "en": "For those born in autumn or winter, a promotion is more likely to bring a corresponding increase in income."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，即使升職，財運亦未必增加，或覺壓力較重，而沒有特別的實利。",
+          "en": "For those born in spring or summer, even a promotion may not increase income; the office may bring heavier pressure without any particular material gain."
+        },
+        {
+          "season": null,
+          "zh": "吉星有福星、福德、天德，能逢凶化吉，亦有提升的機會。凶星為飛刃，手脚容易受傷，農曆三月與九月宜加留意。",
+          "en": "The auspicious stars are Fu Xing, Fu De, and Tian De, which may turn difficulty aside and also offer a chance of advancement. The inauspicious star is Fei Ren (Flying Blade); the hands and feet are more easily hurt, and care is due in the third and ninth months of the lunar calendar."
+        },
+        {
+          "season": null,
+          "zh": "牛、龍、羊、狗四個生肖，腸胃一向較弱。農曆三月、六月、九月、十二月，宜少食生冷煎炸。此為民間歲時的提醒，並非醫療建議。",
+          "en": "The Ox, Dragon, Goat, and Dog are, in the customary reading, the four signs whose digestion is generally the weaker. In the third, sixth, ninth, and twelfth months of the lunar calendar, it is as well to take less food that is cold, raw, or fried. This is a folk seasonal reminder, not a medical instruction."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "福星",
+          "note_zh": "有提升機會",
+          "name_en": "Fu Xing",
+          "note_en": "A chance of advancement"
+        },
+        {
+          "name_zh": "福德",
+          "note_zh": "逢凶化吉",
+          "name_en": "Fu De",
+          "note_en": "May turn difficulty aside"
+        },
+        {
+          "name_zh": "天德",
+          "note_zh": "逢凶化吉",
+          "name_en": "Tian De",
+          "note_en": "May turn difficulty aside"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "飛刃",
+          "note_zh": "手脚易傷；農曆三月、九月宜留意",
+          "name_en": "Fei Ren / Flying Blade",
+          "note_en": "The hands and feet are more easily hurt; take care in the third and ninth lunar months"
+        }
+      ],
+      "health_zh": "腸胃宜加留意。農曆三月、六月、九月、十二月，少食生冷煎炸。此為民間歲時提醒，並非醫療建議。",
+      "health_en": "Digestion deserves care. In the third, sixth, ninth, and twelfth lunar months, take less food that is cold, raw, or fried. This is a folk seasonal reminder, not a medical instruction."
+    },
+    "snake": {
+      "zhi": "巳",
+      "bio_zh": "蛇以蜿蜒的身形進入民俗圖像，也常被寫成隱於草叢的樣子，對應巳時，自上午九時至十一時。信子、鱗片、蜿蜒的線條，是識別它的主要依據；行動上，可見直行、曲行與盤曲。巳為生肖第六，五行屬火，時節上靠近夏初。民俗裡，人們借蛇的形態來記憶生長與更新、隱忍中的智慧、火的靈動、守護辟邪，以及循環往復的意思。用形態來辨認，用故事來記住，並不把它寫成對人的判詞。",
+      "bio_en": "The Snake enters folk pictures as a winding form, and is often drawn hidden in the grass. It answers to the hour of Si, from 09:00 to 11:00. The flickering tongue, the scales, and the undulating line are the usual means of recognising it; in motion it may go straight, curve, or coil. Si is the sixth of the twelve signs, belongs to Fire in the five phases, and sits near the beginning of summer. Folk memory borrows the form to speak of growth and renewal, of wisdom kept close, of the liveliness of Fire, of protection against harm, and of things that return in a cycle. The animal is known by its shape and remembered by its stories; it is not written here as a judgement on a person.",
+      "luck_kind_zh": "財運",
+      "luck_kind_en": "Wealth",
+      "luck_rank": 9,
+      "peach_kind_zh": "感情",
+      "peach_kind_en": "Matters of the heart",
+      "peach_rank": 7,
+      "year_name_zh": "貴人舒服懶年 · 太歲搖合",
+      "year_name_en": "A comfortable year of benefactors, in harmonizing with Tai Sui",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬蛇者，本年財運居第九，感情居第七。太歲搖合，對已穩定的感情有所助益，新的感情機會則不大。桃花月在農曆三月與九月；多外出旅行，或可能遇上來自遠方的心儀之人。",
+          "en": "For those born in the Year of the Snake, wealth ranks ninth this year, and matters of the heart rank seventh. The year is in harmonizing with Tai Sui (Year Harmony), which supports a steady attachment already in being, but offers little chance of a new one. The Peach Blossom months are the third and ninth months of the lunar calendar; more travel may bring a meeting with someone from elsewhere who takes your fancy."
+        },
+        {
+          "season": null,
+          "zh": "今年稱為貴人舒服懶年。",
+          "en": "The year is called a comfortable year of benefactors — a year in which it is easy to take one's ease."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，運氣不佳，宜先拖過這一年；待二〇二八年秋天之後，好運再來，再作積極之計。",
+          "en": "For those born in spring or summer, the fortune is not favourable, and it is better to let the year pass quietly; wait until after the autumn of 2028, when a better current may return, before pressing forward."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，宜積極進取。今年是火運的最後一年，此後運氣會慢慢降下。",
+          "en": "Those born in autumn or winter should make a more active effort. This is the last year of the Fire current; after it, fortune will slow down."
+        },
+        {
+          "season": null,
+          "zh": "吉星為八座，有利於地位提升。凶星有天狗、吊客，都不算嚴重。",
+          "en": "The auspicious star is Ba Zuo, which favours a rise in standing. The inauspicious stars are Tian Gou and Diao Ke, and neither is considered severe."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "八座",
+          "note_zh": "有利地位提升",
+          "name_en": "Ba Zuo",
+          "note_en": "Favours a rise in standing"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "天狗",
+          "note_zh": "不嚴重",
+          "name_en": "Tian Gou",
+          "note_en": "Not considered severe"
+        },
+        {
+          "name_zh": "吊客",
+          "note_zh": "不嚴重",
+          "name_en": "Diao Ke",
+          "note_en": "Not considered severe"
+        }
+      ]
+    },
+    "horse": {
+      "zhi": "午",
+      "bio_zh": "馬是善於奔跑的動物，也承載著舊時交通與傳書的記憶，對應午時，自十一時至十三時。鬃毛、跨步的力氣、鞍韉與驛路，是常見的形象。地支之午正當正午，陽氣最盛；此處的「午」是地支，不是天干「戊」。古代車馬與驛站傳書，把馬寫成負載前行、把消息送到遠方的夥伴。地支關係上，午與寅虎、戌狗三合，與未羊六合，與子鼠相衝。民俗也用它來寫正午之時、驛路通達、奔跑的姿態與傳遞的使命。",
+      "bio_en": "The Horse is remembered as an animal of running, and as a figure in older memories of travel and the carrying of letters. It answers to the hour of Wu, from 11:00 to 13:00. The mane, the force of the stride, the saddle, and the post road are familiar parts of the picture. The earthly branch Wu falls at noon, when yang is said to stand at its height; this Wu is the branch, not the heavenly stem of the same pinyin. Chariots and post stations of earlier times keep the horse as a companion that bears a load forward and carries a message far. In the branch relations, Wu forms a three-harmony with Yin the Tiger and Xu the Dog, a six-harmony with Wei the Goat, and clashes with Zi the Rat. Folk images also use it for the noon hour, for roads that run through, for the form of a gallop, and for a charge that is carried from one place to another.",
+      "luck_kind_zh": "財運",
+      "luck_kind_en": "Wealth",
+      "luck_rank": 5,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 4,
+      "year_name_zh": "犯太歲餘波之年 · 整體好過舊年",
+      "year_name_en": "A year in which last year's offence against Tai Sui still lingers in spring, yet the whole is better than 2026",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬馬者，本年財運居第五，桃花居第四。二〇二六年犯太歲的影響，會延續到今年春天。舊年結婚或懷孕者，可賀；舊年若有分開，或情緒上有困擾，今年仍宜留意。",
+          "en": "For those born in the Year of the Horse, wealth ranks fifth this year, and Peach Blossom ranks fourth. The effect of offending Tai Sui in 2026 continues into this year's spring. Those who married or conceived last year may be congratulated; those who separated last year, or who struggled in their spirits, should still take care this year."
+        },
+        {
+          "season": null,
+          "zh": "就全年而論，今年好過二〇二六年那個犯太歲之年。",
+          "en": "Taken as a whole, this year is better than 2026, the year of offending Tai Sui."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，宜攻不宜守。",
+          "en": "Those born in autumn or winter are better advised to press forward than to hold back."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，無論順逆，都因貴人輔助，而較犯太歲之年為佳。",
+          "en": "For those born in spring or summer, whether the year goes well or ill, help from benefactors makes it better than the year of offending Tai Sui."
+        },
+        {
+          "season": "summer",
+          "zh": "夏天出世者（公曆五月六日至八月八日，首尾兩日均計入），皮膚特別宜加留意。屬馬屬火，先天皮膚較弱的人，今年或更為明顯。此為民間歲時的提醒，並非醫療建議。",
+          "en": "Those born in summer (from 6 May to 8 August inclusive, in the solar calendar) should pay particular attention to the skin. The Horse belongs to Fire; those whose skin is already delicate may find this more noticeable this year. This is a folk seasonal reminder, not a medical instruction."
+        },
+        {
+          "season": null,
+          "zh": "桃花月在農曆二月與八月。",
+          "en": "The Peach Blossom months are the second and eighth months of the lunar calendar."
+        }
+      ],
+      "lucky": [],
+      "unlucky": [],
+      "health_zh": "夏天出世者，皮膚宜加留意。此為民間歲時提醒，並非醫療建議。",
+      "health_en": "Those born in summer should pay particular attention to the skin. This is a folk seasonal reminder, not a medical instruction."
+    },
+    "goat": {
+      "zhi": "未",
+      "bio_zh": "羊在民俗裡常是溫順而喜群居的形象，也常見於祭禮紋樣，對應未時，自十三時至十五時。彎角、毛被、善於攀緣，都是它的形態記憶；毛色與角形各地不同，有人稱為羊、山羊或綿羊，須按當地民俗語境來理解。羊為生肖第八。地支關係上，未與卯兔、亥豬三合，與午馬六合，與丑牛相衝。人們也借它來寫草本的生長、合群的守護、祭禮的供奉、吉祥的紋樣，以及衣被的溫暖。這是禮俗與圖像上的印記，不是命運的判詞。",
+      "bio_en": "The Goat is often remembered as a gentle, gregarious creature, and it appears frequently in ritual patterns. It answers to the hour of Wei, from 13:00 to 15:00. Curved horns, a coat of wool, and a gift for climbing belong to the remembered form; the fleece and the shape of the horns vary from place to place, and the animal may be called a goat, a ram, or a sheep, according to local folk usage. The Goat is the eighth of the twelve signs. In the branch relations, Wei forms a three-harmony with Mao the Rabbit and Hai the Pig, a six-harmony with Wu the Horse, and clashes with Chou the Ox. The image is also borrowed for the growth of plants, for the shelter of a flock, for offerings in rite, for auspicious pattern-work, and for the warmth of clothing. These are marks from custom and from pictures, not a verdict of fate.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 12,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 12,
+      "year_name_zh": "犯太歲 · 兩極分化之年",
+      "year_name_en": "A year of offending Tai Sui, tending toward extremes",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬羊者，本年運氣與桃花均居第十二，是犯太歲的兩極分化之年。",
+          "en": "For those born in the Year of the Goat, both overall fortune and Peach Blossom rank twelfth this year. It is a year of offending Tai Sui, and it tends toward extremes."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，運氣較差；犯太歲再遇衰運，是衰上加衰。",
+          "en": "For those born in spring or summer, the fortune is poorer; to offend Tai Sui when the current is already weak is decline upon decline."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，氣運略為轉好。不宜為犯太歲的情緒所左右。",
+          "en": "For those born in autumn or winter, the current is a little better. It is as well not to be swayed by the moods that often attend a year of offending Tai Sui."
+        },
+        {
+          "season": null,
+          "zh": "感情之事，結婚、懷孕與分開，都可能受犯太歲牽動。單身者反而較為有利——走至無路之時，反而只會迎來一段感情。桃花月在農曆一月與七月。",
+          "en": "In matters of the heart, marriage, pregnancy, and separation may all be stirred by the offence against Tai Sui. Those who are single may find the year comparatively favourable: when there seems no other road, an attachment may be the one thing that arrives. The Peach Blossom months are the first and seventh months of the lunar calendar."
+        },
+        {
+          "season": null,
+          "zh": "本年沒有吉星，諸事多須靠自己。凶星見血，行車宜謹慎；農曆六月與十二月，可藉捐血、洗牙作為民間化解的做法。此為歲時習慣，並非醫療建議或保證。",
+          "en": "There is no auspicious star this year; most things must be carried by one's own effort. The inauspicious star concerns the sight of blood, and one should drive with care. In the sixth and twelfth months of the lunar calendar, donating blood or having one's teeth cleaned are customary ways of turning the indication aside. These are seasonal customs, not medical advice, and not a promise of any result."
+        },
+        {
+          "season": null,
+          "zh": "腸胃宜加留意。農曆三月、六月、九月、十月，宜少食生冷煎炸。此點與龍、狗所提醒的月份並不完全相同。此為民間歲時的提醒，並非醫療建議。",
+          "en": "Digestion deserves care. In the third, sixth, ninth, and tenth months of the lunar calendar, it is as well to take less food that is cold, raw, or fried. These months are not the same as those noted for the Dragon and the Dog. This is a folk seasonal reminder, not a medical instruction."
+        }
+      ],
+      "lucky": [],
+      "lucky_none_zh": "無吉星，諸事多須靠自己",
+      "lucky_none_en": "No auspicious star; most things must be carried by one's own effort",
+      "unlucky": [
+        {
+          "name_zh": "見血",
+          "note_zh": "行車宜謹慎；農曆六月、十二月可捐血、洗牙，作為民間化解的做法",
+          "name_en": "The star concerning the sight of blood",
+          "note_en": "Drive with care; in the sixth and twelfth lunar months, donating blood or having one's teeth cleaned are customary turnings-aside"
+        }
+      ],
+      "health_zh": "腸胃宜加留意。農曆三月、六月、九月、十月，少食生冷煎炸。行車宜謹慎。此為民間歲時提醒，並非醫療建議。",
+      "health_en": "Digestion deserves care. In the third, sixth, ninth, and tenth lunar months, take less food that is cold, raw, or fried. Drive with care. This is a folk seasonal reminder, not a medical instruction."
+    },
+    "monkey": {
+      "zhi": "申",
+      "bio_zh": "猴以靈活的動作和山林裡的故事進入民俗記憶，對應申時，自十五時至十七時。手很靈敏，善於攀援，尾長，也常被寫成喜食果實的樣子。申是地支第九位。民間故事裡，猴時常成為主角；齊天大聖大鬧天宮一類的敘事，是文化記憶，不是對運勢的許諾。地支關係上，申與子鼠、辰龍三合，與巳蛇六合，與寅虎相衝。民俗也借它來寫攀援之能、果實之喜、山林之居、變化之巧與如意之象。形象來自民俗敘事，並不等於對人群的標籤。",
+      "bio_en": "The Monkey enters folk memory through agile movement and through stories set in the mountain forest. It answers to the hour of Shen, from 15:00 to 17:00. The hands are drawn as deft, the body as given to climbing, the tail as long; it is often shown delighting in fruit. Shen is the ninth earthly branch. In popular tales the monkey is frequently the leading figure; narratives such as the Monkey King raising havoc in Heaven belong to cultural memory, and are not a promise about fortune. In the branch relations, Shen forms a three-harmony with Zi the Rat and Chen the Dragon, a six-harmony with Si the Snake, and clashes with Yin the Tiger. Folk images also borrow it for the art of climbing, for a joy in fruit, for a dwelling in the hills, for clever change, and for the emblem of a wish fulfilled. The image comes from folk narrative; it is not a label to be set on a group of people.",
+      "luck_kind_zh": "財運",
+      "luck_kind_en": "Wealth",
+      "luck_rank": 2,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 1,
+      "year_name_zh": "紅鸞桃花年 · 財運年",
+      "year_name_en": "A Red Phoenix Peach Blossom year, and a year of wealth",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬猴者，本年桃花居第一，財運居第二。今年稱為紅鸞桃花年，亦是財運之年。收入並不穩定，或自行經營生意的人，較為有利。所謂意外之財，是指獎券、抽獎一類的小財，並非賭博，亦不是投機買賣。",
+          "en": "For those born in the Year of the Monkey, Peach Blossom ranks first this year, and wealth ranks second. The year is called a Red Phoenix (Hong Luan) Peach Blossom year, and it is also a year of wealth. Those whose income is not fixed, or who conduct a business of their own, are more favoured. Unexpected gain, in this reading, means small windfalls such as lottery tickets or prize draws; it does not mean gambling, and it does not mean speculative trading."
+        },
+        {
+          "season": null,
+          "zh": "無論已經結婚，或仍是單身，今年人緣都較好，間接亦有助於事業。已經婚者，事業上的人緣較順；尚未婚者，紅鸞星動，有結婚的機會；尚未交往者，亦有發展感情的機會。",
+          "en": "Whether one is married or still single, connections are smoother this year, and this can be of indirect help in work. Those already married may find work relationships more favourable; those not yet married, with the Red Phoenix star in motion, may have a chance of marriage; those not yet attached may have a chance of beginning one."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，可放膽嘗試。",
+          "en": "Those born in autumn or winter may try more boldly."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，因桃花、人緣與貴人輔助，亦較為有利。",
+          "en": "Those born in spring or summer are also more favoured, through Peach Blossom, helpful connections, and benefactors."
+        },
+        {
+          "season": null,
+          "zh": "吉星有紅鸞、太陽、南貴人。凶星為孤神，心情上容易感到孤獨；又有劫煞，可能因朋友而破財，不宜為人作保，亦不宜輕易借出款項。",
+          "en": "The auspicious stars are Hong Luan (the Red Phoenix), the Sun, and the Southern Benefactor. The inauspicious stars are Gu Shen, which can leave one feeling solitary, and Jiesha, which may bring losses of money through friends; it is better not to stand surety for others, and not to lend money lightly."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "紅鸞",
+          "note_zh": "桃花與婚緣",
+          "name_en": "Hong Luan / Red Phoenix",
+          "note_en": "Peach Blossom and the chance of marriage"
+        },
+        {
+          "name_zh": "太陽",
+          "note_zh": "吉星之一",
+          "name_en": "The Sun",
+          "note_en": "Among the auspicious stars"
+        },
+        {
+          "name_zh": "南貴人",
+          "note_zh": "貴人輔助",
+          "name_en": "Southern Benefactor",
+          "note_en": "Help from benefactors"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "孤神",
+          "note_zh": "心情上容易感到孤獨",
+          "name_en": "Gu Shen",
+          "note_en": "One may feel solitary in spirit"
+        },
+        {
+          "name_zh": "劫煞",
+          "note_zh": "可能因朋友而破財；不宜作保、不宜輕易借出",
+          "name_en": "Jiesha",
+          "note_en": "Losses of money may come through friends; it is better not to stand surety, and not to lend lightly"
+        }
+      ]
+    },
+    "rooster": {
+      "zhi": "酉",
+      "bio_zh": "雞是報曉的家禽，也是日常生活裡最接近「時間」的動物之一，對應酉時，自十七時至十九時。雞冠、喙部、羽毛與清晨的啼聲，是最容易辨認的特徵。酉為地支第十位。從夜深、黎明、日出到白晝，雞的啼叫曾被當作一種歲時的提醒。地支關係上，酉與巳蛇、丑牛三合，與辰龍六合，與卯兔相衝。民俗圖像裡，它連著蛋食、羽毛的用處、農家相伴，以及歲時習俗。人們多從生活裡的觀察，走進與時間有關的文化記憶。",
+      "bio_en": "The Rooster is the household bird that announces the dawn, and one of the animals closest, in daily life, to the sense of time. It answers to the hour of You, from 17:00 to 19:00. The comb, the beak, the feathers, and the morning crow are the features by which it is most readily known. You is the tenth earthly branch. From the depth of night through daybreak and sunrise into daylight, the crow was once taken as a seasonal reminder of the hour. In the branch relations, You forms a three-harmony with Si the Snake and Chou the Ox, a six-harmony with Chen the Dragon, and clashes with Mao the Rabbit. Folk pictures join it to eggs as food, to the uses of feathers, to companionship on the farm, and to the customs of the year. The path into this cultural memory of time often begins with ordinary observation.",
+      "luck_kind_zh": "財運",
+      "luck_kind_en": "Wealth",
+      "luck_rank": 2,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 9,
+      "year_name_zh": "辛苦得財年",
+      "year_name_en": "A year of wealth earned by hard work",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬雞者，本年財運居第二，桃花居第九。今年稱為辛苦得財之年。收入並不穩定，或自行經營生意，較有幫助；對受薪任職者，助力不大。",
+          "en": "For those born in the Year of the Rooster, wealth ranks second this year, and Peach Blossom ranks ninth. The year is called one of wealth earned by hard work. Those whose income is not fixed, or who conduct a business of their own, are more helped by it; those in salaried posts will find less assistance."
+        },
+        {
+          "season": null,
+          "zh": "桃花方面，既無三合、六合，亦無桃花星，惟有把握農曆五月與十一月兩個桃花月。",
+          "en": "In Peach Blossom there is neither a Three Harmony nor a Six Harmony, and no Peach Blossom star; the only opening is to make use of the two Peach Blossom months, the fifth and the eleventh of the lunar calendar."
+        },
+        {
+          "season": null,
+          "zh": "本年完全靠自力更生，沒有外來的助力，但也沒有特別的凶星。",
+          "en": "This year rests entirely on one's own effort. There is no help from outside, and there is also no particularly inauspicious star."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，較為有利。",
+          "en": "Those born in autumn or winter are more favoured."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，不宜寄予厚望；待二〇二八年秋天之後，金水流年到來，才對春夏天出世者較為有利。",
+          "en": "Those born in spring or summer should not set their hopes too high. Only after the autumn of 2028, when a Metal-Water year arrives, will the current be more favourable for them."
+        }
+      ],
+      "lucky": [],
+      "lucky_none_zh": "無外來助力，諸事靠自己",
+      "lucky_none_en": "No help from outside; matters rest on one's own effort",
+      "unlucky": [],
+      "unlucky_none_zh": "沒有特別的凶星",
+      "unlucky_none_en": "No particularly inauspicious star"
+    },
+    "dog": {
+      "zhi": "戌",
+      "bio_zh": "狗是看家的夥伴，也是門庭記憶裡常見的形象，對應戌時，自十九時至二十一時。耳朵、項圈與爪掌，是識別它的細節。戌為地支第十一位；若舊圖把戌時印成十九時至三十一時，當屬筆誤，本站按十九時至二十一時書寫。門檻邊的守護、家和人安，以及主人、家人、鄰裡之間的夥伴關係，都寫在它的生活經驗裡。門神與犬、石獅，也是常見的題材。民俗借它來寫家門的守護、鈴聲識家、足跡留痕、餵養的夥伴與歲時看家。這些都是動物形象所承載的生活經驗。",
+      "bio_en": "The Dog is remembered as a companion that watches the house, and as a familiar figure at the threshold. It answers to the hour of Xu, from 19:00 to 21:00. The ears, the collar, and the paws are the usual details by which it is known. Xu is the eleventh earthly branch. If an older poster prints the hour of Xu as 19:00 to 31:00, that is a slip of the press; this site writes 19:00 to 21:00. Guarding the doorstep, the peace of a household, and the companionship of a master, a family, and neighbours, all belong to the living experience carried by this image. Door gods with dogs, and stone lions, are familiar subjects besides. Folk memory borrows the Dog for the watching of the gate, for knowing a house by its sound, for tracks left behind, for a companion that is fed, and for keeping the year at the door. These are lived memories held in an animal form.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 10,
+      "peach_kind_zh": null,
+      "peach_kind_en": null,
+      "peach_rank": null,
+      "year_name_zh": "太歲相刑",
+      "year_name_en": "A year of punishment with Tai Sui",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬狗者，本年運氣居第十。今年稱為太歲相刑。犯太歲偏於情緒：無論好運或衰運，都容易受情緒牽動。與人爭執時，宜先退一步。",
+          "en": "For those born in the Year of the Dog, overall fortune ranks tenth this year. The year is called one of punishment with Tai Sui. Offending Tai Sui, in this case, is a matter of temperament: whether the current is favourable or poor, one is more easily swayed by feeling. In a dispute, it is better to take a step back."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "秋冬天出世者，可放膽嘗試。",
+          "en": "Those born in autumn or winter may try more boldly."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，處境稍為棘手；所幸二〇二五年、二〇二六年桃花之年，又得太歲三合，人際關係已較為穩固。",
+          "en": "For those born in spring or summer, the ground is a little more difficult; it is a help that the Peach Blossom years of 2025 and 2026, together with a Three Harmony with Tai Sui, have already given relationships a firmer footing."
+        },
+        {
+          "season": null,
+          "zh": "人緣與腸胃，兩方面都宜特別留意。牛、龍、羊、狗四個生肖，一生腸胃都較弱。農曆三月、六月、九月、十二月，宜加小心。此為民間歲時的提醒，並非醫療建議。",
+          "en": "Both connections and digestion deserve particular care. The Ox, Dragon, Goat, and Dog are, in the customary reading, the four signs whose digestion is weaker throughout life. Care is due in the third, sixth, ninth, and twelfth months of the lunar calendar. This is a folk seasonal reminder, not a medical instruction."
+        },
+        {
+          "season": null,
+          "zh": "吉星為太陰，是女貴人之助：上司、共事夥伴與下屬之中，女性往往更為有力。凶星為羊刃：性情容易急躁、容易發怒，但並不是大凶之星。",
+          "en": "The auspicious star is Tai Yin, a female benefactor: among superiors, colleagues, and those who work under you, women are more often the ones who help. The inauspicious star is Yang Blade (Yang Ren): the temper may be quicker, and anger closer to the surface, but it is not a star of great misfortune."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "太陰",
+          "note_zh": "女貴人有助；上司、夥伴、下屬中的女性往往更有力",
+          "name_en": "Tai Yin",
+          "note_en": "A female benefactor; women among superiors, colleagues, and those who work under you are more often the ones who help"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "羊刃",
+          "note_zh": "性情易急、容易發怒；並不是大凶之星",
+          "name_en": "Yang Blade / Yang Ren",
+          "note_en": "The temper may be quicker, and anger closer to the surface; it is not a star of great misfortune"
+        }
+      ],
+      "health_zh": "腸胃宜加留意。農曆三月、六月、九月、十二月，少食生冷煎炸。此為民間歲時提醒，並非醫療建議。",
+      "health_en": "Digestion deserves care. In the third, sixth, ninth, and twelfth lunar months, take less food that is cold, raw, or fried. This is a folk seasonal reminder, not a medical instruction."
+    },
+    "pig": {
+      "zhi": "亥",
+      "bio_zh": "豬是家畜序列裡的收尾之象，也常與豐收、糧倉連在一起，對應亥時，自二十一時至二十三時。耳朵、鼻吻與飼料，是常見的識別細節。亥為十二地支的最後一位，既是一輪的收束，也是下一輪的起點：十二輪完，便回到子鼠，重新開始。豬為生肖第十二。糧食、五穀與祭禮，常和它一同出現在年節圖像裡。民俗借它來寫豐足之意、家畜的供養、糧倉的記憶與五穀的收成。這裡講的是歲時裡的形象，不是對命運的判定。",
+      "bio_en": "The Pig stands as the closing figure among the domestic animals of the cycle, and is often joined to the thought of harvest and the granary. It answers to the hour of Hai, from 21:00 to 23:00. The ears, the snout, and the feed are the usual details of recognition. Hai is the last of the twelve earthly branches: an image of ending, and also the point from which the next round begins. When the twelve are complete, the cycle returns to the Rat of Zi and starts again. The Pig is the twelfth of the signs. Grain, the five cereals, and ritual offerings often appear with it in pictures of the year. Folk memory borrows it for plenty, for the provision of livestock, for the memory of the granary, and for the gathering of the harvest. What is told here is an image from the seasons of the year, not a judgement of fate.",
+      "luck_kind_zh": "運氣",
+      "luck_kind_en": "Overall fortune",
+      "luck_rank": 7,
+      "peach_kind_zh": "桃花",
+      "peach_kind_en": "Peach Blossom",
+      "peach_rank": 6,
+      "year_name_zh": "中游之年 · 太歲搖合",
+      "year_name_en": "A middle-ranking year, in harmonizing with Tai Sui",
+      "paragraphs": [
+        {
+          "season": null,
+          "zh": "屬豬者為中游生肖，本年運氣居第七，桃花居第六。太歲搖合，得遠方貴人輔助：在外地經營生意較有幫助，在本地則不容易發揮。",
+          "en": "Those born in the Year of the Pig stand in the middle ranks: overall fortune is seventh this year, and Peach Blossom sixth. The year is in harmonizing with Tai Sui (Year Harmony), and help comes from benefactors at a distance: a business conducted away from home is more favoured, while the same help is harder to bring into play close to home."
+        },
+        {
+          "season": null,
+          "zh": "就感情而論，搖合未必能成事。旅行途中或可遇向心儀之人，卻不一定有結果。桃花月在農曆三月與九月；多外出旅行，看能否遇上來自遠方的對象。",
+          "en": "In matters of the heart, this Year Harmony may not bring a settled result. One may meet someone who takes one's fancy while travelling, yet it need not come to anything. The Peach Blossom months are the third and ninth months of the lunar calendar; more travel may show whether someone from elsewhere will appear."
+        },
+        {
+          "season": "autumnWinter",
+          "zh": "事業方面，秋冬天出世者可積極爭取。",
+          "en": "In work, those born in autumn or winter may press their claim more actively."
+        },
+        {
+          "season": "springSummer",
+          "zh": "春夏天出世者，宜守不宜攻。",
+          "en": "Those born in spring or summer are better advised to hold their ground than to press forward."
+        },
+        {
+          "season": null,
+          "zh": "吉星為三台，有利於地位提升；然而升職未必都是好事：氣運順者，升職可喜；氣運衰者，升職或只覺壓力加重。",
+          "en": "The auspicious star is San Tai, which favours a rise in standing; yet a promotion is not in every case a good thing. For those in a favourable current, a rise in office is a pleasure; for those in decline, it may only add to the pressure."
+        },
+        {
+          "season": null,
+          "zh": "本年是非之星最多。民間契約宜訂立清楚。行路、棄置垃圾、抽菸吐煙，皆宜守法守禮，以免招來是非。",
+          "en": "This year has the greatest number of stars of dispute. Private agreements should be drawn up clearly. In the street, in the disposal of refuse, and in smoking, it is as well to keep within the law and within courtesy, so as not to invite contention."
+        },
+        {
+          "season": null,
+          "zh": "凶星有飛符、官符、年符，主官非與是非；五鬼，主小人在背後議論；天哭，主心情不佳、容易哭泣。",
+          "en": "The inauspicious stars are Fei Fu, Guan Fu, and Nian Fu, which concern official trouble and dispute; Wu Gui, which points to petty people speaking behind one's back; and Tian Ku, which points to low spirits, and to tears that come too readily."
+        }
+      ],
+      "lucky": [
+        {
+          "name_zh": "三台",
+          "note_zh": "有利地位提升；升職對衰運者或只增加壓力",
+          "name_en": "San Tai",
+          "note_en": "Favours a rise in standing; for those in decline, a promotion may only add pressure"
+        }
+      ],
+      "unlucky": [
+        {
+          "name_zh": "飛符",
+          "note_zh": "官非與是非",
+          "name_en": "Fei Fu",
+          "note_en": "Official trouble and dispute"
+        },
+        {
+          "name_zh": "官符",
+          "note_zh": "官非與是非",
+          "name_en": "Guan Fu",
+          "note_en": "Official trouble and dispute"
+        },
+        {
+          "name_zh": "年符",
+          "note_zh": "官非與是非",
+          "name_en": "Nian Fu",
+          "note_en": "Official trouble and dispute"
+        },
+        {
+          "name_zh": "五鬼",
+          "note_zh": "小人在背後議論",
+          "name_en": "Wu Gui",
+          "note_en": "Petty people speaking behind one's back"
+        },
+        {
+          "name_zh": "天哭",
+          "note_zh": "心情不佳、容易哭泣",
+          "name_en": "Tian Ku",
+          "note_en": "Low spirits, and tears that come too readily"
+        }
+      ]
+    }
+  },
+  "intro_zh": [
+    "本年為丁未羊年。以下所寫，是十二生肖在二〇二七年的運程綱要，供你按自己的出生年月日查對。"
+  ],
+  "intro_en": [
+    "This is the Ding Wei Year of the Goat. What follows is an outline of each of the twelve zodiac signs in 2027, for you to read against your own date of birth."
+  ]
+}

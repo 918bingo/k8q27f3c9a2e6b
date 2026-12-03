@@ -1,0 +1,385 @@
+/* practice-volume-t252 — volume light, well, edge catch, soft bloom.
+   Overlay after t244-practice (priority 220). Our palette only.
+   No grain, stickers, star field, pink, Western glyphs, or extra ornaments.
+   Motion: ease 0.2–0.35s. No bounce, no translateY lift on cards. */
+
+/* Shared motion — covers t244 and boutique-finish lifts. */
+body.practice-template .practice-grid .card,
+body.practice-template .practice-grid .sc-card,
+body.practice-template .practice-grid .sc-card-media img,
+body.elements-template .type-card,
+body.elements-template .type-card img,
+body.elements-template .inquiry .panel,
+body.placement-template .panel,
+body.placement-template .compass-frame,
+body.placement-template .compass-frame svg,
+body.daily-template .diet-feature,
+body.daily-template .diet-hist-card,
+body.daily-template .diet-hist-panel,
+body.daily-template .sc-hero-visual img,
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-wuxing-note {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.32s ease,
+    border-color 0.24s ease,
+    filter 0.32s ease,
+    background-color 0.28s ease;
+}
+
+/* ========================================================================
+   1. 催吉 hub — deeper media well, brighter icon core, 進入 pinned.
+      Kill translateY from boutique-finish (-5px) and t244-practice (-2px).
+   ======================================================================== */
+
+body.practice-template .practice-grid .card,
+body.practice-template .practice-grid .sc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background:
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(239, 230, 210, 0.11), transparent 56%),
+    linear-gradient(180deg, rgba(198, 161, 91, 0.08), transparent 40%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.22),
+    inset 0 -32px 40px rgba(0, 0, 0, 0.34),
+    0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+body.practice-template .practice-grid .card > p {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+body.practice-template .practice-grid .card::after {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
+  min-height: 32px;
+  color: var(--gold, #c6a15b);
+}
+
+/* Dark well + window falloff around the cropped gold line-art. */
+body.practice-template .practice-grid .sc-card-media {
+  position: relative;
+  overflow: hidden;
+  background: #050504;
+  border-bottom-color: rgba(198, 161, 91, 0.24);
+  box-shadow:
+    inset 0 0 42px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(239, 230, 210, 0.10);
+}
+
+body.practice-template .practice-grid .sc-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 58% 60% at 50% 46%, rgba(239, 230, 210, 0.10), transparent 52%),
+    radial-gradient(ellipse 70% 72% at 50% 48%, rgba(198, 161, 91, 0.28), transparent 64%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.55) 82%);
+}
+
+/* Photo card: lighter window, keep the room visible. */
+body.practice-template .practice-grid .sc-card-media:has(img[src*="baishui"])::after {
+  background:
+    radial-gradient(ellipse 82% 78% at 50% 42%, transparent 36%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.06), transparent 28%);
+}
+
+/* Bright ivory core + gold bloom + falloff on the flame / couple marks. */
+body.practice-template .practice-grid .sc-card-media img[src*="wuxing"] {
+  position: relative;
+  z-index: 0;
+  filter:
+    drop-shadow(0 0 0.5px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 2px rgba(239, 230, 210, 0.7))
+    drop-shadow(0 0 8px rgba(212, 179, 108, 0.7))
+    drop-shadow(0 0 18px rgba(198, 161, 91, 0.48))
+    drop-shadow(0 0 34px rgba(198, 161, 91, 0.22));
+}
+
+/* Hover: scale only, brighter well. No translateY. */
+body.practice-template .practice-grid .card:hover,
+body.practice-template .practice-grid .card:focus-visible,
+body.practice-template .practice-grid .sc-card:hover,
+body.practice-template .practice-grid .sc-card:focus-visible {
+  transform: scale(1.02);
+  border-color: var(--gold-hover, #d4b36c);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.28),
+    inset 0 -28px 36px rgba(0, 0, 0, 0.26),
+    0 0 0 1px rgba(198, 161, 91, 0.32),
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 0 28px rgba(198, 161, 91, 0.16);
+  outline: none;
+}
+
+body.practice-template .practice-grid .card:hover .sc-card-media img[src*="wuxing"],
+body.practice-template .practice-grid .card:focus-visible .sc-card-media img[src*="wuxing"] {
+  filter:
+    drop-shadow(0 0 0.7px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 3px rgba(239, 230, 210, 0.85))
+    drop-shadow(0 0 10px rgba(212, 179, 108, 0.8))
+    drop-shadow(0 0 22px rgba(198, 161, 91, 0.55))
+    drop-shadow(0 0 40px rgba(198, 161, 91, 0.28));
+}
+
+body.practice-template .practice-grid .card:hover .sc-card-media::after,
+body.practice-template .practice-grid .card:focus-visible .sc-card-media::after {
+  background:
+    radial-gradient(ellipse 62% 64% at 50% 46%, rgba(239, 230, 210, 0.14), transparent 54%),
+    radial-gradient(ellipse 74% 76% at 50% 48%, rgba(198, 161, 91, 0.34), transparent 66%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.48) 82%);
+}
+
+body.practice-template .practice-grid .card:hover .sc-card-media:has(img[src*="baishui"])::after,
+body.practice-template .practice-grid .card:focus-visible .sc-card-media:has(img[src*="baishui"])::after {
+  background:
+    radial-gradient(ellipse 84% 80% at 50% 42%, transparent 34%, rgba(0, 0, 0, 0.22) 100%),
+    linear-gradient(180deg, rgba(239, 230, 210, 0.08), transparent 28%);
+}
+
+/* ========================================================================
+   2. 摆水 / 穿搭 / 饮食 — same well + edge language; no translateY.
+   ======================================================================== */
+
+body.placement-template .panel,
+body.elements-template .inquiry .panel,
+body.daily-template .diet-feature,
+body.daily-template .diet-hist-panel {
+  background:
+    radial-gradient(ellipse 92% 48% at 50% 0%, rgba(239, 230, 210, 0.09), transparent 55%),
+    linear-gradient(180deg, rgba(198, 161, 91, 0.07), transparent 36%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    inset 0 -26px 36px rgba(0, 0, 0, 0.26),
+    0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* Compass as a lit plate in a well. SVG rings get a soft gold bloom.
+   Placement compass only — do not touch the home luopan. */
+body.placement-template .compass-frame {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(239, 230, 210, 0.08), transparent 36%),
+    radial-gradient(circle at 50% 48%, rgba(198, 161, 91, 0.16), transparent 58%),
+    radial-gradient(circle at 50% 80%, rgba(0, 0, 0, 0.55), transparent 64%),
+    #080807;
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    inset 0 0 56px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(198, 161, 91, 0.22),
+    0 0 36px rgba(198, 161, 91, 0.14),
+    0 16px 36px rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+}
+
+body.placement-template .compass-frame svg#compass,
+body.placement-template .compass-frame svg {
+  filter:
+    drop-shadow(0 0 0.4px rgba(239, 230, 210, 0.75))
+    drop-shadow(0 0 5px rgba(198, 161, 91, 0.4))
+    drop-shadow(0 0 16px rgba(198, 161, 91, 0.2));
+}
+
+body.daily-template .diet-hist-card {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.06), transparent 42%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.12),
+    0 8px 18px rgba(0, 0, 0, 0.26);
+}
+
+body.daily-template .diet-hist-card:hover,
+body.daily-template .diet-hist-card:focus-visible {
+  transform: scale(1.02);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.18),
+    0 0 0 1px rgba(198, 161, 91, 0.24),
+    0 12px 24px rgba(0, 0, 0, 0.32);
+  outline: none;
+}
+
+/* Five-phase emblems: deeper disc well, brighter gold core. */
+body.elements-template .type-card {
+  background:
+    radial-gradient(ellipse 70% 48% at 50% 22%, rgba(239, 230, 210, 0.06), transparent 58%),
+    radial-gradient(ellipse 55% 58% at 50% 32%, rgba(198, 161, 91, 0.14), transparent 62%),
+    var(--bg-raised, #12110e);
+  border-color: rgba(198, 161, 91, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.elements-template .type-card img {
+  filter:
+    drop-shadow(0 0 0.5px rgba(239, 230, 210, 0.95))
+    drop-shadow(0 0 3px rgba(212, 179, 108, 0.65))
+    drop-shadow(0 0 10px rgba(198, 161, 91, 0.48))
+    drop-shadow(0 0 22px rgba(198, 161, 91, 0.26));
+}
+
+body.elements-template .type-card:hover,
+body.elements-template .type-card:focus-visible {
+  transform: scale(1.02);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.22),
+    0 0 0 1px rgba(198, 161, 91, 0.26),
+    0 14px 28px rgba(0, 0, 0, 0.34),
+    0 0 22px rgba(198, 161, 91, 0.12);
+  outline: none;
+}
+
+body.elements-template .type-card:hover img,
+body.elements-template .type-card:focus-visible img {
+  filter:
+    drop-shadow(0 0 0.7px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 5px rgba(212, 179, 108, 0.75))
+    drop-shadow(0 0 14px rgba(198, 161, 91, 0.55))
+    drop-shadow(0 0 28px rgba(198, 161, 91, 0.3));
+}
+
+/* Daily hero: window well around the cropped emblem + stronger bloom. */
+body.daily-template .sc-hero-visual,
+body.daily-template .diet-hero-visual {
+  position: relative;
+  overflow: hidden;
+  background: #050504;
+  box-shadow:
+    inset 0 0 36px 8px rgba(0, 0, 0, 0.4),
+    0 0 28px rgba(198, 161, 91, 0.16),
+    0 16px 32px rgba(0, 0, 0, 0.36);
+}
+
+body.daily-template .sc-hero-visual img,
+body.daily-template .diet-hero img[src*="wuxing"] {
+  filter:
+    drop-shadow(0 0 0.6px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 4px rgba(212, 179, 108, 0.7))
+    drop-shadow(0 0 14px rgba(198, 161, 91, 0.48))
+    drop-shadow(0 0 28px rgba(198, 161, 91, 0.26));
+}
+
+/* ========================================================================
+   3. 2027 directory — deeper well, brighter ivory core, scale-only hover.
+   Keep 2×6, phase frames, shengxiao-wheel sketches. No bounce, no orbit.
+   ======================================================================== */
+
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 38%, rgba(239, 230, 210, 0.10), transparent 54%),
+    radial-gradient(ellipse 64% 60% at 50% 40%, rgba(198, 161, 91, 0.26), transparent 62%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0, 0, 0, 0.58), transparent 62%),
+    #0c0b09;
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.22),
+    inset 0 -22px 30px rgba(0, 0, 0, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  filter:
+    drop-shadow(0 0 0.45px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 1.8px rgba(239, 230, 210, 0.8))
+    drop-shadow(0 0 6px rgba(212, 179, 108, 0.7))
+    drop-shadow(0 0 14px rgba(198, 161, 91, 0.48))
+    drop-shadow(0 0 26px rgba(198, 161, 91, 0.22));
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible,
+body.shengxiao-template .sx-frame:hover,
+body.shengxiao-template .sx-frame:focus-visible {
+  transform: scale(1.03);
+  border-color: var(--gold-dim, #8a7344);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.28),
+    inset 0 -18px 24px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(198, 161, 91, 0.32),
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    0 0 26px rgba(198, 161, 91, 0.2);
+  outline: none;
+  z-index: 2;
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover img,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible img,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover img,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible img {
+  filter:
+    drop-shadow(0 0 0.6px rgba(239, 230, 210, 1))
+    drop-shadow(0 0 3px rgba(239, 230, 210, 0.9))
+    drop-shadow(0 0 8px rgba(212, 179, 108, 0.8))
+    drop-shadow(0 0 18px rgba(198, 161, 91, 0.55))
+    drop-shadow(0 0 32px rgba(198, 161, 91, 0.28));
+}
+
+body.shengxiao-template .sx-wuxing-note {
+  background:
+    linear-gradient(180deg, rgba(239, 230, 210, 0.05), transparent 40%),
+    var(--bg-raised, #12110e);
+  box-shadow: inset 0 1px 0 rgba(239, 230, 210, 0.12);
+}
+
+/* 390 attire — keep t244 CSS order: date form before five-phase intro,
+   intro still visible at the bottom of the first screen. */
+@media (max-width: 560px) {
+  body.elements-template {
+    display: flex;
+    flex-direction: column;
+  }
+  body.elements-template #dtt-preview-admin-bar { order: -1; }
+  body.elements-template header { order: 0; }
+  body.elements-template .page-hero { order: 1; }
+  body.elements-template .inquiry { order: 2; }
+  body.elements-template .types { order: 3; }
+  body.elements-template #outfit-offer { order: 4; }
+  body.elements-template .dtt-paid-result { order: 5; }
+  body.elements-template .consult-strip { order: 18; }
+  body.elements-template footer { order: 20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.practice-template .practice-grid .card,
+  body.practice-template .practice-grid .sc-card,
+  body.practice-template .practice-grid .sc-card-media img,
+  body.elements-template .type-card,
+  body.elements-template .type-card img,
+  body.daily-template .diet-hist-card,
+  body.placement-template .compass-frame svg,
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-frame {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  body.practice-template .practice-grid .card:hover,
+  body.practice-template .practice-grid .card:focus-visible,
+  body.elements-template .type-card:hover,
+  body.elements-template .type-card:focus-visible,
+  body.daily-template .diet-hist-card:hover,
+  body.daily-template .diet-hist-card:focus-visible,
+  body.shengxiao-template .sx-marks .sx-frame:hover,
+  body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+  body.shengxiao-template .sx-frame:hover,
+  body.shengxiao-template .sx-frame:focus-visible {
+    transform: none;
+  }
+}
