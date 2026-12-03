@@ -21,11 +21,24 @@ jobs:
           set -euo pipefail
           git fetch origin '+refs/heads/chunk-*:refs/remotes/origin/chunk-*'
           for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chunk-*); do
-            echo "collecting $ref"
-            git checkout "$ref" -- chunks/
+            name="${ref##*/}"
+            # Only overlay this branch's own 3-digit parts. Do not copy
+            # leftover SHA256 or older parts that may still live on the branch.
+            if [[ "$name" =~ ^chunk-([0-9]+)-([0-9]+)$ ]]; then
+              start="${BASH_REMATCH[1]}"
+              end="${BASH_REMATCH[2]}"
+              files=()
+              for ((i=10#$start; i<=10#$end; i++)); do
+                files+=("chunks/part-$(printf '%03d' "$i").b64")
+              done
+              echo "collecting $ref -> ${files[*]}"
+              git checkout "$ref" -- "${files[@]}"
+            else
+              echo "skip unexpected ref $ref"
+            fi
           done
-          echo "part count: $(ls -1 chunks/part-*.b64 | wc -l)"
-          ls -1 chunks/part-*.b64 | sort
+          echo "part count: $(ls -1 chunks/part-[0-9][0-9][0-9].b64 | wc -l)"
+          ls -1 chunks/part-[0-9][0-9][0-9].b64 | sort
       - name: Assemble and verify archive
         run: |
           set -euo pipefail
