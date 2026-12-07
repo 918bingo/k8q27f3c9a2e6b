@@ -1,0 +1,258 @@
+/* rev-20261207-t307 — 十二生肖 identification grid.
+   Match accepted mockups (zh-grid-crop / en-grid-crop, 2026-12-07).
+   Append-only override. Keep 五行 frame borders from shengxiao-frames.css.
+   Soft gold/ivory glow (not t252 stacked flare; overrides t263 dim).
+   Monolingual UI. Do not restyle 六爻 / luopan / temple / shop. */
+
+/* Desktop: 6×2, taller cards, more padding, larger marks (~148px). */
+body.shengxiao-template .sx-marks,
+body.shengxiao-template .sx-marks.sx-marks-circle {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 18px;
+  margin: 12px 0 36px;
+}
+
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame {
+  min-height: 320px;
+  padding: 28px 14px 22px;
+  gap: 0;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 36%, rgba(198, 161, 91, 0.05), transparent 62%),
+    var(--bg-raised, #100f0c);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+  text-decoration: none;
+  color: inherit;
+}
+
+body.shengxiao-template .sx-marks .sx-frame img,
+body.shengxiao-template .sx-marks-circle .sx-frame img {
+  width: 148px;
+  height: 148px;
+  max-width: 100%;
+  margin: 4px 0 18px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: transparent;
+  /* Soft gold/ivory glow — modest, visible over prior t263 brightness(0.76). */
+  filter:
+    brightness(0.96) contrast(1.02)
+    drop-shadow(0 0 1px rgba(255, 248, 230, 0.55))
+    drop-shadow(0 0 10px rgba(232, 214, 170, 0.42))
+    drop-shadow(0 0 22px rgba(198, 161, 91, 0.28));
+}
+
+/* Name — Alice / Noto Serif TC, cream, larger. */
+body.shengxiao-template .sx-marks .sx-frame-caption,
+body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+  font-family: Alice, "Noto Serif TC", "Noto Serif CJK TC", serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #f3ebda;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  white-space: normal;
+  max-width: 100%;
+}
+
+/* Subtitle — 五行 · 方位. Hanken / Noto Sans TC, muted. */
+body.shengxiao-template .sx-marks .sx-frame-sub,
+body.shengxiao-template .sx-marks-circle .sx-frame-sub {
+  display: block;
+  font-family: "Hanken Grotesk", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #9a8f78;
+  line-height: 1.4;
+  margin: 0 0 22px;
+  text-align: center;
+}
+
+/* Visual button — gold outline, not pink. Part of the same card link. */
+body.shengxiao-template .sx-marks .sx-frame-cta,
+body.shengxiao-template .sx-marks-circle .sx-frame-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 118px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid rgba(198, 161, 91, 0.85);
+  border-radius: 2px;
+  color: #e8d5a3;
+  background: transparent;
+  font-family: "Hanken Grotesk", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+/* Hover: keep phase borders from frames.css; soft lift, brighter glow. */
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible {
+  transform: scale(1.02);
+  z-index: 2;
+  outline: none;
+  background:
+    radial-gradient(ellipse 60% 56% at 50% 34%, rgba(198, 161, 91, 0.12), transparent 62%),
+    var(--bg-raised, #100f0c);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 230, 210, 0.12),
+    0 0 0 1px rgba(198, 161, 91, 0.18),
+    0 10px 24px rgba(0, 0, 0, 0.32),
+    0 0 18px rgba(198, 161, 91, 0.1);
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover img,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible img,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover img,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible img {
+  filter:
+    brightness(1.0) contrast(1.04)
+    drop-shadow(0 0 1px rgba(255, 248, 230, 0.7))
+    drop-shadow(0 0 12px rgba(232, 214, 170, 0.5))
+    drop-shadow(0 0 26px rgba(198, 161, 91, 0.36));
+}
+
+body.shengxiao-template .sx-marks .sx-frame:hover .sx-frame-cta,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible .sx-frame-cta,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover .sx-frame-cta,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible .sx-frame-cta {
+  border-color: rgba(198, 161, 91, 1);
+  color: #f0e2b4;
+  background: rgba(198, 161, 91, 0.08);
+}
+
+/* Restore phase border colors on hover (t263/grid set gold-dim). */
+body.shengxiao-template .sx-marks .sx-frame[data-phase="wood"]:hover,
+body.shengxiao-template .sx-marks .sx-frame[data-phase="wood"]:focus-visible {
+  border-color: rgba(90, 143, 98, 0.85);
+}
+body.shengxiao-template .sx-marks .sx-frame[data-phase="fire"]:hover,
+body.shengxiao-template .sx-marks .sx-frame[data-phase="fire"]:focus-visible {
+  border-color: rgba(194, 58, 43, 0.85);
+}
+body.shengxiao-template .sx-marks .sx-frame[data-phase="earth"]:hover,
+body.shengxiao-template .sx-marks .sx-frame[data-phase="earth"]:focus-visible {
+  border-color: rgba(198, 161, 91, 0.9);
+}
+body.shengxiao-template .sx-marks .sx-frame[data-phase="metal"]:hover,
+body.shengxiao-template .sx-marks .sx-frame[data-phase="metal"]:focus-visible {
+  border-color: rgba(232, 226, 208, 0.9);
+}
+body.shengxiao-template .sx-marks .sx-frame[data-phase="water"]:hover,
+body.shengxiao-template .sx-marks .sx-frame[data-phase="water"]:focus-visible {
+  border-color: rgba(106, 123, 138, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.shengxiao-template .sx-marks .sx-frame:hover,
+  body.shengxiao-template .sx-marks .sx-frame:focus-visible {
+    transform: none;
+  }
+}
+
+/*
+  Mobile / tablet: drop to 3 columns at ≤900px.
+  Reason: with subtitle + gold CTA, a 6-col layout at 390px yields ~50–58px
+  cards — English names (Rooster/Rabbit/Monkey) wrap badly, CTA min-width
+  overflows, and type would need to fall below ~10px. 3 columns keep marks
+  readable (~100px), subtitles on one line, and the Explore button intact.
+*/
+@media (max-width: 900px) {
+  body.shengxiao-template .sx-marks,
+  body.shengxiao-template .sx-marks.sx-marks-circle {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin: 8px 0 28px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks-circle .sx-frame {
+    min-height: 280px;
+    padding: 22px 10px 18px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-marks-circle .sx-frame img {
+    width: 112px;
+    height: 112px;
+    margin: 2px 0 14px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-caption,
+  body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+    font-size: 20px;
+    letter-spacing: 0.06em;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-sub,
+  body.shengxiao-template .sx-marks-circle .sx-frame-sub {
+    font-size: 12px;
+    margin: 0 0 16px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-cta,
+  body.shengxiao-template .sx-marks-circle .sx-frame-cta {
+    min-width: 100px;
+    height: 32px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.shengxiao-template .sx-marks,
+  body.shengxiao-template .sx-marks.sx-marks-circle {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 8px;
+    margin: 6px 0 24px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame,
+  body.shengxiao-template .sx-marks-circle .sx-frame {
+    min-height: 240px;
+    padding: 16px 6px 14px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame img,
+  body.shengxiao-template .sx-marks-circle .sx-frame img {
+    width: 88px;
+    height: 88px;
+    margin: 0 0 10px;
+    /* Slightly softer glow at small size so edges don't bloom into neighbours. */
+    filter:
+      brightness(0.96) contrast(1.02)
+      drop-shadow(0 0 1px rgba(255, 248, 230, 0.5))
+      drop-shadow(0 0 8px rgba(232, 214, 170, 0.36))
+      drop-shadow(0 0 16px rgba(198, 161, 91, 0.22));
+  }
+  body.shengxiao-template .sx-marks .sx-frame-caption,
+  body.shengxiao-template .sx-marks-circle .sx-frame-caption {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    margin: 0 0 4px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-sub,
+  body.shengxiao-template .sx-marks-circle .sx-frame-sub {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    margin: 0 0 12px;
+  }
+  body.shengxiao-template .sx-marks .sx-frame-cta,
+  body.shengxiao-template .sx-marks-circle .sx-frame-cta {
+    min-width: 0;
+    width: 100%;
+    max-width: 108px;
+    height: 30px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 0 8px;
+  }
+}
