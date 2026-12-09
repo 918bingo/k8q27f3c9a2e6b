@@ -80,7 +80,8 @@
           "text": "The overreaching dragon has cause for regret."
         }
       ],
-      "use_nine": "See a host of dragons without a head: auspicious."
+      "use_nine": "See a host of dragons without a head: auspicious.",
+      "basic_reading": "This figure takes its image from heaven moving without pause. The classical wording stresses strengthening oneself in the right way, and not rushing. While still submerged, gather strength; once visible, still beware of overreaching."
     },
     {
       "number": 2,
@@ -127,7 +128,8 @@
           "text": "Dragons fight in the wild; their blood is dark and yellow."
         }
       ],
-      "use_six": "It is favourable to remain correct and constant."
+      "use_six": "It is favourable to remain correct and constant.",
+      "basic_reading": "This figure takes its image from the earth that bears all things. The classical wording stresses receptiveness and constancy, supporting others with breadth of character. Keep to a yielding role; do not force hard action."
     },
     {
       "number": 3,
@@ -173,7 +175,8 @@
           "type": "Six at the top",
           "text": "Horses in a disordered file; tears of blood fall in streams."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from clouds and thunder at the beginning. The classical wording stresses that beginnings are hard; shore up the roots, and do not demand quick success."
     },
     {
       "number": 4,
@@ -219,7 +222,8 @@
           "type": "Nine at the top",
           "text": "Striking the covering: it is not favourable to act as a raider, but favourable to resist a raid."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a spring under the mountain. The classical wording stresses that what is still covered needs teaching; receive guidance with an open mind, and advance in order."
     },
     {
       "number": 5,
@@ -265,7 +269,8 @@
           "type": "Six at the top",
           "text": "Entering the pit, three uninvited guests arrive. Treat them with respect, and in the end it is auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from clouds above heaven. The classical wording stresses waiting for the right time, nourishing oneself meanwhile, and not forcing an advance."
     },
     {
       "number": 6,
@@ -311,7 +316,8 @@
           "type": "Nine at the top",
           "text": "One may be given a belt of honour, yet in a single morning it is taken away three times."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from heaven and water set at odds. The classical wording stresses ending contention early, planning the start carefully, and not prolonging a dispute."
     },
     {
       "number": 7,
@@ -357,7 +363,8 @@
           "type": "Six at the top",
           "text": "The great ruler issues a charge: states are opened and houses are inherited. Do not employ the small person."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water within the earth. The classical wording stresses that a host must keep discipline; with the right people it may proceed, but rash movement is dangerous."
     },
     {
       "number": 8,
@@ -403,7 +410,8 @@
           "type": "Six at the top",
           "text": "Drawing close without a head: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water upon the earth. The classical wording stresses affinity that holds to a standard: first set yourself right, then others may join you."
     },
     {
       "number": 9,
@@ -449,7 +457,8 @@
           "type": "Nine at the top",
           "text": "It has already rained and it has already stopped. Esteem set on virtue: if the wife is correct, it is dangerous. The moon is nearly full. If the noble person goes, there is misfortune."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind moving under heaven. The classical wording stresses a small force restraining a greater one; clouds gather but rain has not yet fallen—accumulate virtue and advance slowly."
     },
     {
       "number": 10,
@@ -495,7 +504,8 @@
           "type": "Nine at the top",
           "text": "Watch the treading, and examine the signs. If they turn back and are auspicious, it is greatly fortunate."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake under heaven. The classical wording stresses walking as if on a tiger’s tail: keep courtesy and caution."
     },
     {
       "number": 11,
@@ -541,7 +551,8 @@
           "type": "Six at the top",
           "text": "The city wall falls back into the moat. Do not use the army. From one's own town, issue the charge. Correctness is cause for regret."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from heaven and earth in open exchange. The classical wording stresses free passage between above and below; keep that channel clear."
     },
     {
       "number": 12,
@@ -587,7 +598,8 @@
           "type": "Nine at the top",
           "text": "The blocking is overturned. First blocked, later glad."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from heaven and earth out of contact. The classical wording stresses a closed time: the noble person withdraws with frugal virtue and does not force a false accord."
     },
     {
       "number": 13,
@@ -633,7 +645,8 @@
           "type": "Nine at the top",
           "text": "Gathering with others in the outskirts: no regret."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire under heaven, people sharing one aim. The classical wording stresses gathering by a shared right purpose, not by private faction."
     },
     {
       "number": 14,
@@ -679,7 +692,8 @@
           "type": "Nine at the top",
           "text": "It is from heaven that one is blessed. Auspicious: nothing is unfavourable."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire in heaven. The classical wording stresses great possession held with clarity: curb fullness and pride, and discern carefully."
     },
     {
       "number": 15,
@@ -725,7 +739,8 @@
           "type": "Six at the top",
           "text": "Modesty made known. It is favourable to move the army, and to go against a town or state."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a mountain under the earth. The classical wording stresses humility that levels excess and want; keep a modest course."
     },
     {
       "number": 16,
@@ -771,7 +786,8 @@
           "type": "Six at the top",
           "text": "Dark ease. If there is a completed change, there is no blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder rising from the earth. The classical wording stresses joy that can found things, yet movement must follow the season and not sink into ease."
     },
     {
       "number": 17,
@@ -817,7 +833,8 @@
           "type": "Six at the top",
           "text": "Bound and held, and then tied in a line. The king offers on the western mountain."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder in the lake. The classical wording stresses following what is fitting, resting when night comes, and not following blindly."
     },
     {
       "number": 18,
@@ -863,7 +880,8 @@
           "type": "Nine at the top",
           "text": "Not serving kings and lords; one honours one's own affairs."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind under the mountain. The classical wording stresses repairing what has decayed: mark the days before and after, renew what is worn."
     },
     {
       "number": 19,
@@ -909,7 +927,8 @@
           "type": "Six at the top",
           "text": "An honest approaching: auspicious. No blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake upon the earth. The classical wording stresses approaching others with virtue; watch for the season when growth begins to wane."
     },
     {
       "number": 20,
@@ -955,7 +974,8 @@
           "type": "Nine at the top",
           "text": "Observing their life. The noble person is without blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind moving over the earth. The classical wording stresses observation: first examine yourself, then look upon others."
     },
     {
       "number": 21,
@@ -1001,7 +1021,8 @@
           "type": "Nine at the top",
           "text": "The shoulders are locked in the wooden collar, and the ears vanish: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder and lightning together. The classical wording stresses biting through what blocks union; use penalty only with care."
     },
     {
       "number": 22,
@@ -1047,7 +1068,8 @@
           "type": "Nine at the top",
           "text": "White adornment: no blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire under the mountain. The classical wording stresses adornment in due measure; small forward steps may help, but heavy ornament does not."
     },
     {
       "number": 23,
@@ -1093,7 +1115,8 @@
           "type": "Nine at the top",
           "text": "A great fruit is not eaten. The noble person obtains a carriage; the small person's hut is peeled away."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a mountain resting on the earth. The classical wording stresses a time of stripping away; secure what is below, and do not press outward travel."
     },
     {
       "number": 24,
@@ -1139,7 +1162,8 @@
           "type": "Six at the top",
           "text": "A lost return: inauspicious. There is disaster and fault. If the army is moved, it will end in a great defeat, and for the ruler of the state it is inauspicious. For ten years it cannot be used."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder within the earth. The classical wording stresses one yang returning: the way turns back on itself; rest and await the cycle’s return."
     },
     {
       "number": 25,
@@ -1185,7 +1209,8 @@
           "type": "Nine at the top",
           "text": "Without falsehood, yet there is travel: there is a pitfall. Nothing is favourable."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder under heaven. The classical wording stresses action without false hope; what is not upright brings fault—do not go recklessly."
     },
     {
       "number": 26,
@@ -1231,7 +1256,8 @@
           "type": "Nine at the top",
           "text": "How is this the way of heaven? Prosperity."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from heaven held within the mountain. The classical wording stresses great restraint that stores learning from the past to build character."
     },
     {
       "number": 27,
@@ -1277,7 +1303,8 @@
           "type": "Nine at the top",
           "text": "The source of nourishing: danger, but auspicious. It is favourable to cross the great stream."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder under the mountain. The classical wording stresses nourishment in the right way: seek your own sustenance, watch speech, and moderate food and drink."
     },
     {
       "number": 28,
@@ -1323,7 +1350,8 @@
           "type": "Six at the top",
           "text": "Crossing in too far, the top of the head goes under. Inauspicious; no blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake covering wood. The classical wording stresses a time of excess: stand alone without fear, and keep the balance so the beam does not tip."
     },
     {
       "number": 29,
@@ -1369,7 +1397,8 @@
           "type": "Six at the top",
           "text": "Bound with cords and rope, and placed among the thorns. For three years one does not find the way: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water flowing on water. The classical wording stresses repeated danger; the heart may still open a way forward if constant virtue is kept."
     },
     {
       "number": 30,
@@ -1415,7 +1444,8 @@
           "type": "Nine at the top",
           "text": "The king goes out on a campaign. There is a charge, and the head is cut off. The captives are not of the same kind: no blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from brightness doubled. The classical wording stresses clinging to what is luminous and central; continue clarity so that light reaches outward."
     },
     {
       "number": 31,
@@ -1461,7 +1491,8 @@
           "type": "Six at the top",
           "text": "Influence in the jaws, cheeks, and tongue."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake on the mountain. The classical wording stresses influence through emptiness of self; mutual feeling should stay open and sincere."
     },
     {
       "number": 32,
@@ -1507,7 +1538,8 @@
           "type": "Six at the top",
           "text": "To be constantly unsettled: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder and wind together. The classical wording stresses duration without cease: stand firm in your direction and do not tire of constancy."
     },
     {
       "number": 33,
@@ -1553,7 +1585,8 @@
           "type": "Nine at the top",
           "text": "A rich withdrawal: nothing is unfavourable."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a mountain under heaven. The classical wording stresses timely withdrawal; a small correct gain is enough—keep distance from the petty without hatred."
     },
     {
       "number": 34,
@@ -1599,7 +1632,8 @@
           "type": "Six at the top",
           "text": "The ram butts the hedge, and can neither draw back nor go through. There is no advantage in this. To work through the difficulty is auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder in heaven. The classical wording stresses great strength that must stay upright: do not tread what is against propriety; do not rely on force alone."
     },
     {
       "number": 35,
@@ -1645,7 +1679,8 @@
           "type": "Nine at the top",
           "text": "Advancing with the horns is used only to attack the town. There is danger, and it is auspicious without blame, but correctness is cause for regret."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from brightness rising over the earth. The classical wording stresses advance that makes one’s own virtue clear; move upward with yielding clarity."
     },
     {
       "number": 36,
@@ -1691,7 +1726,8 @@
           "type": "Six at the top",
           "text": "Not light, but dark. First it rises to heaven, then it goes into the earth."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from brightness entering the earth. The classical wording stresses injury to the light: keep clarity within and softness without while difficulty lasts."
     },
     {
       "number": 37,
@@ -1737,7 +1773,8 @@
           "type": "Nine at the top",
           "text": "There is trust, and a dignity as of truth: in the end, auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind coming forth from fire. The classical wording stresses the household under a firm head: words should have substance, and conduct a lasting pattern."
     },
     {
       "number": 38,
@@ -1783,7 +1820,8 @@
           "type": "Nine at the top",
           "text": "Divergent and alone. One sees a pig covered in mud, and a wagon of ghosts. First the bow is drawn, then it is set down. It is not a raid, but a marriage. Going and meeting rain is auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire above and lake below. The classical wording stresses estrangement that can still meet: share what is common while allowing difference; small matters may go well."
     },
     {
       "number": 39,
@@ -1829,7 +1867,8 @@
           "type": "Six at the top",
           "text": "Going meets obstruction; coming is ripeness. Auspicious. It is favourable to see a great person."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water on the mountain. The classical wording stresses obstruction ahead: seeing danger, stop; turn back to cultivate your own character."
     },
     {
       "number": 40,
@@ -1875,7 +1914,8 @@
           "type": "Six at the top",
           "text": "The duke uses this to shoot a hawk on the high wall, and takes it. Nothing is unfavourable."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder and rain. The classical wording stresses release after hardship: pardon faults, and set out early once the knot is loosened."
     },
     {
       "number": 41,
@@ -1921,7 +1961,8 @@
           "type": "Nine at the top",
           "text": "Without decreasing, there is an increase. No blame. Correctness is auspicious. It is favourable to have somewhere to go. Obtain a servant, but not a household."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake under the mountain. The classical wording stresses decrease below to serve what is above: curb anger, block desire; even a simple offering may suffice."
     },
     {
       "number": 42,
@@ -1967,7 +2008,8 @@
           "type": "Nine at the top",
           "text": "None increase it; some strike it. Do not set the heart on constancy: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind and thunder. The classical wording stresses decrease above to benefit those below: move toward what is good, and correct what is wrong."
     },
     {
       "number": 43,
@@ -2013,7 +2055,8 @@
           "type": "Six at the top",
           "text": "No cry: in the end, inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake risen to heaven. The classical wording stresses decisive clearing of what is wrong: announce it from one’s own place; rushing to arms does not help."
     },
     {
       "number": 44,
@@ -2059,7 +2102,8 @@
           "type": "Nine at the top",
           "text": "Meeting with a horn: cause for regret. No blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind under heaven. The classical wording stresses an unexpected encounter; do not take what is unfit as a lasting bond—issue clear orders and stop trouble early."
     },
     {
       "number": 45,
@@ -2105,7 +2149,8 @@
           "type": "Six at the top",
           "text": "A sighing and a weeping: no blame."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake upon the earth. The classical wording stresses gathering in the right way: keep tools ready against the unforeseen, and approach the shrine with sincerity."
     },
     {
       "number": 46,
@@ -2151,7 +2196,8 @@
           "type": "Six at the top",
           "text": "A dark ascending. It is favourable to be unceasingly correct."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wood growing within the earth. The classical wording stresses ascent by yielding steps: pile the small into the great, and do not interrupt that growth."
     },
     {
       "number": 47,
@@ -2197,7 +2243,8 @@
           "type": "Six at the top",
           "text": "Constrained in creeping vines, in an unsteady place. There is movement and there is regret. If there is movement, there is good fortune."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from a lake without water. The classical wording stresses confinement that may still open a way: stake your life on what you mean to finish, and hold to purpose."
     },
     {
       "number": 48,
@@ -2243,7 +2290,8 @@
           "type": "Six at the top",
           "text": "The well is gathered in, and is not covered. There is trust: greatly auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water above wood. The classical wording stresses a well that nourishes without end: encourage people in their work; the town may change, the well does not."
     },
     {
       "number": 49,
@@ -2289,7 +2337,8 @@
           "type": "Six at the top",
           "text": "The noble person is a leopard in change; the small person changes their face. To go is inauspicious. To stay and be correct is auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire in the lake. The classical wording stresses change that renews: set the calendar and make the seasons clear, following heaven and answering people."
     },
     {
       "number": 50,
@@ -2335,7 +2384,8 @@
           "type": "Nine at the top",
           "text": "The vessel has a jade ring. Greatly auspicious. Nothing is unfavourable."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire above wood. The classical wording stresses the cauldron that nourishes the worthy: hold the right place so that the mandate can settle."
     },
     {
       "number": 51,
@@ -2381,7 +2431,8 @@
           "type": "Six at the top",
           "text": "Thunder, and a glance of shock, looking with a fixed gaze. To go is inauspicious. If the thunder is not in one's own person but in the neighbour, there is no blame. In marriage there is talk."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from repeated thunder. The classical wording stresses shock that makes one tremble: use fear to examine yourself, and turn back to self-correction."
     },
     {
       "number": 52,
@@ -2427,7 +2478,8 @@
           "type": "Nine at the top",
           "text": "Honest stillness: auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from mountain upon mountain. The classical wording stresses stopping in the right place: keep thought within its proper bounds, and stop where stopping is due."
     },
     {
       "number": 53,
@@ -2473,7 +2525,8 @@
           "type": "Nine at the top",
           "text": "The wild geese draw near the heights. Their feathers may be used in the ritual dance. Auspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wood on the mountain. The classical wording stresses gradual advance in order: dwell in worthy virtue and improve custom; a measured joining is auspicious in the text’s own terms."
     },
     {
       "number": 54,
@@ -2519,7 +2572,8 @@
           "type": "Six at the top",
           "text": "The woman holds a basket with no fruit; the man stabs a sheep with no blood. There is no advantage in this."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder above the lake. The classical wording stresses a marriage of mismatch: know how things wear out from the start, and be careful at the beginning."
     },
     {
       "number": 55,
@@ -2565,7 +2619,8 @@
           "type": "Six at the top",
           "text": "The house of abundance, screening its household. Looking in at the door, there is a stillness and no one there. For three years one does not see them: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder and lightning both present. The classical wording stresses fullness that should still illuminate: decide cases with clarity, and do not grieve—keep to the noon of the day."
     },
     {
       "number": 56,
@@ -2611,7 +2666,8 @@
           "type": "Nine at the top",
           "text": "The bird burns its own nest. The traveller first laughs, then cries and weeps. They lose an ox in ease: inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire on the mountain. The classical wording stresses the traveler without a fixed seat: use brightness with care in judgment, and keep a yielding center."
     },
     {
       "number": 57,
@@ -2657,7 +2713,8 @@
           "type": "Nine at the top",
           "text": "Yielding under the bed. One loses goods and an axe. Correctness is inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind following wind. The classical wording stresses gentle entry that renews commands: pile small acts into larger ones, and make orders clear in practice."
     },
     {
       "number": 58,
@@ -2703,7 +2760,8 @@
           "type": "Six at the top",
           "text": "A drawn opening."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from lakes joined. The classical wording stresses joy that encourages study among friends: keep harmony in delight without flattery."
     },
     {
       "number": 59,
@@ -2749,7 +2807,8 @@
           "type": "Nine at the top",
           "text": "In dispersing, the blood goes, and one goes far, and there is no fault."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind over water. The classical wording stresses dispersal that must be gathered again: approach the shrine, clear what is blocked, and let the flow return."
     },
     {
       "number": 60,
@@ -2795,7 +2854,8 @@
           "type": "Six at the top",
           "text": "Bitter regulation: correctness is inauspicious. Regret vanishes."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water above the lake. The classical wording stresses limits set by measure: do not harm wealth or the people; bitter austerity cannot be held as a lasting rule."
     },
     {
       "number": 61,
@@ -2841,7 +2901,8 @@
           "type": "Nine at the top",
           "text": "The sound of a cock rising to heaven: correctness is inauspicious."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from wind over the lake. The classical wording stresses inner trust that reaches even small lives: discuss cases carefully and slow the use of death; keep sincerity at the center."
     },
     {
       "number": 62,
@@ -2887,7 +2948,8 @@
           "type": "Six at the top",
           "text": "Not meeting, and passing it by. The flying bird is gone: inauspicious. This is called disaster and fault."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from thunder on the mountain. The classical wording stresses a slight excess fit for small matters: better to keep low than to climb; if you overstep, overstep in courtesy."
     },
     {
       "number": 63,
@@ -2933,7 +2995,8 @@
           "type": "Six at the top",
           "text": "The head is wet: danger."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from water above fire. The classical wording stresses a crossing already complete: think of trouble while things are settled, and prepare in advance."
     },
     {
       "number": 64,
@@ -2979,7 +3042,8 @@
           "type": "Nine at the top",
           "text": "There is trust in drinking wine. No blame. If one gets the head wet, there is trust, and one loses it."
         }
-      ]
+      ],
+      "basic_reading": "This figure takes its image from fire above water. The classical wording stresses a crossing not yet complete: distinguish things carefully and place them rightly; cautious progress may still continue."
     }
   ]
 }
