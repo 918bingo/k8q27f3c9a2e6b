@@ -35,14 +35,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='dtt-shared-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shared.css?ver=0.1.23' media='all' />
 <link rel='stylesheet' id='dtt-legal-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/legal.css?ver=0.1.23' media='all' />
 <link rel='stylesheet' id='dtt-en-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/en.css?ver=0.1.23' media='all' />
-<link rel='stylesheet' id='dtt-liuyao-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao.css?ver=0.1.23' media='all' />
+<link rel='stylesheet' id='dtt-liuyao-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao.css?ver=0.1.23-t321.1' media='all' />
 <link rel='stylesheet' id='dtt-fonts-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/fonts.css?ver=0.1.22-moonomens-1' media='all' />
 <link rel='stylesheet' id='dtt-theme-modes-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/theme-modes.css?ver=0.1.22-moonomens-1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-comfort-20261201-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-comfort-20261201.css?ver=0.1.23-sc1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-volume-20261202-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-volume-20261202.css?ver=0.1.23-sv1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-depth-20261202-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-depth-20261202.css?ver=0.1.23-sd2' media='all' />
 <link rel='stylesheet' id='dtt-liuyao-ritual-t266-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-ritual-t266.css?ver=0.1.23-t266.3' media='all' />
-<link rel='stylesheet' id='dtt-liuyao-yao-annot-t300-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-yao-annot-t300.css?ver=0.1.23-t300.1' media='all' />
+<link rel='stylesheet' id='dtt-liuyao-yao-annot-t300-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-yao-annot-t300.css?ver=0.1.23-t321.1' media='all' />
 
   <noscript><link rel="stylesheet" href="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/noscript.css"></noscript>
 </head>
@@ -218,48 +218,21 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <div class="wrap intro-wrap">
           <p class="kicker">Six-line divination</p>
       <p class="intro-title" aria-hidden="true">Wonderful six-line reading</p>
-      <p class="lede">Hold one concrete question in mind. Cast from the turtle shell, or use the three-coin method, the yarrow-stalk method, or numeric casting. The lines are formed from the bottom up. Times are given in Beijing time.</p>
+      <p class="lede">Hold one concrete question in mind. Cast from the turtle shell, or use the three-coin method. The lines are formed from the bottom up. Times are given in Beijing time.</p>
       </div>
 </section>
 
 <section class="liuyao-alt" id="liuyao-alt">
   <div class="wrap">
     <details class="alt-panel">
-      <summary>Other ways to cast</summary>
-      <p class="panel-lead">These methods are also computed on this site. Numeric casting and a seed can replay the same hexagram in tests. The yarrow-stalk method follows the traditional three-change procedure.</p>
+      <summary>Three-coin method</summary>
+      <p class="panel-lead">The three-coin method is computed on this site. After you begin, click or shake once for each line. The full reading appears only after all six lines are complete.</p>
 
       <div class="alt-grid">
         <form class="alt-form" id="form-coin" data-method="coin">
           <h3>Three-coin method</h3>
           <p>Six lines are formed by the traditional three-coin probabilities. After you begin, click or shake once for each line. The full reading appears only after all six lines are complete.</p>
           <button class="btn" type="submit">Cast with coins</button>
-        </form>
-        <form class="alt-form" id="form-yarrow" data-method="yarrow">
-          <h3>Yarrow-stalk method</h3>
-          <p>Each line is formed by the three changes of the yarrow-stalk procedure. After you begin, click or shake once for each line.</p>
-          <button class="btn" type="submit">Cast with yarrow</button>
-        </form>
-        <form class="alt-form" id="form-number" data-method="number">
-          <h3>Numeric casting</h3>
-          <p>Upper and lower figures use the numbers 1 to 8 (Qian, Dui, Li, Zhen, Xun, Kan, Gen, Kun). The moving line is 0 for none, or 1 to 6 from the bottom.</p>
-          <div class="num-row">
-            <label>Upper              <input class="ctrl" type="number" name="upper" min="1" max="99" value="2" required>
-            </label>
-            <label>Lower              <input class="ctrl" type="number" name="lower" min="1" max="99" value="4" required>
-            </label>
-            <label>Moving line              <input class="ctrl" type="number" name="changing" min="0" max="6" value="0">
-            </label>
-          </div>
-          <button class="btn" type="submit">Cast from numbers</button>
-        </form>
-        <form class="alt-form" id="form-lines" data-method="lines">
-          <h3>Replay given lines</h3>
-          <p>Enter six values from the bottom up, each 6, 7, 8, or 9. Example for Lake over Thunder, Following: 7,8,8,7,7,8.</p>
-          <label class="field-label" for="given-lines">Lines</label>
-          <input class="ctrl" id="given-lines" name="lines" value="7,8,8,7,7,8" required>
-          <label class="field-label" for="cast-seed">Seed (optional, for coin or yarrow replay)</label>
-          <input class="ctrl" id="cast-seed" name="seed" maxlength="40" placeholder="Leave blank if not needed">
-          <button class="btn" type="submit">Show this hexagram</button>
         </form>
       </div>
     </details>
@@ -316,6 +289,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         <h3>Paid consultation for a closer reading</h3>
         <p>The hexagram and the classical text are already shown on this page. If you would like someone to look at this session with you, you may leave a request after a demo payment. This preview does not take payment, will not charge you, and will not send email. After you confirm the demo payment, you may leave a contact method and the question. The hexagram of this session is attached automatically. A person will reply later.</p>
         <div class="dtt-after-buy dtt-liuyao-offer-t266"><p class="dtt-liuyao-offer-price">One consultation US$99.99</p><p class="dtt-liuyao-offer-terms">This order is for a virtual product: digital consultation content, not a physical item. After purchase, refunds are not available.</p><p class="dtt-liuyao-offer-demo">This only demonstrates the purchase steps in preview. There is no card field.</p><label class="dtt-liuyao-offer-confirm" for="dtt-liuyao-virtual-confirm"><input type="checkbox" id="dtt-liuyao-virtual-confirm" name="dtt_liuyao_virtual_confirm" value="1" autocomplete="off"><span>I confirm this order is for a virtual product and that refunds are not available after purchase.</span></label></div>
+                <fieldset class="dtt-liuyao-topic" id="dtt-liuyao-topic">
+          <legend>Consultation topic (choose one)</legend>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="Relationships"> Relationships</label>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="Career"> Career</label>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="Wealth"> Wealth</label>
+        </fieldset>
         <button type="button" class="btn dtt-unlock-btn" id="liuyao-unlock-btn">Try a demo payment (no charge)</button>
         <p class="dtt-unlock-error" id="liuyao-unlock-error" hidden></p>
       </aside>
@@ -355,7 +334,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </div>
 </section>
 
-<script type="application/json" id="dtt-liuyao-boot">{"lang":"en","ajax":"/wp-admin/admin-ajax.php","nonce":"7bb6e6369f","audio":{"coin":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-coin.wav","shell":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-shell.wav"},"img":{"turtle":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/turtle-cutout-tai-t266.png","coin_obverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-obverse.png","coin_reverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-reverse.png"}}</script>
+<script type="application/json" id="dtt-liuyao-boot">{"lang":"en","ajax":"/wp-admin/admin-ajax.php","nonce":"9b0c5f7067","audio":{"coin":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-coin.wav","shell":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-shell.wav"},"img":{"turtle":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/turtle-cutout-tai-t266.png","coin_obverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-obverse.png","coin_reverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-reverse.png"}}</script>
 <footer>
   <div class="wrap">
     <div>
@@ -374,8 +353,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/k8q27f3c9a2e6b/wp-content/uploads/*","/k8q27f3c9a2e6b/wp-content/*","/k8q27f3c9a2e6b/wp-content/plugins/*","/k8q27f3c9a2e6b/wp-content/themes/ditiantai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script id="dtt-nav-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/nav.js?ver=0.1.23"></script>
-<script id="dtt-liuyao-page-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-page.js?ver=0.1.23"></script>
-<script id="dtt-liuyao-paid-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-paid.js?ver=0.1.23"></script>
+<script id="dtt-liuyao-client-data" src="/k8q27f3c9a2e6b/liuyao/data/hexagrams.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-client-engine" src="/k8q27f3c9a2e6b/liuyao/js/liuyao-engine.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-page-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-page.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-paid-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-paid.js?ver=0.1.23-t321.1"></script>
 <script id="dtt-theme-toggle-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/theme-toggle.js?ver=0.1.22-moonomens-1"></script>
 <script id="dtt-shushu-volume-20261202-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/shushu-volume-20261202.js?ver=0.1.23-sv1"></script>
 <script id="dtt-shushu-depth-20261202-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/shushu-depth-20261202.js?ver=0.1.23-sd2"></script>
