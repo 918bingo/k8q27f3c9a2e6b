@@ -382,6 +382,7 @@
         '<p class="section-label">' + esc(t.judgment) + '</p>' +
         '<p class="judgment">' + esc(hex.judgment) + '</p>' +
         (hex.image ? ('<p class="section-label">' + esc(t.image) + '</p><p class="image">' + esc(hex.image) + '</p>') : '') +
+        (hex.basic_reading ? ('<p class="section-label">' + esc(lang === 'en' ? 'Basic reading' : '基本解析') + '</p><p class="basic-reading">' + esc(hex.basic_reading) + '</p>') : '') +
       '</div>'
     );
   }
