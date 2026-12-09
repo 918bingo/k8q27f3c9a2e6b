@@ -34,14 +34,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <link rel='stylesheet' id='dtt-shared-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shared.css?ver=0.1.23' media='all' />
 <link rel='stylesheet' id='dtt-legal-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/legal.css?ver=0.1.23' media='all' />
-<link rel='stylesheet' id='dtt-liuyao-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao.css?ver=0.1.23' media='all' />
+<link rel='stylesheet' id='dtt-liuyao-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao.css?ver=0.1.23-t321.1' media='all' />
 <link rel='stylesheet' id='dtt-fonts-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/fonts.css?ver=0.1.22-moonomens-1' media='all' />
 <link rel='stylesheet' id='dtt-theme-modes-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/theme-modes.css?ver=0.1.22-moonomens-1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-comfort-20261201-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-comfort-20261201.css?ver=0.1.23-sc1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-volume-20261202-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-volume-20261202.css?ver=0.1.23-sv1' media='all' />
 <link rel='stylesheet' id='dtt-shushu-depth-20261202-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/shushu-depth-20261202.css?ver=0.1.23-sd2' media='all' />
 <link rel='stylesheet' id='dtt-liuyao-ritual-t266-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-ritual-t266.css?ver=0.1.23-t266.3' media='all' />
-<link rel='stylesheet' id='dtt-liuyao-yao-annot-t300-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-yao-annot-t300.css?ver=0.1.23-t300.1' media='all' />
+<link rel='stylesheet' id='dtt-liuyao-yao-annot-t300-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/liuyao-yao-annot-t300.css?ver=0.1.23-t321.1' media='all' />
 
   <noscript><link rel="stylesheet" href="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/noscript.css"></noscript>
 </head>
@@ -217,48 +217,21 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <div class="wrap intro-wrap">
           <p class="kicker">六爻</p>
       <p class="intro-title" aria-hidden="true">旺得福六爻</p>
-      <p class="lede">只把一個具體問題放在心裡。可點擊龜殼起卦，或改用銅錢法、蓍草法、數字起卦。爻由下往上而成。時刻以北京時間為準。</p>
+      <p class="lede">只把一個具體問題放在心裡。可點擊龜殼起卦，或改用銅錢法。爻由下往上而成。時刻以北京時間為準。</p>
       </div>
 </section>
 
 <section class="liuyao-alt" id="liuyao-alt">
   <div class="wrap">
     <details class="alt-panel">
-      <summary>其他起卦方式</summary>
-      <p class="panel-lead">以下方式同樣在本站內計算。數字起卦與種子可用來在測試中復現同一卦象。蓍草法依傳統三變之程序。</p>
+      <summary>銅錢法</summary>
+      <p class="panel-lead">銅錢法在本站內計算。開始後須逐次點按或搖動，一爻一次，滿六爻後再出示全卦。</p>
 
       <div class="alt-grid">
         <form class="alt-form" id="form-coin" data-method="coin">
           <h3>銅錢法</h3>
           <p>依傳統三錢的機率成爻。開始後須逐次點按或搖動，一爻一次，滿六爻後再出示全卦。</p>
           <button class="btn" type="submit">以銅錢起卦</button>
-        </form>
-        <form class="alt-form" id="form-yarrow" data-method="yarrow">
-          <h3>蓍草法</h3>
-          <p>每一爻依蓍草法三變而成。開始後須逐次點按或搖動，一爻一次。</p>
-          <button class="btn" type="submit">以蓍草起卦</button>
-        </form>
-        <form class="alt-form" id="form-number" data-method="number">
-          <h3>數字起卦</h3>
-          <p>上卦數、下卦數取 1 至 8（乾、兌、離、震、巽、坎、艮、坤）。動爻填 0 表示無動爻，或填 1 至 6，由初爻算起。</p>
-          <div class="num-row">
-            <label>上卦數              <input class="ctrl" type="number" name="upper" min="1" max="99" value="2" required>
-            </label>
-            <label>下卦數              <input class="ctrl" type="number" name="lower" min="1" max="99" value="4" required>
-            </label>
-            <label>動爻              <input class="ctrl" type="number" name="changing" min="0" max="6" value="0">
-            </label>
-          </div>
-          <button class="btn" type="submit">以數字起卦</button>
-        </form>
-        <form class="alt-form" id="form-lines" data-method="lines">
-          <h3>指定六爻復現</h3>
-          <p>由初爻到上爻填入六個 6、7、8 或 9。例如澤雷隨：7,8,8,7,7,8。</p>
-          <label class="field-label" for="given-lines">六爻</label>
-          <input class="ctrl" id="given-lines" name="lines" value="7,8,8,7,7,8" required>
-          <label class="field-label" for="cast-seed">種子（可選，用於銅錢法或蓍草法復現）</label>
-          <input class="ctrl" id="cast-seed" name="seed" maxlength="40" placeholder="不需要可留空">
-          <button class="btn" type="submit">復現此卦</button>
         </form>
       </div>
     </details>
@@ -315,6 +288,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         <h3>詳情付費諮詢</h3>
         <p>本頁已列出卦象與《周易》本文。若想請人就這一卦再看一遍，可在演示付款之後留下請求。本預覽不接通付款，不會收款，也不會寄信。確認演示支付後，可留下聯絡方式與問題。當時的卦象會一併附上，待日後由人工回覆。</p>
         <div class="dtt-after-buy dtt-liuyao-offer-t266"><p class="dtt-liuyao-offer-price">單次諮詢 US$99.99</p><p class="dtt-liuyao-offer-terms">本訂單為虛擬產品，購買的是數位諮詢內容，不是實體商品。完成訂購後不接受退款申請。</p><p class="dtt-liuyao-offer-demo">這只是預覽裡的購買步驟示範。頁面上不會出現卡號欄位。</p><label class="dtt-liuyao-offer-confirm" for="dtt-liuyao-virtual-confirm"><input type="checkbox" id="dtt-liuyao-virtual-confirm" name="dtt_liuyao_virtual_confirm" value="1" autocomplete="off"><span>我確認本訂單為虛擬產品，完成訂購後不接受退款</span></label></div>
+                <fieldset class="dtt-liuyao-topic" id="dtt-liuyao-topic">
+          <legend>諮詢主題（必選其一）</legend>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="情感"> 情感</label>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="事業"> 事業</label>
+          <label class="dtt-liuyao-topic-opt"><input type="radio" name="liuyao_topic" value="財運"> 財運</label>
+        </fieldset>
         <button type="button" class="btn dtt-unlock-btn" id="liuyao-unlock-btn">演示付款（不會收款）</button>
         <p class="dtt-unlock-error" id="liuyao-unlock-error" hidden></p>
       </aside>
@@ -354,7 +333,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </div>
 </section>
 
-<script type="application/json" id="dtt-liuyao-boot">{"lang":"zh","ajax":"/wp-admin/admin-ajax.php","nonce":"7bb6e6369f","audio":{"coin":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-coin.wav","shell":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-shell.wav"},"img":{"turtle":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/turtle-cutout-tai-t266.png","coin_obverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-obverse.png","coin_reverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-reverse.png"}}</script>
+<script type="application/json" id="dtt-liuyao-boot">{"lang":"zh","ajax":"/wp-admin/admin-ajax.php","nonce":"9b0c5f7067","audio":{"coin":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-coin.wav","shell":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/audio/liuyao-shell.wav"},"img":{"turtle":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/turtle-cutout-tai-t266.png","coin_obverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-obverse.png","coin_reverse":"/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/img/liuyao/coin-reverse.png"}}</script>
 <footer>
   <div class="wrap">
     <div>
@@ -373,8 +352,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/k8q27f3c9a2e6b/wp-content/uploads/*","/k8q27f3c9a2e6b/wp-content/*","/k8q27f3c9a2e6b/wp-content/plugins/*","/k8q27f3c9a2e6b/wp-content/themes/ditiantai/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script id="dtt-nav-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/nav.js?ver=0.1.23"></script>
-<script id="dtt-liuyao-page-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-page.js?ver=0.1.23"></script>
-<script id="dtt-liuyao-paid-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-paid.js?ver=0.1.23"></script>
+<script id="dtt-liuyao-client-data" src="/k8q27f3c9a2e6b/liuyao/data/hexagrams.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-client-engine" src="/k8q27f3c9a2e6b/liuyao/js/liuyao-engine.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-page-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-page.js?ver=0.1.23-t321.2"></script>
+<script id="dtt-liuyao-paid-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/liuyao-paid.js?ver=0.1.23-t321.1"></script>
 <script id="dtt-theme-toggle-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/theme-toggle.js?ver=0.1.22-moonomens-1"></script>
 <script id="dtt-shushu-volume-20261202-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/shushu-volume-20261202.js?ver=0.1.23-sv1"></script>
 <script id="dtt-shushu-depth-20261202-js" src="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/shushu-depth-20261202.js?ver=0.1.23-sd2"></script>

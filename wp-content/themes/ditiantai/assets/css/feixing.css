@@ -4,7 +4,7 @@
   padding: 0 0 80px;
 }
 .fx-section .wrap + .wrap,
-.fx-block + .fx-block { margin-top: 56px; }
+.fx-block + .fx-block { margin-top: 72px; }
 
 .fx-copy h2,
 .fx-months h2,
@@ -13,7 +13,7 @@
   font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.12em;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 .fx-copy p,
 .fx-lead,
@@ -25,7 +25,7 @@
   max-width: 42em;
 }
 .fx-copy p + p,
-.fx-months p + p { margin-top: 12px; }
+.fx-months p + p { margin-top: 20px; }
 
 .fx-stage {
   display: grid;
@@ -74,9 +74,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 10px;
   text-align: center;
-  padding: 10px 8px;
+  padding: 16px 10px;
   margin: 0;
   border: 0;
   border-right: 1px solid var(--gold-dim);
@@ -132,8 +132,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
-  margin-top: 2px;
+  gap: 6px;
+  margin-top: 6px;
   min-height: 1.1em;
 }
 .fx-tag {
@@ -223,14 +223,14 @@
   .fx-compass { padding: 36px 16px 20px; box-shadow: inset 0 0 0 1px #1c1810; }
   .fx-name { letter-spacing: 0.06em; font-size: 12px; }
   .fx-meta, .fx-tag { font-size: 10px; }
-  .fx-cell { padding: 8px 4px; gap: 2px; }
+  .fx-cell { padding: 12px 6px; gap: 8px; }
 }
 
 html[lang="en"] .fx-name { letter-spacing: 0.04em; }
 html[lang="en"] .fx-meta { letter-spacing: 0.03em; }
 html[lang="en"] .fx-dir-s,
 html[lang="en"] .fx-dir-n { letter-spacing: 0.2em; padding-left: 0; }
-html[lang="en"] .fx-cell { padding: 8px 6px; }
+html[lang="en"] .fx-cell { padding: 14px 8px; }
 
 
 .fx-emblem {
@@ -290,4 +290,99 @@ html[lang="en"] .fx-cell { padding: 8px 6px; }
 @media (max-width: 560px) {
   .fx-emblem { width: 36px; height: 36px; }
   .fx-read-emblem { width: 120px; height: 120px; max-width: 48%; }
+}
+
+
+/* t321-feixing-breath: more separation for grid + lower copy */
+.fx-section { padding: 0 0 96px; }
+.fx-copy, .fx-months { margin-top: 8px; }
+.fx-copy h2, .fx-months h2 { margin-top: 0.35em; }
+.fx-table-wrap { margin-top: 28px; }
+.fx-section .tools-note { margin-top: 72px; }
+@media (max-width: 560px) {
+  .fx-section .wrap + .wrap,
+  .fx-block + .fx-block { margin-top: 56px; }
+  .fx-copy p + p,
+  .fx-months p + p { margin-top: 18px; }
+}
+
+
+/* t321b-feixing-breath: clearer separation, grid and lower cards */
+body.feixing-template .fx-grid {
+  aspect-ratio: 3 / 4.6;
+}
+body.feixing-template .fx-cell {
+  gap: 12px;
+  padding: 22px 12px 24px;
+}
+body.feixing-template .fx-emblem {
+  width: clamp(28px, 4.6vw, 44px);
+  height: clamp(28px, 4.6vw, 44px);
+  margin: 0 auto 4px;
+}
+body.feixing-template .fx-num {
+  margin-top: 2px;
+}
+body.feixing-template .fx-name {
+  margin-top: 2px;
+  line-height: 1.45;
+}
+body.feixing-template .fx-meta {
+  margin-top: 2px;
+  line-height: 1.5;
+}
+body.feixing-template .fx-block + .fx-block {
+  margin-top: 96px;
+}
+body.feixing-template .fx-copy,
+body.feixing-template .fx-months {
+  margin-top: 96px;
+  padding: 40px 44px 44px;
+  border: 1px solid var(--line, #2a261c);
+  background: var(--bg-raised, #12110e);
+}
+body.feixing-template .fx-copy h2,
+body.feixing-template .fx-months h2 {
+  margin: 0 0 28px;
+}
+body.feixing-template .fx-copy p,
+body.feixing-template .fx-months > p {
+  line-height: 2.05;
+}
+body.feixing-template .fx-copy p + p,
+body.feixing-template .fx-months > p + p {
+  margin-top: 1.45em;
+}
+body.feixing-template .fx-table-wrap {
+  margin-top: 36px;
+}
+@media (max-width: 560px) {
+  body.feixing-template .fx-grid {
+    aspect-ratio: 3 / 5.2;
+  }
+  body.feixing-template .fx-cell {
+    gap: 8px;
+    padding: 14px 6px 16px;
+  }
+  body.feixing-template .fx-emblem {
+    width: 26px;
+    height: 26px;
+  }
+  body.feixing-template .fx-block + .fx-block,
+  body.feixing-template .fx-copy,
+  body.feixing-template .fx-months {
+    margin-top: 64px;
+  }
+  body.feixing-template .fx-copy,
+  body.feixing-template .fx-months {
+    padding: 28px 20px 32px;
+  }
+  body.feixing-template .fx-copy p,
+  body.feixing-template .fx-months > p {
+    line-height: 1.95;
+  }
+  body.feixing-template .fx-copy p + p,
+  body.feixing-template .fx-months > p + p {
+    margin-top: 1.25em;
+  }
 }

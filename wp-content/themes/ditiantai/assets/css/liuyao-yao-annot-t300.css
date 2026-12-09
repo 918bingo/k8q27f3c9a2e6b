@@ -28,3 +28,22 @@ body.liuyao-template .yao-row > .yao-name,
 .yao-list .yao-name {
   display: none !important;
 }
+
+
+/* t321: cream intro title/kicker/lede must stay dark on #f4f2f3 */
+body:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .kicker,
+body.liuyao-template:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .kicker {
+  color: #6e645a !important;
+  text-shadow: none !important;
+}
+body:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .intro-title,
+body.liuyao-template:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .intro-title {
+  color: #2f2a24 !important;
+  text-shadow: none !important;
+}
+body:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .lede,
+body.liuyao-template:has(#liuyao-ritual:not(.is-hidden)) .liuyao-intro .lede {
+  color: #4a453c !important;
+  text-shadow: none !important;
+  border-left-color: rgba(92, 83, 72, 0.45) !important;
+}

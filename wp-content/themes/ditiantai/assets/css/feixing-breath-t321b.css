@@ -1,0 +1,81 @@
+
+
+/* t321b-feixing-breath: clearer separation, grid and lower cards */
+body.feixing-template .fx-grid {
+  aspect-ratio: 3 / 4.6;
+}
+body.feixing-template .fx-cell {
+  gap: 12px;
+  padding: 22px 12px 24px;
+}
+body.feixing-template .fx-emblem {
+  width: clamp(28px, 4.6vw, 44px);
+  height: clamp(28px, 4.6vw, 44px);
+  margin: 0 auto 4px;
+}
+body.feixing-template .fx-num {
+  margin-top: 2px;
+}
+body.feixing-template .fx-name {
+  margin-top: 2px;
+  line-height: 1.45;
+}
+body.feixing-template .fx-meta {
+  margin-top: 2px;
+  line-height: 1.5;
+}
+body.feixing-template .fx-block + .fx-block {
+  margin-top: 96px;
+}
+body.feixing-template .fx-copy,
+body.feixing-template .fx-months {
+  margin-top: 96px;
+  padding: 40px 44px 44px;
+  border: 1px solid var(--line, #2a261c);
+  background: var(--bg-raised, #12110e);
+}
+body.feixing-template .fx-copy h2,
+body.feixing-template .fx-months h2 {
+  margin: 0 0 28px;
+}
+body.feixing-template .fx-copy p,
+body.feixing-template .fx-months > p {
+  line-height: 2.05;
+}
+body.feixing-template .fx-copy p + p,
+body.feixing-template .fx-months > p + p {
+  margin-top: 1.45em;
+}
+body.feixing-template .fx-table-wrap {
+  margin-top: 36px;
+}
+@media (max-width: 560px) {
+  body.feixing-template .fx-grid {
+    aspect-ratio: 3 / 5.2;
+  }
+  body.feixing-template .fx-cell {
+    gap: 8px;
+    padding: 14px 6px 16px;
+  }
+  body.feixing-template .fx-emblem {
+    width: 26px;
+    height: 26px;
+  }
+  body.feixing-template .fx-block + .fx-block,
+  body.feixing-template .fx-copy,
+  body.feixing-template .fx-months {
+    margin-top: 64px;
+  }
+  body.feixing-template .fx-copy,
+  body.feixing-template .fx-months {
+    padding: 28px 20px 32px;
+  }
+  body.feixing-template .fx-copy p,
+  body.feixing-template .fx-months > p {
+    line-height: 1.95;
+  }
+  body.feixing-template .fx-copy p + p,
+  body.feixing-template .fx-months > p + p {
+    margin-top: 1.25em;
+  }
+}
