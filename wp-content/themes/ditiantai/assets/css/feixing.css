@@ -231,3 +231,63 @@ html[lang="en"] .fx-meta { letter-spacing: 0.03em; }
 html[lang="en"] .fx-dir-s,
 html[lang="en"] .fx-dir-n { letter-spacing: 0.2em; padding-left: 0; }
 html[lang="en"] .fx-cell { padding: 8px 6px; }
+
+
+.fx-emblem {
+  width: clamp(40px, 7vw, 72px);
+  height: clamp(40px, 7vw, 72px);
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fx-read-emblem-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 14px;
+}
+
+.fx-read-emblem {
+  width: 160px;
+  height: 160px;
+  max-width: 42%;
+  object-fit: contain;
+  display: block;
+}
+
+.fx-read-role {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold-dim);
+  margin: -4px 0 10px;
+}
+
+.fx-read-place {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 14px;
+  max-width: none;
+}
+
+.fx-read-place-label {
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+  margin-right: 0.4em;
+}
+
+.fx-read-body p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+  max-width: none;
+}
+
+.fx-read-body p + p { margin-top: 12px; }
+
+@media (max-width: 560px) {
+  .fx-emblem { width: 36px; height: 36px; }
+  .fx-read-emblem { width: 120px; height: 120px; max-width: 48%; }
+}
