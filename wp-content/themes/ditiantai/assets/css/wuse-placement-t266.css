@@ -357,3 +357,49 @@ body.en .t266-ctrl {
 }
 
 .t266-modal-body { padding-bottom: 0.65rem; }
+
+
+/* t321: one result block per purchased space */
+body.placement-template #t266-multi-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+body.placement-template #t266-multi-results[hidden] { display: none !important; }
+body.placement-template .t266-space-result {
+  border: 1px solid var(--line, #2a261c);
+  background: var(--bg-raised, #12110e);
+  padding: 1rem 1.1rem 1.05rem;
+}
+body.placement-template .t266-space-result-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold, #c6a15b);
+}
+body.placement-template .t266-space-result-deg {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted, #9a8f7a);
+}
+body.placement-template .t266-space-result-grid {
+  display: grid;
+  gap: 0.55rem;
+}
+body.placement-template .t266-space-result .kv {
+  display: block !important;
+}
+body.placement-template .t266-space-result .k {
+  color: var(--gold-dim, #8a7344);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.15rem;
+}
+body.placement-template .t266-space-result .v {
+  color: var(--ink, #efe6d2);
+  line-height: 1.55;
+}
+body.placement-template.t266-place-paid #result-card .result-grid[hidden] {
+  display: none !important;
+}

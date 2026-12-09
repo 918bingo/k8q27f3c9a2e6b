@@ -729,3 +729,41 @@ body.lang-en .ritual-kicker {
   }
   .turtle-hit.is-shaking .turtle-art { animation-duration: 0.2s; }
 }
+
+
+/* t321 basic reading under classical text */
+.hex-basic {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #2a261c);
+}
+.hex-basic-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold-dim, #8a7344);
+}
+.hex-basic p { margin: 0; line-height: 1.75; }
+
+
+/* t321 paid topic choice */
+.dtt-liuyao-topic {
+  border: 1px solid var(--line, #2a261c);
+  padding: 12px 14px 10px;
+  margin: 14px 0 16px;
+}
+.dtt-liuyao-topic legend {
+  padding: 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold-dim, #8a7344);
+}
+.dtt-liuyao-topic-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 14px 6px 0;
+  font-size: 14px;
+  color: var(--ink, #efe6d2);
+  cursor: pointer;
+}
