@@ -595,8 +595,14 @@
         renderFounderNotes(ev && ev.detail ? ev.detail : null);
         var card = document.getElementById('result-card');
         if (card) {
-          card.classList.add('dtt-result-locked');
-          card.hidden = true;
+          if (ev && ev.detail && ev.detail.t266) {
+            card.classList.remove('dtt-result-locked');
+            card.hidden = false;
+            card.removeAttribute('hidden');
+          } else {
+            card.classList.add('dtt-result-locked');
+            card.hidden = true;
+          }
         }
         var frame = document.querySelector('.compass-frame') || document.getElementById('compass');
         if (frame && frame.scrollIntoView) {

@@ -50,6 +50,156 @@
     } catch (e) {}
   }
 
+
+  /* t321b: client-engine fallback when /wp-admin/admin-ajax.php is missing
+     (static GitHub Pages) or the response is not a successful JSON payload. */
+  var localEngine = null;
+  function getLocalEngine() {
+    if (localEngine) return localEngine;
+    if (!window.DttLiuyao || !window.DttLiuyao.Engine || !window.DTT_HEXAGRAMS_ZH || !window.DTT_HEXAGRAMS_EN) {
+      return null;
+    }
+    localEngine = new window.DttLiuyao.Engine(window.DTT_HEXAGRAMS_ZH, window.DTT_HEXAGRAMS_EN);
+    return localEngine;
+  }
+
+  function localTokenEncode(state) {
+    try {
+      return "local." + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    } catch (e) {
+      return "local.";
+    }
+  }
+
+  function localTokenDecode(token) {
+    token = String(token || "");
+    if (token.indexOf("local.") !== 0) return null;
+    try {
+      return JSON.parse(decodeURIComponent(escape(atob(token.slice(6)))));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function normalizeStepMethod(method) {
+    method = String(method || "coin");
+    if (method === "turtle" || method === "shell" || method === "") return "coin";
+    return "coin";
+  }
+
+  function collectedSessionLines() {
+    var out = [];
+    if (!session || !session.lines) return out;
+    var i;
+    for (i = 0; i < session.lines.length; i++) {
+      if (session.lines[i] == null || session.lines[i] === "") continue;
+      out.push(Number(session.lines[i]));
+    }
+    return out;
+  }
+
+  function localLineStep(fields) {
+    var engine = getLocalEngine();
+    if (!engine) {
+      return { ok: false, error: isEn ? "The hexagram could not be completed. Please try again." : "這次起卦未能完成，請再試一次。" };
+    }
+    fields = fields || {};
+    var lang = isEn ? "en" : "zh";
+    var tokenState = localTokenDecode(fields.token);
+    var lines = [];
+    var seed = "";
+    var method = "coin";
+    var q = fields.question ? String(fields.question) : "";
+    if (tokenState && tokenState.lines) {
+      lines = tokenState.lines.slice();
+      seed = tokenState.seed ? String(tokenState.seed) : "";
+      method = normalizeStepMethod(tokenState.method);
+      if (!q && tokenState.question) q = String(tokenState.question);
+    } else {
+      lines = collectedSessionLines();
+      seed = fields.seed ? String(fields.seed) : ((session && session.localSeed) ? String(session.localSeed) : "");
+      method = normalizeStepMethod((session && session.method) || fields.method || "coin");
+    }
+    if (lines.length >= 6) {
+      return { ok: false, error: isEn ? "The six lines are already complete." : "六爻已完成。" };
+    }
+    var rng;
+    if (seed) {
+      rng = new window.DttLiuyao.Rng(seed);
+      var i;
+      for (i = 0; i < lines.length; i++) {
+        engine.throwOne(rng, method);
+      }
+    } else {
+      rng = new window.DttLiuyao.Rng(null);
+    }
+    var value = engine.throwOne(rng, method);
+    lines.push(value);
+    var index = lines.length;
+    var names = { 1: "初爻", 2: "二爻", 3: "三爻", 4: "四爻", 5: "五爻", 6: "上爻" };
+    var info = {
+      position: index,
+      name: lang === "en" ? ("Line " + index) : names[index],
+      value: value,
+      yang: value === 7 || value === 9,
+      moving: value === 6 || value === 9,
+      kind: engine.lineKindLabel(value, lang)
+    };
+    var nextState = { seed: seed, method: method, lines: lines, question: q, lang: lang };
+    if (session) session.localSeed = seed;
+    var out = {
+      ok: true,
+      done: index >= 6,
+      index: index,
+      line: value,
+      line_info: info,
+      token: localTokenEncode(nextState),
+      method: method,
+      method_label: engine.methodLabel(method, lang)
+    };
+    if (index >= 6) {
+      var result = engine.interpret(lines, {
+        method: method,
+        seed: seed || null,
+        lang: lang,
+        question: q
+      });
+      result.method_label = out.method_label;
+      out.result = result;
+    }
+    return out;
+  }
+
+  function localCastResult(fields) {
+    var engine = getLocalEngine();
+    if (!engine) {
+      return { ok: false, error: isEn ? "The hexagram could not be completed. Please try again." : "這次起卦未能完成，請再試一次。" };
+    }
+    fields = fields || {};
+    var lang = isEn ? "en" : "zh";
+    var result = engine.cast({
+      method: "coin",
+      seed: fields.seed || null,
+      lang: lang,
+      question: fields.question || ""
+    });
+    result.method_label = engine.methodLabel("coin", lang);
+    return result;
+  }
+
+  function readJsonResponse(res) {
+    return res.text().then(function (text) {
+      var json = null;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        json = null;
+      }
+      return { httpOk: res.ok, json: json };
+    });
+  }
+
+
   function postCast(fields) {
     fields.lang = isEn ? "en" : "zh";
     if (!fields.question) fields.question = question();
@@ -72,17 +222,24 @@
     if (!CFG.ajax) {
       body.set("action", "cast");
     }
+    function fallbackCast() {
+      var local = localCastResult(fields);
+      if (!local || !local.ok) {
+        throw new Error((local && local.error) || "cast failed");
+      }
+      return local;
+    }
     return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
       body: body.toString()
-    }).then(function (res) {
-      return res.json();
-    }).then(function (json) {
-      if (!json || !json.ok) {
-        throw new Error((json && json.error) || "cast failed");
+    }).then(readJsonResponse).then(function (got) {
+      if (!got.httpOk || !got.json || !got.json.ok) {
+        return fallbackCast();
       }
-      return json;
+      return got.json;
+    }).catch(function () {
+      return fallbackCast();
     });
   }
 
@@ -100,17 +257,24 @@
       }
     });
     var url = CFG.ajax || (window.location.pathname + window.location.search);
+    function fallbackLine() {
+      var local = localLineStep(fields);
+      if (!local || !local.ok) {
+        throw new Error((local && local.error) || "line failed");
+      }
+      return local;
+    }
     return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
       body: body.toString()
-    }).then(function (res) {
-      return res.json();
-    }).then(function (json) {
-      if (!json || !json.ok) {
-        throw new Error((json && json.error) || "line failed");
+    }).then(readJsonResponse).then(function (got) {
+      if (!got.httpOk || !got.json || !got.json.ok) {
+        return fallbackLine();
       }
-      return json;
+      return got.json;
+    }).catch(function () {
+      return fallbackLine();
     });
   }
 
@@ -498,6 +662,9 @@
     html += "<p>" + esc(trig) + "</p>";
     html += "<p class=\"hex-classic\">" + esc(hex.judgment) + "</p>";
     html += "<p class=\"hex-classic\">" + esc(hex.image) + "</p>";
+    if (hex.basic_reading) {
+      html += "<div class=\"hex-basic\"><p class=\"hex-basic-label\">" + esc(isEn ? "Basic reading" : "基本解析") + "</p><p>" + esc(hex.basic_reading) + "</p></div>";
+    }
     return blockHtml(title, html);
   }
 

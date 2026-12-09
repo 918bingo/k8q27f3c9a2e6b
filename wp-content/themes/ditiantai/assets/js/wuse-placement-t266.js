@@ -29,6 +29,7 @@
     ],
     pickLeadOne: "Choose the space this purchase opens (name and home-seat degree):",
     pickLeadThree: "Choose the three spaces you are buying. Each needs a space name and a home-seat degree:",
+    pickLeadAll: "Enter a home-seat degree for every space listed below. Each space needs its own degree before demo purchase:",
     slotLabel: "Space",
     fieldSpace: "Space",
     fieldDeg: "Home-seat degree",
@@ -38,6 +39,7 @@
     needSpace: "Please choose a space name and enter a home-seat degree.",
     needThree: "Please enter a space name and a home-seat degree for each of the three spaces.",
     needDistinct: "Please choose three different spaces.",
+    needAllDegrees: "Please enter a home-seat degree for every listed space before demo purchase.",
     notPurchased: "This space is not in your purchase, so the paid result is not shown.",
     closeAria: "Close"
   } : {
@@ -61,6 +63,7 @@
     ],
     pickLeadOne: "請選擇本單要開啟的空間（名稱與本位度數）：",
     pickLeadThree: "請選擇要購買的三個空間，各填空間名稱與本位度數：",
+    pickLeadAll: "請為下列每一個空間填入本位度數。演示購買前，每個空間都必須有度數：",
     slotLabel: "空間",
     fieldSpace: "空間名稱",
     fieldDeg: "本位度數",
@@ -70,6 +73,7 @@
     needSpace: "請先選擇空間名稱，並填入本位度數。",
     needThree: "請為三個空間分別填入名稱與本位度數。",
     needDistinct: "請選擇三個不同的空間。",
+    needAllDegrees: "演示購買前，請為列出的每一個空間填入本位度數。",
     notPurchased: "此空間不在本次購買之中，故不顯示付費結果。",
     closeAria: "關閉"
   };
@@ -438,6 +442,82 @@
     return items;
   }
 
+  function listedSpaceOptions() {
+    var src = document.getElementById("space-input");
+    var out = [];
+    if (!src) return out;
+    Array.prototype.slice.call(src.options || []).forEach(function (o) {
+      var id = String(o.value || "");
+      if (!id) return;
+      out.push({ id: id, name: String(o.textContent || "").trim() });
+    });
+    return out;
+  }
+
+  function ensureMultiHost() {
+    var card = document.getElementById("result-card");
+    if (!card) return null;
+    var host = document.getElementById("t266-multi-results");
+    if (!host) {
+      host = el("div", { id: "t266-multi-results", className: "t266-multi-results" });
+      card.appendChild(host);
+    }
+    return host;
+  }
+
+  function formatPlacementTriple(r) {
+    var homeName = r.homeName || r.homeShort || "";
+    var riceName = r.riceName || "";
+    var avoidNames = (r.avoidNames || []).join(EN ? ", " : "、");
+    var homeDeg = (typeof r.homeDeg === "number") ? (Math.round(r.homeDeg * 10) / 10 + "°") : "";
+    var riceDeg = (typeof r.riceCenter === "number") ? (Math.round(r.riceCenter * 10) / 10 + "° ±15") : "";
+    return {
+      home: (homeName + (homeDeg ? " · " + homeDeg : "")).trim(),
+      wealth: (riceName + (riceDeg ? " · " + riceDeg : "")).trim(),
+      avoid: avoidNames
+    };
+  }
+
+  function renderPurchasedSpaceBlocks(spaces) {
+    var host = ensureMultiHost();
+    var card = document.getElementById("result-card");
+    var ph = document.getElementById("dtt-result-placeholder");
+    var grid = card ? card.querySelector(".result-grid") : null;
+    if (ph) { ph.hidden = true; ph.setAttribute("hidden", "hidden"); }
+    if (grid) { grid.hidden = true; grid.setAttribute("hidden", "hidden"); }
+    if (card) {
+      card.hidden = false;
+      card.removeAttribute("hidden");
+      card.classList.remove("dtt-result-locked");
+    }
+    if (!host) return;
+    host.innerHTML = "";
+    host.hidden = false;
+    host.removeAttribute("hidden");
+    if (typeof BaiShui === "undefined" || !BaiShui.compute) return;
+    (spaces || []).forEach(function (space) {
+      if (!space || space.deg == null) return;
+      var r = BaiShui.compute(space.deg);
+      var triple = formatPlacementTriple(r);
+      var block = el("div", { className: "t266-space-result" });
+      var title = space.name || space.id || (EN ? "Space" : "空間");
+      block.appendChild(el("h3", { className: "t266-space-result-title", text: title }));
+      block.appendChild(el("p", { className: "t266-space-result-deg", text: (EN ? "Home-seat degree: " : "本位度數：") + (Math.round(space.deg * 10) / 10) + "°" }));
+      var list = el("div", { className: "t266-space-result-grid" });
+      [["home", EN ? "Home seat" : "本位", triple.home],
+       ["wealth", EN ? "Wealth position" : "財位", triple.wealth],
+       ["avoid", EN ? "Positions to avoid" : "忌位", triple.avoid]].forEach(function (row) {
+        var kv = el("div", { className: "kv", "data-t266-pos": row[0] });
+        kv.appendChild(el("div", { className: "k", text: row[1] }));
+        kv.appendChild(el("div", { className: "v", text: row[2] }));
+        list.appendChild(kv);
+      });
+      block.appendChild(list);
+      host.appendChild(block);
+    });
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function setupPlacement() {
     if (!document.body.classList.contains("placement-template")) return;
     moveHowto();
@@ -477,14 +557,63 @@
 
     function paintSub() {
       subWrap.innerHTML = "";
+      subWrap.hidden = false;
+      var opts = listedSpaceOptions();
+      var presets = presetButtons();
       if (plan === "all") {
-        subWrap.hidden = true;
+        while (slots.length < opts.length) slots.push({ id: "", deg: "" });
+        slots.length = opts.length;
+        opts.forEach(function (opt, i) {
+          slots[i].id = opt.id;
+          if (slots[i].deg == null) slots[i].deg = "";
+        });
+        subWrap.appendChild(el("p", { className: "t266-pick-lead", text: COPY.pickLeadAll }));
+        opts.forEach(function (opt, idx) {
+          var slot = el("div", { className: "t266-slot" });
+          slot.appendChild(el("p", { className: "t266-slot-title", text: opt.name }));
+          var rowFields = el("div", { className: "t266-slot-row" });
+          var degField = el("div", { className: "t266-field" });
+          degField.appendChild(el("label", { text: COPY.fieldDeg }));
+          var inp = el("input", {
+            className: "t266-ctrl",
+            type: "text",
+            inputmode: "decimal",
+            autocomplete: "off",
+            "aria-label": COPY.fieldDeg,
+            value: slots[idx].deg || ""
+          });
+          degField.appendChild(inp);
+          rowFields.appendChild(degField);
+          slot.appendChild(rowFields);
+          var row = el("div", { className: "t266-slot-presets" });
+          presets.forEach(function (p) {
+            var on = slots[idx].deg !== "" && degEqual(parseDegValue(slots[idx].deg), p.deg);
+            var b = el("button", {
+              className: "t266-preset" + (on ? " is-on" : ""),
+              type: "button",
+              "data-deg": String(p.deg),
+              text: p.label
+            });
+            b.addEventListener("click", function () {
+              slots[idx].deg = String(p.deg);
+              slots[idx].id = opt.id;
+              inp.value = String(p.deg);
+              paintSub();
+            });
+            row.appendChild(b);
+          });
+          slot.appendChild(row);
+          inp.addEventListener("input", function () {
+            slots[idx].id = opt.id;
+            slots[idx].deg = String(inp.value || "");
+          });
+          subWrap.appendChild(slot);
+        });
         return;
       }
-      subWrap.hidden = false;
       subWrap.appendChild(el("p", { className: "t266-pick-lead", text: plan === "three" ? COPY.pickLeadThree : COPY.pickLeadOne }));
       var count = plan === "three" ? 3 : 1;
-      var presets = presetButtons();
+      while (slots.length < count) slots.push({ id: "", deg: "" });
       var i;
       for (i = 0; i < count; i++) {
         (function (idx) {
@@ -561,10 +690,20 @@
     cancel.addEventListener("click", function () { closeModal(box.modal); });
 
     function collectedSlots() {
-      var count = plan === "three" ? 3 : 1;
       var out = [];
-      var i, id, deg, sel, name;
-      sel = document.getElementById("space-input");
+      var sel = document.getElementById("space-input");
+      var i, id, deg, name, count;
+      if (plan === "all") {
+        var opts = listedSpaceOptions();
+        for (i = 0; i < opts.length; i++) {
+          id = opts[i].id;
+          deg = parseDegValue(slots[i] ? slots[i].deg : "");
+          name = opts[i].name;
+          out.push({ id: id, name: name, deg: deg });
+        }
+        return out;
+      }
+      count = plan === "three" ? 3 : 1;
       for (i = 0; i < count; i++) {
         id = String(slots[i].id || "");
         deg = parseDegValue(slots[i].deg);
@@ -575,9 +714,16 @@
     }
 
     function validateAndCollect() {
-      if (plan === "all") return { ok: true, spaces: [] };
       var rows = collectedSlots();
       var i;
+      if (plan === "all") {
+        for (i = 0; i < rows.length; i++) {
+          if (!rows[i].id || rows[i].deg == null) {
+            return { ok: false, msg: COPY.needAllDegrees };
+          }
+        }
+        return { ok: true, spaces: rows };
+      }
       for (i = 0; i < rows.length; i++) {
         if (!rows[i].id || rows[i].deg == null) {
           return { ok: false, msg: plan === "three" ? COPY.needThree : COPY.needSpace };
@@ -596,22 +742,22 @@
     function unlockChosen(spaces) {
       state.placePlan = plan;
       state.spaces = spaces || [];
-      if (plan === "all") {
-        /* “全部位置” has no coded count; demo unlocks the three named results
-           (本位、財位、忌位) for the current orientation only. */
-        state.places = { home: true, wealth: true, avoid: true };
-      } else {
-        if (spaces[0]) applySpaceToForm(spaces[0]);
-        state.places = currentUnlocked();
-      }
+      state.places = { home: true, wealth: true, avoid: true };
       document.body.classList.add("t266-place-paid");
-      document.body.classList.toggle("t266-pos-home", !!state.places.home);
-      document.body.classList.toggle("t266-pos-wealth", !!state.places.wealth);
-      document.body.classList.toggle("t266-pos-avoid", !!state.places.avoid);
+      document.body.classList.add("t266-pos-home");
+      document.body.classList.add("t266-pos-wealth");
+      document.body.classList.add("t266-pos-avoid");
       closeModal(box.modal);
-      document.dispatchEvent(new CustomEvent("dtt-placement-unlocked", { detail: { t266: true, plan: plan, spaces: state.spaces, places: state.places } }));
-      window.setTimeout(applyLayerPolicy, 0);
-      window.setTimeout(applyLayerPolicy, 50);
+      if (spaces && spaces[0]) applySpaceToForm(spaces[0]);
+      renderPurchasedSpaceBlocks(spaces);
+      document.dispatchEvent(new CustomEvent("dtt-placement-unlocked", {
+        detail: { t266: true, multi: true, plan: plan, spaces: state.spaces, places: state.places }
+      }));
+      window.setTimeout(function () {
+        applyLayerPolicy();
+        renderPurchasedSpaceBlocks(state.spaces);
+      }, 0);
+      window.setTimeout(function () { renderPurchasedSpaceBlocks(state.spaces); }, 80);
     }
 
     ok.addEventListener("click", function () {
@@ -627,8 +773,7 @@
     });
 
     function alreadyUnlockedHere() {
-      if (state.placePlan === "all") return true;
-      return !!(state.spaces && state.spaces.length && currentUnlocked().home);
+      return !!(state.placePlan && state.spaces && state.spaces.length);
     }
 
     var btn = document.getElementById("submit-btn");
