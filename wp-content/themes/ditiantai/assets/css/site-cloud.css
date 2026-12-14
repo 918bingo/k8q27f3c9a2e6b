@@ -474,3 +474,29 @@ body button.submit:hover, body button[type="submit"]:hover { filter: brightness(
 body .seg button.is-on, body.bazi-template .seg button.is-on, body button.is-on[data-cal] {
   background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important;
 }
+
+/* ---------- Random gold-edge glints (随机金边流光), 2026-12-14. Clouds stay still. ---------- */
+.dtt-glint {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity 1.2s ease-out 0.2s;
+  -webkit-mask-image: var(--dtt-glint-mask); mask-image: var(--dtt-glint-mask);
+  -webkit-mask-size: cover; mask-size: cover;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  mix-blend-mode: screen;
+}
+@supports (mix-blend-mode: plus-lighter) { .dtt-glint { mix-blend-mode: plus-lighter; } }
+.dtt-glint.is-in { opacity: 1; }
+.dtt-glint .dtt-glint-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* homepage: its background is #hc .hc-bg (body::before is hidden there) */
+.dtt-glint.dtt-glint-home { position: absolute; z-index: 1; }
+@media (max-width: 700px) {
+  .dtt-glint { mix-blend-mode: screen; }
+  .dtt-glint {
+    -webkit-mask-image: var(--dtt-glint-mask), radial-gradient(ellipse 62% 30% at 50% 50%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.38) 55%, #000 100%);
+    mask-image: var(--dtt-glint-mask), radial-gradient(ellipse 62% 30% at 50% 50%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.38) 55%, #000 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+    -webkit-mask-size: cover, 100% 100%; mask-size: cover, 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .dtt-glint { display: none !important; } }

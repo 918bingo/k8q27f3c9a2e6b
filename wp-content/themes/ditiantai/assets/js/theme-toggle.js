@@ -53,3 +53,17 @@
     boot();
   }
 })();
+
+/* 2026-12-14: load the site-wide random gold-edge glints (site-glint.js) on every page. */
+(function () {
+  try {
+    if (document.getElementById("dtt-site-glint-js")) return;
+    var me = document.getElementById("dtt-theme-toggle-js") || document.currentScript;
+    if (!me || !me.src) return;
+    var s = document.createElement("script");
+    s.id = "dtt-site-glint-js";
+    s.src = me.src.replace(/theme-toggle\.js.*$/, "site-glint.js?ver=0.1.25");
+    s.defer = true;
+    (document.body || document.head).appendChild(s);
+  } catch (e) {}
+})();
