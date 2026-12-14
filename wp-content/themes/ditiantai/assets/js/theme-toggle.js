@@ -38,11 +38,7 @@
     try {
       saved = localStorage.getItem(KEY);
     } catch (e) {}
-    if (saved === "light" || saved === "dark") {
-      apply(saved, false);
-    } else {
-      apply("dark", false);
-    }
+    apply("dark", false); /* light mode dropped (cloud style) */
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-theme-toggle]");
       if (!btn) return;

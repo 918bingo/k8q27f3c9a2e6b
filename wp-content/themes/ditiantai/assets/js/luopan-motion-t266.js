@@ -783,7 +783,7 @@
 
     wrap.setAttribute("title", "點擊重播定位");
     wrap.setAttribute("role", "img");
-    wrap.setAttribute("aria-label", "地天泰風水羅盤，點擊可重播定位動畫");
+    wrap.setAttribute("aria-label", "旺得福風水羅盤，點擊可重播定位動畫");
     wrap.tabIndex = 0;
     wrap.addEventListener("click", function () {
       if (ready) play();
