@@ -91,3 +91,6 @@ body.home-template > header, body.home-template > .app-menu { display: none !imp
   #hc .hc-emblem .dtt-glint-seal { -webkit-mask-image: var(--dtt-glint-mask); mask-image: var(--dtt-glint-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 }
 @media (max-width: 480px) { #hc .hc-emblem .dtt-glint-seal { width: 61.8px; height: 68px; } }
+
+/* English mobile subtitle stays on one line with looser spacing (2026-12-15). */
+@media (max-width: 480px) { html[lang="en"] #hc .hc-kicker { letter-spacing: 0.12em; margin-right: -0.12em; white-space: nowrap; } }
