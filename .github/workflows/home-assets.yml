@@ -1,0 +1,45 @@
+name: Publish home cloud assets
+on:
+  push:
+    paths:
+      - ".github/workflows/home-assets.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gh-pages-writes
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base64 pieces
+        uses: actions/checkout@v4
+        with:
+          ref: home-assets-20261214
+          path: parts
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Decode, verify sha256, commit to gh-pages
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/site/wp-content/themes/ditiantai/assets/img/home-cloud"
+          P="$GITHUB_WORKSPACE/parts/home-assets"
+          mkdir -p "$D"
+          for f in founder-desktop.png founder-mobile.jpg seal_gold.png; do
+            ls "$P/$f".part-*.b64 | sort
+            cat $(ls "$P/$f".part-*.b64 | sort) | tr -d ' \n\r' | base64 -d > "$D/$f"
+          done
+          cd "$D"
+          sha256sum -c "$P/SHA256SUMS"
+          ls -la "$D"
+          cd "$GITHUB_WORKSPACE/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wp-content/themes/ditiantai/assets/img/home-cloud
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Add home cloud images (decoded from home-assets-20261214, sha256 verified)"
+          git push origin HEAD:gh-pages
