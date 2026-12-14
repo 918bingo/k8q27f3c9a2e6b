@@ -1,4 +1,4 @@
-/* site-cloud.css — 旺得福 / The Wonderful You cloud style (theme 0.1.25, 2026-12-14).
+/* site-cloud.css — 地天泰 / Di Tian Tai cloud style (theme 0.1.25, 2026-12-14).
    Loaded last on every page. Founder backgrounds are used unmodified. */
 
 /* ---------- Tokens: dark only (light mode dropped) ---------- */
@@ -546,3 +546,29 @@ body.liuyao-template .ritual-kicker .kicker-text { color: #f4f1ea !important; }
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- 2026-12-14 22:21: 六爻 turtle panel and title card back to the cream/white base ---------- */
+body.liuyao-template #liuyao-ritual > .wrap.ritual-wrap,
+body.liuyao-template #liuyao-intro > .wrap.intro-wrap {
+  background: #f4f2f3 !important;
+  color: #4a453c !important;
+  border: 1px solid #e4dbd2 !important;
+  box-shadow: 0 18px 50px rgba(4, 6, 24, 0.28) !important;
+}
+body.liuyao-template #liuyao-ritual .ritual-kicker {
+  background: #f7f5f4 !important;
+  border: 1px solid #cbbbaf !important;
+  color: #8a7b6c !important;
+  box-shadow: 0 0 0 3px #f4f2f3, 0 0 0 4px #e4dbd2 !important;
+}
+body.liuyao-template #liuyao-ritual .ritual-kicker .kicker-text { color: #8a7b6c !important; }
+body.liuyao-template #liuyao-ritual .ritual-kicker .kicker-book {
+  border-color: #b7a89a !important;
+  background: linear-gradient(90deg, #d8cfc6 0 3px, transparent 3px) !important;
+}
+body.liuyao-template #liuyao-ritual .ritual-kicker .kicker-book::after {
+  background: #b7a89a !important;
+  box-shadow: 0 3px 0 #b7a89a, 0 6px 0 #b7a89a !important;
+}
+body.liuyao-template #liuyao-ritual .ritual-question summary,
+body.liuyao-template #liuyao-ritual .ritual-question { color: #6e645a; }
