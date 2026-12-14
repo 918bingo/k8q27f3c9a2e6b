@@ -513,3 +513,172 @@
     boot();
   }
 })(window);
+
+/* 2026-12-15 outfit form: 時辰 / 時 / 分 use the same custom list as 年 / 月 / 日.
+   The native <select> stays in the DOM (hidden) so the page logic keeps reading its value. */
+(function () {
+  "use strict";
+  var IDS = ["branch-select", "exact-hour", "exact-minute"];
+  var proxies = [];
+
+  function closeProxy(p) {
+    p.wrap.classList.remove("is-open");
+    p.btn.setAttribute("aria-expanded", "false");
+  }
+  function closeAllProxies(except) {
+    proxies.forEach(function (p) { if (p !== except) closeProxy(p); });
+  }
+
+  function sync(p) {
+    var sel = p.sel;
+    var opts = Array.prototype.slice.call(sel.options);
+    var sig = opts.map(function (o) { return o.value + "\u0001" + o.textContent; }).join("\u0002") + "\u0003" + sel.selectedIndex;
+    if (sig === p.sig) return;
+    p.sig = sig;
+    var cur = sel.options[sel.selectedIndex];
+    p.btn.textContent = cur ? cur.textContent : "";
+    p.list.innerHTML = "";
+    opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var on = i === sel.selectedIndex;
+      b.className = "dtt-option" + (on ? " is-selected" : "");
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("data-value", o.value);
+      b.tabIndex = -1;
+      b.textContent = o.textContent;
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        choose(p, i);
+      });
+      b.addEventListener("keydown", function (e) { keyOnOption(p, b, e); });
+      p.list.appendChild(b);
+    });
+  }
+
+  function choose(p, i) {
+    if (p.sel.selectedIndex !== i) {
+      p.sel.selectedIndex = i;
+      p.sel.dispatchEvent(new Event("input", { bubbles: true }));
+      p.sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    p.sig = null;
+    sync(p);
+    closeProxy(p);
+    p.btn.focus();
+  }
+
+  function focusOption(p, idx) {
+    var items = p.list.querySelectorAll(".dtt-option");
+    if (!items.length) return;
+    idx = Math.max(0, Math.min(items.length - 1, idx));
+    items[idx].focus();
+  }
+
+  function openProxy(p) {
+    closeAllProxies(p);
+    document.querySelectorAll('.dtt-select.is-open').forEach(function (w) {
+      if (w !== p.wrap && !w.classList.contains('dtt-native-proxy')) {
+        w.classList.remove('is-open');
+        var b = w.querySelector('.dtt-select-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      }
+    });
+    sync(p);
+    p.wrap.classList.add("is-open");
+    p.btn.setAttribute("aria-expanded", "true");
+    var s = p.list.querySelector(".dtt-option.is-selected");
+    if (s) {
+      var top = s.offsetTop - (p.list.clientHeight / 2) + (s.offsetHeight / 2);
+      p.list.scrollTop = Math.max(0, top);
+    }
+  }
+
+  function keyOnOption(p, b, e) {
+    var items = Array.prototype.slice.call(p.list.querySelectorAll(".dtt-option"));
+    var i = items.indexOf(b);
+    if (e.key === "ArrowDown") { e.preventDefault(); focusOption(p, i + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); focusOption(p, i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); focusOption(p, 0); }
+    else if (e.key === "End") { e.preventDefault(); focusOption(p, items.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(p, i); }
+    else if (e.key === "Escape") { e.preventDefault(); closeProxy(p); p.btn.focus(); }
+    else if (e.key === "Tab") { closeProxy(p); }
+  }
+
+  function build(sel) {
+    if (sel._dttProxy) return;
+    sel._dttProxy = true;
+    var wrap = document.createElement("div");
+    wrap.className = "dtt-select dtt-native-proxy";
+    wrap.setAttribute("data-for", sel.id);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dtt-select-btn dtt-native-proxy-btn";
+    btn.id = sel.id + "-proxy";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    if (sel.getAttribute("aria-label")) btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
+
+    var panel = document.createElement("div");
+    panel.className = "dtt-select-panel";
+    panel.setAttribute("role", "listbox");
+    if (sel.getAttribute("aria-label")) panel.setAttribute("aria-label", sel.getAttribute("aria-label"));
+    var list = document.createElement("div");
+    list.className = "dtt-select-list";
+    panel.appendChild(list);
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    wrap.appendChild(sel);
+    sel.classList.add("dtt-native-hidden");
+    sel.setAttribute("tabindex", "-1");
+    sel.setAttribute("aria-hidden", "true");
+
+    var p = { sel: sel, wrap: wrap, btn: btn, list: list, sig: null };
+    proxies.push(p);
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains("is-open")) closeProxy(p); else openProxy(p);
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!wrap.classList.contains("is-open")) openProxy(p);
+        var items = p.list.querySelectorAll(".dtt-option");
+        var idx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+        if (wrap.classList.contains("is-open") && e.key === "ArrowDown" && document.activeElement !== btn) idx += 1;
+        focusOption(p, idx);
+      } else if (e.key === "Escape") {
+        closeProxy(p);
+      }
+    });
+    sel.addEventListener("change", function () { sync(p); });
+    new MutationObserver(function () { sync(p); }).observe(sel, { childList: true, subtree: true, characterData: true });
+    sync(p);
+  }
+
+  function bootProxies() {
+    if (!document.body || !document.body.classList.contains("elements-template")) return;
+    IDS.forEach(function (id) {
+      var sel = document.getElementById(id);
+      if (sel && sel.tagName === "SELECT") build(sel);
+    });
+    if (!document._dttProxyDocBound) {
+      document._dttProxyDocBound = true;
+      document.addEventListener("click", function (e) {
+        proxies.forEach(function (p) { if (!p.wrap.contains(e.target)) closeProxy(p); });
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAllProxies(null);
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootProxies);
+  else bootProxies();
+})();
