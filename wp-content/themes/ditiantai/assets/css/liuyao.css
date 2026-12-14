@@ -1,4 +1,4 @@
-/* 旺得福 六爻 — black-gold ritual and reading. Latin stack for English. */
+/* 地天泰 六爻 — black-gold ritual and reading. Latin stack for English. */
 
 .liuyao-hero { padding-top: 36px; } /* kept if a host still wraps this page in tools-hero */
 .liuyao-body { padding: 32px 0 96px; }
@@ -71,7 +71,7 @@ button.btn:disabled { opacity: 0.45; cursor: default; }
 .text-btn:hover { color: var(--gold); }
 
 /* Ritual — cream first screen, matching turtle-ui.jpg composition.
-   Reading / paid stay on the Wonderful black-gold field. */
+   Reading / paid stay on the Di Tian Tai black-gold field. */
 .liuyao-ritual {
   /* Full-site header is 80px (56px under 560px). Isolated ritual previews
      had no header; subtract it so kicker + shell + the cast line fit the

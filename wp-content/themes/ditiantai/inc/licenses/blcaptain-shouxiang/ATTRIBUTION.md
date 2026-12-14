@@ -23,6 +23,6 @@ Documentation under `upstream/docs/` and `upstream/README.md` / `README.en.md` i
 
 This delivery does **not** copy `examples/`, `docs/media/`, author palm photographs, or sample report images. Those files are outside the Apache-2.0 / CC BY 4.0 grants in the upstream NOTICE, and they are not used here.
 
-The public page is Wonderful’s palmistry tool (旺得福／掌紋). It does not use the original skill’s product name as the site heading, and it does not embed a photograph or call an outside model. Interpretive sentences shown on the page come from the licensed library (rendered in Traditional Chinese or English). Photo-oriented stock lines such as “reshoot this photograph” are adapted only so the checkbox product does not ask for a picture.
+The public page is Di Tian Tai’s palmistry tool (地天泰／掌紋). It does not use the original skill’s product name as the site heading, and it does not embed a photograph or call an outside model. Interpretive sentences shown on the page come from the licensed library (rendered in Traditional Chinese or English). Photo-oriented stock lines such as “reshoot this photograph” are adapted only so the checkbox product does not ask for a picture.
 
 The Apache-2.0 licence text is in `upstream/LICENSE`. A short copyright notice from `NOTICE` is: 版权所有 2026 爆裂队长NEXT（BLCaptain）.

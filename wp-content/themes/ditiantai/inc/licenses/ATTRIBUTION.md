@@ -9,7 +9,7 @@ The charting algorithm and lookup tables in this folder are a PHP (and page-side
 
 The original `LICENSE` is kept at `upstream/LICENSE`. That notice is also reproduced below and in file headers of the PHP engine.
 
-This delivery does **not** copy the original skill’s AI-dialogue fortune-telling commentary (`SKILL.md` stage-three analysis prompts). Interpretive sentences on the patched page were written for 旺得福 / Wonderful.
+This delivery does **not** copy the original skill’s AI-dialogue fortune-telling commentary (`SKILL.md` stage-three analysis prompts). Interpretive sentences on the patched page were written for 地天泰 / Di Tian Tai.
 
 The public page continues to use the site’s existing four-pillar path (`assets/js/lunar.js`, 6tail lunar-javascript, already in the theme under its own MIT terms) for year/month/day/hour pillars and leap-month conversion.
 

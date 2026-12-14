@@ -10,7 +10,7 @@ Licensed under the Apache License, Version 2.0.
 A copy of the license is in LICENSE in this folder.
 
 Included here (only the 六爻 / Zhouyi hexagram engine sources used
-by the Wonderful port):
+by the Di Tian Tai port):
 
     hexagrams.go
     divination.go
@@ -30,7 +30,7 @@ Explicitly not copied and not ported by this merge:
 The classical 《周易》 material arranged in hexagrams.go (卦名、卦辭、象、爻辭)
 is in the public domain. The Go arrangement and surrounding engine are
 Apache-2.0. The site's Traditional Chinese and English display texts are
-a new port for 旺得福 / Wonderful; English renderings are the site's own
+a new port for 地天泰 / Di Tian Tai; English renderings are the site's own
 wording of that public-domain Chinese, not a modern copyrighted commentary.
 
 Do not send birth data, questions, or hexagrams from this site to GitHub,

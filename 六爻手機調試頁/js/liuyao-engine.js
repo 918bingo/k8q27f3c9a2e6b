@@ -573,7 +573,7 @@
       guide: reading.guide,
       focus: reading.focus,
       disclaimer: this.disclaimer(lang),
-      brand: lang === 'en' ? 'Wonderful' : '旺得福'
+      brand: lang === 'en' ? 'Di Tian Tai' : '地天泰'
     };
   };
 
