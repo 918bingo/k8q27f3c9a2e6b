@@ -39,7 +39,7 @@ body.home-template > header, body.home-template > .app-menu { display: none !imp
   min-width: 11.5rem; padding: 0.9rem 2.2rem; border-radius: 7px; text-decoration: none;
   font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1.5;
 }
-#hc .hc-btn-primary, #hc .hc-btn-ghost { background: rgba(8,10,36,0.62); color: #fff; border: 1.5px solid rgba(226,218,255,0.85); box-shadow: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+#hc .hc-btn-primary, #hc .hc-btn-ghost { background: rgba(8,10,36,0.94); color: #fff; border: 1.5px solid rgba(226,218,255,0.85); box-shadow: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
 /* Initial state: both buttons unselected (outline). Purple fill only on hover / keyboard focus (2026-12-15). */
 #hc .hc-btn:focus-visible { outline: none; background: linear-gradient(180deg,#7d5fff 0%,#5a3ed1 100%); border-color: rgba(214,200,255,0.75); box-shadow: 0 10px 30px rgba(90,60,200,0.38), 0 0 0 3px rgba(226,218,255,0.45); }
 @media (hover: hover) {
@@ -94,3 +94,14 @@ body.home-template > header, body.home-template > .app-menu { display: none !imp
 
 /* English mobile subtitle stays on one line with looser spacing (2026-12-15). */
 @media (max-width: 480px) { html[lang="en"] #hc .hc-kicker { letter-spacing: 0.12em; margin-right: -0.12em; white-space: nowrap; } }
+
+/* English mobile subtitle: dark backing so the full line stays readable over the gold clouds (2026-12-15). */
+@media (max-width: 480px) {
+  html[lang="en"] #hc .hc-kicker {
+    background: rgba(6, 8, 34, 0.78);
+    padding: 0.2rem 0.75rem 0.2rem calc(0.75rem + 0.12em);
+    border-radius: 999px;
+    color: #f3efff;
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+}
