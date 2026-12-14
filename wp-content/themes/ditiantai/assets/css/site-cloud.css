@@ -1,0 +1,476 @@
+/* site-cloud.css — 旺得福 / The Wonderful You cloud style (theme 0.1.25, 2026-12-14).
+   Loaded last on every page. Founder backgrounds are used unmodified. */
+
+/* ---------- Tokens: dark only (light mode dropped) ---------- */
+:root, html[data-theme="dark"], html[data-theme="light"] {
+  --bg: transparent;
+  --bg-raised: rgba(30, 32, 88, 0.55);
+  --bg-soft: rgba(24, 27, 74, 0.5);
+  --ink: #f4f1ea;
+  --muted: #c3bcd9;
+  --line: rgba(198, 161, 91, 0.32);
+  --gold: #d6b16a;
+  --gold-hover: #e6c37e;
+  --gold-dim: #b49456;
+  --on-gold: #0d1030;
+  --overlay: rgba(10, 12, 44, 0.96);
+  --overlay-soft: rgba(10, 12, 44, 0.82);
+  --shadow: 0 18px 60px rgba(4, 6, 24, 0.5);
+  --control-bg: rgba(8, 10, 36, 0.72);
+  --placeholder: #9089ad;
+  --gold-wash: rgba(214, 177, 106, 0.1);
+  --hc-panel: rgba(12, 15, 50, 0.8);
+  --hc-panel-line: rgba(214, 177, 106, 0.38);
+  color-scheme: dark;
+}
+.theme-toggle, [data-theme-toggle] { display: none !important; }
+
+/* ---------- Fixed cloud background ---------- */
+html { background: #080c2a !important; overflow-x: hidden; }
+body { background: transparent !important; overflow-x: hidden; max-width: 100%; position: relative; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: #080c2a url("../img/home-cloud/founder-desktop.png") center / cover no-repeat;
+}
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
+  body::before { background-image: url("../img/home-cloud/founder-mobile.jpg"); }
+}
+
+/* ---------- Header: slim navy bar, gold hairline ---------- */
+body > header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(9, 12, 44, 0.82) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hc-panel-line) !important;
+  height: 64px !important;
+}
+body > header .wrap { height: 64px !important; }
+body > header .brand-name {
+  color: #fff !important; font-family: "Noto Serif TC", "Alice", serif; font-weight: 600;
+  font-size: 19px; letter-spacing: 0.22em; white-space: nowrap;
+}
+body.lang-en > header .brand-name { font-family: Alice, "Noto Serif TC", serif; letter-spacing: 0.06em; font-size: 19px; }
+body > header .gua { stroke: var(--gold) !important; }
+body > header nav a, body > header .lang a, body > header .lang .sep { color: #d9d3ee !important; }
+body > header nav a:hover, body > header nav a.current, body > header .lang .current { color: var(--gold) !important; }
+body > header .consult {
+  color: #fff !important; border: 1px solid rgba(226, 218, 255, 0.7) !important; background: rgba(8, 10, 36, 0.5) !important;
+  border-radius: 6px;
+}
+body > header .menu span { background: #f4f1ea !important; }
+.app-menu { background: rgba(10, 12, 44, 0.97) !important; border-color: var(--hc-panel-line) !important; }
+.app-menu a { color: #ece8fb !important; border-color: var(--line) !important; }
+@media (max-width: 760px) {
+  body > header, body > header .wrap { height: 56px !important; }
+  body > header .brand-name, body.lang-en > header .brand-name { font-size: 16px; }
+  body.lang-en > header .brand-name { letter-spacing: 0.03em; }
+}
+
+/* ---------- Content panels ---------- */
+body > section, body > main, body > nav.shop-subnav, body > div.dtt-liuyao-prelude { background: transparent !important; border-color: transparent !important; }
+body > section > .wrap,
+body > main > section > .wrap {
+  background: var(--hc-panel);
+  border: 1px solid var(--hc-panel-line);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 44px);
+  box-shadow: 0 18px 50px rgba(4, 6, 24, 0.35);
+}
+body > section { padding-top: 18px !important; padding-bottom: 18px !important; }
+body > section:first-of-type { padding-top: 28px !important; }
+body > nav.shop-subnav > .wrap, body > nav.shop-subnav .wrap {
+  background: var(--hc-panel); border: 1px solid var(--hc-panel-line); border-radius: 12px; margin-top: 14px;
+}
+@media (max-width: 700px) {
+  body > section > .wrap, body > main > section > .wrap { width: calc(100% - 20px) !important; border-radius: 12px; padding: 18px 14px; }
+  body > section { padding-top: 10px !important; padding-bottom: 10px !important; }
+}
+
+/* Cards inside panels */
+.card, .tool-grid > a, .piece, .entry-grid .card {
+  background: rgba(34, 36, 96, 0.55) !important;
+  border: 1px solid var(--hc-panel-line) !important;
+  border-radius: 12px;
+}
+.card:hover, .tool-grid > a:hover { border-color: rgba(214, 177, 106, 0.75) !important; }
+
+/* Typography */
+body h1, body h2, body h3 { color: #fff; }
+body p, body li { color: var(--ink); }
+body .lede, body .muted, body small { color: #d3cde8; }
+body .kicker, body .eyebrow { color: var(--gold); }
+
+/* ---------- Buttons: same as the home first screen ---------- */
+body .btn, body a.btn, body button.btn, body .btn-gold, body .btn-primary {
+  background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important;
+  color: #fff !important; border: 1px solid rgba(214, 200, 255, 0.75) !important;
+  box-shadow: 0 10px 30px rgba(90, 60, 200, 0.32); border-radius: 7px !important;
+}
+body .btn:hover, body .btn-primary:hover { filter: brightness(1.08); }
+body .btn-ghost, body a.btn-ghost, body button.btn-ghost {
+  background: rgba(8, 10, 36, 0.62) !important; color: #fff !important;
+  border: 1.5px solid rgba(226, 218, 255, 0.85) !important; border-radius: 7px !important;
+}
+
+/* Form controls */
+body input, body select, body textarea {
+  background-color: var(--control-bg) !important; color: var(--ink) !important; border-color: rgba(214, 177, 106, 0.45) !important;
+}
+
+/* ---------- Footer ---------- */
+body > footer {
+  background: rgba(9, 12, 44, 0.86) !important; border-top: 1px solid var(--hc-panel-line) !important;
+  margin-top: 24px;
+}
+body > footer, body > footer a, body > footer div { color: #d9d3ee !important; }
+body > footer .foot-brand { color: #fff !important; font-family: "Noto Serif TC", Alice, serif; letter-spacing: 0.18em; }
+body.lang-en > footer .foot-brand { font-family: Alice, "Noto Serif TC", serif; letter-spacing: 0.06em; }
+body > footer a:hover { color: var(--gold) !important; }
+
+/* ---------- Home: exactly one screen ---------- */
+html:has(body.home-template), body.home-template { height: 100%; overflow: hidden !important; }
+body.home-template::before { display: none; }
+body.home-template #hc { height: 100vh; height: 100svh; min-height: 0; }
+
+/* ---------- Generated: old black-gold surfaces -> cloud navy ---------- */
+.pillar-cell { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .piece-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .piece-card { background: rgba(14, 18, 58, 0.82) !important; }
+body.product-template .pdp-art,
+body.product-template .product-art,
+body.product-template .piece-art { background: rgba(14, 18, 58, 0.82) !important; }
+@media (max-width: 900px) { body.consult-template .form-actions { background: rgba(14, 18, 58, 0.82) !important; } }
+body.palmistry-template .palm-actions { background: rgba(14, 18, 58, 0.82) !important; }
+body.feixing-template .fx-copy,
+body.feixing-template .fx-months { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.fx-compass { background: rgba(14, 18, 58, 0.82) !important; }
+.fx-grid { background: rgba(14, 18, 58, 0.82) !important; }
+.fx-cell:hover,
+.fx-cell:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.fx-cell.is-on { background: rgba(72, 58, 168, 0.72) !important; }
+.fx-cell.is-center { background: rgba(14, 18, 58, 0.82) !important; }
+.fx-cell.is-center.is-on,
+.fx-cell.is-center:hover,
+.fx-cell.is-center:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.fx-table th { background: rgba(14, 18, 58, 0.82) !important; }
+.fx-table tr.is-emphasis td { background: rgba(14, 18, 58, 0.82) !important; }
+.dtt-liuyao-prelude-backdrop { background: rgba(14, 18, 58, 0.45) !important; }
+.liuyao-paid-gate { background: rgba(14, 18, 58, 0.82) !important; }
+.hex-basic { border-top-color: rgba(214, 177, 106, 0.3) !important; }
+.dtt-liuyao-topic { border-color: rgba(214, 177, 106, 0.3) !important; }
+.sound-toggle { background: rgba(14, 18, 58, 0.61) !important; }
+.palm-box { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.palm-feat { border-top-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-input { background: rgba(14, 18, 58, 0.82) !important; }
+.palm-result { border-top-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-ix { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.palm-sec, .palm-stage { border-bottom-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-method { border-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-ymd .palm-input,
+.palm-ymd select { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-select-btn { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+.palm-select-panel { background: rgba(14, 18, 58, 0.82) !important; }
+select.ctrl option,
+    select.ctrl optgroup { background: rgba(14, 18, 58, 0.82) !important; }
+.diagram-slot { background: rgba(14, 18, 58, 0.82) !important; }
+.diagram-placeholder { background: rgba(14, 18, 58, 0.82) !important; }
+.dtt-placement-notes { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+body.practice-template .practice-grid .sc-card-media { background: rgba(14, 18, 58, 0.82) !important; }
+body.placement-template .compass-frame { background: rgba(14, 18, 58, 0.82) !important; }
+body.daily-template .diet-hist-card { background: rgba(14, 18, 58, 0.82) !important; }
+body.daily-template .sc-hero-visual,
+body.daily-template .diet-hero-visual { background: rgba(14, 18, 58, 0.82) !important; }
+body.shengxiao-template .sx-marks .sx-frame,
+body.shengxiao-template .sx-marks-circle .sx-frame { background: rgba(14, 18, 58, 0.82) !important; }
+body.shengxiao-template .sx-wuxing-note { background: rgba(14, 18, 58, 0.82) !important; }
+html[data-theme="dark"] body.home-template,
+html[data-theme="dark"] body.practice-template,
+html[data-theme="dark"] body.tools-template,
+html[data-theme="dark"] body.elements-template,
+html[data-theme="dark"] body.bazi-template,
+html[data-theme="dark"] body.shengxiao-template,
+html[data-theme="dark"] body.shengxiao-profile-template,
+html[data-theme="dark"] body.palmistry-template,
+html[data-theme="dark"] body.placement-template,
+html[data-theme="dark"] body.daily-template,
+html[data-theme="dark"] body.consult-template,
+html[data-theme="dark"] body.membership-template,
+html[data-theme="dark"] body.feixing-template,
+html:not([data-theme]) body.home-template,
+html:not([data-theme]) body.practice-template,
+html:not([data-theme]) body.tools-template,
+html:not([data-theme]) body.elements-template,
+html:not([data-theme]) body.bazi-template,
+html:not([data-theme]) body.shengxiao-template,
+html:not([data-theme]) body.shengxiao-profile-template,
+html:not([data-theme]) body.palmistry-template,
+html:not([data-theme]) body.placement-template,
+html:not([data-theme]) body.daily-template,
+html:not([data-theme]) body.consult-template,
+html:not([data-theme]) body.membership-template,
+html:not([data-theme]) body.feixing-template { background: rgba(14, 18, 58, 0.82) !important; background: rgba(14, 18, 58, 0.61) !important; }
+html[data-theme="dark"] body.practice-template .practice-hero,
+html[data-theme="dark"] body.tools-template .tools-hero,
+html[data-theme="dark"] body.elements-template .sc-hero,
+html[data-theme="dark"] body.bazi-template .bazi-hero,
+html[data-theme="dark"] body.consult-template .consult-hero,
+html:not([data-theme]) body.practice-template .practice-hero,
+html:not([data-theme]) body.tools-template .tools-hero,
+html:not([data-theme]) body.elements-template .sc-hero,
+html:not([data-theme]) body.bazi-template .bazi-hero,
+html:not([data-theme]) body.consult-template .consult-hero { background: rgba(14, 18, 58, 0.45) !important; }
+html[data-theme="dark"] header,
+html:not([data-theme]) header { background: rgba(14, 18, 58, 0.82) !important; }
+html[data-theme="dark"] body.home-template .entries .card,
+html[data-theme="dark"] body.practice-template .practice-grid .card,
+html[data-theme="dark"] body.tools-template .tool-card,
+html:not([data-theme]) body.home-template .entries .card,
+html:not([data-theme]) body.practice-template .practice-grid .card,
+html:not([data-theme]) body.tools-template .tool-card { background: rgba(14, 18, 58, 0.82) !important; }
+html[data-theme="dark"] body.elements-template .inquiry .panel,
+html[data-theme="dark"] body.bazi-template .bazi-panel,
+html[data-theme="dark"] body.shengxiao-template .sx-inquiry .panel,
+html:not([data-theme]) body.elements-template .inquiry .panel,
+html:not([data-theme]) body.bazi-template .bazi-panel,
+html:not([data-theme]) body.shengxiao-template .sx-inquiry .panel { background: rgba(14, 18, 58, 0.82) !important; }
+html[data-theme="dark"] body.home-template,
+html[data-theme="dark"] body.practice-template,
+html[data-theme="dark"] body.tools-template,
+html[data-theme="dark"] body.elements-template,
+html[data-theme="dark"] body.bazi-template,
+html[data-theme="dark"] body.shengxiao-template,
+html[data-theme="dark"] body.shengxiao-profile-template,
+html[data-theme="dark"] body.palmistry-template,
+html[data-theme="dark"] body.placement-template,
+html[data-theme="dark"] body.daily-template,
+html[data-theme="dark"] body.consult-template,
+html[data-theme="dark"] body.membership-template,
+html[data-theme="dark"] body.feixing-template,
+html:not([data-theme]) body.home-template,
+html:not([data-theme]) body.practice-template,
+html:not([data-theme]) body.tools-template,
+html:not([data-theme]) body.elements-template,
+html:not([data-theme]) body.bazi-template,
+html:not([data-theme]) body.shengxiao-template,
+html:not([data-theme]) body.shengxiao-profile-template,
+html:not([data-theme]) body.palmistry-template,
+html:not([data-theme]) body.placement-template,
+html:not([data-theme]) body.daily-template,
+html:not([data-theme]) body.consult-template,
+html:not([data-theme]) body.membership-template,
+html:not([data-theme]) body.feixing-template { background: rgba(14, 18, 58, 0.82) !important; background: rgba(14, 18, 58, 0.70) !important; }
+html[data-theme="dark"] body.home-template .entries .card,
+html[data-theme="dark"] body.practice-template .practice-grid .card,
+html[data-theme="dark"] body.tools-template .tool-card,
+html:not([data-theme]) body.home-template .entries .card,
+html:not([data-theme]) body.practice-template .practice-grid .card,
+html:not([data-theme]) body.tools-template .tool-card { background: rgba(14, 18, 58, 0.82) !important; border-right-color: rgba(214, 177, 106, 0.3) !important; border-bottom-color: rgba(214, 177, 106, 0.3) !important; }
+html[data-theme="dark"] body.home-template .entry-grid::before,
+html:not([data-theme]) body.home-template .entry-grid::before { background: rgba(14, 18, 58, 0.47) !important; }
+.consult-strip { background: rgba(14, 18, 58, 0.45) !important; }
+header { background: rgba(14, 18, 58, 0.82) !important; }
+.consult-strip { border-bottom-color: rgba(214, 177, 106, 0.3) !important; }
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.app-menu { background: rgba(14, 18, 58, 0.82) !important; }
+.dtt-checkout { background: rgba(14, 18, 58, 0.61) !important; }
+.dtt-checkout-panel { background: rgba(14, 18, 58, 0.82) !important; }
+.sx-frame { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+.sx-frame[data-phase="metal"]:hover,
+.sx-frame[data-phase="metal"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.sx-frame[data-phase="wood"]:hover,
+.sx-frame[data-phase="wood"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.sx-frame[data-phase="water"]:hover,
+.sx-frame[data-phase="water"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.sx-frame[data-phase="fire"]:hover,
+.sx-frame[data-phase="fire"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.sx-frame[data-phase="earth"]:hover,
+.sx-frame[data-phase="earth"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.sxp-callouts li { background: rgba(14, 18, 58, 0.47) !important; }
+.sxp-card figure { background: rgba(14, 18, 58, 0.82) !important; }
+.sxp-feature figure { background: rgba(14, 18, 58, 0.82) !important; }
+body.shengxiao-template .sx-marks .sx-frame:hover,
+body.shengxiao-template .sx-marks .sx-frame:focus-visible,
+body.shengxiao-template .sx-marks-circle .sx-frame:hover,
+body.shengxiao-template .sx-marks-circle .sx-frame:focus-visible,
+body.shengxiao-template .sx-frame:hover,
+body.shengxiao-template .sx-frame:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.piece-art,
+.pdp-art,
+.shop-hero-stage-art { background: rgba(14, 18, 58, 0.82) !important; }
+.shop-ico { background: rgba(14, 18, 58, 0.82) !important; }
+.strand-preview { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .piece-art,
+body.is-shop .shop-ico,
+body.is-shop .shop-hero-stage-art,
+body.is-shop .pdp-art,
+body.shop-template .shop-hero-stage-art,
+body.product-template .pdp-art,
+body.lang-en.shop-template .shop-block .piece-art,
+body.lang-zh.shop-template .shop-block .piece-art,
+body.is-shop .shop-catalogue .piece-art,
+body.is-shop.crystals-template .shop-catalogue .piece-art,
+body.crystals-template .shop-catalogue .piece-art,
+body.bracelets-template .shop-catalogue .piece-art,
+body.memorial-template .shop-catalogue .piece-art,
+body.objects-template .shop-catalogue .piece-art,
+body.phases-template .shop-catalogue .piece-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .shop-hero-stage-art,
+body.shop-template .shop-hero-stage-art { background: rgba(14, 18, 58, 0.47) !important; }
+body.is-shop .dtt-presence-veil { background: rgba(14, 18, 58, 0.47) !important; }
+body.is-shop.shop-template .shop-hero-stage-art::after { background: rgba(14, 18, 58, 0.47) !important; }
+body.is-shop.shop-template .shop-block .piece-art,
+body.is-shop .shop-catalogue .piece-art,
+body.is-shop .shop-block .piece-art,
+body.crystals-template .shop-catalogue .piece-art,
+body.bracelets-template .shop-catalogue .piece-art,
+body.memorial-template .shop-catalogue .piece-art,
+body.objects-template .shop-catalogue .piece-art,
+body.phases-template .shop-catalogue .piece-art,
+body.product-template .pdp-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .dtt-presence-veil { background: rgba(14, 18, 58, 0.45) !important; }
+body.is-shop .shop-hero-stage-art,
+body.shop-template .shop-hero-stage-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .piece-art,
+body.lang-en.shop-template .shop-block .piece-art,
+body.lang-zh.shop-template .shop-block .piece-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .shop-ico { background: rgba(14, 18, 58, 0.82) !important; }
+body.product-template .pdp-art { background: rgba(14, 18, 58, 0.82) !important; }
+body.is-shop .strand-preview { background: rgba(14, 18, 58, 0.82) !important; }
+.modal-bg { background: rgba(14, 18, 58, 0.61) !important; }
+.modal { background: rgba(14, 18, 58, 0.82) !important; }
+.gcol { background: rgba(14, 18, 58, 0.82) !important; }
+.piece-art { background: rgba(14, 18, 58, 0.82) !important; }
+.pdp-art { background: rgba(14, 18, 58, 0.82) !important; }
+.floating-edit { background: rgba(14, 18, 58, 0.82) !important; }
+.shop-hero-stage-art { background: rgba(14, 18, 58, 0.82) !important; }
+.piece-card { background: rgba(14, 18, 58, 0.82) !important; }
+.dtt-select-panel,
+body.bazi-template .dtt-select-panel,
+body.shengxiao-template .dtt-select-panel,
+body.elements-template .dtt-select-panel,
+body.palmistry-template .palm-select-panel { background: rgba(14, 18, 58, 0.82) !important; }
+body.bazi-template .bazi-panel,
+body.palmistry-template .palm-panel,
+body.palmistry-template .palm-side-card,
+body.shengxiao-template .sx-inquiry .panel,
+body.feixing-template .fx-readout,
+body.feixing-template .fx-block,
+body.liuyao-template .liuyao-alt .alt-panel,
+body.liuyao-template #liuyao-reading .reading-panel,
+body.liuyao-template #liuyao-reading,
+body.tools-template .tool-card { background: rgba(14, 18, 58, 0.82) !important; }
+body.bazi-template .bazi-panel.bazi-result,
+body.bazi-template #result-card.bazi-panel { background: rgba(14, 18, 58, 0.82) !important; }
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .bazi-panel .solar-note,
+body.bazi-template .bazi-panel p.note,
+body.bazi-template .bazi-warn,
+body.bazi-template .bazi-rule,
+body.palmistry-template .palm-box,
+body.bazi-template .evidence-pack { background: rgba(14, 18, 58, 0.45) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.bazi-template .bazi-panel input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.bazi-template .bazi-panel select,
+body.bazi-template .bazi-panel textarea,
+body.palmistry-template .palm-input,
+body.shengxiao-template .sx-inquiry input:not([type="hidden"]):not([type="checkbox"]),
+body.shengxiao-template .sx-inquiry select,
+body.liuyao-template .liuyao-alt input:not([type="hidden"]),
+body.liuyao-template .liuyao-alt select,
+body.liuyao-template .liuyao-alt textarea { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .bazi-panel select.ctrl,
+body.shengxiao-template .sx-inquiry select.ctrl { background: rgba(14, 18, 58, 0.82) !important; }
+body.bazi-template .seg { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .btn,
+body.palmistry-template .btn,
+body.shengxiao-template .btn,
+body.feixing-template .btn,
+body.liuyao-template #view-hex,
+body.liuyao-template .liuyao-alt .btn,
+body.tools-template .btn { background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important; border-color: rgba(214, 200, 255, 0.75) !important; }
+body.bazi-template .btn:hover,
+body.palmistry-template .btn:hover,
+body.shengxiao-template .btn:hover,
+body.feixing-template .btn:hover,
+body.liuyao-template #view-hex:hover,
+body.liuyao-template .liuyao-alt .btn:hover,
+body.tools-template .btn:hover { background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important; border-color: rgba(214, 200, 255, 0.75) !important; }
+body.bazi-template .pillar-cell { background: rgba(14, 18, 58, 0.45) !important; }
+body.feixing-template .fx-compass { background: rgba(14, 18, 58, 0.82) !important; }
+.dtt-select-btn,
+body.palmistry-template .palm-select-btn,
+body.bazi-template .bazi-panel input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.bazi-template .bazi-panel select,
+body.bazi-template .bazi-panel textarea,
+body.palmistry-template .palm-input,
+body.shengxiao-template .sx-inquiry input:not([type="hidden"]):not([type="checkbox"]),
+body.shengxiao-template .sx-inquiry select,
+body.liuyao-template .liuyao-alt input:not([type="hidden"]),
+body.liuyao-template .liuyao-alt select,
+body.liuyao-template .liuyao-alt textarea { background: rgba(14, 18, 58, 0.45) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.palmistry-template .palm-box,
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .evidence-pack { border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .seg { border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .pillar-cell { background: rgba(14, 18, 58, 0.45) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .bazi-panel .notice,
+body.bazi-template .bazi-panel .solar-note,
+body.bazi-template .bazi-panel p.note,
+body.bazi-template .bazi-warn { background: rgba(14, 18, 58, 0.45) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.bazi-template .bazi-rule { background: rgba(14, 18, 58, 0.45) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+body.practice-template .sc-card-media { background: rgba(14, 18, 58, 0.82) !important; }
+body.placement-template .panel .usage-panel.t266-howto-slot,
+body.placement-template .panel .usage-panel { border-top-color: rgba(214, 177, 106, 0.3) !important; }
+.t266-modal-backdrop { background: rgba(14, 18, 58, 0.61) !important; }
+.t266-modal-dialog { background: rgba(14, 18, 58, 0.82) !important; }
+.t266-plan { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.t266-modal-actions .btn,
+.t266-confirm { background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important; border-color: rgba(214, 200, 255, 0.75) !important; }
+.t266-modal-footer { border-top-color: rgba(214, 177, 106, 0.3) !important; }
+.t266-slot { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.t266-ctrl,
+.t266-field select,
+.t266-field input[type="text"] { background: rgba(14, 18, 58, 0.82) !important; border-color: rgba(214, 177, 106, 0.3) !important; }
+.t266-preset { border-color: rgba(214, 177, 106, 0.3) !important; }
+body.placement-template .t266-space-result { border-color: rgba(214, 177, 106, 0.3) !important; background: rgba(14, 18, 58, 0.82) !important; }
+.type-card[data-phase="metal"]:hover,
+.type-card[data-phase="metal"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.type-card[data-phase="wood"]:hover,
+.type-card[data-phase="wood"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.type-card[data-phase="water"]:hover,
+.type-card[data-phase="water"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.type-card[data-phase="fire"]:hover,
+.type-card[data-phase="fire"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+.type-card[data-phase="earth"]:hover,
+.type-card[data-phase="earth"]:focus-visible { background: rgba(72, 58, 168, 0.72) !important; }
+
+/* ---------- Targeted fixes ---------- */
+body > section > .wrap, body > main > section > .wrap { padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 44px) !important; }
+@media (max-width: 700px) { body > section > .wrap, body > main > section > .wrap { padding: 18px 14px !important; } }
+body > nav.shop-subnav .wrap { padding: 10px 18px !important; }
+@media (max-width: 700px) { body > nav.shop-subnav .wrap { width: calc(100% - 20px) !important; padding: 8px 12px !important; } }
+body button.submit, body button[type="submit"], body input[type="submit"], body .consult-panel .submit, body.consult-template .submit {
+  background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important;
+  border: 1px solid rgba(214, 200, 255, 0.75) !important; border-radius: 7px !important;
+  box-shadow: 0 10px 30px rgba(90, 60, 200, 0.32) !important;
+}
+body button.submit:hover, body button[type="submit"]:hover { filter: brightness(1.08); }
+/* shengxiao profile: phase backgrounds were near-black brown -> navy tints */
+.sxp { --sxp-phase-bg: #151a4a; --sxp-bg: transparent; background: transparent !important; }
+.sxp[data-phase="wood"] { --sxp-phase-bg: #12243a; }
+.sxp[data-phase="fire"] { --sxp-phase-bg: #241540; }
+.sxp[data-phase="earth"] { --sxp-phase-bg: #1d1c48; }
+.sxp[data-phase="metal"] { --sxp-phase-bg: #1a1d4c; }
+.sxp[data-phase="water"] { --sxp-phase-bg: #0f1a4a; }
+.sxp-map-core { box-shadow: 0 0 0 8px rgba(8, 10, 40, 0.45), 0 0 40px var(--sxp-phase-glow) !important; }
+/* mobile menu: solid navy so page text does not show through */
+.app-menu, .app-menu.is-open { background: #0a0d33 !important; }
+.app-menu a { color: #f1eefb !important; }
+/* selected calendar segment: violet instead of the old gold fill */
+body .seg button.is-on, body.bazi-template .seg button.is-on, body button.is-on[data-cal] {
+  background: linear-gradient(180deg, #7d5fff 0%, #5a3ed1 100%) !important; color: #fff !important;
+}
