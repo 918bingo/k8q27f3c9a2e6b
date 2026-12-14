@@ -500,3 +500,39 @@ body .seg button.is-on, body.bazi-template .seg button.is-on, body button.is-on[
   }
 }
 @media (prefers-reduced-motion: reduce) { .dtt-glint { display: none !important; } }
+
+
+/* ---------- 六爻: prelude dialog and instruction capsule, navy instead of cream paper ---------- */
+body.liuyao-template .dtt-liuyao-prelude-panel {
+  background: rgba(12, 15, 50, 0.94) !important;
+  border: 1px solid rgba(214, 177, 106, 0.55) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 1px rgba(214, 177, 106, 0.18), 0 24px 48px rgba(4, 6, 24, 0.55) !important;
+  color: #f4f1ea !important;
+}
+body.liuyao-template .dtt-liuyao-prelude-kicker { color: #d6b16a !important; }
+body.liuyao-template .dtt-liuyao-prelude-body { color: #f4f1ea !important; }
+body.liuyao-template .dtt-liuyao-prelude-close {
+  background: rgba(8, 10, 36, 0.72) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(226, 218, 255, 0.85) !important;
+  border-radius: 7px !important;
+}
+body.liuyao-template .dtt-liuyao-prelude-close:hover { background: rgba(34, 36, 96, 0.9) !important; }
+body.liuyao-template .dtt-liuyao-prelude-book,
+body.liuyao-template .kicker-book {
+  border-color: rgba(214, 177, 106, 0.8) !important;
+  background: linear-gradient(90deg, rgba(214, 177, 106, 0.55) 0 3px, transparent 3px) !important;
+}
+body.liuyao-template .dtt-liuyao-prelude-book::after,
+body.liuyao-template .kicker-book::after {
+  background: rgba(214, 177, 106, 0.8) !important;
+  box-shadow: 0 3px 0 rgba(214, 177, 106, 0.8), 0 6px 0 rgba(214, 177, 106, 0.8) !important;
+}
+body.liuyao-template .ritual-kicker {
+  background: rgba(12, 15, 50, 0.82) !important;
+  border: 1px solid rgba(214, 177, 106, 0.5) !important;
+  color: #f4f1ea !important;
+  box-shadow: none !important;
+}
+body.liuyao-template .ritual-kicker .kicker-text { color: #f4f1ea !important; }
