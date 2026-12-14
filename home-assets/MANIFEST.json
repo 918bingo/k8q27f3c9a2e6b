@@ -1,0 +1,43 @@
+[
+ {
+  "file": "founder-desktop.png",
+  "sha256": "ec5942456a21035fe47b78274b82636ced7720da9e77d84c5c7afc55c87041c2",
+  "size": 8068014,
+  "parts": [
+   "founder-desktop.png.part-00.b64",
+   "founder-desktop.png.part-01.b64",
+   "founder-desktop.png.part-02.b64",
+   "founder-desktop.png.part-03.b64",
+   "founder-desktop.png.part-04.b64",
+   "founder-desktop.png.part-05.b64",
+   "founder-desktop.png.part-06.b64",
+   "founder-desktop.png.part-07.b64",
+   "founder-desktop.png.part-08.b64",
+   "founder-desktop.png.part-09.b64",
+   "founder-desktop.png.part-10.b64",
+   "founder-desktop.png.part-11.b64",
+   "founder-desktop.png.part-12.b64",
+   "founder-desktop.png.part-13.b64",
+   "founder-desktop.png.part-14.b64",
+   "founder-desktop.png.part-15.b64"
+  ]
+ },
+ {
+  "file": "founder-mobile.jpg",
+  "sha256": "518167e52a21b4c54a159c4baa10f91e524d81295944c0b978ccf4578c9a9bbc",
+  "size": 1104385,
+  "parts": [
+   "founder-mobile.jpg.part-00.b64",
+   "founder-mobile.jpg.part-01.b64",
+   "founder-mobile.jpg.part-02.b64"
+  ]
+ },
+ {
+  "file": "seal_gold.png",
+  "sha256": "55ae7556f88291cffc81f1dafb19ae2c7d5bf89515dc42049a6486d406f623d2",
+  "size": 295848,
+  "parts": [
+   "seal_gold.png.part-00.b64"
+  ]
+ }
+]
