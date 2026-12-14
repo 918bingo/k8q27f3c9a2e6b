@@ -245,24 +245,24 @@
     var lines = [];
     if (kind === "diet") {
       lines.push(en
-        ? ("Subject: Wonderful / Daily Fortune Meals / " + data.display)
-        : ("主題：旺得福／Wonderful　日常催財飲食　" + data.display));
+        ? ("Subject: Di Tian Tai / Daily Fortune Meals / " + data.display)
+        : ("主題：地天泰／Di Tian Tai　日常催財飲食　" + data.display));
       lines.push("");
       lines.push(en
         ? ("This is the diet guide you purchased for " + data.display + " (" + data.beijing + ").")
         : ("這是你購買的飲食指南（" + data.display + "，" + data.beijing + "）。"));
     } else if (kind === "outfit") {
       lines.push(en
-        ? ("Subject: Wonderful / Daily Outfit Recommendation / " + data.color_label + " / " + data.display)
-        : ("主題：旺得福／Wonderful　每日穿搭　" + data.color_label + "　" + data.display));
+        ? ("Subject: Di Tian Tai / Daily Outfit Recommendation / " + data.color_label + " / " + data.display)
+        : ("主題：地天泰／Di Tian Tai　每日穿搭　" + data.color_label + "　" + data.display));
       lines.push("");
       lines.push(en
         ? ("This is the daily outfit note you purchased: " + data.color_label + " for " + data.display + " (" + data.beijing + ").")
         : ("這是你購買的當日穿搭文案（" + data.color_label + "，" + data.display + "，" + data.beijing + "）。"));
     } else if (kind === "placement") {
       lines.push(en
-        ? "Subject: Wonderful / Placement of water / your orientation"
-        : "主題：旺得福／Wonderful　擺水定位　所選方位");
+        ? "Subject: Di Tian Tai / Placement of water / your orientation"
+        : "主題：地天泰／Di Tian Tai　擺水定位　所選方位");
       lines.push("");
       if (data.emailBody) lines.push(data.emailBody);
     }

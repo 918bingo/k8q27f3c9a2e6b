@@ -613,7 +613,7 @@
         if (mail && wrap) {
           var lines = [];
           if (isEn) {
-            lines.push("Subject: Wonderful / Placement of water / " + (got.space || T.spaceFallback));
+            lines.push("Subject: Di Tian Tai / Placement of water / " + (got.space || T.spaceFallback));
             lines.push("");
             lines.push("This is the placement result for the orientation you purchased.");
             lines.push(T.homeLine(r));
@@ -623,7 +623,7 @@
             lines.push("");
             lines.push("This is cultural reference, not a guarantee of fortune. This preview will not send the email.");
           } else {
-            lines.push("主題：旺得福／Wonderful　擺水定位　" + (got.space || T.spaceFallback));
+            lines.push("主題：地天泰／Di Tian Tai　擺水定位　" + (got.space || T.spaceFallback));
             lines.push("");
             lines.push("這是你所購方位的擺水結果。");
             lines.push(T.homeLine(r));
