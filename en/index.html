@@ -5,24 +5,20 @@
   <link rel="apple-touch-icon" href="/k8q27f3c9a2e6b/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#2b2418">
+  <meta name="theme-color" content="#080c2a">
 
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
 (function () {
   var KEY = "dtt-theme";
-  var theme = "dark";
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") theme = saved;
-  } catch (e) {}
+  var theme = "dark"; /* light mode dropped */
   var root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.style.colorScheme = theme;
 })();
 </script>
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#080c2a">
     <title>The Wonderful You</title>
 <meta name='robots' content='noindex, nofollow' />
 <script>window.DTT = {"lang":"en","iconBase":"\/k8q27f3c9a2e6b/wp-content\/themes\/ditiantai\/assets\/img\/wuxing\/","luopanSvg":"\/k8q27f3c9a2e6b/wp-content\/themes\/ditiantai\/assets\/img\/luopan-ditiantai.svg","home":"\/k8q27f3c9a2e6b/en\/","placement":"\/k8q27f3c9a2e6b/en\/practice\/placement\/"};</script>
@@ -61,6 +57,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='dtt-home-cloud-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/home-cloud.css?ver=0.1.24' media='all' />
 
   <noscript><link rel="stylesheet" href="/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/noscript.css"></noscript>
+<link rel='stylesheet' id='dtt-site-cloud-css' href='/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/site-cloud.css?ver=0.1.25' media='all' />
 </head>
 <body class="wp-singular page-template-default page page-id-8 page-parent wp-theme-ditiantai lang-en home-template">
 <header>
@@ -74,7 +71,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <path d="M1 22 H23"/>
   <path d="M1 27 H23"/>
 </svg>
-      <span class="brand-name"><span class="brand-full">Di Tian </span>Tai</span>
+      <span class="brand-name">The Wonderful You</span>
     </a>
     <nav>
               <a href="/k8q27f3c9a2e6b/en/practice/">Daily Auspicious Outlook</a>
@@ -134,56 +131,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   <a class="hc-corner hc-corner-l" href="/k8q27f3c9a2e6b/en/tools/"><span class="hc-mark">O</span>Oracles</a>
   <a class="hc-corner hc-corner-r" href="/k8q27f3c9a2e6b/en/sanctum/"><span class="hc-mark">T</span>Cyber Temple</a>
 </section>
-<section class="hero sc-hero" id="hc-host">
-  <div class="wrap hero-grid">
-    <section class="entries" id="entries">
-    <div class="entry-grid">
-              <a class="card" href="/k8q27f3c9a2e6b/en/practice/" id="fengshui">
-          <h2>Daily Auspicious Outlook</h2>
-          <p>Locate your own wealth position, then follow the daily outfit recommendation and everyday fortune meals, and settle the space into a place you can live in.</p>
-        </a>
-        <a class="card" href="/k8q27f3c9a2e6b/en/tools/">
-          <h2>Oracles</h2>
-          <p>Flying stars and zodiac fortunes for the Year of the Goat, Four Pillars, six-line divination, palmistry, and the compass. See the rhythm clearly, then take the next step.</p>
-        </a>
-        <a class="card" href="/k8q27f3c9a2e6b/en/shop/" id="shop">
-          <h2>Shop</h2>
-          <p>Vessels, beads, and keepsakes. Choose one piece to keep with the day; there is no need to collect them all at once.</p>
-        </a>
-        <a class="card" href="/k8q27f3c9a2e6b/en/sanctum/" id="temple">
-          <h2>Cyber Temple</h2>
-          <p>Enter the hall, join your palms, bow, strike the wooden fish, or pass the prayer beads. You can also set a wish down, and simply stay for a while.</p>
-        </a>
-          </div>
-    </section>
-  </div>
-</section>
-
-<section class="consult-strip" id="consult">
-  <div class="wrap">
-          <p>You can contact us for a more detailed consultation.<span>Leave a question, and we will set a time to talk it through.</span></p>
-      <a class="btn-ghost" href="/k8q27f3c9a2e6b/en/consult/">Begin a consultation</a>
-      </div>
-</section>
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="foot-brand">Di Tian Tai</div>
-      <div>© Di Tian Tai</div>
-    </div>
-    <div class="foot-links">
-              <a href="/k8q27f3c9a2e6b/en/consult/">Consultation</a>
-        <a href="/k8q27f3c9a2e6b/en/privacy/">Privacy policy</a>
-        <a href="/k8q27f3c9a2e6b/en/terms/">Terms of use</a>
-        <a href="/k8q27f3c9a2e6b/en/disclaimer/">Disclaimer</a>
-          </div>
-  </div>
-</footer>
 <script>
 (function () {
   var SOUND_ON = "Turn on sound";
   var SOUND_OFF = "Turn off sound";
-  var PLATE = "Di Tian Tai feng shui compass. Click to replay the orientation.";
+  var PLATE = "Feng shui compass. Click to replay the orientation.";
   var REPLAY = "Click to replay the orientation";
   function bootOverride() {
     var wrap = document.getElementById("luopan-wrap");
