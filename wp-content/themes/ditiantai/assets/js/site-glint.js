@@ -1,4 +1,4 @@
-/* 旺得福 · random gold-edge glints (随机金边流光), site-wide, 2026-12-14.
+/* 地天泰 · random gold-edge glints (随机金边流光), site-wide, 2026-12-14.
    Ported from the approved preview flow-20261214/preview/zh-hant/layered.html (window.__glintInit).
    Clouds do not move. One fixed canvas, clipped to the gold-line mask, behind the content. */
 (function () {
