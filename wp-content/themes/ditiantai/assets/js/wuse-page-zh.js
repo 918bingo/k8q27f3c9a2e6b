@@ -123,13 +123,13 @@
         for (h = 0; h <= 23; h++) {
           opt = document.createElement('option');
           opt.value = String(h);
-          opt.textContent = cnDigitStr(h) + '時';
+          opt.textContent = String(h) + '時';
           exactHour.appendChild(opt);
         }
         for (m = 0; m <= 59; m++) {
           opt = document.createElement('option');
           opt.value = String(m);
-          opt.textContent = cnDigitStr(m) + '分';
+          opt.textContent = String(m) + '分';
           exactMinute.appendChild(opt);
         }
       }
