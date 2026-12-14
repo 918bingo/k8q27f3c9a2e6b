@@ -536,3 +536,13 @@ body.liuyao-template .ritual-kicker {
   box-shadow: none !important;
 }
 body.liuyao-template .ritual-kicker .kicker-text { color: #f4f1ea !important; }
+
+/* English mobile outfit form: time lists were clipped in the two-column row */
+@media (max-width: 700px) {
+  html[lang="en"] body.elements-template .panel.dtt-in > .field:has(#branch-select),
+  html[lang="en"] body.elements-template .panel.dtt-in > .field:has(#exact-hour),
+  body.lang-en.elements-template .panel.dtt-in > .field:has(#branch-select),
+  body.lang-en.elements-template .panel.dtt-in > .field:has(#exact-hour) {
+    grid-column: 1 / -1;
+  }
+}
