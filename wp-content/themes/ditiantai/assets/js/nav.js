@@ -25,6 +25,6 @@
   if (document.getElementById("dtt-choice-expand-js")) return;
   var s = document.createElement("script");
   s.id = "dtt-choice-expand-js";
-  s.src = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/choice-expand-20261217.js?ver=20261217c";
+  s.src = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/js/choice-expand-20261217.js?ver=20261217e";
   document.body.appendChild(s);
 })();

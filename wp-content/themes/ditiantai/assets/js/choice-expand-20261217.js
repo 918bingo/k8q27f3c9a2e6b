@@ -11,7 +11,7 @@
   if (document.body.classList.contains("sanctum-template")) return;
   if (document.getElementById("hc")) return;
 
-  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217c";
+  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217e";
   var openState = null;
   var started = false;
 
@@ -81,10 +81,14 @@
     return { select: null, items: [] };
   }
 
+  function faceOf(btn) {
+    return btn.querySelector(".dtt-choice-face") || btn;
+  }
+
   function syncButton(btn, sel) {
     if (!sel) return;
     var cur = sel.options[sel.selectedIndex];
-    btn.textContent = cur ? optionText(cur) : "";
+    faceOf(btn).textContent = cur ? optionText(cur) : "";
     var label = sel.getAttribute("aria-label");
     if (!label) {
       var lab = sel.closest("label");
@@ -149,6 +153,9 @@
     if (sel.id) btn.id = sel.id + "-proxy";
     btn.setAttribute("aria-haspopup", "listbox");
     btn.setAttribute("aria-expanded", "false");
+    var face = document.createElement("span");
+    face.className = "dtt-choice-face";
+    btn.appendChild(face);
 
     sel.parentNode.insertBefore(wrap, sel);
     wrap.appendChild(btn);
@@ -173,6 +180,11 @@
     panel.classList.remove("is-open");
     panel.classList.add("is-closing");
     place(panel, { left: from.left, top: from.top, width: from.width, height: from.height }, state.radius);
+    var headEl = panel.querySelector(".dtt-choice-expand-head");
+    if (headEl) {
+      headEl.style.marginLeft = "0px";
+      headEl.style.width = "100%";
+    }
     var done = function () {
       if (panel.parentNode) panel.parentNode.removeChild(panel);
       state.source.classList.remove("dtt-choice-source-hidden");
@@ -201,25 +213,43 @@
     syncButton(btn, sel);
   }
 
-  function targetBox(from, needed) {
+  function targetBox(from, neededWidth, neededHeight) {
     var vw = window.innerWidth;
     var vh = window.innerHeight;
-    var width = from.width;
+    var cap = Math.max(from.width, vw - 24);
+    var width = Math.min(cap, Math.max(from.width, neededWidth));
     var left = from.left;
+    /* Grow to the right out of the control. If that would leave the screen,
+       grow to the left instead, still covering the control. */
+    if (left + width > vw - 12) left = from.right - width;
     if (left < 12) left = 12;
-    if (left + width > vw - 12) {
-      width = Math.min(width, vw - 24);
-      left = Math.max(12, vw - width - 12);
-    }
-    var height = needed;
+    if (left > from.left) left = from.left;
+    if (left + width < from.right) left = Math.max(12, Math.min(from.left, from.right - width));
+
+    var below = Math.max(0, vh - from.bottom - 8);
+    var above = Math.max(0, from.top - 8);
+    var height = neededHeight;
     var top = from.top;
-    var room = vh - top - 12;
-    if (height > room) {
-      height = Math.min(needed, vh - 24);
-      top = Math.max(12, vh - height - 12);
+    var up = false;
+    if (below + from.height >= neededHeight) {
+      top = from.top;
+      height = neededHeight;
+    } else if (below >= 96 || below >= above) {
+      /* Stay on the control and scroll the options that do not fit below it. */
+      top = from.top;
+      height = from.height + below;
+    } else {
+      /* More room above. Keep the panel's bottom edge on the control. */
+      up = true;
+      height = Math.min(neededHeight, above + from.height);
+      top = from.bottom - height;
+      if (top < 8) {
+        top = 8;
+        height = Math.max(from.height, from.bottom - 8);
+      }
     }
     if (height < from.height) height = from.height;
-    return { left: left, top: top, width: width, height: height };
+    return { left: left, top: top, width: width, height: height, up: up };
   }
 
   function openFrom(btn) {
@@ -286,19 +316,44 @@
     document.body.appendChild(panel);
 
     var btnCs = window.getComputedStyle(btn);
+    panel.style.font = btnCs.font;
     head.style.font = btnCs.font;
     head.style.letterSpacing = btnCs.letterSpacing;
-    head.style.padding = btnCs.padding;
-    head.style.minHeight = Math.max(0, from.height - 2) + "px";
+    head.style.minHeight = Math.max(44, from.height - 2) + "px";
     panel.style.transition = "none";
     place(panel, { left: from.left, top: from.top, width: from.width, height: from.height }, radius);
     void panel.offsetWidth;
 
-    var listMax = Math.min(256, Math.max(120, window.innerHeight - from.top - from.height - 24));
-    list.style.maxHeight = listMax + "px";
-    panel.style.width = from.width + "px";
+    var cap = Math.max(from.width, window.innerWidth - 24);
+    var widest = from.width;
+    var lines = panel.querySelectorAll(".dtt-choice-option, .dtt-choice-group, .dtt-choice-expand-label");
+    Array.prototype.forEach.call(lines, function (line) {
+      var range = document.createRange();
+      range.selectNodeContents(line);
+      var textW = range.getBoundingClientRect().width;
+      widest = Math.max(widest, Math.ceil(textW) + 56);
+    });
+    /* A very narrow field still opens wide enough for its own header and chevron. */
+    if (from.width < 160) widest = Math.max(widest, Math.min(200, cap));
+    widest = Math.min(cap, widest);
+
+    panel.style.width = widest + "px";
     panel.style.height = "auto";
-    var needed = panel.offsetHeight;
+    list.style.maxHeight = "256px";
+    /* Only a line longer than the screen wraps, and it wraps at the screen edge. */
+    if (widest >= cap - 1) {
+      Array.prototype.forEach.call(panel.querySelectorAll(".dtt-choice-option, .dtt-choice-expand-label"), function (line) {
+        if (line.scrollWidth > line.clientWidth + 1) line.style.whiteSpace = "normal";
+      });
+    }
+    var contentH = panel.offsetHeight;
+    var toPreview = targetBox(from, widest, contentH);
+    if (toPreview.up) panel.classList.add("is-up");
+    if (toPreview.height + 1 < contentH) {
+      var headH = head.offsetHeight || from.height;
+      list.style.maxHeight = Math.max(44, toPreview.height - headH - 4) + "px";
+      contentH = panel.offsetHeight;
+    }
     var selected = list.querySelector(".dtt-choice-option.is-selected");
     if (selected) {
       var scroll = selected.offsetTop - (list.clientHeight / 2) + (selected.offsetHeight / 2);
@@ -311,7 +366,7 @@
     btn.setAttribute("aria-expanded", "true");
     openState = { panel: panel, source: btn, radius: radius, closing: false, options: optionButtons };
 
-    var to = targetBox(from, needed);
+    var to = targetBox(from, widest, contentH);
     head.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -319,11 +374,12 @@
     });
 
     var go = function () {
+      /* The label and chevron stay on the closed field. Only the list gets wider. */
+      var headX = Math.max(0, from.left - to.left);
+      head.style.marginLeft = headX + "px";
+      head.style.width = from.width + "px";
       place(panel, to, radius);
       panel.classList.add("is-open");
-      if (selected) {
-        try { selected.focus({ preventScroll: true }); } catch (err) { selected.focus(); }
-      }
     };
     if (reduced()) go();
     else requestAnimationFrame(function () { requestAnimationFrame(go); });

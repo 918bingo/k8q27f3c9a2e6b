@@ -10,6 +10,8 @@ html.dtt-choice-motion .palm-select-btn {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
   box-sizing: border-box;
   background: #0d1138 !important;
   background-image: none !important;
@@ -19,6 +21,17 @@ html.dtt-choice-motion .palm-select-btn {
   box-shadow: none !important;
   cursor: pointer;
   text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The label shrinks before the chevron, so the chevron stays inside the field. */
+html.dtt-choice-motion .dtt-choice-face {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
 }
 
 html.dtt-choice-motion .dtt-select-btn::after,
@@ -48,12 +61,26 @@ html.dtt-choice-motion .palm-select-panel {
   display: none !important;
 }
 
+html.dtt-choice-motion .dtt-native-proxy,
+html.dtt-choice-motion .dtt-select,
+html.dtt-choice-motion .palm-select,
+html.dtt-choice-motion .dtt-ymd,
+html.dtt-choice-motion .palm-ymd,
+html.dtt-choice-motion .field:has(.dtt-select),
+html.dtt-choice-motion .field:has(.palm-select),
+html.dtt-choice-motion .field:has(.dtt-native-proxy),
+html.dtt-choice-motion .bazi-panel,
+html.dtt-choice-motion .bazi-cal-date,
+html.dtt-choice-motion .bazi-time-row {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 html.dtt-choice-motion .dtt-native-proxy {
   position: relative;
   display: block;
   width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
 }
 
 html.dtt-choice-motion .hm > .dtt-native-proxy {
@@ -66,11 +93,11 @@ html.dtt-choice-motion .dtt-native-proxy-btn {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 50px;
-  height: auto !important;
-  padding: 12px 32px 12px 14px !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 8px 0 12px !important;
   font: inherit;
-  font-size: 15px;
   line-height: 1.35;
   letter-spacing: 0;
   text-align: left;
@@ -78,7 +105,7 @@ html.dtt-choice-motion .dtt-native-proxy-btn {
   appearance: none;
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   box-sizing: border-box;
 }
 
@@ -134,6 +161,13 @@ html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
+/* Near the bottom of the screen the list grows upward, and the closed
+   label stays on the control at the bottom edge of the panel. */
+.dtt-choice-expand.is-up {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
 .dtt-choice-expand-head {
   display: flex;
   align-items: center;
@@ -146,7 +180,6 @@ html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 15px;
   line-height: 1.35;
   letter-spacing: 0;
   text-align: left;
@@ -159,7 +192,7 @@ html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  text-overflow: clip;
 }
 
 .dtt-choice-chevron {
@@ -216,11 +249,10 @@ html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
   background: transparent;
   color: #f4f1ea;
   font: inherit;
-  font-size: 15px;
   line-height: 1.35;
   letter-spacing: 0;
   text-align: left;
-  white-space: normal;
+  white-space: nowrap;
   cursor: pointer;
   box-sizing: border-box;
 }
@@ -237,13 +269,32 @@ html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
   color: var(--gold, #c6a15b);
 }
 
-@media (max-width: 480px) {
-  html.dtt-choice-motion .dtt-native-proxy-btn {
-    white-space: normal;
-    height: auto !important;
+@media (max-width: 700px) {
+  html.dtt-choice-motion .dtt-select-btn::after,
+  html.dtt-choice-motion .palm-select-btn::after {
+    margin-left: 2px;
   }
-  .dtt-choice-expand-label {
-    white-space: normal;
+  html.dtt-choice-motion .dtt-native-proxy-btn {
+    padding: 0 2px 0 6px !important;
+  }
+  html.dtt-choice-motion body.bazi-template .bazi-panel {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+/* Palmistry's month column is the narrow one that clips September.
+   Keep year and day at their present width and give the freed gap to the month. */
+@media (max-width: 560px) {
+  html.dtt-choice-motion .palm-ymd {
+    gap: 4px !important;
+    grid-template-columns: 84px minmax(0, 1fr) 84px !important;
+  }
+  html.dtt-choice-motion .palm-ymd .palm-select-btn {
+    padding-left: 5px !important;
+    padding-right: 4px !important;
   }
 }
 
