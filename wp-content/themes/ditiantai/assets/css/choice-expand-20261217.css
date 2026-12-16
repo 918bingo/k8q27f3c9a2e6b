@@ -1,0 +1,324 @@
+/* Choice lists, 2026-12-17.
+   Closed control and open list follow the 每日穿搭旺財推薦 時辰 list:
+   dark panel, gold border, gold chevron.
+   Open and close use the homepage corner motion: the control's rectangle
+   grows into the list and returns along the same path. */
+
+html.dtt-choice-motion .dtt-select-btn,
+html.dtt-choice-motion .palm-select-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: #0d1138 !important;
+  background-image: none !important;
+  border: 1px solid rgba(214, 177, 106, 0.55) !important;
+  border-radius: 2px !important;
+  color: #f4f1ea !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The label shrinks before the chevron, so the chevron stays inside the field. */
+html.dtt-choice-motion .dtt-choice-face {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+html.dtt-choice-motion .dtt-select-btn::after,
+html.dtt-choice-motion .palm-select-btn::after {
+  content: "" !important;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  border-right: 1.5px solid #d6b16a !important;
+  border-bottom: 1.5px solid #d6b16a !important;
+  border-left: 0 !important;
+  border-top: 0 !important;
+  background: none !important;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+html.dtt-choice-motion .dtt-select.is-open .dtt-select-btn,
+html.dtt-choice-motion .palm-select.is-open .palm-select-btn {
+  border-color: rgba(214, 177, 106, 0.85) !important;
+  box-shadow: none !important;
+}
+
+/* The old drop-down panel stays out of the way. The expanding shell replaces it. */
+html.dtt-choice-motion .dtt-select-panel,
+html.dtt-choice-motion .palm-select-panel {
+  display: none !important;
+}
+
+html.dtt-choice-motion .dtt-native-proxy,
+html.dtt-choice-motion .dtt-select,
+html.dtt-choice-motion .palm-select,
+html.dtt-choice-motion .dtt-ymd,
+html.dtt-choice-motion .palm-ymd,
+html.dtt-choice-motion .field:has(.dtt-select),
+html.dtt-choice-motion .field:has(.palm-select),
+html.dtt-choice-motion .field:has(.dtt-native-proxy),
+html.dtt-choice-motion .bazi-panel,
+html.dtt-choice-motion .bazi-cal-date,
+html.dtt-choice-motion .bazi-time-row {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html.dtt-choice-motion .dtt-native-proxy {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+html.dtt-choice-motion .hm > .dtt-native-proxy {
+  width: auto;
+  min-width: 0;
+}
+
+html.dtt-choice-motion .dtt-native-proxy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 8px 0 12px !important;
+  font: inherit;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  box-sizing: border-box;
+}
+
+html.dtt-choice-motion select.palm-native,
+html.dtt-choice-motion .palm-ymd select,
+html.dtt-choice-motion select.dtt-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+}
+
+/* The hour-face overlay was for the native select. The proxy button shows the words. */
+html.dtt-choice-motion .field:has(.dtt-native-proxy) .shushu-hour-face {
+  display: none !important;
+}
+
+.dtt-choice-source-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.dtt-choice-expand {
+  position: fixed;
+  z-index: 80;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #f4f1ea;
+  background-color: #0d1138;
+  background-image: none;
+  border: 1px solid rgba(214, 177, 106, 0.55);
+  border-radius: 2px;
+  text-align: left;
+  box-shadow: none;
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.dtt-choice-expand.is-open {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Near the bottom of the screen the list grows upward, and the closed
+   label stays on the control at the bottom edge of the panel. */
+.dtt-choice-expand.is-up {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.dtt-choice-expand-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background-color: #0d1138;
+  background-image: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.dtt-choice-expand-spacer {
+  flex: 0 0 auto;
+  align-self: stretch;
+  background-color: #0d1138;
+}
+.dtt-choice-expand-label {
+  flex: 0 0 auto;
+  min-width: max-content;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.dtt-choice-chevron {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  margin-right: 2px;
+  border-right: 1.5px solid #d6b16a;
+  border-bottom: 1.5px solid #d6b16a;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+.dtt-choice-expand.is-open .dtt-choice-chevron {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.dtt-choice-expand-inner {
+  background-color: #0d1138;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.16s;
+}
+
+.dtt-choice-expand.is-open .dtt-choice-expand-inner {
+  opacity: 1;
+}
+
+.dtt-choice-expand.is-closing .dtt-choice-expand-inner {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.dtt-choice-expand-list {
+  max-height: 256px;
+  overflow-y: auto;
+  padding: 6px 0;
+  overscroll-behavior: contain;
+  background-color: #0d1138;
+  border-top: 1px solid rgba(214, 177, 106, 0.35);
+  box-sizing: border-box;
+}
+
+.dtt-choice-group {
+  padding: 10px 14px 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #d6b16a;
+}
+
+.dtt-choice-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: #f4f1ea;
+  font: inherit;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.dtt-choice-option:hover,
+.dtt-choice-option:focus,
+.dtt-choice-option:focus-visible {
+  outline: none;
+  background: rgba(198, 161, 91, 0.12);
+  color: #f4f1ea;
+}
+
+.dtt-choice-option.is-selected {
+  color: var(--gold, #c6a15b);
+}
+
+/* A neighbour sits on the right, so the longer words wrap inside this field
+   instead of covering that neighbour. */
+.dtt-choice-expand.is-wrap .dtt-choice-option,
+.dtt-choice-expand.is-wrap .dtt-choice-group {
+  display: block;
+  height: auto;
+  white-space: normal;
+}
+
+@media (max-width: 700px) {
+  html.dtt-choice-motion .dtt-select-btn::after,
+  html.dtt-choice-motion .palm-select-btn::after {
+    margin-left: 2px;
+  }
+  html.dtt-choice-motion .dtt-native-proxy-btn {
+    padding: 0 2px 0 6px !important;
+  }
+  html.dtt-choice-motion body.bazi-template .bazi-panel {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+/* Palmistry's month column is the narrow one that clips September.
+   Keep year and day at their present width and give the freed gap to the month. */
+@media (max-width: 560px) {
+  html.dtt-choice-motion .palm-ymd {
+    gap: 4px !important;
+    grid-template-columns: 84px minmax(0, 1fr) 84px !important;
+  }
+  html.dtt-choice-motion .palm-ymd .palm-select-btn {
+    padding-left: 5px !important;
+    padding-right: 4px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dtt-choice-expand,
+  .dtt-choice-expand-inner {
+    transition: none;
+  }
+}
