@@ -11,7 +11,7 @@
   if (document.body.classList.contains("sanctum-template")) return;
   if (document.getElementById("hc")) return;
 
-  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217g";
+  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217h";
   var openState = null;
   var started = false;
 
@@ -219,6 +219,31 @@
     return rect.width || 0;
   }
 
+  function stringWidth(text, font) {
+    var probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;";
+    if (font) probe.style.font = font;
+    probe.textContent = text;
+    document.body.appendChild(probe);
+    var width = probe.getBoundingClientRect().width || 0;
+    probe.parentNode.removeChild(probe);
+    return width;
+  }
+
+  function nextFieldLeft(btn, from) {
+    var best = null;
+    var all = document.querySelectorAll(".dtt-select-btn, .palm-select-btn");
+    Array.prototype.forEach.call(all, function (other) {
+      if (other === btn) return;
+      var r = other.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      var sameRow = r.bottom > from.top + 4 && r.top < from.bottom - 4;
+      if (!sameRow || r.left <= from.left + 4) return;
+      if (best == null || r.left < best) best = r.left;
+    });
+    return best;
+  }
+
   function targetBox(from, neededWidth, neededHeight) {
     var vh = window.innerHeight;
     var viewRight = window.innerWidth - 12;
@@ -329,15 +354,43 @@
       textNeed = Math.max(textNeed, textWidth(line));
     });
     /* Stay on this field when the words fit in it. If they do not, grow to
-       the right by only the extra pixels, and keep the left edge put. */
+       the right by only the extra pixels, and keep the left edge put.
+       Never grow onto the next field. Wrap those words inside this field. */
     var face = btn.querySelector(".dtt-choice-face");
     var inner = face ? face.clientWidth : Math.max(0, from.width - 28);
     var widest = textNeed <= inner + 1 ? from.width : Math.ceil(from.width + (textNeed - inner));
-    var side = Math.min(14, Math.max(4, Math.floor((widest - textNeed) / 2)));
-    Array.prototype.forEach.call(panel.querySelectorAll(".dtt-choice-option, .dtt-choice-group"), function (line) {
-      line.style.paddingLeft = side + "px";
-      line.style.paddingRight = side + "px";
-    });
+    var nextLeft = nextFieldLeft(btn, from);
+    var wrap = widest > from.width + 0.5 && nextLeft != null && from.left + widest > nextLeft - 1;
+    if (wrap) widest = from.width;
+    var lines = panel.querySelectorAll(".dtt-choice-option, .dtt-choice-group");
+    if (wrap) {
+      panel.classList.add("is-wrap");
+      labelEl.style.flex = "1 1 auto";
+      labelEl.style.minWidth = "0";
+      labelEl.style.overflow = "hidden";
+      var budget = widest - 16;
+      Array.prototype.forEach.call(lines, function (line) {
+        var text = line.textContent;
+        var wide = stringWidth(text, btnCs.font);
+        var cut = text.indexOf("（");
+        line.style.paddingLeft = "8px";
+        line.style.paddingRight = "8px";
+        line.style.whiteSpace = "normal";
+        /* Only the names that do not fit break, and they break before the time range. */
+        if (cut > 0 && wide > budget) {
+          line.textContent = "";
+          line.appendChild(document.createTextNode(text.slice(0, cut)));
+          line.appendChild(document.createElement("br"));
+          line.appendChild(document.createTextNode(text.slice(cut)));
+        }
+      });
+    } else {
+      var side = Math.min(14, Math.max(4, Math.floor((widest - textNeed) / 2)));
+      Array.prototype.forEach.call(lines, function (line) {
+        line.style.paddingLeft = side + "px";
+        line.style.paddingRight = side + "px";
+      });
+    }
 
     panel.style.width = Math.max(from.width, widest) + "px";
     panel.style.height = "auto";
