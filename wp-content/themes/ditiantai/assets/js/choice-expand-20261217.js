@@ -11,7 +11,7 @@
   if (document.body.classList.contains("sanctum-template")) return;
   if (document.getElementById("hc")) return;
 
-  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217f";
+  var STYLE = "/k8q27f3c9a2e6b/wp-content/themes/ditiantai/assets/css/choice-expand-20261217.css?ver=20261217g";
   var openState = null;
   var started = false;
 
@@ -219,78 +219,14 @@
     return rect.width || 0;
   }
 
-  function cardLimits(btn) {
-    var card = btn.closest(".panel, .bazi-panel, .palm-box, .outline-panel, .strand-controls, .strand-app");
-    if (!card) return null;
-    var r = card.getBoundingClientRect();
-    var cs = window.getComputedStyle(card);
-    var padL = parseFloat(cs.paddingLeft) || 0;
-    var padR = parseFloat(cs.paddingRight) || 0;
-    return { left: r.left + padL, right: r.right - padR };
-  }
-
-  function rowSiblings(btn, from) {
-    var all = document.querySelectorAll(".dtt-select-btn, .palm-select-btn");
-    var out = [];
-    Array.prototype.forEach.call(all, function (other) {
-      if (other === btn) return;
-      var r = other.getBoundingClientRect();
-      if (r.width < 2 || r.height < 2) return;
-      var sameRow = r.bottom > from.top + 4 && r.top < from.bottom - 4;
-      if (sameRow) out.push({ left: r.left, right: r.right });
-    });
-    return out;
-  }
-
-  function targetBox(from, neededWidth, neededHeight, btn) {
-    var vw = window.innerWidth;
+  function targetBox(from, neededWidth, neededHeight) {
     var vh = window.innerHeight;
-    var viewLeft = 12;
-    var viewRight = vw - 12;
-    var card = cardLimits(btn);
-    var boundLeft = card ? Math.max(viewLeft, card.left) : viewLeft;
-    var boundRight = card ? Math.min(viewRight, card.right) : viewRight;
-
-    var width = Math.max(from.width, neededWidth);
-    var room = Math.max(from.width, boundRight - boundLeft);
-    if (width > room) {
-      if (neededWidth <= room) width = room;
-      else width = Math.min(Math.max(from.width, neededWidth), viewRight - viewLeft);
-    }
-
+    var viewRight = window.innerWidth - 12;
+    /* The left edge stays on this field. Extra width, when the words do not
+       fit, grows to the right only and never onto the previous field. */
     var left = from.left;
-    if (left + width > boundRight) left = boundRight - width;
-    if (left < boundLeft) left = boundLeft;
-    if (left > from.left) left = from.left;
-    if (left + width < from.right) width = from.right - left;
-    if (left + width > viewRight) {
-      left = Math.max(viewLeft, viewRight - width);
-    }
-    if (left < viewLeft) left = viewLeft;
-
-    /* Cover a same-row control completely, or not at all, so no border or
-       chevron is left sticking out beside the panel. */
-    var sibs = rowSiblings(btn, from);
-    var guard = 0;
-    var grew = true;
-    while (grew && guard < 8) {
-      grew = false;
-      guard += 1;
-      sibs.forEach(function (s) {
-        var overlaps = s.right > left + 1 && s.left < left + width - 1;
-        var covered = s.left >= left - 1 && s.right <= left + width + 1;
-        if (!overlaps || covered) return;
-        var nextLeft = Math.min(left, s.left, from.left);
-        var nextRight = Math.max(left + width, s.right, from.right);
-        if (nextRight - nextLeft > viewRight - viewLeft) return;
-        if (nextLeft < left - 0.5 || nextRight > left + width + 0.5) {
-          left = nextLeft;
-          width = nextRight - left;
-          grew = true;
-        }
-      });
-    }
-
+    var width = Math.max(from.width, neededWidth);
+    if (left + width > viewRight) width = Math.max(from.width, viewRight - left);
     var top = from.top;
     var below = Math.max(0, vh - from.bottom - 8);
     var height = Math.min(neededHeight, from.height + below);
@@ -387,18 +323,27 @@
     place(panel, { left: from.left, top: from.top, width: from.width, height: from.height }, radius);
     void panel.offsetWidth;
 
+    head.style.padding = btnCs.padding;
     var textNeed = textWidth(labelEl);
     Array.prototype.forEach.call(panel.querySelectorAll(".dtt-choice-option, .dtt-choice-group"), function (line) {
       textNeed = Math.max(textNeed, textWidth(line));
     });
-    /* Label, padding, gap, and chevron. The last character must clear the chevron. */
-    var widest = Math.ceil(textNeed + 48);
+    /* Stay on this field when the words fit in it. If they do not, grow to
+       the right by only the extra pixels, and keep the left edge put. */
+    var face = btn.querySelector(".dtt-choice-face");
+    var inner = face ? face.clientWidth : Math.max(0, from.width - 28);
+    var widest = textNeed <= inner + 1 ? from.width : Math.ceil(from.width + (textNeed - inner));
+    var side = Math.min(14, Math.max(4, Math.floor((widest - textNeed) / 2)));
+    Array.prototype.forEach.call(panel.querySelectorAll(".dtt-choice-option, .dtt-choice-group"), function (line) {
+      line.style.paddingLeft = side + "px";
+      line.style.paddingRight = side + "px";
+    });
 
     panel.style.width = Math.max(from.width, widest) + "px";
     panel.style.height = "auto";
     list.style.maxHeight = "256px";
     var contentH = panel.offsetHeight;
-    var toPreview = targetBox(from, widest, contentH, btn);
+    var toPreview = targetBox(from, widest, contentH);
     if (toPreview.height + 1 < contentH) {
       var headH = head.offsetHeight || from.height;
       list.style.maxHeight = Math.max(44, toPreview.height - headH - 4) + "px";
@@ -416,7 +361,7 @@
     btn.setAttribute("aria-expanded", "true");
     openState = { panel: panel, source: btn, radius: radius, closing: false, options: optionButtons };
 
-    var to = targetBox(from, widest, contentH, btn);
+    var to = targetBox(from, widest, contentH);
     head.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -424,20 +369,7 @@
     });
 
     var go = function () {
-      /* Solid spacer covers anything to the left of this field. The label stays on the field. */
-      var inset = Math.max(0, from.left - to.left);
-      var labelW = textWidth(labelEl);
-      var need = inset + labelW + 56;
-      var limit = window.innerWidth - 12;
-      var card = cardLimits(btn);
-      if (card) limit = Math.min(limit, card.right);
-      if (to.width < need && to.left + need <= limit) to.width = need;
-      if (card && to.left + to.width > card.right && card.right - to.left >= from.width) {
-        var fitted = card.right - to.left;
-        panel.style.width = fitted + "px";
-        if (labelEl.scrollWidth <= labelEl.clientWidth + 1) to.width = fitted;
-      }
-      spacer.style.width = inset + "px";
+      spacer.style.width = "0px";
       place(panel, to, radius);
       panel.classList.add("is-open");
     };
