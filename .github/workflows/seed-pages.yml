@@ -58,6 +58,11 @@ jobs:
           test -d "/tmp/site/六爻手機調試頁"
           test -d /tmp/site/liuyao
           test -f /tmp/site/wp-content/themes/ditiantai/assets/css/shared.css
+      - name: Apply Still Court pages and assets
+        run: |
+          set -euo pipefail
+          cp -a "$GITHUB_WORKSPACE/still-court-overlay/." /tmp/site/
+
       - name: Enable Pages with Actions as source
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

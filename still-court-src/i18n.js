@@ -1,0 +1,22 @@
+const messages={
+ '返回首页':['返回首頁','Back to home'],'清心庭':['清心庭','Still Court'],'山庭':['山庭','Courtyard'],'房间':['房間','Room'],'声音关':['聲音關','Sound off'],'声音开':['聲音開','Sound on'],'设置':['設定','Settings'],'语言':['語言','Language'],'开始诵读':['開始誦讀','Start recitation'],'停止诵读':['停止誦讀','Stop recitation'],
+ '合掌':['合掌','Palms'],'礼拜':['禮拜','Bow'],'木鱼':['木魚','Woodfish'],'念珠':['念珠','Beads'],'焚香':['焚香','Incense'],'点香':['點香','Light incense'],'收香':['收香','Extinguish incense'],
+ '自动播放':['自動播放','Auto play'],'暂停':['暫停','Pause'],'收起':['收起','Close'],'轻点木鱼敲击':['輕點木魚敲擊','Tap the woodfish to strike'],'第':['第','Round'],'圈':['圈',''],'山庭地图':['山庭地圖','Courtyard map'],'选择地点前往':['選擇地點前往','Choose a destination'],
+ '石径 · 起点':['石徑 · 起點','Stone path · Start'],'清心堂 · 阶前':['清心堂 · 階前','Hall · Steps'],'西侧松庭':['西側松庭','West pine garden'],'东侧松庭':['東側松庭','East pine garden'],
+ '房间 ▾':['房間 ▾','Room ▾'],'当前房间 · 清心庭 1':['目前房間 · 清心庭 1','Current room · Still Court 1'],'此预览为单人模式，暂未连接多人服务。':['此預覽為單人模式，暫未連接多人服務。','This preview is single-player. Multiplayer is not connected.'],'返回起点':['返回起點','Return to start'],
+ '声音与场景':['聲音與場景','Sound & scene'],'音量':['音量','Volume'],'复位镜头':['復位鏡頭','Reset camera'],'焚香开关':['焚香開關','Toggle incense'],'鸣钟':['鳴鐘','Ring bell'],'关闭':['關閉','Close'],'正在点亮山庭…':['正在點亮山庭…','Preparing the courtyard…'],
+ '礼拜 · 缓缓行礼':['禮拜 · 緩緩行禮','Bow · Slowly and calmly'],'合掌静心':['合掌靜心','Palms together · Be still'],'合掌已收起':['合掌已收起','Hands lowered'],'香烟渐起':['香煙漸起','Incense is burning'],'香已收起':['香已熄滅','Incense extinguished'],'钟声回荡':['鐘聲迴盪','The bell resonates'],'缓步前行':['緩步前行','Walking slowly'],
+ '声音暂不可用':['聲音暫不可用','Sound unavailable'],'此浏览器不支持语音诵读':['此瀏覽器不支援語音誦讀','Speech is not supported'],'浏览器无法播放语音诵读':['瀏覽器無法播放語音誦讀','Speech playback unavailable'],'点击敲击木鱼':['點擊敲擊木魚','Tap to strike the woodfish'],'滑动或点击转动念珠':['滑動或點擊轉動念珠','Swipe or tap the beads'],
+ '可旋转的三维山庭':['可旋轉的三維山庭','Rotatable 3D courtyard'],'仪式互动':['儀式互動','Ritual interaction'],'此浏览器未启用 WebGL，请使用新版 Chrome 或 Safari。':['此瀏覽器未啟用 WebGL，請使用新版 Chrome 或 Safari。','WebGL is unavailable. Please use a recent Chrome or Safari.']
+};
+let locale='zh-Hant';
+try{let requested=document.documentElement.dataset.courtLanguage||new URLSearchParams(location.search).get('lang'),saved=localStorage.getItem('still-court-language');locale=requested==='en'||requested==='zh-Hant'?requested:(saved==='en'||saved==='zh-Hant'?saved:(navigator.language.toLowerCase().startsWith('en')?'en':'zh-Hant'))}catch{}
+export function t(key){return messages[key]?.[locale==='en'?1:0]??key}
+export function language(){return locale}
+export function applyLanguage(){
+ document.documentElement.lang=locale;
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+ document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+ document.title=locale==='en'?'Still Court · Guanxiang':'清心庭 · 觀象';
+}
+export function setLanguage(value){locale=value==='en'?'en':'zh-Hant';try{localStorage.setItem('still-court-language',locale)}catch{}applyLanguage();window.dispatchEvent(new Event('court-language-change'))}
