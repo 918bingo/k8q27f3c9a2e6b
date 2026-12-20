@@ -1,4 +1,11 @@
 const messages={
+ '庭院':['庭院','Courtyard'],'殿堂':['殿堂','Hall'],'庭院 · 寺前':['庭院 · 寺前','Courtyard · Hall entrance'],'秋林 · 石径':['秋林 · 石徑','Autumn grove · Path'],'山门 · 门外':['山門 · 門外','Mountain gate · Outside'],
+
+ '佛壇':['佛壇','Altar'],'坐垫':['坐墊','Cushion'],'多人房间需要独立运行的房间服务。':['多人房間需要獨立運行的房間服務。','Multiplayer requires a separately running room server.'],
+ '房间编号':['房間編號','Room number'],'房间服务地址':['房間服務地址','Room server URL'],'连接房间':['連接房間','Connect'],'断开连接':['中斷連接','Disconnect'],
+ '尚未连接':['尚未連接','Disconnected'],'连接中':['連接中','Connecting'],'已连接':['已連接','Connected'],'连接失败':['連接失敗','Connection failed'],'请输入有效的房间地址':['請輸入有效的房間地址','Enter a valid room URL'],'房间已满':['房間已滿','Room full'],
+ '画面质量':['畫面品質','Graphics quality'],'自动':['自動','Auto'],'省电':['省電','Battery saver'],'高清':['高清','High'],'图形已暂停，请重新载入':['圖形已暫停，請重新載入','Graphics paused. Please reload.'],'重新载入':['重新載入','Reload'],
+
  '起身':['起身','Stand up'],
  '跟随人物':['跟隨人物','Follow character'],'人物近景':['人物近景','Character close-up'],
  '连续':['連續','Repeat'],'停止':['停止','Stop'],'礼拜完成':['禮拜完成','Bow complete'],'前往坐垫':['前往坐墊','Moving to cushion'],

@@ -1,7 +1,15 @@
 {
   "name": "still-court",
   "private": true,
-  "scripts": {"build": "esbuild court.js --bundle --minify --outfile=court.bundle.js"},
-  "dependencies": {"three": "^0.183.0"},
-  "devDependencies": {"esbuild": "^0.28.2"}
+  "scripts": {
+    "build": "esbuild court.js --bundle --minify --outfile=court.bundle.js",
+    "start": "node room-server.mjs"
+  },
+  "dependencies": {
+    "three": "^0.183.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }
