@@ -13,8 +13,17 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.15:1.7));renderer.shad
 const scene=new T.Scene();scene.background=new T.Color(0x637982);scene.fog=new T.FogExp2(0x637982,.008);
 const camera=new T.PerspectiveCamera(43,1,.1,180);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.2;controls.minDistance=2.3;controls.maxDistance=14;controls.enablePan=true;controls.screenSpacePanning=false;
-function reset(){camera.position.set(.35,2.65,7.8);controls.target.set(0,1.65,-4.8);controls.update()}
-reset();
+let cameraFlight=null,following=false,closeView=false;
+function flyTo(pos,target){cameraFlight={pos:new T.Vector3(...pos),target:new T.Vector3(...target)}}
+function reset(){following=false;closeView=false;flyTo([.35,2.65,7.8],[0,1.65,-4.8])}
+controls.addEventListener('start',()=>{cameraFlight=null;following=false;closeView=false});
+function cameraMode(mode){
+ following=mode==='follow';closeView=mode==='close';
+ if(closeView){let p=avatar.position;flyTo([p.x+.35,1.65,p.z+2.6],[p.x,1.32,p.z])}
+ else if(following){let p=avatar.position;flyTo([p.x+2,2.5,p.z+5],[p.x,1.2,p.z-1])}
+ else reset()
+}
+camera.position.set(.35,2.65,7.8);controls.target.set(0,1.65,-4.8);controls.update();
 scene.add(new T.HemisphereLight(0xffdfb2,0x745749,1.6));
 const sun=new T.DirectionalLight(0xffdb9f,1.65);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 let seed=42;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -48,26 +57,32 @@ for(let [material,geometries] of batches){
 }
 // Rounded, stylised novice. Facial features are sculpted meshes.
 const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,1.4);avatar.rotation.y=0;
-const torso=new T.Group();avatar.add(torso);
+const torsoPivot=new T.Group();avatar.add(torsoPivot);torsoPivot.position.y=.62;
+const torso=new T.Group();torsoPivot.add(torso);torso.position.y=-.62;
 function smooth(x,y,z,a,b,c,col,p=torso){
  let o=mesh(new T.SphereGeometry(1,24,16),col,x,y,z,p);o.scale.set(a,b,c);return o
 }
 function stroke(pts,r,col,p=torso){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),16,r,6,false),col,0,0,0,p)}
-const skin=0xd29564, blush=0xbb7957, eye=0x563222, cloth=0x9caeaa, seam=0x788f8d, sash=0xd4a63e;
+const skin=0xd29564,blush=0xbb7957,eye=0x563222,cloth=0x9caeaa,sash=0xd4a63e;
 let robePts=[[.34,.38],[.37,.47],[.31,.73],[.27,.99],[.22,1.13],[.13,1.17]].map(([x,y])=>new T.Vector2(x,y));
 let robe=mesh(new T.LatheGeometry(robePts,24),cloth,0,0,0,torso);robe.scale.z=.76;
-smooth(0,1.11,0,.19,.12,.16,cloth);
-smooth(0,1.23,0,.105,.15,.1,skin);
-smooth(0,1.49,.015,.27,.29,.25,skin);
+smooth(0,1.11,0,.19,.12,.16,cloth);smooth(0,1.23,0,.105,.15,.1,skin);
+const head=new T.Group();torso.add(head);head.position.y=1.24;
+const face=new T.Group();head.add(face);face.position.y=-1.24;
+smooth(0,1.49,.015,.27,.29,.25,skin,face);
+const eyes=[];
 for(let s of [-1,1]){
- smooth(s*.267,1.47,.005,.064,.094,.055,skin);
- smooth(s*.18,1.43,.198,.065,.034,.035,blush);
- stroke([[s*.06,1.5,.253],[s*.115,1.48,.248],[s*.17,1.5,.222]],.012,eye);
- stroke([[s*.065,1.57,.247],[s*.12,1.59,.237],[s*.17,1.57,.216]],.009,eye);
+ smooth(s*.267,1.47,.005,.064,.094,.055,skin,face);
+ smooth(s*.18,1.43,.198,.065,.034,.035,blush,face);
+ let lid=new T.Group();face.add(lid);lid.position.set(s*.115,1.50,.249);eyes.push(lid);
+ smooth(0,0,0,.039,.025,.015,eye,lid);
+ smooth(-.008,.008,.012,.008,.008,.005,0xffe5c3,lid);
+ stroke([[s*.075,1.495,.255],[s*.115,1.486,.255],[s*.155,1.498,.24]],.006,eye,face);
+ stroke([[s*.065,1.57,.247],[s*.12,1.59,.237],[s*.17,1.57,.216]],.009,eye,face);
 }
-smooth(0,1.45,.264,.032,.04,.033,skin);
-stroke([[-.073,1.393,.243],[0,1.373,.253],[.073,1.393,.243]],.009,eye);
-// A diagonal saffron robe panel, curved to the chest.
+smooth(0,1.45,.264,.032,.04,.033,skin,face);
+const smile=new T.Group();face.add(smile);smile.position.set(0,1.383,.25);
+stroke([[-.073,.01,-.007],[0,-.01,.003],[.073,.01,-.007]],.009,eye,smile);
 function sashPanel(back){
  let pos=[],idx=[];
  for(let j=0;j<=14;j++){
@@ -82,18 +97,33 @@ function sashPanel(back){
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();mesh(g,sash,0,0,0,torso,{side:T.DoubleSide})
 }
 sashPanel(false);sashPanel(true);
+const legs=[],arms=[];
 for(let s of [-1,1]){
- smooth(s*.145,.28,0,.12,.24,.13,cloth,avatar);
- smooth(s*.145,.105,.06,.125,.1,.2,0xc3b69b,avatar)
+ let hip=new T.Group();avatar.add(hip);hip.position.set(s*.145,.55,0);
+ smooth(0,-.18,0,.12,.24,.13,cloth,hip);
+ let knee=new T.Group();hip.add(knee);knee.position.y=-.29;
+ smooth(0,-.13,0,.105,.19,.11,cloth,knee);
+ smooth(0,-.17,.06,.125,.1,.2,0xc3b69b,knee);
+ legs.push({hip,knee,s});
+ let upper=new T.Group();torso.add(upper);upper.position.set(s*.215,1.06,0);
+ smooth(0,-.14,0,.105,.21,.115,cloth,upper);
+ let fore=new T.Group();upper.add(fore);fore.position.y=-.27;
+ smooth(0,-.12,0,.088,.17,.095,cloth,fore);
+ smooth(0,-.265,0,.063,.093,.06,skin,fore);
+ arms.push({upper,fore,s});
 }
-const arms=[];
-for(let s of [-1,1]){
- let pivot=new T.Group();torso.add(pivot);pivot.position.set(s*.215,1.06,0);pivot.userData.side=s;arms.push(pivot);
- smooth(s*.025,-.13,.01,.115,.23,.13,cloth,pivot);
- let fore=smooth(s*.005,-.29,.12,.1,.17,.11,cloth,pivot);fore.rotation.x=-.65;
- smooth(-s*.055,-.3,.25,.07,.095,.07,skin,pivot)
+// Two-bone inverse kinematics keeps the palms together in front of the chest.
+const downAxis=new T.Vector3(0,-1,0);
+function armPose(arm,hand){
+ let {upper,fore,s}=arm,origin=upper.position.clone(),dir=hand.clone().sub(origin);
+ let d=Math.min(.534,Math.max(.03,dir.length()));dir.normalize();
+ let pole=new T.Vector3(s*.7,-.2,-.5);pole.addScaledVector(dir,-pole.dot(dir)).normalize();
+ let l1=.27,l2=.265,along=(l1*l1-l2*l2+d*d)/(2*d);
+ let elbow=origin.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
+ let upperDir=elbow.clone().sub(origin).normalize(),lowerDir=origin.clone().addScaledVector(dir,d).sub(elbow).normalize();
+ upper.quaternion.setFromUnitVectors(downAxis,upperDir);
+ fore.quaternion.copy(upper.quaternion).invert().multiply(new T.Quaternion().setFromUnitVectors(downAxis,lowerDir));
 }
-let ring=new T.Group();torso.add(ring);ring.visible=false;
 // Incense brazier
 const incense=new T.Group();scene.add(incense);incense.position.set(0,.65,-4.95);
 mesh(new T.CylinderGeometry(.53,.6,.12,20),0x715332,0,.06,0,incense);
@@ -103,7 +133,9 @@ mesh(new T.TorusGeometry(.46,.045,8,24),trim,0,.52,0,incense).rotation.x=Math.PI
 for(let x of [-.1,0,.1])rod([x,.5,0],[x,.95+(.1-Math.abs(x))*.8,0],.013,.01,wood,incense);
 let smoke=[];
 for(let i=0;i<18;i++){let o=new T.Mesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:0xf5e8ce,transparent:true,opacity:0,depthWrite:false}));incense.add(o);smoke.push(o)}
-let incenseOn=false,beadsOn=false,bowStart=-100,steps=0,goal=null,clock=new T.Clock();
+let bowStart=-100,goal=null,seatTarget=null,seatAmount=0,bowAmount=0,walkPhase=0,clock=new T.Clock();
+const clamp=x=>Math.max(0,Math.min(1,x)),smoothstep=x=>{x=clamp(x);return x*x*(3-2*x)};
+let blinkAt=2.8,blinkStart=-10;
 function translateNotice(key){return t(key)}
 let noticeTimer;function notify(t){let n=document.querySelector('#notice');n.textContent=translateNotice(t);n.classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.classList.remove('show'),2200)}
 let audio=null,soundOn=false,noise=null;
@@ -111,26 +143,66 @@ function tone(f,d){if(!soundOn)return;let o=audio.createOscillator(),g=audio.cre
 document.querySelector('#sound').onclick=async function(){try{audio??=new AudioContext();await audio.resume();soundOn=!soundOn;if(soundOn){let b=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),a=b.getChannelData(0),last=0;for(let i=0;i<a.length;i++){last=(last+.025*(Math.random()*2-1))/1.025;a[i]=last*2}noise=audio.createBufferSource();noise.buffer=b;noise.loop=true;let f=audio.createBiquadFilter(),g=audio.createGain();f.type='lowpass';f.frequency.value=650;g.gain.value=.1;noise.connect(f).connect(g).connect(audio.destination);noise.start();tone(440,.7)}else noise?.stop();this.textContent=t(soundOn?'声音开':'声音关');this.setAttribute('aria-pressed',soundOn)}catch{notify(t('声音暂不可用'))}};
 let volume=1;
 const rituals=initRituals({
- notify, tone:(f,d)=>tone(f,d), bow:()=>{bowStart=clock.elapsedTime;tone(330,1)},
- clasp:on=>{ring.visible=false;torso.rotation.z=0;avatar.userData.clasp=on},
+ notify, tone:(f,d)=>tone(f,d), bow:()=>{seatTarget=null;bowStart=clock.elapsedTime;tone(330,1)}, 
+ stopBow:()=>{bowStart=-100}, bowTime:()=>clock.elapsedTime-bowStart,
+ sit:()=>{seatTarget={x:avatar.position.x,z:avatar.position.z};goal=null},
+ stand:()=>{seatTarget=null},
+ clasp:on=>{avatar.userData.clasp=on},
  setVolume:v=>{volume=v},
- mapMove:(x,z)=>{goal=null;avatar.position.set(x,.06,z);avatar.rotation.y=0;camera.position.set(x+.35,2.65,z+6.4);controls.target.set(x,1.65,z-3.8);controls.update()},
- reset
+ mapMove:(x,z,sit=false)=>{goal=null;seatTarget=sit?{x,z}:null;avatar.position.set(x,.06,z);avatar.rotation.y=0;following=false;closeView=false;flyTo([x+.35,2.65,z+6.4],[x,1.65,z-3.8])},
+ reset,cameraMode
 });
 const ray=new T.Raycaster(), ground=new T.Plane(new T.Vector3(0,1,0),0),ptr=new T.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,time:performance.now()}});
 renderer.domElement.addEventListener('pointerup',e=>{if(!e.isPrimary||!down)return;let d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||performance.now()-d.time>500)return;
-ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<8&&p.z>-8&&p.z<10){goal=p;goal.y=.06;notify(t('缓步前行'))}});
+ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<8&&p.z>-8&&p.z<10){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+let isSeat=Math.abs(sx)<=6&&sz>=-5.71&&sz<=6.71&&Math.hypot(p.x-sx,p.z-sz)<.7;
+seatTarget=isSeat?{x:sx,z:sz}:null;goal=isSeat?new T.Vector3(sx,.06,sz):p;goal.y=.06;notify(t(isSeat?'前往坐垫':'缓步前行'))}});
 function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 addEventListener('resize',resize);resize();
 let lastFrame=0,lastShadow=0;
 function frame(stamp=0){requestAnimationFrame(frame);
 if(mobile&&stamp-lastFrame<32)return;
 lastFrame=stamp;let dt=Math.min(.08,clock.getDelta()),t=clock.elapsedTime;
-if((goal||t-bowStart<1.6||arms.some(a=>Math.abs(a.rotation.z-(rituals.claspActive()?0:a.userData.side*.18))>.02))&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
-if(goal){let v=goal.clone().sub(avatar.position);if(v.length()<.12)goal=null;else{v.normalize();avatar.position.addScaledVector(v,Math.min(dt*2.4,goal.distanceTo(avatar.position)));avatar.rotation.y=Math.atan2(v.x,v.z)}}
-for(let arm of arms){let target=rituals.claspActive()?0:arm.userData.side*.18;arm.rotation.z+=(target-arm.rotation.z)*Math.min(1,dt*7)}
-let b=t-bowStart;torso.rotation.x=b<1.5?Math.sin(Math.PI*b/1.5)*.95:0;
+if((goal||t-bowStart<3.1||Math.abs(seatAmount-(seatTarget&&!goal?1:0))>.001)&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
+if(goal){let v=goal.clone().sub(avatar.position);if(v.length()<.12)goal=null;else{v.normalize();avatar.position.addScaledVector(v,Math.min(dt*2.4,goal.distanceTo(avatar.position)));avatar.rotation.y=Math.atan2(v.x,v.z);walkPhase+=dt*9}}
+seatAmount+=((seatTarget&&!goal?1:0)-seatAmount)*Math.min(1,dt*5);
+let b=t-bowStart;
+let bowPose=b>=0&&b<3? (b<.9?smoothstep(b/.9):b<1.7?1:1-smoothstep((b-1.7)/1.3)):0;
+bowAmount+=(bowPose-bowAmount)*Math.min(1,dt*15);
+torsoPivot.position.y=.62-seatAmount*.34-bowAmount*.14;
+torsoPivot.rotation.x=bowAmount*.98+seatAmount*.07;
+head.rotation.x=bowAmount*.18;
+head.rotation.y=goal?0:Math.sin(t*.42)*.045;
+if(t>blinkAt){blinkStart=t;blinkAt=t+2.6+rand()*3}
+let blink=Math.max(.035,Math.min(1,Math.abs(t-blinkStart)/.12));
+for(let eye of eyes)eye.scale.y=blink*(1-bowAmount*.28);
+smile.scale.y=1+bowAmount*.65;smile.scale.x=1+bowAmount*.08;
+for(let {hip,knee,s} of legs){
+ hip.position.y=.55-seatAmount*.34-bowAmount*.14;
+ hip.rotation.x=-seatAmount*.95-bowAmount*.55+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
+ knee.rotation.x=seatAmount*2.35+bowAmount*1.05+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
+}
+let claspAmount=rituals.claspActive()||bowAmount>.02;
+for(let arm of arms){
+ let s=arm.s,hold=claspAmount?1:0;
+ let rest=new T.Vector3(s*.29,.58,.18),prayer=new T.Vector3(s*.032,1.02,.39);
+ arm.hand??=rest.clone();
+ arm.hand.lerp(hold?prayer:rest,Math.min(1,dt*7));
+ armPose(arm,arm.hand);
+}
+rituals.update(b);rituals.seated(!!seatTarget&&!goal);
 for(let i=0;i<smoke.length;i++){let q=(t*.17+i/smoke.length)%1,o=smoke[i];o.position.set(Math.sin(q*8+t)*q*.25,.98+q*1.8,Math.cos(q*7+t)*q*.17);o.scale.setScalar(.035+q*.17);o.material.opacity=rituals.incenseActive()?Math.sin(q*Math.PI)*.19:0}
-controls.autoRotate=rituals.woodActive()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,-9.2,9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,5.75);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,10.8);renderer.render(scene,camera)}
+if(cameraFlight){
+ let k=1-Math.exp(-dt*5);
+ camera.position.lerp(cameraFlight.pos,k);controls.target.lerp(cameraFlight.target,k);
+ if(camera.position.distanceTo(cameraFlight.pos)<.015&&controls.target.distanceTo(cameraFlight.target)<.015){camera.position.copy(cameraFlight.pos);controls.target.copy(cameraFlight.target);cameraFlight=null}
+ }else if(following&&goal){
+ let desired=avatar.position.clone().add(new T.Vector3(0,1.2,-1));
+ let delta=desired.sub(controls.target).multiplyScalar(Math.min(1,dt*3));
+ controls.target.add(delta);camera.position.add(delta);
+ }else if(closeView){
+ let desired=avatar.position.clone().add(new T.Vector3(0,1.32,0));controls.target.lerp(desired,Math.min(1,dt*3));
+ }
+ controls.autoRotate=rituals.woodActive()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,-9.2,9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,5.75);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,10.8);renderer.render(scene,camera)}
 frame();load.hidden=true;

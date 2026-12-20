@@ -1,4 +1,8 @@
 const messages={
+ '起身':['起身','Stand up'],
+ '跟随人物':['跟隨人物','Follow character'],'人物近景':['人物近景','Character close-up'],
+ '连续':['連續','Repeat'],'停止':['停止','Stop'],'礼拜完成':['禮拜完成','Bow complete'],'前往坐垫':['前往坐墊','Moving to cushion'],
+
  '返回首页':['返回首頁','Back to home'],'清心庭':['清心庭','Still Court'],'山庭':['山庭','Courtyard'],'房间':['房間','Room'],'声音关':['聲音關','Sound off'],'声音开':['聲音開','Sound on'],'设置':['設定','Settings'],'语言':['語言','Language'],'开始诵读':['開始誦讀','Start recitation'],'停止诵读':['停止誦讀','Stop recitation'],
  '合掌':['合掌','Palms'],'礼拜':['禮拜','Bow'],'木鱼':['木魚','Woodfish'],'念珠':['念珠','Beads'],'焚香':['焚香','Incense'],'点香':['點香','Light incense'],'收香':['收香','Extinguish incense'],
  '自动播放':['自動播放','Auto play'],'暂停':['暫停','Pause'],'收起':['收起','Close'],'轻点木鱼敲击':['輕點木魚敲擊','Tap the woodfish to strike'],'第':['第','Round'],'圈':['圈',''],'山庭地图':['山庭地圖','Courtyard map'],'选择地点前往':['選擇地點前往','Choose a destination'],

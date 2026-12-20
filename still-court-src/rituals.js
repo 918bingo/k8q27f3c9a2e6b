@@ -2,6 +2,40 @@ import {t,language,setLanguage,applyLanguage} from './i18n.js';
 export function initRituals(api){
  applyLanguage();
  const $=s=>document.querySelector(s), layer=$('#ritual-layer'),art=$('#ritual-art'),count=$('#ritual-count'),auto=$('#ritual-auto'),world=$('#world'),dialog=$('#utility');
+ // Shared translucent surfaces, including native dialogs on mobile Safari.
+ const style=document.createElement('style');style.textContent=`
+ .glass,.actions,dialog,.bow-panel{background:linear-gradient(145deg,rgba(69,86,75,.73),rgba(29,45,38,.66));border:1px solid rgba(240,222,184,.38);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 #ffffff25,0 5px 22px #101c1824}
+ dialog::backdrop{background:#14231b66;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+ .bow-panel{position:fixed;top:105px;right:max(16px,env(safe-area-inset-right));z-index:2;border-radius:18px;padding:12px 15px;width:min(270px,85vw);font-size:13px}
+ .bow-panel[hidden]{display:none}.bow-panel .row{display:flex;gap:7px;align-items:center;justify-content:space-between;margin-top:8px}
+ .bow-panel progress{width:100%;height:6px;accent-color:#e5bf79}.bow-panel button{padding:6px 12px}
+ @media(max-width:650px){.bow-panel{top:105px}}
+ `;document.head.appendChild(style);
+ const panel=document.createElement('section');panel.className='bow-panel';panel.hidden=true;
+ panel.innerHTML='<div class="bow-status" aria-live="polite"></div><progress max="1" value="0"></progress><div class="row"><button class="glass" data-repeat="3"></button><button class="glass" data-repeat="9"></button><button class="glass bow-stop"></button></div>';
+ document.body.appendChild(panel);
+ const standButton=document.createElement('button');standButton.className='glass seat-stand';standButton.hidden=true;
+ standButton.style.cssText='position:fixed;bottom:125px;left:50%;transform:translateX(-50%);z-index:2';
+ standButton.textContent=t('起身');standButton.onclick=()=>{api.stand();standButton.hidden=true};
+ document.body.appendChild(standButton);
+ let bowTotal=0,bowDone=0,bowRunning=false;
+ const bowStatus=panel.querySelector('.bow-status'),progress=panel.querySelector('progress');
+ function bowLabels(){
+  panel.querySelectorAll('[data-repeat]').forEach(b=>b.textContent=t('连续')+' '+b.dataset.repeat);
+  panel.querySelector('.bow-stop').textContent=t('停止');
+ }
+ function startBow(n){bowTotal=n;bowDone=0;bowRunning=true;panel.hidden=false;api.bow();bowLabels();progress.value=0;bowStatus.textContent=t('礼拜')+' 1 / '+n}
+ function stopBow(){bowRunning=false;api.stopBow();panel.hidden=true}
+ panel.querySelectorAll('[data-repeat]').forEach(b=>b.onclick=()=>startBow(+b.dataset.repeat));
+ panel.querySelector('.bow-stop').onclick=stopBow;
+ function updateBow(elapsed){
+  if(!bowRunning)return;
+  progress.value=Math.min(1,Math.max(0,elapsed/3));
+  if(elapsed<3.05)return;
+  bowDone++;
+  if(bowDone>=bowTotal){bowRunning=false;progress.value=1;bowStatus.textContent=t('礼拜完成')+' · '+bowTotal;setTimeout(()=>{if(!bowRunning)panel.hidden=true},1800);return}
+  api.bow();bowStatus.textContent=t('礼拜')+' '+(bowDone+1)+' / '+bowTotal;
+ }
  let mode='',ticks=0,playing=false,interval=null,angle=0,drag=null,moved=0,chanting=false,utter=null,chantId=0,clasp=false;
  const wood=()=>`<svg viewBox="0 0 300 280" aria-label="${t('点击敲击木鱼')}">
  <defs>
@@ -32,7 +66,7 @@ export function initRituals(api){
  function updateCount(){let round=Math.max(1,Math.ceil(ticks/108));count.innerHTML=mode==='beads'?`<b>${ticks%108||(ticks?108:0)}</b> / 108 <small>　 ${language()==='en'?'Round '+round:'第 '+round+' 圈'}</small>`:t('轻点木鱼敲击')}
  function stopAuto(){playing=false;clearInterval(interval);interval=null;auto.textContent=t('自动播放');auto.setAttribute('aria-pressed','false')}
  function close(){stopAuto();mode='';ticks=0;angle=0;layer.hidden=true;world.classList.remove('blurred');art.innerHTML='';document.querySelectorAll('#woodfish,#beads').forEach(b=>b.setAttribute('aria-pressed','false'))}
- function open(m){if(mode===m){close();return}close();mode=m;layer.hidden=false;world.classList.add('blurred');$('#'+m).setAttribute('aria-pressed','true');art.innerHTML=m==='woodfish'?wood():beadArt();auto.hidden=m==='beads';if(m==='beads')drawBeads();updateCount()}
+ function open(m){stopBow();if(mode===m){close();return}close();mode=m;layer.hidden=false;world.classList.add('blurred');$('#'+m).setAttribute('aria-pressed','true');art.innerHTML=m==='woodfish'?wood():beadArt();auto.hidden=m==='beads';if(m==='beads')drawBeads();updateCount()}
  $('#woodfish').onclick=()=>open('woodfish');$('#beads').onclick=()=>open('beads');$('#ritual-close').onclick=close;
  auto.onclick=()=>{if(playing){stopAuto();return}playing=true;auto.textContent=t('暂停');auto.setAttribute('aria-pressed','true');strike();interval=setInterval(()=>strike(),850)};
  art.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;art.setPointerCapture(e.pointerId)});
@@ -42,8 +76,8 @@ export function initRituals(api){
  art.addEventListener('pointercancel',()=>{drag=null;ticksDrag=0});
  art.addEventListener('wheel',e=>{if(mode!=='beads')return;e.preventDefault();strike(Math.max(1,Math.min(5,Math.round(Math.abs(e.deltaY)/35))))},{passive:false});
  art.tabIndex=0;art.setAttribute('role','button');art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();strike()}});
- $('#bow').onclick=()=>{close();api.bow();api.notify(t('礼拜 · 缓缓行礼'))};
- $('#clasp').onclick=function(){close();clasp=!clasp;this.setAttribute('aria-pressed',clasp);api.clasp(clasp);api.notify(t(clasp?'合掌静心':'合掌已收起'))};
+ $('#bow').onclick=()=>{close();clasp=false;$('#clasp').setAttribute('aria-pressed','false');api.clasp(false);api.stand();startBow(1)};
+ $('#clasp').onclick=function(){close();stopBow();clasp=!clasp;this.setAttribute('aria-pressed',clasp);api.clasp(clasp);api.notify(t(clasp?'合掌静心':'合掌已收起'))};
  function endChant(){chanting=false;chantId++;if('speechSynthesis'in window)speechSynthesis.cancel();$('#chant').textContent=t('开始诵读');$('#chant').setAttribute('aria-pressed','false')}
  function speak(id){if(!chanting||id!==chantId)return;utter=new SpeechSynthesisUtterance(language()==='en'?'Homage to Shakyamuni Buddha.':'南無本師釋迦牟尼佛。');utter.lang=language()==='en'?'en-US':'zh-TW';utter.rate=.75;utter.volume=volume;utter.onend=()=>{if(chanting&&id===chantId)setTimeout(()=>speak(id),500)};utter.onerror=()=>{if(chanting&&id===chantId){endChant();api.notify(t('浏览器无法播放语音诵读'))}};speechSynthesis.speak(utter)}
  let volume=.7;
@@ -55,10 +89,10 @@ export function initRituals(api){
   dialog.showModal()
  }
  $('#dialog-close').onclick=()=>dialog.close();
- $('#map-open').onclick=()=>{show('山庭地图',`<p>选择地点前往</p><button class="glass map-choice" data-place="0,3.5">石径 · 起点</button><button class="glass map-choice" data-place="0,-5.7">清心堂 · 佛壇前</button><button class="glass map-choice" data-place="-6,.5">西側坐席</button><button class="glass map-choice" data-place="6,.5">東側坐席</button>`);$('#dialog-content').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{let [x,z]=b.dataset.place.split(',').map(Number);api.mapMove(x,z);dialog.close();close()})};
+ $('#map-open').onclick=()=>{stopBow();show('山庭地图',`<p>选择地点前往</p><button class="glass map-choice" data-place="0,3.5">石径 · 起点</button><button class="glass map-choice" data-place="0,-5.7">清心堂 · 佛壇前</button><button class="glass map-choice" data-place="-6,.5" data-sit="true">西側坐席</button><button class="glass map-choice" data-place="6,.5" data-sit="true">東側坐席</button>`);$('#dialog-content').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{let [x,z]=b.dataset.place.split(',').map(Number);api.mapMove(x,z,b.dataset.sit==='true');dialog.close();close()})};
  $('#room-open').onclick=()=>show('房间','<p>当前房间 · 清心庭 1</p><p>此预览为单人模式，暂未连接多人服务。</p><button class="glass" id="return-start">返回起点</button>');
  dialog.addEventListener('click',e=>{if(e.target.id==='return-start'){api.mapMove(0,3.5);dialog.close();close()}});
- $('#settings-open').onclick=()=>{show('声音与场景',`<label>音量 <input id="volume" type="range" min="0" max="100" value="${Math.round(volume*100)}"></label><button class="glass map-choice" id="view-reset">复位镜头</button><button class="glass map-choice" id="toggle-incense">焚香开关</button><button class="glass map-choice" id="ring-bell">鸣钟</button>`);$('#volume').oninput=e=>{volume=+e.target.value/100;api.setVolume(volume)};$('#view-reset').onclick=()=>{api.reset();dialog.close()};$('#toggle-incense').onclick=()=>{toggleIncense();dialog.close()};$('#ring-bell').onclick=()=>{audible(196,3);dialog.close();api.notify(t('钟声回荡'))}};
+ $('#settings-open').onclick=()=>{show('声音与场景',`<label>音量 <input id="volume" type="range" min="0" max="100" value="${Math.round(volume*100)}"></label><button class="glass map-choice" id="view-reset">复位镜头</button><button class="glass map-choice" data-camera="follow">跟随人物</button><button class="glass map-choice" data-camera="close">人物近景</button><button class="glass map-choice" id="toggle-incense">焚香开关</button><button class="glass map-choice" id="ring-bell">鸣钟</button>`);$('#dialog-content').querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{api.cameraMode(b.dataset.camera);dialog.close()});$('#volume').oninput=e=>{volume=+e.target.value/100;api.setVolume(volume)};$('#view-reset').onclick=()=>{api.reset();dialog.close()};$('#toggle-incense').onclick=()=>{toggleIncense();dialog.close()};$('#ring-bell').onclick=()=>{audible(196,3);dialog.close();api.notify(t('钟声回荡'))}};
  function toggleIncense(){
   incenseOn=!incenseOn;$('#incense').setAttribute('aria-pressed',incenseOn);
   $('#incense span').textContent=t(incenseOn?'收香':'焚香');
@@ -73,6 +107,6 @@ export function initRituals(api){
   })
  };
  // Shared with the scene animation.
- return {incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
+ return {seated:on=>{if(standButton.hidden===on){standButton.hidden=!on;standButton.textContent=t('起身')}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
 }
 let incenseOn=false;
