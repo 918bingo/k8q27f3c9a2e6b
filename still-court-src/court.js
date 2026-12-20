@@ -137,7 +137,7 @@ function armPose(arm,hand){
  fore.quaternion.copy(upper.quaternion).invert().multiply(new T.Quaternion().setFromUnitVectors(downAxis,lowerDir));
 }
 // Incense brazier
-const incense=new T.Group();scene.add(incense);incense.position.set(0,.65,-4.95);
+const incense=new T.Group();scene.add(incense);incense.position.set(0,0,-8.05);
 mesh(new T.CylinderGeometry(.53,.6,.12,20),0x715332,0,.06,0,incense);
 mesh(new T.CylinderGeometry(.32,.36,.12,20),trim,0,.16,0,incense);
 mesh(new T.CylinderGeometry(.48,.29,.32,24),0x987044,0,.36,0,incense);

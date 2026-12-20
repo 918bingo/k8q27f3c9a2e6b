@@ -151,7 +151,7 @@ export function initRituals(api){
   }
   let p=api.getPosition(),left=50+p.x/22*100,top=Math.max(2,Math.min(98,(p.z+15)/28*100));
   return `<p>选择地点前往</p><div class="court-map"><div class="map-altar">${t('佛壇')}</div>${seats}<i class="map-you" style="left:${left}%;top:${top}%"></i></div>
-  <button class="glass map-choice" data-place="0,3.5">石径 · 起点</button><button class="glass map-choice" data-place="0,-5.7">清心堂 · 佛壇前</button><button class="glass map-choice" data-place="-6,.5" data-sit="true">西側坐席</button><button class="glass map-choice" data-place="6,.5" data-sit="true">東側坐席</button>
+  <button class="glass map-choice" data-place="0,3.5">石径 · 起点</button><button class="glass map-choice" data-place="0,-7.1">清心堂 · 佛壇前</button><button class="glass map-choice" data-place="-6,.5" data-sit="true">西側坐席</button><button class="glass map-choice" data-place="6,.5" data-sit="true">東側坐席</button>
   <button class="glass map-choice" data-place="0,21">庭院 · 寺前</button><button class="glass map-choice" data-place="0,27">秋林 · 石径</button><button class="glass map-choice" data-place="0,35">山门 · 门外</button>`
  }
  $('#map-open').onclick=()=>{
