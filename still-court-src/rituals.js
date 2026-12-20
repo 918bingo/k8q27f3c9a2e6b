@@ -31,7 +31,7 @@ export function initRituals(api){
  }
  function updateCount(){let round=Math.max(1,Math.ceil(ticks/108));count.innerHTML=mode==='beads'?`<b>${ticks%108||(ticks?108:0)}</b> / 108 <small>　 ${language()==='en'?'Round '+round:'第 '+round+' 圈'}</small>`:t('轻点木鱼敲击')}
  function stopAuto(){playing=false;clearInterval(interval);interval=null;auto.textContent=t('自动播放');auto.setAttribute('aria-pressed','false')}
- function close(){stopAuto();mode='';ticks=0;angle=0;layer.hidden=true;world.classList.remove('blurred');art.innerHTML='';document.querySelectorAll('.action[aria-pressed]').forEach(b=>{if(b.id!=='clasp')b.setAttribute('aria-pressed','false')})}
+ function close(){stopAuto();mode='';ticks=0;angle=0;layer.hidden=true;world.classList.remove('blurred');art.innerHTML='';document.querySelectorAll('#woodfish,#beads').forEach(b=>b.setAttribute('aria-pressed','false'))}
  function open(m){if(mode===m){close();return}close();mode=m;layer.hidden=false;world.classList.add('blurred');$('#'+m).setAttribute('aria-pressed','true');art.innerHTML=m==='woodfish'?wood():beadArt();auto.hidden=m==='beads';if(m==='beads')drawBeads();updateCount()}
  $('#woodfish').onclick=()=>open('woodfish');$('#beads').onclick=()=>open('beads');$('#ritual-close').onclick=close;
  auto.onclick=()=>{if(playing){stopAuto();return}playing=true;auto.textContent=t('暂停');auto.setAttribute('aria-pressed','true');strike();interval=setInterval(()=>strike(),850)};
