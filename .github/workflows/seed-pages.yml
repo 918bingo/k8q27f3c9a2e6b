@@ -6,7 +6,7 @@ on:
       - "still-court-overlay/**"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 jobs:
@@ -15,64 +15,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Gather chunks from branches
+      - name: Prepare existing site and apply Still Court
         run: |
           set -euo pipefail
-          git fetch origin '+refs/heads/chunk-*:refs/remotes/origin/chunk-*'
-          for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chunk-*); do
-            name="${ref##*/}"
-            # Only overlay this branch's own 3-digit parts. Do not copy
-            # leftover SHA256 or older parts that may still live on the branch.
-            if [[ "$name" =~ ^chunk-([0-9]+)-([0-9]+)$ ]]; then
-              start="${BASH_REMATCH[1]}"
-              end="${BASH_REMATCH[2]}"
-              files=()
-              for ((i=10#$start; i<=10#$end; i++)); do
-                files+=("chunks/part-$(printf '%03d' "$i").b64")
-              done
-              echo "collecting $ref -> ${files[*]}"
-              git checkout "$ref" -- "${files[@]}"
-            else
-              echo "skip unexpected ref $ref"
-            fi
-          done
-          echo "part count: $(ls -1 chunks/part-[0-9][0-9][0-9].b64 | wc -l)"
-          ls -1 chunks/part-[0-9][0-9][0-9].b64 | sort
-      - name: Assemble and verify archive
-        run: |
-          set -euo pipefail
-          expected="$(tr -d ' \n' < chunks/SHA256)"
-          rm -f chunks/part-00.b64
-          test "$(ls -1 chunks/part-[0-9][0-9][0-9].b64 | wc -l)" -eq 105
-          # Ignore any leftover test files and any newlines added by the API
-          cat $(ls chunks/part-[0-9][0-9][0-9].b64 | sort) | tr -d ' \n\r' | base64 -d > /tmp/preview-site.zip
-          got="$(sha256sum /tmp/preview-site.zip | awk '{print $1}')"
-          echo "expected=$expected"
-          echo "got=$got"
-          test "$got" = "$expected"
+          git fetch --depth=1 origin gh-pages
           mkdir -p /tmp/site
-          python3 -c 'import zipfile; zipfile.ZipFile("/tmp/preview-site.zip").extractall("/tmp/site")'
+          git archive FETCH_HEAD | tar -x -C /tmp/site
           test -f /tmp/site/index.html
-          test -f /tmp/site/.nojekyll
-          test -d "/tmp/site/六爻手機調試頁"
-          test -d /tmp/site/liuyao
-          test -f /tmp/site/wp-content/themes/ditiantai/assets/css/shared.css
-      - name: Apply Still Court pages and assets
-        run: |
-          set -euo pipefail
-          cp -a "$GITHUB_WORKSPACE/still-court-overlay/." /tmp/site/
-
-      - name: Enable Pages with Actions as source
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set +e
-          gh api --method POST repos/${{ github.repository }}/pages -f build_type=workflow
-          gh api --method PUT repos/${{ github.repository }}/pages -f build_type=workflow
-          sleep 8
-          exit 0
+          cp -a still-court-overlay/. /tmp/site/
+          test -f /tmp/site/zh-hant/sanctum/index.html
+          test -f /tmp/site/still-court/court.bundle.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
@@ -80,24 +32,4 @@ jobs:
         with:
           path: /tmp/site
       - name: Deploy Pages
-        id: deployment
         uses: actions/deploy-pages@v4
-      - name: Fallback push gh-pages branch
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          test -f /tmp/site/index.html
-          cd /tmp/site
-          git init
-          git checkout -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Publish static preview"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
-          git push -f origin gh-pages
-          gh api --method POST repos/${{ github.repository }}/pages -F source[branch]=gh-pages -F source[path]=/ || \
-          gh api --method PUT repos/${{ github.repository }}/pages -F source[branch]=gh-pages -F source[path]=/
