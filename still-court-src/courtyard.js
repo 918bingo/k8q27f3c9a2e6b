@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {language} from './i18n.js';
+import {makePlaque} from './plaque.js';
 export function buildCourtyard({scene,mesh,box,rod,navigation}){
  let seed=806;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
  let earth=0x8b8051,stone=0x686e63,red=0x983f27,wood=0x61351f,gold=0xc99a4c;
@@ -157,21 +158,7 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
   tile(cx,.91,11.58,6.2,.12,.25,gold)
  }
  roof(0,6.15,10.8,23.2,5.2);
- tile(0,5.42,11.94,2.6,.65,.15,wood);
- // Sign lettering is baked into a canvas texture.
- let signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
- let sg=signCanvas.getContext('2d');sg.fillStyle='#3c281b';sg.fillRect(0,0,512,128);
- sg.strokeStyle='#bc9254';sg.lineWidth=5;sg.strokeRect(6,6,500,116);
- function drawSign(){
-  sg.fillStyle='#3c281b';sg.fillRect(0,0,512,128);sg.strokeStyle='#bc9254';sg.lineWidth=5;sg.strokeRect(6,6,500,116);
-  sg.font=language()==='en'?'bold 54px serif':'bold 72px serif';sg.textAlign='center';sg.textBaseline='middle';
-  sg.fillStyle='#e4c17e';sg.fillText(language()==='en'?'Still Hall':'清心堂',256,67)
- }
- drawSign();
- let signTex=new T.CanvasTexture(signCanvas);signTex.colorSpace=T.SRGBColorSpace;
- window.addEventListener('court-language-change',()=>{drawSign();signTex.needsUpdate=true});
- let sign=new T.Mesh(new T.PlaneGeometry(2.45,.59),new T.MeshStandardMaterial({map:signTex,roughness:.8}));
- sign.position.set(0,5.42,12.03);scene.add(sign);
+ makePlaque({scene,box,language});
  // River crosses the courtyard. The central arched timber bridge joins the path.
  let water=mesh(new T.PlaneGeometry(60,3.7),0x327e82,0,.035,27,scene,{roughness:.22,metalness:.23});
  water.rotation.x=-Math.PI/2;
@@ -238,8 +225,10 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
  for(let z of [15.8,23,30]){
   for(let x of [-5,5]){navigation.circle(x,z,.12);rod([x,0,z],[x,4.1,z],.09,.07,wood)}
   rod([-5,4.1,z],[0,3.8,z],.018,.018,wood);rod([0,3.8,z],[5,4.1,z],.018,.018,wood);
-  for(let j=-4;j<=4;j++){
-   let x=j*1.05,y=3.8+Math.abs(x)*.06,col=[0xffb965,0xf99591,0xf5cc82,0xc5d695][(j+4)%4];
+  // Keep the sightline from the entrance to the central figure clear.
+  const front=z===15.8;
+  for(let j=-4;j<=(front?3:4);j++){
+   let x=front?(j+.5)*1.18:j*1.05,y=3.8+Math.abs(x)*.06,col=[0xffb965,0xf99591,0xf5cc82,0xc5d695][(j+4)%4];
    rod([x,y,z],[x,y-.19,z],.012,.012,wood);
    for(let layer=0;layer<2;layer++)for(let k=0;k<6;k++){
     let a=k*Math.PI/3+layer*Math.PI/6,r=layer?.055:.115;

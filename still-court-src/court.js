@@ -39,7 +39,13 @@ function cameraMode(mode){
  else if(following){let p=avatar.position;flyTo([p.x+2,2.5,p.z+5],[p.x,1.2,p.z-1])}
  else reset()
 }
-camera.position.set(.35,2.75,9.5);controls.target.set(0,1.65,-4.8);controls.update();
+const entranceView=new URLSearchParams(location.search).get('view')==='plaque';
+if(entranceView){
+ camera.position.set(0,3.36,22.6);controls.target.set(0,2.67,12);
+}else{
+ camera.position.set(.35,2.75,9.5);controls.target.set(0,1.65,-4.8);
+}
+controls.update();
 scene.add(new T.HemisphereLight(0xffdfb2,0x745749,1.6));
 const sun=new T.DirectionalLight(0xffdb9f,1.65);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 let seed=42;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -111,14 +117,14 @@ function projectTag(el,obj){
  el.style.left=(p.x*.5+.5)*innerWidth+'px';el.style.top=(-p.y*.5+.5)*innerHeight+'px'
 }
 // Rounded, stylised novice. Facial features are sculpted meshes.
-const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,1.4);avatar.rotation.y=Math.PI;
+const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,entranceView?14.8:1.4);avatar.rotation.y=Math.PI;
 const torsoPivot=new T.Group();torsoPivot.name="torsoPivot";avatar.add(torsoPivot);torsoPivot.position.y=.62;
 const torso=new T.Group();torsoPivot.add(torso);torso.position.y=-.62;
 function smooth(x,y,z,a,b,c,col,p=torso){
  let o=mesh(new T.SphereGeometry(1,32,24),col,x,y,z,p);o.scale.set(a,b,c);return o
 }
 function stroke(pts,r,col,p=torso){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),24,r,8,false),col,0,0,0,p)}
-const skin=0xd99a69,blush=0xbb7957,eye=0x563222,cloth=0xa3b6b2,sash=0xd9aa43;
+const skin=0xe3ad86,blush=0xd85c50,eye=0x302019,cloth=0xd99424,sash=0xf1b947;
 let robePts=[[.34,.38],[.37,.47],[.31,.73],[.27,.99],[.22,1.13],[.13,1.17]].map(([x,y])=>new T.Vector2(x,y));
 // A fine woven surface for the robe, with a restrained satin sash.
 let weaveCanvas=document.createElement('canvas');weaveCanvas.width=weaveCanvas.height=128;
@@ -136,35 +142,44 @@ let robe=mesh(new T.LatheGeometry(robeCurve.getPoints(32),48),cloth,0,0,0,torso)
 smooth(0,1.11,0,.19,.12,.16,cloth);smooth(0,1.23,0,.105,.15,.1,skin);
 const head=new T.Group();torso.add(head);head.position.y=1.24;
 const face=new T.Group();head.add(face);face.position.y=-1.24;
-// A continuous rounded head with a soft jaw and fuller cheeks.
+// Rounded, painted novice figure, inspired by the reference sculpture.
 let headGeo=new T.SphereGeometry(1,48,36),hp=headGeo.getAttribute('position'),colors=[];
-let baseSkin=new T.Color(skin),cheekSkin=new T.Color(0xce8064);
+let baseSkin=new T.Color(skin),cheekSkin=new T.Color(0xd96e59);
 for(let i=0;i<hp.count;i++){
- let x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);
- let jaw=1-.15*Math.max(0,-y-.2);
- hp.setXYZ(i,x*.27*jaw,y*.29,z*.25);
- let blushAmount=Math.max(0,z)*Math.exp(-((Math.abs(x)-.63)**2/.09+(y+.15)**2/.12))*.55;
- let c=baseSkin.clone().lerp(cheekSkin,blushAmount);colors.push(c.r,c.g,c.b)
+ let x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i),jaw=1-.08*Math.max(0,-y-.25);
+ hp.setXYZ(i,x*.335*jaw,y*.335,z*.285);
+ let amount=Math.max(0,z)*Math.exp(-((Math.abs(x)-.66)**2/.10+(y+.22)**2/.13))*.38;
+ let c=baseSkin.clone().lerp(cheekSkin,amount);colors.push(c.r,c.g,c.b)
 }
 headGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));headGeo.computeVertexNormals();
-let headMesh=new T.Mesh(headGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.77}));
-headMesh.position.set(0,1.49,.015);face.add(headMesh);
+let headMesh=new T.Mesh(headGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.48}));
+headMesh.position.set(0,1.50,.015);face.add(headMesh);
+// Smooth blue-grey painted scalp, following the curved forehead and ears.
+let capPos=[],capIdx=[];
+for(let j=0;j<=20;j++)for(let i=0;i<=64;i++){
+ let a=i/64*Math.PI*2,front=Math.cos(a),end=1.52-.47*front,
+ phi=j/20*end;
+ capPos.push(.338*Math.sin(phi)*Math.sin(a),1.50+.338*Math.cos(phi),.015+.288*Math.sin(phi)*Math.cos(a));
+ if(j<20&&i<64){let n=j*65+i;capIdx.push(n,n+65,n+1,n+1,n+65,n+66)}
+}
+let capGeo=new T.BufferGeometry();capGeo.setAttribute('position',new T.Float32BufferAttribute(capPos,3));capGeo.setIndex(capIdx);capGeo.computeVertexNormals();
+mesh(capGeo,0x839a9e,0,0,0,face,{roughness:.32,side:T.DoubleSide});
 const eyes=[],brows=[],closedLids=[];
 for(let s of [-1,1]){
- smooth(s*.267,1.47,.005,.064,.094,.055,skin,face);
-
- let lid=new T.Group();face.add(lid);lid.position.set(s*.115,1.50,.249);eyes.push(lid);
- smooth(0,0,0,.039,.025,.015,eye,lid);
- smooth(-.008,.008,.012,.008,.008,.005,0xffe5c3,lid);
+ smooth(s*.329,1.46,.005,.066,.092,.057,skin,face);
+ smooth(s*.353,1.46,.034,.027,.049,.026,0xc68b6d,face);
+ let lid=new T.Group();face.add(lid);lid.position.set(s*.132,1.51,.278);eyes.push(lid);
+ smooth(0,0,0,.045,.039,.022,eye,lid);
+ smooth(-.012,.012,.018,.009,.009,.005,0xffead2,lid);
  let closed=new T.Group();face.add(closed);closedLids.push(closed);
- stroke([[s*.075,1.495,.258],[s*.115,1.481,.258],[s*.155,1.498,.244]],.006,eye,closed);
- smooth(s*.285,1.47,.033,.026,.052,.025,0xc58260,face);
+ stroke([[s*.087,1.505,.29],[s*.132,1.491,.292],[s*.177,1.507,.265]],.007,eye,closed);
  let brow=new T.Group();face.add(brow);brows.push(brow);
- stroke([[s*.065,1.57,.247],[s*.12,1.59,.237],[s*.17,1.57,.216]],.009,eye,brow);
+ stroke([[s*.089,1.61,.279],[s*.134,1.624,.269],[s*.176,1.61,.248]],.011,eye,brow);
+ let cheek=smooth(s*.228,1.432,.222,.052,.045,.014,blush,face);cheek.rotation.y=s*.55;
 }
-smooth(0,1.45,.26,.027,.033,.026,skin,face);
-const smile=new T.Group();face.add(smile);smile.position.set(0,1.383,.25);
-stroke([[-.073,.01,-.007],[0,-.01,.003],[.073,.01,-.007]],.009,eye,smile);
+smooth(0,1.455,.301,.026,.028,.027,skin,face);
+const smile=new T.Group();face.add(smile);smile.position.set(0,1.378,.276);
+stroke([[-.052,.009,-.005],[0,-.009,.004],[.052,.009,-.005]],.009,0x8c4035,smile);
 function sashPanel(back){
  let pos=[],idx=[];
  for(let j=0;j<=14;j++){
