@@ -19,11 +19,13 @@
 .mobile-preview .action{min-height:50px}
 @media(prefers-reduced-motion:reduce){.strike #mallet,.strike #fish-body{animation-duration:.01ms!important}}
 #language-open{white-space:nowrap}.tools{align-items:center}@media(max-width:480px){header{gap:4px}.tools{gap:3px}.tools .glass{padding:8px 7px;font-size:11px}.actions{width:100%}.action{min-width:38px}}
+#home-link{color:inherit;text-decoration:none;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+@media(max-width:650px){header{gap:4px;flex-wrap:wrap;align-items:flex-start}.tools{gap:2px}.tools .glass{padding:7px 6px;font-size:11px}.chant-wrap{top:94px}}
 </style></head><body>
 <div id="world" data-i18n-aria="可旋转的三维山庭" aria-label="可旋轉的三維山庭"></div><div class="veil"></div>
 <header>
-<div class="tools"><button class="glass" id="map-open" data-i18n-aria="山庭地图" aria-label="山庭地圖">⌖　<span data-i18n="山庭">山庭</span></button><button class="glass" id="room-open" data-i18n="房间 ▾">房間 ▾</button></div>
-<div class="tools"><button class="glass" id="sound" aria-pressed="false">聲音關</button><button class="glass" id="settings-open" data-i18n-aria="设置" aria-label="設定">☷</button><button class="glass" id="language-open" aria-label="Language / 語言">繁中 / EN</button></div>
+<div class="tools"><a class="glass" id="home-link" href="https://918bingo.github.io/k8q27f3c9a2e6b/" data-i18n-aria="返回首页">⌂ <span data-i18n="返回首页">返回主頁</span></a><button class="glass" id="map-open" data-i18n-aria="山庭地图" aria-label="山庭地圖">⌖　<span data-i18n="山庭">山庭</span></button><button class="glass" id="room-open" data-i18n="房间 ▾">房間 ▾</button></div>
+<div class="tools"><button class="glass" id="sound" aria-pressed="false">聲音關</button><button class="glass" id="settings-open" data-i18n-aria="设置" aria-label="設定">☷</button><button class="glass" id="language-open" data-i18n="语言" data-i18n-aria="语言" aria-label="語言">語言</button></div>
 </header>
 <div class="chant-wrap"><button class="glass" id="chant" aria-pressed="false" data-i18n="开始诵读">開始誦讀</button></div>
 <div class="notice" id="notice" role="status" aria-live="polite"></div>
@@ -37,4 +39,4 @@
 <section id="ritual-layer" hidden data-i18n-aria="仪式互动" aria-label="儀式互動"><div id="ritual-art"></div><div id="ritual-count" aria-live="polite"></div><div class="ritual-tools"><button class="glass" id="ritual-auto" data-i18n="自动播放">自動播放</button><button class="glass" id="ritual-close" data-i18n="收起">收起</button></div></section>
 <dialog id="utility"><div class="dialog-head"><strong id="dialog-title"></strong><button class="glass" id="dialog-close" data-i18n="关闭">關閉</button></div><div id="dialog-content"></div></dialog>
 <div id="load"><div><div class="load-title">清心庭</div><p class="load-note" id="load-note" data-i18n="正在点亮山庭…">正在點亮山庭…</p></div></div>
-<script src="../../still-court/court.bundle.js?v=21"></script></body></html>
+<script src="../../still-court/court.bundle.js?v=22"></script></body></html>

@@ -1,39 +1,29 @@
-name: Seed GitHub Pages
+name: Validate Still Court source
 on:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/seed-pages.yml"
+      - "still-court-src/**"
       - "still-court-overlay/**"
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Prepare existing site and apply Still Court
-        run: |
-          set -euo pipefail
-          git fetch --depth=1 origin gh-pages
-          mkdir -p /tmp/site
-          git archive FETCH_HEAD | tar -x -C /tmp/site
-          test -f /tmp/site/index.html
-          cp -a still-court-overlay/. /tmp/site/
-          test -f /tmp/site/zh-hant/sanctum/index.html
-          test -f /tmp/site/still-court/court.bundle.js
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          path: /tmp/site
-      - name: Deploy Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          node-version: 22
+      - name: Build court
+        working-directory: still-court-src
+        run: |
+          npm ci
+          npm run build
+      - name: Check published assets
+        run: |
+          test -f still-court-overlay/still-court/court.bundle.js
+          test -f still-court-overlay/zh-hant/sanctum/index.html
+          test -f still-court-overlay/en/sanctum/index.html

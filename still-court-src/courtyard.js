@@ -1,5 +1,6 @@
 import * as T from 'three';
-export function buildCourtyard({scene,mesh,box,rod}){
+import {language} from './i18n.js';
+export function buildCourtyard({scene,mesh,box,rod,navigation}){
  let seed=806;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
  let earth=0x8b8051,stone=0x686e63,red=0x983f27,wood=0x61351f,gold=0xc99a4c;
  function blob(x,y,z,a,b,c,col,detail=0){
@@ -106,6 +107,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  // Gate at the far end of the approach.
  for(let x of [-4.7,4.7]){
+  navigation.circle(x,32,.55);
   tile(x,.12,32,1,.24,1,0x615847);
   mesh(new T.CylinderGeometry(.24,.29,4.4,14),red,x,2.3,32);
   tile(x,4.2,32,.8,.25,.8,gold)
@@ -113,6 +115,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  tile(0,3.9,32,10.5,.38,.46,red);tile(0,4.4,32,11,.27,.53,wood);
  roof(0,4.5,32,12.4,3.5);
  function lantern(x,z){
+  navigation.circle(x,z,.43);
   tile(x,.09,z,.76,.18,.76,stone);
   mesh(new T.CylinderGeometry(.17,.23,.72,8),stone,x,.52,z);
   tile(x,.88,z,.72,.13,.72,stone);
@@ -132,6 +135,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  // Temple front, open central doorway and decorated wooden lattice.
  for(let x of [-10,-3.15,3.15,10]){
+  navigation.circle(x,11.55,.48);
   tile(x,.14,11.55,.85,.28,.85,0x625747);
   mesh(new T.CylinderGeometry(.28,.34,5.8,16),red,x,3.08,11.55);
   tile(x,5.8,11.55,.8,.26,.8,gold);
@@ -158,8 +162,14 @@ export function buildCourtyard({scene,mesh,box,rod}){
  let signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
  let sg=signCanvas.getContext('2d');sg.fillStyle='#3c281b';sg.fillRect(0,0,512,128);
  sg.strokeStyle='#bc9254';sg.lineWidth=5;sg.strokeRect(6,6,500,116);
- sg.font='bold 72px serif';sg.textAlign='center';sg.textBaseline='middle';sg.fillStyle='#e4c17e';sg.fillText('清心堂',256,67);
+ function drawSign(){
+  sg.fillStyle='#3c281b';sg.fillRect(0,0,512,128);sg.strokeStyle='#bc9254';sg.lineWidth=5;sg.strokeRect(6,6,500,116);
+  sg.font=language()==='en'?'bold 54px serif':'bold 72px serif';sg.textAlign='center';sg.textBaseline='middle';
+  sg.fillStyle='#e4c17e';sg.fillText(language()==='en'?'Still Hall':'清心堂',256,67)
+ }
+ drawSign();
  let signTex=new T.CanvasTexture(signCanvas);signTex.colorSpace=T.SRGBColorSpace;
+ window.addEventListener('court-language-change',()=>{drawSign();signTex.needsUpdate=true});
  let sign=new T.Mesh(new T.PlaneGeometry(2.45,.59),new T.MeshStandardMaterial({map:signTex,roughness:.8}));
  sign.position.set(0,5.42,12.03);scene.add(sign);
  // River crosses the courtyard. The central arched timber bridge joins the path.
@@ -177,6 +187,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
   }
  }
  // Lotus pond with pads, blossoms and shoreline stones.
+ navigation.rect(-8,19,8.2,6.5);
  let pond=mesh(new T.CircleGeometry(1,48),0x387e7b,-8,.035,19,scene,{roughness:.28,metalness:.2});
  pond.rotation.x=-Math.PI/2;pond.scale.set(4.1,3.25,1);
  for(let j=0;j<36;j++){
@@ -193,6 +204,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  // Bell pavilion beside the approach.
  let bx=8,bz=19.5;
+ navigation.rect(bx,bz,5,4.8);
  tile(bx,.13,bz,5,.26,4.8,0x696456);
  for(let x of [bx-2,bx+2])for(let z of [bz-1.9,bz+1.9]){
   tile(x,.34,z,.52,.2,.52,0x645b4a);
@@ -211,6 +223,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  // Benches along the path and bridge.
  for(let [x,z] of [[4.8,16],[-4.5,23],[12,23]]){
+  navigation.rect(x,z,1.9,.65);
   for(let dx of [-.65,.65])tile(x+dx,.28,z,.15,.56,.5,wood);
   for(let dz of [-.2,0,.2])tile(x,.58,z+dz,1.8,.12,.16,wood);
   tile(x,.9,z-.25,1.8,.16,.1,wood)
@@ -223,7 +236,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  petalGeo.computeVertexNormals();
  for(let z of [15.8,23,30]){
-  for(let x of [-5,5])rod([x,0,z],[x,4.1,z],.09,.07,wood);
+  for(let x of [-5,5]){navigation.circle(x,z,.12);rod([x,0,z],[x,4.1,z],.09,.07,wood)}
   rod([-5,4.1,z],[0,3.8,z],.018,.018,wood);rod([0,3.8,z],[5,4.1,z],.018,.018,wood);
   for(let j=-4;j<=4;j++){
    let x=j*1.05,y=3.8+Math.abs(x)*.06,col=[0xffb965,0xf99591,0xf5cc82,0xc5d695][(j+4)%4];
@@ -242,6 +255,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  for(let s of [-1,1])for(let row=0;row<2;row++)for(let z=13;z<49;z+=4.7){
   let x=s*(5.2+row*8+rnd()*1.6),zz=z+rnd()*1.5,h=3.5+rnd()*2.4;
   if((x<0&&x>-13&&zz>14&&zz<24)||(x>0&&x<13&&zz>15&&zz<24)||(zz>24&&zz<30))continue;
+  navigation.circle(x,zz,.27);
   rod([x,0,zz],[x+s*.18,h,zz],.23,.1,wood);
   for(let j=0;j<4;j++){
    let a=j*Math.PI/2+rnd()*.5,xx=x+Math.cos(a)*1.1,zzz=zz+Math.sin(a)*1.1,yy=h+rnd()*.8;
@@ -255,6 +269,7 @@ export function buildCourtyard({scene,mesh,box,rod}){
  // Trees framing the entrance and the pavilion.
  for(let [x,z,col] of [[-5,14,0xb85925],[5,14,0xb94a23],[-13,18,0xa53923],[13,18,0xc48629],[-5,23.7,0xc38a2d],[5,23.7,0xa73e23]]){
   let h=4.7+rnd();
+  navigation.circle(x,z,.28);
   rod([x,0,z],[x+.16,h,z],.24,.1,wood);
   for(let j=0;j<7;j++){
    let a=j*6.28/7,xx=x+Math.cos(a)*1.05,zz=z+Math.sin(a)*1.05,yy=h+(rnd()-.5)*1.2;
@@ -277,7 +292,10 @@ export function buildCourtyard({scene,mesh,box,rod}){
  }
  for(let i=0;i<130;i++){
   let x=(rnd()>.5?1:-1)*(4.5+rnd()*20),z=12+rnd()*36;
-  if(rnd()>.55)blob(x,.08,z,.18+rnd()*.3,.13+rnd()*.2,.18+rnd()*.3,0x747354,0);
+  if(rnd()>.55){
+   let a=.18+rnd()*.3,b=.13+rnd()*.2,c=.18+rnd()*.3;
+   blob(x,.08,z,a,b,c,0x747354,0);navigation.circle(x,z,Math.max(a,c)*.8)
+  }
   else{
    let g=mesh(new T.ConeGeometry(.055,.25+rnd()*.22,3),0x64703b,x,.15,z,scene,{flatShading:true});
    g.rotation.z=(rnd()-.5)*.5

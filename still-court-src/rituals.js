@@ -223,6 +223,7 @@ export function initRituals(api){
  };
  const yardButton=document.createElement('button');yardButton.className='glass';yardButton.id='yard-open';
  yardButton.textContent=t('庭院');$('#map-open').parentElement.appendChild(yardButton);
+ window.addEventListener('court-language-change',()=>{yardButton.textContent=t(inYard?'殿堂':'庭院');guide.textContent=t('操作指南')});
  let inYard=false;
  yardButton.onclick=()=>{stopBow();close();api.mapMove(inYard?0:0,inYard?3.5:21)};
  function updateYard(z){
@@ -235,7 +236,7 @@ export function initRituals(api){
  window.addEventListener('court-room-status',roomStatus);
  function refreshVisitors(){
   let el=$('#visitor-count');if(el)el.textContent=api.rooms.status()==='online'?String(api.playerCount()):'1';
-  let list=$('#visitor-list');if(list){list.replaceChildren();for(let name of api.rooms.status()==='online'?api.playerNames():[nicknameValue]){let li=document.createElement('li');li.textContent=name;list.appendChild(li)}}
+  let list=$('#visitor-list');if(list){list.replaceChildren();for(let name of api.rooms.status()==='online'?api.playerNames():[nicknameValue==='清心客'?t('清心客'):nicknameValue]){let li=document.createElement('li');li.textContent=name;list.appendChild(li)}}
  }
  window.addEventListener('court-players-change',refreshVisitors);
  $('#room-open').onclick=()=>{
@@ -245,8 +246,8 @@ export function initRituals(api){
    <p id="room-status" role="status"></p>
    ${api.rooms.endpoint()?'<button class="glass map-choice" id="room-connect">'+t('连接房间')+'</button><button class="glass map-choice" id="room-disconnect">'+t('断开连接')+'</button>':''}
    <button class="glass map-choice" id="return-start">${t('返回起点')}</button>`);
-  $('#nickname').value=nicknameValue;$('#nickname').onchange=e=>{
-   nicknameValue=e.target.value.trim().slice(0,12)||'清心客';e.target.value=nicknameValue;
+  $('#nickname').value=nicknameValue==='清心客'?t('清心客'):nicknameValue;$('#nickname').onchange=e=>{
+   nicknameValue=e.target.value.trim().slice(0,12)||'清心客';if(nicknameValue===t('清心客'))nicknameValue='清心客';e.target.value=nicknameValue==='清心客'?t('清心客'):nicknameValue;
    try{localStorage.setItem('court-nickname',nicknameValue)}catch{}
   };
   $('#room-status').textContent=api.rooms.endpoint()?t(roomMessages[api.rooms.status()]||'尚未连接'):t('本機預覽');
@@ -279,7 +280,7 @@ export function initRituals(api){
   show('操作指南',`<p>${t('點擊地面移動')}</p><p>${t('拖動畫面環視')}</p><p>${t('滾輪或雙指縮放')}</p><p>${t('點擊坐墊前往跪坐')}</p><p>${t('靠近佛壇可供香，靠近鐘亭可敲鐘')}</p>`);
  }
  let seenHelp=false;try{seenHelp=localStorage.getItem('court-help-seen')==='1'}catch{}
- const guide=document.createElement('button');guide.className='glass court-guide';guide.textContent=t('操作指南');guide.onclick=help;document.body.appendChild(guide);
+ const guide=document.createElement('button');guide.className='glass court-guide';guide.dataset.i18n='操作指南';guide.textContent=t('操作指南');guide.onclick=help;document.body.appendChild(guide);
  if(!seenHelp){guide.classList.add('first-visit');setTimeout(()=>guide.classList.remove('first-visit'),12000);try{localStorage.setItem('court-help-seen','1')}catch{}}
 
  function toggleIncense(){
@@ -301,6 +302,6 @@ export function initRituals(api){
   })
  };
  // Shared with the scene animation.
- return {lightIncense,context:setContext,nickname:()=>nicknameValue,yard:updateYard,seated:on=>{if(seated!==on){seated=on;standButton.textContent=t('起身');renderContext()}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
+ return {lightIncense,context:setContext,nickname:()=>nicknameValue==='清心客'?t('清心客'):nicknameValue,yard:updateYard,seated:on=>{if(seated!==on){seated=on;standButton.textContent=t('起身');renderContext()}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
 }
 let incenseOn=false;

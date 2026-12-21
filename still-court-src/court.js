@@ -1,4 +1,5 @@
 import {buildHall} from './hall.js';
+import {createNavigation} from './navigation.js';
 import {buildCourtyard} from './courtyard.js';
 import {t,language} from './i18n.js';
 import {initRituals} from './rituals.js';
@@ -6,6 +7,10 @@ import {createRooms} from './rooms.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+// Production pages sit two levels below the site home.
+if(/\/(zh-hant|en)\/sanctum\/(?:index\.html)?$/.test(location.pathname)){
+ document.querySelector('#home-link').href=new URL('../../',location.href).href
+}
 const mobile=new URLSearchParams(location.search).get('mobile')==='1'||matchMedia('(pointer: coarse)').matches||innerWidth<=800;
 document.documentElement.classList.toggle('mobile-preview',mobile);
 const world=document.querySelector('#world'), load=document.querySelector('#load');
@@ -44,8 +49,9 @@ function box(x,y,z,a,b,c,col,p=scene){return mesh(new T.BoxGeometry(a,b,c),col,x
 function ball(x,y,z,a,b,c,col,p=scene,detail=1){let o=mesh(new T.IcosahedronGeometry(1,detail),col,x,y,z,p,{flatShading:true});o.scale.set(a,b,c);return o}
 function rod(a,b,r1,r2,col,p=scene){let v=new T.Vector3(...b).sub(new T.Vector3(...a));let o=mesh(new T.CylinderGeometry(r2,r1,v.length(),8),col,...new T.Vector3(...a).addScaledVector(v,.5).toArray(),p);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o}
 const wood=0x86462d,trim=0xc49451;
+const navigation=createNavigation();
 buildHall({scene,mesh,box,rod,mat});
-buildCourtyard({scene,mesh,box,rod});
+buildCourtyard({scene,mesh,box,rod,navigation});
 // Incense table in front of the altar.
 box(0,.72,-8.05,3.25,.16,1.12,0x402419);
 box(0,.62,-8.05,3.05,.09,1.0,0x754329);
@@ -255,7 +261,7 @@ function prepareBow(){
  }
  if(interaction?.kind==='prayer')return true;
  let seat=nearestCushion();if(!seat){notify('坐墊已滿');return false}
- navigate(seat.x,seat.z,true,'prayer');bowStart=-100;
+ if(!navigate(seat.x,seat.z,true,'prayer'))return false;bowStart=-100;
  notify('前往坐墊');return true
 }
 function cancelBow(){
@@ -268,23 +274,20 @@ mesh(new T.CylinderGeometry(.012,.012,.43,8),wood,0,.22,0,heldIncense);
 mesh(new T.SphereGeometry(.019,8,6),0xff7935,0,.44,0,heldIncense);
 heldIncense.visible=false;
 function navigate(x,z,sit=false,kind=null){
- // Keep the avatar's radius clear of the incense table and altar steps.
- if(z< -6.7){z=-6.7;x=Math.max(-7.5,Math.min(7.5,x))}
+ let points=navigation.findPath(avatar.position,{x,z},sit);
+ if(!points?.length){notify(t('無法前往此處'));return false}
  seatTarget=sit?{x,z}:null;interaction=kind?{kind,phase:'approach'}:null;
- let points=[],from=avatar.position.z;
- function add(x,z){points.push(new T.Vector3(x,.06,z))}
- let barriers=[];
- if((from<11.5&&z>11.5)||(from>11.5&&z<11.5))barriers.push(9,13);
- if((from<24&&z>29)||(from>29&&z<24))barriers.push(23.7,30);
- barriers.sort((a,b)=>z>from?a-b:b-a);
- for(let bz of barriers)add(0,bz);
- add(x,z);goal=points.shift();route=points;autoCamera=true;cameraFlight=null;
- following=false;closeView=false
+ let path=points.map(p=>new T.Vector3(p.x,.06,p.z));
+ goal=path.shift();route=path;autoCamera=true;cameraFlight=null;
+ following=false;closeView=false;return true
 }
 function beginInteraction(kind){
- if(kind==='offer'){navigate(0,-6.75,false,'offer');notify(t('前往香案'))}
- if(kind==='bell'){navigate(5.35,19.5,false,'bell');notify(t('前往鐘亭'))}
- if(kind==='temple'){navigate(0,16);interaction={kind:'temple',phase:'approach'}}
+ if(kind==='offer'){if(navigate(0,-6.75,false,'offer'))notify(t('前往香案'))}
+ if(kind==='bell'){
+  let approaches=[[5.05,19.5],[5.05,18.3],[5.05,20.8],[8,16.45],[10.95,19.5]];
+  for(let [x,z] of approaches)if(navigate(x,z,false,'bell')){notify(t('前往鐘亭'));return}
+ }
+ if(kind==='temple'&&navigate(0,16)){interaction={kind:'temple',phase:'approach'}}
 }
 
 const clamp=x=>Math.max(0,Math.min(1,x)),smoothstep=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -348,6 +351,9 @@ const rituals=initRituals({
  reset,cameraMode,rooms,connectRoom,
  getPosition:()=>({x:avatar.position.x,z:avatar.position.z})
 });
+window.addEventListener('court-language-change',()=>{
+ ownTag.textContent=(language()==='en'?'You · ':'我 · ')+rituals.nickname()
+});
 if(rooms.endpoint())queueMicrotask(()=>connectRoom(rooms.endpoint(),'1'));
 const ray=new T.Raycaster(), ground=new T.Plane(new T.Vector3(0,1,0),0),ptr=new T.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,time:performance.now()}});
@@ -356,7 +362,7 @@ ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(p
 if(p.z>24.1&&p.z<29.82&&Math.abs(p.x)>1.7){notify('請點擊橋面');return}
 if(((p.x+8)/4.1)**2+((p.z-19)/3.25)**2<1){notify('請點擊附近的空地');return}
 let isSeat=p.z<10&&Math.abs(sx)<=6&&sz>=-5.71&&sz<=6.71&&Math.hypot(p.x-sx,p.z-sz)<.7;
-navigate(isSeat?sx:p.x,isSeat?sz:p.z,isSeat);notify(t(isSeat?'前往坐垫':'缓步前行'))}});
+if(navigate(isSeat?sx:p.x,isSeat?sz:p.z,isSeat))notify(t(isSeat?'前往坐垫':'缓步前行'))}});
 function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('webglcontextlost',e=>{
@@ -390,7 +396,7 @@ if(goal){
    }else if(interaction?.kind==='temple'){
     interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
     flyTo([2.8,2.7,22],[0,2.8,10.5]);
-   }else if(interaction){interaction.phase='act';actionStart=t;avatar.rotation.y=interaction.kind==='offer'?Math.PI:Math.PI/2;notify(interaction.kind==='offer'?'正在供香':'敲響梵鐘');
+   }else if(interaction){interaction.phase='act';actionStart=t;avatar.rotation.y=interaction.kind==='offer'?Math.PI:Math.atan2(8-avatar.position.x,19.5-avatar.position.z);notify(interaction.kind==='offer'?'正在供香':'敲響梵鐘');
     if(interaction.kind==='bell'){
      bellStart=t;bellHit=false;autoCamera=false;
      flyTo([12,2.7,24.8],[8.8,2.7,19.5])
