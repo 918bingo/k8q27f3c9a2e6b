@@ -11,6 +11,9 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,4 +35,5 @@ jobs:
         with:
           path: /tmp/site
       - name: Deploy Pages
+        id: deployment
         uses: actions/deploy-pages@v4
