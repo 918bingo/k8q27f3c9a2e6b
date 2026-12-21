@@ -34,7 +34,7 @@ function gildedBorder(g,length){
  g.restore();
 }
 
-function paintPlaque(g,english){
+function paintPlaque(g){
  const frame=g.createLinearGradient(0,0,0,height);
  ['#ffe599','#b47529','#7e4317','#ad6222','#f7bb5b'].forEach((c,i)=>frame.addColorStop(i/4,c));
  g.fillStyle=frame;g.fillRect(0,0,width,height);
@@ -53,12 +53,6 @@ function paintPlaque(g,english){
   g.strokeStyle='#f8c479';g.lineWidth=1.5;g.stroke(curls);g.stroke(cloud);g.restore();
  }
  g.restore();
- if(english){
-  g.save();g.textAlign='center';g.textBaseline='middle';g.font='italic bold 146px Georgia,serif';
-  g.shadowColor='#643312';g.shadowBlur=6;g.shadowOffsetY=9;g.fillStyle='#1b1210';
-  g.fillText('All Prayers Answered',width/2,height/2,1410);g.restore();
-  return;
- }
  g.save();
  // Unskew the reference. The first character 有 is at the right.
  g.transform(2.42,-.067,.67,2.33,-578,-1213);
@@ -75,9 +69,11 @@ function paintPlaque(g,english){
  g.restore();
 }
 
-export function makePlaque({scene,box,language}){
+export function makePlaque({scene,box}){
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const g=canvas.getContext('2d');
+ // The calligraphy is part of the building and stays the same in every locale.
+ paintPlaque(g);
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;texture.minFilter=T.LinearMipmapNearestFilter;
  const panel=new T.Mesh(new T.PlaneGeometry(3.58,1.31),new T.MeshBasicMaterial({map:texture,toneMapped:false}));
  // A slight downward rake faces visitors standing below the beam.
@@ -86,10 +82,5 @@ export function makePlaque({scene,box,language}){
   box(0,5.43,z,w,h,d,color).rotation.x=tilt;
  }
  panel.rotation.x=tilt;panel.position.set(0,5.43,12.125);scene.add(panel);
- function repaint(){
-  const en=language()==='en';
-  paintPlaque(g,en);texture.needsUpdate=true;
-  document.querySelector('#world').setAttribute('aria-description',en?'Plaque: All Prayers Answered':'殿門牌匾「有求必應」');
- }
- repaint();window.addEventListener('court-language-change',repaint);
+ document.querySelector('#world').setAttribute('aria-description','有求必應');
 }

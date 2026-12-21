@@ -15,7 +15,21 @@ export function initRituals(api){
  #court-tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
  .court-name{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;border-radius:20px;background:#f1e4c9e8;color:#493a29;font-size:11px;white-space:nowrap}
  .context-actions{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
- .context-actions[hidden]{display:none}
+ .context-actions[hidden],.context-actions button[hidden]{display:none}
+ .context-actions[data-bench]{bottom:calc(115px + env(safe-area-inset-bottom));border-radius:40px;padding:4px;white-space:nowrap;gap:6px;background:rgba(24,53,49,.68);border:1px solid #fff6d566;box-shadow:0 5px 18px #16221e25;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)}
+ .context-actions[data-bench] button{
+  min-width:116px;min-height:44px;padding:10px 16px;font-size:14px;
+  border:1px solid #fff6d533;border-radius:999px;background:#102e29a6;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ .context-actions[data-bench]:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+ .context-actions[data-bench] button:active{background:#ffffff30}
+ .bench-photo{display:block;width:100%;max-height:52dvh;object-fit:contain;border-radius:12px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+ .photo-download{display:inline-block;text-decoration:none;color:inherit}
+ .bench-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .bench-routes button{min-height:44px;padding:6px 4px;font-size:13px}
+ @media(max-width:680px){body:has(.context-actions[data-bench]:not([hidden])) .court-guide{visibility:hidden}}
+ @media(max-height:500px){.context-actions[data-bench]{left:auto;right:12px;transform:none;bottom:100px}}
  .court-map{position:relative;width:100%;height:190px;background:repeating-linear-gradient(0deg,#684c32 0 9px,#5a402b 10px 11px);border:1px solid #dec69888;border-radius:10px;margin:8px 0;overflow:hidden}
  .map-altar{position:absolute;top:2%;left:27%;width:46%;height:12%;text-align:center;background:#b39150;color:#302216;font-size:11px;border-radius:3px}
  .map-seat{position:absolute;width:19px;height:15px;border:1px solid #cba975;border-radius:4px;background:#39332a;transform:translate(-50%,-50%);padding:0}
@@ -43,13 +57,38 @@ export function initRituals(api){
  const context=document.createElement('div');context.className='context-actions';context.hidden=true;
  context.innerHTML='<button class="glass" id="offer-near"></button><button class="glass" id="support-near"></button><button class="glass" id="bell-near"></button>';
  context.appendChild(standButton);document.body.appendChild(context);
- let nearAltar=false,nearBell=false,seated=false;
+ function benchButton(id,action){
+  const button=document.createElement('button');
+  button.className='glass';button.id=id;button.onclick=action;context.appendChild(button);return button
+ }
+ const restButton=benchButton('bench-rest',api.sitOnBench);
+ const photoButton=benchButton('bench-photo',savePhoto);
+ const riseButton=benchButton('bench-rise',api.getUp);
+ function savePhoto(){
+  try{
+   const url=api.photo();
+   const link=document.createElement('a');
+   link.href=url;link.download='Still-Court-'+Date.now()+'.png';
+   if(matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0){
+    show('保存照片','<img class="bench-photo"><p>長按照片可儲存到相簿</p>');
+    const image=$('.bench-photo');image.src=url;image.alt=t('保存照片');
+    link.className='glass photo-download';link.textContent=t('下載照片');
+    $('#dialog-content').appendChild(link);
+   }else{
+    document.body.appendChild(link);link.click();link.remove();
+   }
+  }catch{api.notify('拍照失敗，請重試')}
+ }
+ let nearAltar=false,nearBell=false,seated=false,benchMode='';
  function renderContext(){
   let active=layer.hidden;
-  context.hidden=!active||(!seated&&!nearAltar&&!nearBell);
-  context.querySelector('#offer-near').hidden=seated||!nearAltar;
-  context.querySelector('#support-near').hidden=seated||!nearAltar;
-  context.querySelector('#bell-near').hidden=seated||!nearBell;
+  context.hidden=!active||benchMode==='moving'||(!seated&&!nearAltar&&!nearBell&&!benchMode);
+  context.toggleAttribute('data-bench',!!benchMode);
+  restButton.hidden=benchMode!=='near';
+  photoButton.hidden=riseButton.hidden=benchMode!=='seated';
+  context.querySelector('#offer-near').hidden=!!benchMode||seated||!nearAltar;
+  context.querySelector('#support-near').hidden=!!benchMode||seated||!nearAltar;
+  context.querySelector('#bell-near').hidden=!!benchMode||seated||!nearBell;
   standButton.hidden=!seated;
  }
 
@@ -65,9 +104,12 @@ export function initRituals(api){
  context.querySelector('#bell-near').onclick=ringBell;
  context.querySelector('#support-near').onclick=support;
  let previousContext="";
- function setContext(altar,bell){
-  let key=altar+':'+bell+':'+language();if(key===previousContext)return;previousContext=key;
-  nearAltar=altar;nearBell=bell;
+ function setContext(altar,bell,bench){
+  let key=altar+':'+bell+':'+bench+':'+language();if(key===previousContext)return;previousContext=key;
+  nearAltar=altar;nearBell=bell;benchMode=bench;
+  restButton.textContent=t('坐下休息');
+  photoButton.textContent=t('保存照片');
+  riseButton.textContent=t('站起');
   context.querySelector('#offer-near').textContent=t('供香');
   context.querySelector('#support-near').textContent=t('功德箱');
   context.querySelector('#bell-near').textContent=t('敲響梵鐘');
@@ -205,12 +247,17 @@ export function initRituals(api){
  }
  $('#dialog-close').onclick=()=>dialog.close();
  function mapMarkup(){
+  const names={pond:'蓮池長凳',hall:'殿前長凳',bell:'鐘亭長凳'};
   return courtMap(api.getPosition(),{hall:t('清心堂 · 佛壇前'),bell:t('鐘亭 · 敲鐘'),pond:t('蓮花池 · 池邊'),gate:t('山门 · 门外'),seat:t('坐垫')})+
    `<p class="map-legend">● ${t('目前位置')} · ${t('选择地点前往')}</p>
+   <div class="bench-routes">${api.benches.map(b=>`<button class="glass" data-walk-to="${b.id}">${t(names[b.id])}</button>`).join('')}</div>
    <button class="glass map-choice" id="view-temple">${t('寺廟正面')}</button>`
  }
  $('#map-open').onclick=()=>{
   stopBow();show('山庭地图',mapMarkup());
+  for(const b of api.benches){
+   $(`[data-walk-to="${b.id}"]`).onclick=()=>{dialog.close();close();api.walkToBench(b)};
+  }
   $('#view-temple').onclick=()=>{dialog.close();close();api.viewTemple()};
   $('#dialog-content').querySelectorAll('[data-destination]').forEach(b=>b.onclick=()=>{
    let id=b.dataset.destination;dialog.close();close();
@@ -277,7 +324,7 @@ export function initRituals(api){
   $('#help-open').onclick=()=>{dialog.close();help()};
  };
  function help(){
-  show('操作指南',`<p>${t('點擊地面移動')}</p><p>${t('拖動畫面環視')}</p><p>${t('滾輪或雙指縮放')}</p><p>${t('點擊坐墊前往跪坐')}</p><p>${t('靠近佛壇可供香，靠近鐘亭可敲鐘')}</p>`);
+  show('操作指南',`<p>${t('點擊地面移動')}</p><p>${t('拖動畫面環視')}</p><p>${t('滾輪或雙指縮放')}</p><p>${t('點擊坐墊前往跪坐')}</p><p>${t('走近長凳可坐下休息並保存照片')}</p><p>${t('靠近佛壇可供香，靠近鐘亭可敲鐘')}</p>`);
  }
  let seenHelp=false;try{seenHelp=localStorage.getItem('court-help-seen')==='1'}catch{}
  const guide=document.createElement('button');guide.className='glass court-guide';guide.dataset.i18n='操作指南';guide.textContent=t('操作指南');guide.onclick=help;document.body.appendChild(guide);

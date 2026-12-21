@@ -1,4 +1,9 @@
 const messages={
+ '蓮池長凳':['蓮池長凳','Pond bench'],'殿前長凳':['殿前長凳','Hall bench'],'鐘亭長凳':['鐘亭長凳','Bell bench'],
+ '坐下休息':['坐下休息','Sit and rest'],'保存照片':['保存照片','Save photo'],'站起':['站起','Stand up'],
+ '長按照片可儲存到相簿':['長按照片可儲存到相簿','Touch and hold the photo to save it to your library.'],
+ '下載照片':['下載照片','Download photo'],'拍照失敗，請重試':['拍照失敗，請重試','Could not take a photo. Please try again.'],
+ '走近長凳可坐下休息並保存照片':['走近長凳可坐下休息並保存照片','Walk up to a bench to sit and save a photo.'],
  '無法前往此處':['無法前往此處','That location is blocked'],
  '返回首页':['返回主頁','Home'],
  '我':['我','You'],'清心客':['清心客','Still Court visitor'],

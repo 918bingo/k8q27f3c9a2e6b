@@ -1,3 +1,4 @@
+import {benches,nearestBench,benchView,takePhoto} from './benches.js';
 import {buildHall} from './hall.js';
 import {createNavigation} from './navigation.js';
 import {buildCourtyard} from './courtyard.js';
@@ -22,16 +23,23 @@ function applyQuality(){
  let cap=quality==='low'?.85:quality==='high'?1.7:(mobile?1.15:1.7);
  renderer.setPixelRatio(Math.min(devicePixelRatio,cap)*adaptiveScale);
 }
-applyQuality();renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;world.appendChild(renderer.domElement);
-const scene=new T.Scene();let sky=document.createElement('canvas');sky.width=4;sky.height=256;
-let skyCtx=sky.getContext('2d'),skyGrad=skyCtx.createLinearGradient(0,0,0,256);
-skyGrad.addColorStop(0,'#679bb5');skyGrad.addColorStop(.57,'#a9bdb1');skyGrad.addColorStop(1,'#d0c6a0');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,4,256);
-scene.background=new T.CanvasTexture(sky);scene.background.colorSpace=T.SRGBColorSpace;scene.fog=new T.FogExp2(0xa9bdb1,.012);
+applyQuality();renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;world.appendChild(renderer.domElement);
+const scene=new T.Scene();let sky=document.createElement('canvas');sky.width=1024;sky.height=512;
+let skyCtx=sky.getContext('2d'),skyGrad=skyCtx.createLinearGradient(0,0,0,512);
+skyGrad.addColorStop(0,'#529fdf');skyGrad.addColorStop(.57,'#b7e3fc');skyGrad.addColorStop(1,'#f2f8f5');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
+// High, wispy streaks of cloud with a clear centre above the main path.
+for(const [x,y,w] of [[78,88,192],[338,42,110],[770,108,167],[972,61,106]]){
+ skyCtx.save();skyCtx.translate(x,y);skyCtx.scale(w,18);
+ const haze=skyCtx.createRadialGradient(0,0,0,0,0,1);
+ haze.addColorStop(0,'rgba(255,255,255,.45)');haze.addColorStop(1,'rgba(255,255,255,0)');
+ skyCtx.fillStyle=haze;skyCtx.fillRect(-1,-1,2,2);skyCtx.restore()
+}
+scene.background=new T.CanvasTexture(sky);scene.background.colorSpace=T.SRGBColorSpace;scene.fog=new T.FogExp2(0xc1e5f3,.011);
 const camera=new T.PerspectiveCamera(43,1,.1,180);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.2;controls.minDistance=2.3;controls.maxDistance=14;controls.enablePan=true;controls.screenSpacePanning=false;
 let cameraFlight=null,following=false,closeView=false;
 function flyTo(pos,target){cameraFlight={pos:new T.Vector3(...pos),target:new T.Vector3(...target)}}
-function reset(){following=false;closeView=false;flyTo([.35,2.65,7.8],[0,1.65,-4.8])}
+function reset(){if(resting){flyTo(...benchView(resting.bench,camera.aspect));return}following=false;closeView=false;flyTo([.35,2.65,7.8],[0,1.65,-4.8])}
 controls.addEventListener('start',()=>{cameraFlight=null;following=false;closeView=false;autoCamera=false});
 function cameraMode(mode){
  following=mode==='follow';closeView=mode==='close';
@@ -39,15 +47,21 @@ function cameraMode(mode){
  else if(following){let p=avatar.position;flyTo([p.x+2,2.5,p.z+5],[p.x,1.2,p.z-1])}
  else reset()
 }
-const entranceView=new URLSearchParams(location.search).get('view')==='plaque';
-if(entranceView){
+const initialView=new URLSearchParams(location.search).get('view');
+const previewBench=benches.find(b=>initialView==='bench-'+b.id);
+const portraitView=initialView==='portrait';
+const entranceView=portraitView||initialView==='plaque';
+if(previewBench){
+ const {x,z}=previewBench;
+ camera.position.set(x,2.12,z+5.85);controls.target.set(x,1,z);
+}else if(entranceView){
  camera.position.set(0,3.36,22.6);controls.target.set(0,2.67,12);
 }else{
  camera.position.set(.35,2.75,9.5);controls.target.set(0,1.65,-4.8);
 }
 controls.update();
-scene.add(new T.HemisphereLight(0xffdfb2,0x745749,1.6));
-const sun=new T.DirectionalLight(0xffdb9f,1.65);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
+scene.add(new T.HemisphereLight(0xe2f3ff,0xead6ba,2.1));
+const sun=new T.DirectionalLight(0xfff0d6,2.05);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 let seed=42;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 const mats=new Map();function mat(c,opts={}){let k=c+JSON.stringify(opts);if(!mats.has(k))mats.set(k,new T.MeshStandardMaterial({color:c,roughness:.88,...opts}));return mats.get(k)}
 function mesh(g,c,x,y,z,parent=scene,opts={}){let o=new T.Mesh(g,mat(c,opts));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
@@ -68,9 +82,9 @@ for(let x of [-1.35,1.35]){
  mesh(new T.CylinderGeometry(.11,.15,.08,16),trim,x,.84,-8.05);
  mesh(new T.CylinderGeometry(.038,.055,.46,12),0xe0cba1,x,1.1,-8.05)
 }
-const fill=new T.DirectionalLight(0xffe6bd,1.05);fill.position.set(0,3,9);scene.add(fill);
+const fill=new T.DirectionalLight(0xfff9ee,1.13);fill.position.set(0,3,9);scene.add(fill);
 for(let x of [-5,0,5]){
- let light=new T.PointLight(0xffc578,16,10,2);light.position.set(x,3.8,-10);scene.add(light);
+ let light=new T.PointLight(0xffddac,12,10,2);light.position.set(x,3.8,-10);scene.add(light);
 }
 // Combine static meshes by material to reduce draw calls on phones.
 scene.updateMatrixWorld(true);
@@ -117,14 +131,19 @@ function projectTag(el,obj){
  el.style.left=(p.x*.5+.5)*innerWidth+'px';el.style.top=(-p.y*.5+.5)*innerHeight+'px'
 }
 // Rounded, stylised novice. Facial features are sculpted meshes.
-const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,entranceView?14.8:1.4);avatar.rotation.y=Math.PI;
+const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,portraitView?16.35:entranceView?14.8:1.4);avatar.rotation.y=portraitView?0:Math.PI;
+if(previewBench){
+ const side=previewBench.x<0?1:-1;
+ avatar.position.set(previewBench.approach.x,.06,previewBench.approach.z);
+ avatar.rotation.y=-side*2;
+}
 const torsoPivot=new T.Group();torsoPivot.name="torsoPivot";avatar.add(torsoPivot);torsoPivot.position.y=.62;
 const torso=new T.Group();torsoPivot.add(torso);torso.position.y=-.62;
 function smooth(x,y,z,a,b,c,col,p=torso){
  let o=mesh(new T.SphereGeometry(1,32,24),col,x,y,z,p);o.scale.set(a,b,c);return o
 }
 function stroke(pts,r,col,p=torso){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),24,r,8,false),col,0,0,0,p)}
-const skin=0xe3ad86,blush=0xd85c50,eye=0x302019,cloth=0xd99424,sash=0xf1b947;
+const skin=0xe3ad86,eye=0x302019,cloth=0xd99424,sash=0xf1b947;
 let robePts=[[.34,.38],[.37,.47],[.31,.73],[.27,.99],[.22,1.13],[.13,1.17]].map(([x,y])=>new T.Vector2(x,y));
 // A fine woven surface for the robe, with a restrained satin sash.
 let weaveCanvas=document.createElement('canvas');weaveCanvas.width=weaveCanvas.height=128;
@@ -143,16 +162,13 @@ smooth(0,1.11,0,.19,.12,.16,cloth);smooth(0,1.23,0,.105,.15,.1,skin);
 const head=new T.Group();torso.add(head);head.position.y=1.24;
 const face=new T.Group();head.add(face);face.position.y=-1.24;
 // Rounded, painted novice figure, inspired by the reference sculpture.
-let headGeo=new T.SphereGeometry(1,48,36),hp=headGeo.getAttribute('position'),colors=[];
-let baseSkin=new T.Color(skin),cheekSkin=new T.Color(0xd96e59);
+const headGeo=new T.SphereGeometry(1,48,36),hp=headGeo.getAttribute('position');
 for(let i=0;i<hp.count;i++){
  let x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i),jaw=1-.08*Math.max(0,-y-.25);
  hp.setXYZ(i,x*.335*jaw,y*.335,z*.285);
- let amount=Math.max(0,z)*Math.exp(-((Math.abs(x)-.66)**2/.10+(y+.22)**2/.13))*.38;
- let c=baseSkin.clone().lerp(cheekSkin,amount);colors.push(c.r,c.g,c.b)
 }
-headGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));headGeo.computeVertexNormals();
-let headMesh=new T.Mesh(headGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.48}));
+headGeo.computeVertexNormals();
+let headMesh=new T.Mesh(headGeo,new T.MeshStandardMaterial({color:skin,roughness:.48}));
 headMesh.position.set(0,1.50,.015);face.add(headMesh);
 // Smooth blue-grey painted scalp, following the curved forehead and ears.
 let capPos=[],capIdx=[];
@@ -175,7 +191,6 @@ for(let s of [-1,1]){
  stroke([[s*.087,1.505,.29],[s*.132,1.491,.292],[s*.177,1.507,.265]],.007,eye,closed);
  let brow=new T.Group();face.add(brow);brows.push(brow);
  stroke([[s*.089,1.61,.279],[s*.134,1.624,.269],[s*.176,1.61,.248]],.011,eye,brow);
- let cheek=smooth(s*.228,1.432,.222,.052,.045,.014,blush,face);cheek.rotation.y=s*.55;
 }
 smooth(0,1.455,.301,.026,.028,.027,skin,face);
 const smile=new T.Group();face.add(smile);smile.position.set(0,1.378,.276);
@@ -262,6 +277,56 @@ for(let i=0;i<(mobile?20:36);i++){
 }
 let bowStart=-100,goal=null,seatTarget=null,seatAmount=0,bowAmount=0,walkPhase=0,clock=new T.Clock();
 let route=[],autoCamera=false,interaction=null,actionStart=-100,bellStart=-100,bellHit=false;
+// Bench sitting is separate from kneeling on an indoor cushion.
+let resting=null;
+function walkToBench(bench){
+ if(navigate(bench.approach.x,bench.approach.z,false,'walkToBench'))interaction.bench=bench;
+}
+function sitOnBench(){
+ const bench=nearestBench(avatar.position);
+ if(!bench||resting||(interaction&&interaction.kind!=='walkToBench'))return;
+ if(navigate(bench.front.x,bench.front.z,false,'bench')){
+  interaction.bench=bench;
+  autoCamera=false;
+  clearTimeout(noticeTimer);document.querySelector('#notice').classList.remove('show');
+ }
+}
+function startRest(bench){
+ resting={bench,amount:0,standing:false,angle:avatar.rotation.y};
+ avatar.position.set(bench.x,.06,bench.front.z);
+ interaction=null;autoCamera=false;following=false;closeView=false;
+ // Orbit round to the front without passing through the sitter.
+ cameraFlight=null;
+ resting.startOffset=camera.position.clone().sub(controls.target);
+ resting.startTarget=controls.target.clone();
+}
+function getUp(){
+ if(resting)resting.standing=true;
+}
+function updateRest(dt){
+ const r=resting;
+ if(!r)return 0;
+ const {bench}=r;
+ r.amount=clamp(r.amount+dt*(r.standing?-1.75:1.15));
+ const bend=smoothstep((r.amount-.25)/.75);
+ const turn=smoothstep(r.amount/.37);
+ avatar.rotation.y=r.standing?0:r.angle*(1-turn);
+ avatar.position.x=bench.x;
+ avatar.position.z=bench.front.z-.73*bend;
+ if(!r.standing&&r.startTarget){
+  const [pos,look]=benchView(bench,camera.aspect),k=smoothstep(r.amount);
+  const angle=Math.atan2(r.startOffset.x,r.startOffset.z)*(1-k);
+  const radius=T.MathUtils.lerp(Math.hypot(r.startOffset.x,r.startOffset.z),pos[2]-look[2],k);
+  controls.target.copy(r.startTarget).lerp(new T.Vector3(...look),k);
+  camera.position.set(controls.target.x+Math.sin(angle)*radius,controls.target.y+T.MathUtils.lerp(r.startOffset.y,pos[1]-look[1],k),controls.target.z+Math.cos(angle)*radius);
+  if(r.amount===1)r.startTarget=null;
+ }
+ if(r.amount===0&&r.standing){
+  resting=null;
+  if(!goal)flyTo([bench.x,2.2,bench.z+5.6],[bench.x,1,bench.z+.6]);
+ }
+ return bend
+}
 function nearestCushion(){
  let p=avatar.position,candidates=[];
  for(let x of [-6,-3,0,3,6])for(let z of [-5.7,-2.6,.5,3.6,6.7]){
@@ -289,8 +354,9 @@ mesh(new T.CylinderGeometry(.012,.012,.43,8),wood,0,.22,0,heldIncense);
 mesh(new T.SphereGeometry(.019,8,6),0xff7935,0,.44,0,heldIncense);
 heldIncense.visible=false;
 function navigate(x,z,sit=false,kind=null){
- let points=navigation.findPath(avatar.position,{x,z},sit);
+ let points=navigation.findPath(resting?.bench.front??avatar.position,{x,z},sit);
  if(!points?.length){notify(t('無法前往此處'));return false}
+ if(resting)getUp();
  seatTarget=sit?{x,z}:null;interaction=kind?{kind,phase:'approach'}:null;
  let path=points.map(p=>new T.Vector3(p.x,.06,p.z));
  goal=path.shift();route=path;autoCamera=true;cameraFlight=null;
@@ -323,7 +389,9 @@ function tone(f,d){
   o.start(now);o.stop(now+Math.max(.03,duration)+.02);o.onended=()=>{o.disconnect();g.disconnect()};
  }
 }
-document.querySelector('#sound').onclick=async function(){
+const soundButton=document.querySelector('#sound');
+soundButton.textContent=t(soundOn?'声音开':'声音关');
+soundButton.onclick=async function(){
  try{
   audio??=new AudioContext();await audio.resume();soundOn=!soundOn;
   if(soundOn){
@@ -351,6 +419,7 @@ function receivePlayers(m){
 const rooms=createRooms(receivePlayers,s=>window.dispatchEvent(new CustomEvent('court-room-status',{detail:s})));
 function connectRoom(url,number){rooms.connect(url,number,()=>({x:avatar.position.x,z:avatar.position.z,rotation:avatar.rotation.y,name:rituals.nickname(),pose:interaction?.phase==='act'?'bow':bowStart>0&&clock.elapsedTime-bowStart<3?'bow':seatTarget&&!goal?'sit':goal?'walk':rituals.claspActive()?'clasp':'stand'}))}
 const rituals=initRituals({
+ benches,walkToBench,sitOnBench,getUp,photo:()=>takePhoto(renderer,scene,camera),
  notify, tone:(f,d)=>tone(f,d), bow:prepareBow,
  stopBow:cancelBow, bowTime:()=>bowStart<0?-1:clock.elapsedTime-bowStart,
  sit:()=>{seatTarget={x:avatar.position.x,z:avatar.position.z};goal=null},
@@ -373,12 +442,24 @@ if(rooms.endpoint())queueMicrotask(()=>connectRoom(rooms.endpoint(),'1'));
 const ray=new T.Raycaster(), ground=new T.Plane(new T.Vector3(0,1,0),0),ptr=new T.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,time:performance.now()}});
 renderer.domElement.addEventListener('pointerup',e=>{if(!e.isPrimary||!down)return;let d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||performance.now()-d.time>500)return;
-ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<(p.z>12?23:8)&&p.z> -6.7&&p.z<47){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();
+if(resting)return;
+for(const bench of benches){
+ if(ray.ray.intersectBox(bench.bounds,p)){
+  if(nearestBench(avatar.position)!==bench)walkToBench(bench);
+  else sitOnBench();
+  return
+ }
+}
+if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<(p.z>12?23:8)&&p.z> -6.7&&p.z<47){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+// Treat taps in the bench's collision margin as requests to approach it.
+const edgeBench=nearestBench(p,.4);
+if(edgeBench){walkToBench(edgeBench);return}
 if(p.z>24.1&&p.z<29.82&&Math.abs(p.x)>1.7){notify('請點擊橋面');return}
 if(((p.x+8)/4.1)**2+((p.z-19)/3.25)**2<1){notify('請點擊附近的空地');return}
 let isSeat=p.z<10&&Math.abs(sx)<=6&&sz>=-5.71&&sz<=6.71&&Math.hypot(p.x-sx,p.z-sz)<.7;
 if(navigate(isSeat?sx:p.x,isSeat?sz:p.z,isSeat))notify(t(isSeat?'前往坐垫':'缓步前行'))}});
-function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);if(resting&&!resting.standing)flyTo(...benchView(resting.bench,camera.aspect))}
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('webglcontextlost',e=>{
  e.preventDefault();load.hidden=false;document.querySelector('#load-note').textContent=t('图形已暂停，请重新载入');
@@ -397,14 +478,21 @@ if(stamp-sampleTime>4000){
  sampleTime=stamp;sampleFrames=0
 }
 lastFrame=stamp;let dt=Math.min(.35,clock.getDelta()),t=clock.elapsedTime;
-if((goal||(t-bellStart>=0&&t-bellStart<3)||t-bowStart<3.1||Math.abs(seatAmount-(seatTarget&&!goal?1:0))>.001)&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
-if(goal){
+if((goal||resting&&(resting.amount<1||resting.standing)||(t-bellStart>=0&&t-bellStart<3)||t-bowStart<3.1||Math.abs(seatAmount-(seatTarget&&!goal?1:0))>.001)&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
+if(goal&&!resting){
  let v=goal.clone().sub(avatar.position);v.y=0;let distance=v.length();
  if(distance<.13){
   if(route.length)goal=route.shift();
   else{
    goal=null;
-   if(interaction?.kind==='prayer'){
+   if(interaction?.kind==='bench'){
+    startRest(interaction.bench);
+   }else if(interaction?.kind==='walkToBench'){
+    const {x,z}=interaction.bench;
+    interaction=null;autoCamera=false;
+    avatar.rotation.y=Math.sign(x)*2;
+    flyTo([x,2.12,z+5.85],[x,1,z]);
+   }else if(interaction?.kind==='prayer'){
     interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
     bowStart=t;tone(330,1);flyTo([avatar.position.x+.25,2.05,avatar.position.z+4.5],[avatar.position.x*.9,1.35,-8]);
     clearTimeout(noticeTimer);document.querySelector('#notice').classList.remove('show');
@@ -438,14 +526,15 @@ if(interaction?.phase==='act'){
 heldIncense.visible=!!offering&&actionPose>.05;
 heldIncense.position.set(0,.95,.36+actionPose*.13);heldIncense.rotation.x=-.2;
 
+const benchBend=updateRest(dt);
 let az=avatar.position.z;
-avatar.position.y=.06+(az>24.1&&az<29.82&&Math.abs(avatar.position.x)<2.1?Math.sin((az-24.1)/5.72*Math.PI)*.55:0);
+avatar.position.y=.06+.20*benchBend+(az>24.1&&az<29.82&&Math.abs(avatar.position.x)<2.1?Math.sin((az-24.1)/5.72*Math.PI)*.55:0);
 seatAmount+=((seatTarget&&!goal?1:0)-seatAmount)*Math.min(1,dt*5);
 let b=bowStart<0?-1:t-bowStart;
 let bowPose=b>=0&&b<3? (b<.9?smoothstep(b/.9):b<1.7?1:1-smoothstep((b-1.7)/1.3)):0;
 bowAmount+=(bowPose-bowAmount)*Math.min(1,dt*15);
 torsoPivot.position.y=.62-seatAmount*.34-bowAmount*.14;
-torsoPivot.rotation.x=bowAmount*1.12+seatAmount*.07+actionPose*.19;
+torsoPivot.rotation.x=.045*benchBend+bowAmount*1.12+seatAmount*.07+actionPose*.19;
 head.rotation.x=bowAmount*.18;
 head.rotation.y=goal||seatTarget?0:Math.sin(t*.42)*.07;
 head.rotation.z=goal||seatTarget?0:Math.sin(t*.29)*.018;
@@ -458,14 +547,15 @@ for(let eye of eyes)eye.scale.y=blink*(1-bowAmount*.28);
 smile.scale.y=1+bowAmount*.65;smile.scale.x=1+bowAmount*.08;
 for(let {hip,knee,s} of legs){
  hip.position.y=.55-seatAmount*.34-bowAmount*.14;
- hip.rotation.x=-seatAmount*.95-bowAmount*.55*(1-seatAmount)+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
- knee.rotation.x=seatAmount*2.35+bowAmount*1.05*(1-seatAmount)+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
+ hip.rotation.x=-1.41*benchBend-seatAmount*.95-bowAmount*.55*(1-seatAmount)+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
+ knee.rotation.x=1.47*benchBend+seatAmount*2.35+bowAmount*1.05*(1-seatAmount)+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
 }
 let claspAmount=rituals.claspActive()||bowAmount>.02||!!offering;
 for(let arm of arms){
  let s=arm.s,hold=claspAmount?1:0;
  let rest=new T.Vector3(s*.29,.58,.18),prayer=new T.Vector3(s*.032,1.02,.39);
  arm.hand??=rest.clone();
+ rest.y+=.11*benchBend;rest.z+=.135*benchBend;rest.x-=s*.10*benchBend;
  let target=hold?prayer:rest;
  if(offering&&actionPose>0)target=prayer.clone().lerp(new T.Vector3(s*.045,1.15+actionPose*.14,.48),actionPose);
  arm.hand.lerp(target,Math.min(1,dt*7));
@@ -481,7 +571,9 @@ for(let p of peers.values()){
 }
 rituals.update(bowStart<0?-1:b);rituals.seated(!!seatTarget&&!goal);rituals.yard(avatar.position.z);
 let pos=avatar.position;
-rituals.context(Math.hypot(pos.x,pos.z+8.05)<4,Math.hypot(pos.x-8,pos.z-19.5)<4.5);
+const benchMode=resting?(resting.amount===1&&!resting.standing?'seated':'moving'):
+ interaction?.kind==='bench'?'moving':(!interaction||interaction.kind==='walkToBench')&&nearestBench(pos)?'near':'';
+rituals.context(Math.hypot(pos.x,pos.z+8.05)<4,Math.hypot(pos.x-8,pos.z-19.5)<4.5,benchMode);
 let hit=t-bellStart;
 let swing=hit<0||hit>3?0:hit<.4?-.80*smoothstep(hit/.4):-.80*Math.cos((hit-.4)*12)*Math.exp(-(hit-.4)*3.5);
 positionStriker(swing);
@@ -498,7 +590,7 @@ for(let i=0;i<smoke.length;i++){
  let size=.055+q*.34;o.scale.set(size*(.7+q*.5),size*1.5,1);
  o.material.opacity=Math.sin(q*Math.PI)*.3;o.material.rotation=Math.sin(t*.4+i)*.35
 }
-if(autoCamera&&!cameraFlight){
+if(autoCamera&&!cameraFlight&&!resting){
  let forward=new T.Vector3(Math.sin(avatar.rotation.y),0,Math.cos(avatar.rotation.y));
  let desired=avatar.position.clone().addScaledVector(forward,-5.5);desired.y=2.55;
  let target=avatar.position.clone().addScaledVector(forward,1.5);target.y=1.4;
