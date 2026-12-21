@@ -65,6 +65,10 @@ export function buildHall({scene,mesh,box,rod,mat}) {
    mesh(new T.CylinderGeometry(.46,.5,.32,16),0x655444,x,.17,z);
    box(x,5.68,z,.85,.4,.85,green);
    box(s*10.15,5.48,z,1.1,.2,.65,gold);
+   // Layered bracket ends under the crossbeams.
+   for(let j=0;j<3;j++){
+    box(x,5.30-j*.17,z,.72-j*.12,.14,.72-j*.12,j%2?gold:green);
+   }
   }
  }
  for(let s of [-1,1]){
@@ -88,7 +92,7 @@ export function buildHall({scene,mesh,box,rod,mat}) {
   let top=box(x,.15,z,1.09,.09,1.09,0x40362b);
   box(x,.19,z-.53,1.04,.025,.026,0x765338)
  }
- const metal={metalness:.52,roughness:.31},shadowGold={metalness:.45,roughness:.4};
+ const metal={metalness:.62,roughness:.29},shadowGold={metalness:.48,roughness:.38};
  function gild(x,y,z,a,b,c,col=gold,p=scene){return sphere(x,y,z,a,b,c,col,p,metal)}
  function goldCurve(pts,r,col=pale,p=scene){return curve(pts,r,col,p,shadowGold)}
  function lotus(x,y,z,r,p=scene){
@@ -120,8 +124,22 @@ export function buildHall({scene,mesh,box,rod,mat}) {
  function seatedBuddha(){
   let x=0,z=-12.4;
   box(x,.79,z,4,.34,2.6,timber);lotus(x,1.05,z,1.48);
+  // Silver-toned chased rim around the lotus pedestal.
+  const silver={metalness:.72,roughness:.27};
+  for(let y of [.99,1.08,1.22]){
+   let rim=mesh(new T.TorusGeometry(1.46,.035,8,64),0xbab7a7,x,y,z,scene,silver);rim.rotation.x=Math.PI/2
+  }
+  for(let i=0;i<44;i++){
+   let a=i*Math.PI*2/44;
+   sphere(x+Math.sin(a)*1.45,1.12,z+Math.cos(a)*1.45,.045,.065,.045,0xc2b9a2,scene,silver)
+  }
   // Aureole behind the figure.
   let halo=mesh(new T.TorusGeometry(1.22,.055,8,64),gold,x,3.15,z-.48,scene,metal);halo.scale.y=1.35;
+  for(let i=0;i<48;i++){
+   let a=i*Math.PI*2/48;
+   let bead=gild(Math.sin(a)*1.24,3.15+Math.cos(a)*1.65,z-.48,.035,.055,.035,pale);
+   bead.rotation.z=-a
+  }
   gild(0,1.65,z+.18,1.05,.36,.66);
   for(let s of [-1,1])gild(s*.63,1.65,z+.38,.53,.27,.48);
   gild(0,2.31,z,.54,.88,.37);
@@ -138,6 +156,16 @@ export function buildHall({scene,mesh,box,rod,mat}) {
     let fore=gild(s*.47,2.17,z+.27,.16,.3,.16);fore.rotation.x=-.8;
     gild(s*.33,2.04,z+.48,.13,.15,.12,pale)
    }
+  }
+  // Engraved robe borders and a small lotus motif at the chest.
+  for(let side of [-1,1])for(let j=0;j<5;j++){
+   let a=j*Math.PI/4,xx=side*(.1+Math.sin(a)*.07),yy=2.43+Math.cos(a)*.09;
+   let pet=gild(xx,yy,z+.37,.025,.055,.018,pale);
+   pet.rotation.z=-side*a*.55
+  }
+  for(let i=0;i<14;i++){
+   let u=i/13;
+   gild(-.39+u*.62,2.75-u*.56,z+.31+Math.sin(u*Math.PI)*.07,.018,.022,.016,pale)
   }
   // Draped folds follow the shoulders, chest and crossed knees.
   for(let i=0;i<9;i++){

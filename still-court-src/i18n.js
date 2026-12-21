@@ -1,4 +1,24 @@
 const messages={
+ '目前位置':['目前位置','Your location'],'操作指南':['操作指南','How to explore'],
+ '點擊地面移動':['點擊地面移動','Tap the ground to move'],'拖動畫面環視':['拖動畫面環視','Drag to look around'],
+ '滾輪或雙指縮放':['滾輪或雙指縮放','Scroll or pinch to zoom'],'點擊坐墊前往跪坐':['點擊坐墊前往跪坐','Tap a cushion to sit'],
+ '靠近佛壇可供香，靠近鐘亭可敲鐘':['靠近佛壇可供香，靠近鐘亭可敲鐘','Approach the altar to offer incense or the pavilion to ring the bell'],
+ '環境音':['環境音','Ambient sound'],'誦讀':['誦讀','Recitation'],'效果音':['效果音','Sound effects'],
+ '房間 1':['房間 1','Room 1'],'單房間模式':['單房間模式','Single room mode'],
+ '訪客':['訪客','Visitors'],'目前人數':['目前人數','Current visitors'],'本機預覽':['本機預覽 · 單人','Local preview · single player'],
+
+ '坐墊已滿':['坐墊已滿','All cushions are occupied'],
+
+ '寺廟正面':['寺廟正面','Temple exterior'],'鐘亭 · 敲鐘':['鐘亭 · 敲鐘','Bell pavilion'],'蓮花池 · 池邊':['蓮花池 · 池邊','Lotus pond'],
+ '請點擊橋面':['請點擊橋面','Tap the bridge to cross'],'請點擊附近的空地':['請點擊附近的空地','Tap nearby open ground'],
+
+ '供香':['供香','Offer incense'],'前往香案':['前往香案','Walking to the incense table'],'前往鐘亭':['前往鐘亭','Walking to the bell pavilion'],
+ '正在供香':['正在供香','Offering incense'],'已供香':['已供香','Incense offered'],'敲響梵鐘':['敲響梵鐘','Ring the bell'],
+ '功德箱':['功德箱','Support'],'支持清心庭':['支持清心庭','Support Still Court'],
+ '感謝您支持清心庭的維護與創作。':['感謝您支持清心庭的維護與創作。','Thank you for supporting Still Court.'],
+ '目前預覽尚未設定收款方式。':['目前預覽尚未設定收款方式。','Payments are not configured in this preview.'],
+ '人物昵称':['人物暱稱','Character name'],
+
  '庭院':['庭院','Courtyard'],'殿堂':['殿堂','Hall'],'庭院 · 寺前':['庭院 · 寺前','Courtyard · Hall entrance'],'秋林 · 石径':['秋林 · 石徑','Autumn grove · Path'],'山门 · 门外':['山門 · 門外','Mountain gate · Outside'],
 
  '佛壇':['佛壇','Altar'],'坐垫':['坐墊','Cushion'],'多人房间需要独立运行的房间服务。':['多人房間需要獨立運行的房間服務。','Multiplayer requires a separately running room server.'],

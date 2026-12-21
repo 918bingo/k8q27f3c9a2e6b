@@ -14,15 +14,16 @@ const server=createServer(async(req,res)=>{
  }catch{res.writeHead(500).end()}
 });
 const sockets=new WebSocketServer({server,path:'/rooms',maxPayload:1024});
+const roomCount=Math.max(1,Math.min(8,Number(process.env.ROOM_COUNT)||1));
 const rooms=new Map();let sequence=0;
 function send(ws,data){if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(data))}
 function broadcast(room,data,except){for(let p of room.values())if(p.ws!==except)send(p.ws,data)}
 sockets.on('connection',(ws,req)=>{
  let roomName=new URL(req.url,'http://localhost').searchParams.get('room')||'1';
- if(!/^[1-8]$/.test(roomName)){ws.close(1008);return}
+ if(!/^[1-8]$/.test(roomName)||Number(roomName)>roomCount){ws.close(1008);return}
  let room=rooms.get(roomName)||new Map();rooms.set(roomName,room);
  if(room.size>=12){send(ws,{type:'full'});ws.close();return}
- let id=String(++sequence),state={id,x:0,z:1.4,rotation:0,pose:'stand'},player={ws,state,last:0};
+ let id=String(++sequence),state={id,x:0,z:1.4,rotation:0,pose:'stand',name:'訪客'},player={ws,state,last:0};
  room.set(id,player);send(ws,{type:'welcome',id,players:[...room.values()].filter(p=>p!==player).map(p=>p.state)});
  broadcast(room,{type:'join',player:state},ws);
  ws.on('message',raw=>{
@@ -30,7 +31,7 @@ sockets.on('connection',(ws,req)=>{
   try{
    let m=JSON.parse(raw.toString());
    if(m.type!=='state'||!Number.isFinite(m.x)||!Number.isFinite(m.z)||!Number.isFinite(m.rotation))return;
-   state={id,x:Math.max(m.z>12?-23:-8,Math.min(m.z>12?23:8,m.x)),z:Math.max(-8,Math.min(47,m.z)),rotation:m.rotation,pose:['stand','clasp','bow','sit','walk'].includes(m.pose)?m.pose:'stand'};
+   state={id,name:typeof m.name==='string'?m.name.trim().slice(0,12):'訪客',x:Math.max(m.z>12?-23:-8,Math.min(m.z>12?23:8,m.x)),z:Math.max(-8,Math.min(47,m.z)),rotation:m.rotation,pose:['stand','clasp','bow','sit','walk'].includes(m.pose)?m.pose:'stand'};
    player.state=state;broadcast(room,{type:'state',player:state},ws)
   }catch{}
  });

@@ -27,14 +27,14 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 let cameraFlight=null,following=false,closeView=false;
 function flyTo(pos,target){cameraFlight={pos:new T.Vector3(...pos),target:new T.Vector3(...target)}}
 function reset(){following=false;closeView=false;flyTo([.35,2.65,7.8],[0,1.65,-4.8])}
-controls.addEventListener('start',()=>{cameraFlight=null;following=false;closeView=false});
+controls.addEventListener('start',()=>{cameraFlight=null;following=false;closeView=false;autoCamera=false});
 function cameraMode(mode){
  following=mode==='follow';closeView=mode==='close';
  if(closeView){let p=avatar.position;flyTo([p.x+.35,1.65,p.z+2.6],[p.x,1.32,p.z])}
  else if(following){let p=avatar.position;flyTo([p.x+2,2.5,p.z+5],[p.x,1.2,p.z-1])}
  else reset()
 }
-camera.position.set(.35,2.65,7.8);controls.target.set(0,1.65,-4.8);controls.update();
+camera.position.set(.35,2.75,9.5);controls.target.set(0,1.65,-4.8);controls.update();
 scene.add(new T.HemisphereLight(0xffdfb2,0x745749,1.6));
 const sun=new T.DirectionalLight(0xffdb9f,1.65);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 let seed=42;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -46,6 +46,16 @@ function rod(a,b,r1,r2,col,p=scene){let v=new T.Vector3(...b).sub(new T.Vector3(
 const wood=0x86462d,trim=0xc49451;
 buildHall({scene,mesh,box,rod,mat});
 buildCourtyard({scene,mesh,box,rod});
+// Incense table in front of the altar.
+box(0,.72,-8.05,3.25,.16,1.12,0x402419);
+box(0,.62,-8.05,3.05,.09,1.0,0x754329);
+for(let x of [-1.36,1.36])for(let z of [-8.42,-7.68]){
+ box(x,.3,z,.14,.6,.14,0x54301e);
+}
+for(let x of [-1.35,1.35]){
+ mesh(new T.CylinderGeometry(.11,.15,.08,16),trim,x,.84,-8.05);
+ mesh(new T.CylinderGeometry(.038,.055,.46,12),0xe0cba1,x,1.1,-8.05)
+}
 const fill=new T.DirectionalLight(0xffe6bd,1.05);fill.position.set(0,3,9);scene.add(fill);
 for(let x of [-5,0,5]){
  let light=new T.PointLight(0xffc578,16,10,2);light.position.set(x,3.8,-10);scene.add(light);
@@ -67,32 +77,86 @@ for(let [material,geometries] of batches){
  let combined=mergeGeometries(geometries);
  if(combined){let o=new T.Mesh(combined,material);o.castShadow=true;o.receiveShadow=true;scene.add(o)}
 }
+// The log points radially at the bell. The ropes follow its pendulum arc.
+const striker=new T.Group();scene.add(striker);
+const log=mesh(new T.CylinderGeometry(.16,.18,1.35,16),0x6d4025,0,0,0,striker);
+log.rotation.z=Math.PI/2;
+const ropes=[-1,1].map(()=>mesh(new T.CylinderGeometry(.025,.025,1,8),wood,0,0,0,striker));
+const ropeUp=new T.Vector3(0,1,0);
+function positionStriker(theta){
+ let cx=10+Math.sin(theta)*1.15,cy=3.8-Math.cos(theta)*1.15,cz=19.5;
+ log.position.set(cx,cy,cz);
+ for(let i=0;i<2;i++){
+  let dx=(i?1:-1)*.43,top=new T.Vector3(10+dx,3.8,cz),bottom=new T.Vector3(cx+dx,cy+.08,cz);
+  let v=top.clone().sub(bottom),len=v.length(),rope=ropes[i];
+  rope.position.copy(bottom).addScaledVector(v,.5);
+  rope.quaternion.setFromUnitVectors(ropeUp,v.normalize());rope.scale.y=len
+ }
+}
+positionStriker(0);
+const tags=document.createElement('div');tags.id='court-tags';document.body.appendChild(tags);
+function makeTag(label){
+ let el=document.createElement('span');el.className='court-name';el.textContent=label;tags.appendChild(el);return el
+}
+let ownTag=makeTag('我 · 清心客');
+function projectTag(el,obj){
+ let p=obj.position.clone().add(new T.Vector3(0,1.94,0)).project(camera);
+ el.hidden=p.z>1||p.z< -1||Math.abs(p.x)>1||Math.abs(p.y)>1;
+ el.style.left=(p.x*.5+.5)*innerWidth+'px';el.style.top=(-p.y*.5+.5)*innerHeight+'px'
+}
 // Rounded, stylised novice. Facial features are sculpted meshes.
-const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,1.4);avatar.rotation.y=0;
+const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,1.4);avatar.rotation.y=Math.PI;
 const torsoPivot=new T.Group();torsoPivot.name="torsoPivot";avatar.add(torsoPivot);torsoPivot.position.y=.62;
 const torso=new T.Group();torsoPivot.add(torso);torso.position.y=-.62;
 function smooth(x,y,z,a,b,c,col,p=torso){
- let o=mesh(new T.SphereGeometry(1,24,16),col,x,y,z,p);o.scale.set(a,b,c);return o
+ let o=mesh(new T.SphereGeometry(1,32,24),col,x,y,z,p);o.scale.set(a,b,c);return o
 }
-function stroke(pts,r,col,p=torso){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),16,r,6,false),col,0,0,0,p)}
-const skin=0xd29564,blush=0xbb7957,eye=0x563222,cloth=0x9caeaa,sash=0xd4a63e;
+function stroke(pts,r,col,p=torso){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),24,r,8,false),col,0,0,0,p)}
+const skin=0xd99a69,blush=0xbb7957,eye=0x563222,cloth=0xa3b6b2,sash=0xd9aa43;
 let robePts=[[.34,.38],[.37,.47],[.31,.73],[.27,.99],[.22,1.13],[.13,1.17]].map(([x,y])=>new T.Vector2(x,y));
-let robe=mesh(new T.LatheGeometry(robePts,24),cloth,0,0,0,torso);robe.scale.z=.76;
+// A fine woven surface for the robe, with a restrained satin sash.
+let weaveCanvas=document.createElement('canvas');weaveCanvas.width=weaveCanvas.height=128;
+let weave=weaveCanvas.getContext('2d');weave.fillStyle='#f4f2e9';weave.fillRect(0,0,128,128);
+for(let i=0;i<128;i+=2){
+ weave.fillStyle=i%4?'rgba(119,112,96,.10)':'rgba(255,255,255,.35)';
+ weave.fillRect(i,0,1,128);weave.fillRect(0,i,128,1)
+}
+let weaveTexture=new T.CanvasTexture(weaveCanvas);weaveTexture.colorSpace=T.SRGBColorSpace;
+weaveTexture.wrapS=weaveTexture.wrapT=T.RepeatWrapping;weaveTexture.repeat.set(5,5);
+mat(cloth).map=weaveTexture;mat(cloth).roughness=.9;mat(cloth).needsUpdate=true;
+mat(sash).roughness=.58;
+let robeCurve=new T.SplineCurve(robePts);
+let robe=mesh(new T.LatheGeometry(robeCurve.getPoints(32),48),cloth,0,0,0,torso);robe.scale.z=.76;
 smooth(0,1.11,0,.19,.12,.16,cloth);smooth(0,1.23,0,.105,.15,.1,skin);
 const head=new T.Group();torso.add(head);head.position.y=1.24;
 const face=new T.Group();head.add(face);face.position.y=-1.24;
-smooth(0,1.49,.015,.27,.29,.25,skin,face);
-const eyes=[];
+// A continuous rounded head with a soft jaw and fuller cheeks.
+let headGeo=new T.SphereGeometry(1,48,36),hp=headGeo.getAttribute('position'),colors=[];
+let baseSkin=new T.Color(skin),cheekSkin=new T.Color(0xce8064);
+for(let i=0;i<hp.count;i++){
+ let x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);
+ let jaw=1-.15*Math.max(0,-y-.2);
+ hp.setXYZ(i,x*.27*jaw,y*.29,z*.25);
+ let blushAmount=Math.max(0,z)*Math.exp(-((Math.abs(x)-.63)**2/.09+(y+.15)**2/.12))*.55;
+ let c=baseSkin.clone().lerp(cheekSkin,blushAmount);colors.push(c.r,c.g,c.b)
+}
+headGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));headGeo.computeVertexNormals();
+let headMesh=new T.Mesh(headGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.77}));
+headMesh.position.set(0,1.49,.015);face.add(headMesh);
+const eyes=[],brows=[],closedLids=[];
 for(let s of [-1,1]){
  smooth(s*.267,1.47,.005,.064,.094,.055,skin,face);
- smooth(s*.18,1.43,.198,.065,.034,.035,blush,face);
+
  let lid=new T.Group();face.add(lid);lid.position.set(s*.115,1.50,.249);eyes.push(lid);
  smooth(0,0,0,.039,.025,.015,eye,lid);
  smooth(-.008,.008,.012,.008,.008,.005,0xffe5c3,lid);
- stroke([[s*.075,1.495,.255],[s*.115,1.486,.255],[s*.155,1.498,.24]],.006,eye,face);
- stroke([[s*.065,1.57,.247],[s*.12,1.59,.237],[s*.17,1.57,.216]],.009,eye,face);
+ let closed=new T.Group();face.add(closed);closedLids.push(closed);
+ stroke([[s*.075,1.495,.258],[s*.115,1.481,.258],[s*.155,1.498,.244]],.006,eye,closed);
+ smooth(s*.285,1.47,.033,.026,.052,.025,0xc58260,face);
+ let brow=new T.Group();face.add(brow);brows.push(brow);
+ stroke([[s*.065,1.57,.247],[s*.12,1.59,.237],[s*.17,1.57,.216]],.009,eye,brow);
 }
-smooth(0,1.45,.264,.032,.04,.033,skin,face);
+smooth(0,1.45,.26,.027,.033,.026,skin,face);
 const smile=new T.Group();face.add(smile);smile.position.set(0,1.383,.25);
 stroke([[-.073,.01,-.007],[0,-.01,.003],[.073,.01,-.007]],.009,eye,smile);
 function sashPanel(back){
@@ -102,13 +166,29 @@ function sashPanel(back){
   for(let edge of [-1,1]){
    let x=cx+edge*.085,rad=.26+(1.12-y)*.14;
    let z=Math.sqrt(Math.max(.015,1-(x/rad)**2))*rad*.77;
-   pos.push(x,y,(back?-1:1)*(z+.015))
+   pos.push(x,y,(back?-1:1)*(z+.027))
   }
   if(j<14){let k=j*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}
  }
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();mesh(g,sash,0,0,0,torso,{side:T.DoubleSide})
 }
 sashPanel(false);sashPanel(true);
+ for(let back of [-1,1])for(let edge of [-1,1]){
+  let pts=[];
+  for(let j=0;j<=12;j++){
+   let u=j/12,y=1.12-u*.7,x=.18-u*.42+edge*.081,rad=.26+(1.12-y)*.14;
+   let z=Math.sqrt(Math.max(.015,1-(x/rad)**2))*rad*.77;
+   pts.push([x,y,back*(z+.03)])
+  }
+  stroke(pts,.0045,0xe1ba62,torso)
+ }
+for(let side of [-1,1]){
+ stroke([[side*.11,1.16,.13],[side*.16,1.1,.15],[side*.20,1.04,.15]],.012,0xc1c8b6);
+ for(let j=0;j<3;j++){
+  let x=side*(.19+j*.032);
+  stroke([[x*.9,.48,.22],[x,.62,.21],[x*.86,.78,.19]],.005,0x839893)
+ }
+}
 const legs=[],arms=[];
 for(let s of [-1,1]){
  let hip=new T.Group();hip.name="hip";avatar.add(hip);hip.position.set(s*.145,.55,0);
@@ -122,6 +202,7 @@ for(let s of [-1,1]){
  let fore=new T.Group();upper.add(fore);fore.position.y=-.27;
  smooth(0,-.12,0,.088,.17,.095,cloth,fore);
  smooth(0,-.265,0,.063,.093,.06,skin,fore);
+ smooth(-s*.045,-.253,.025,.028,.052,.029,skin,fore);
  arms.push({upper,fore,s});
 }
 // Two-bone inverse kinematics keeps the palms together in front of the chest.
@@ -137,7 +218,7 @@ function armPose(arm,hand){
  fore.quaternion.copy(upper.quaternion).invert().multiply(new T.Quaternion().setFromUnitVectors(downAxis,lowerDir));
 }
 // Incense brazier
-const incense=new T.Group();scene.add(incense);incense.position.set(0,0,-8.05);
+const incense=new T.Group();scene.add(incense);incense.position.set(0,.8,-8.05);
 mesh(new T.CylinderGeometry(.53,.6,.12,20),0x715332,0,.06,0,incense);
 mesh(new T.CylinderGeometry(.32,.36,.12,20),trim,0,.16,0,incense);
 mesh(new T.CylinderGeometry(.48,.29,.32,24),0x987044,0,.36,0,incense);
@@ -159,11 +240,58 @@ for(let i=0;i<(mobile?20:36);i++){
  incense.add(o);smoke.push(o)
 }
 let bowStart=-100,goal=null,seatTarget=null,seatAmount=0,bowAmount=0,walkPhase=0,clock=new T.Clock();
+let route=[],autoCamera=false,interaction=null,actionStart=-100,bellStart=-100,bellHit=false;
+function nearestCushion(){
+ let p=avatar.position,candidates=[];
+ for(let x of [-6,-3,0,3,6])for(let z of [-5.7,-2.6,.5,3.6,6.7]){
+  if([...peers.values()].some(peer=>Math.hypot(peer.model.position.x-x,peer.model.position.z-z)<.9))continue;
+  candidates.push({x,z,d:Math.hypot(p.x-x,p.z-z)})
+ }
+ return candidates.sort((a,b)=>a.d-b.d)[0]||null
+}
+function prepareBow(){
+ if(seatTarget&&!goal){
+  avatar.rotation.y=Math.PI;bowStart=clock.elapsedTime;tone(330,1);return true
+ }
+ if(interaction?.kind==='prayer')return true;
+ let seat=nearestCushion();if(!seat){notify('坐墊已滿');return false}
+ navigate(seat.x,seat.z,true,'prayer');bowStart=-100;
+ notify('前往坐墊');return true
+}
+function cancelBow(){
+ bowStart=-100;
+ if(interaction?.kind==='prayer'){interaction=null;goal=null;route=[];seatTarget=null;autoCamera=false}
+}
+
+const heldIncense=new T.Group();torso.add(heldIncense);
+mesh(new T.CylinderGeometry(.012,.012,.43,8),wood,0,.22,0,heldIncense);
+mesh(new T.SphereGeometry(.019,8,6),0xff7935,0,.44,0,heldIncense);
+heldIncense.visible=false;
+function navigate(x,z,sit=false,kind=null){
+ // Keep the avatar's radius clear of the incense table and altar steps.
+ if(z< -6.7){z=-6.7;x=Math.max(-7.5,Math.min(7.5,x))}
+ seatTarget=sit?{x,z}:null;interaction=kind?{kind,phase:'approach'}:null;
+ let points=[],from=avatar.position.z;
+ function add(x,z){points.push(new T.Vector3(x,.06,z))}
+ let barriers=[];
+ if((from<11.5&&z>11.5)||(from>11.5&&z<11.5))barriers.push(9,13);
+ if((from<24&&z>29)||(from>29&&z<24))barriers.push(23.7,30);
+ barriers.sort((a,b)=>z>from?a-b:b-a);
+ for(let bz of barriers)add(0,bz);
+ add(x,z);goal=points.shift();route=points;autoCamera=true;cameraFlight=null;
+ following=false;closeView=false
+}
+function beginInteraction(kind){
+ if(kind==='offer'){navigate(0,-6.75,false,'offer');notify(t('前往香案'))}
+ if(kind==='bell'){navigate(5.35,19.5,false,'bell');notify(t('前往鐘亭'))}
+ if(kind==='temple'){navigate(0,16);interaction={kind:'temple',phase:'approach'}}
+}
+
 const clamp=x=>Math.max(0,Math.min(1,x)),smoothstep=x=>{x=clamp(x);return x*x*(3-2*x)};
 let blinkAt=2.8,blinkStart=-10;
 function translateNotice(key){return t(key)}
 let noticeTimer;function notify(t){let n=document.querySelector('#notice');n.textContent=translateNotice(t);n.classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.classList.remove('show'),2200)}
-let audio=null,soundOn=false,noise=null,ambientGain=null,volume=1;
+let audio=null,soundOn=false,noise=null,ambientGain=null,volume=.7,ambientVolume=.35;
 function tone(f,d){
  if(!soundOn||!audio||volume<=0)return;
  let now=audio.currentTime;
@@ -184,7 +312,7 @@ document.querySelector('#sound').onclick=async function(){
    let b=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),a=b.getChannelData(0),last=0;
    for(let i=0;i<a.length;i++){last=(last+.025*(Math.random()*2-1))/1.025;a[i]=last*2}
    noise=audio.createBufferSource();noise.buffer=b;noise.loop=true;let f=audio.createBiquadFilter();ambientGain=audio.createGain();
-   f.type='lowpass';f.frequency.value=650;ambientGain.gain.value=.1*volume;noise.connect(f).connect(ambientGain).connect(audio.destination);noise.start()
+   f.type='lowpass';f.frequency.value=650;ambientGain.gain.value=.2*ambientVolume;noise.connect(f).connect(ambientGain).connect(audio.destination);noise.start()
   }else{noise?.stop();noise?.disconnect();ambientGain?.disconnect();window.dispatchEvent(new Event('court-sound-off'))}
   this.textContent=t(soundOn?'声音开':'声音关');this.setAttribute('aria-pressed',soundOn)
  }catch{notify(t('声音暂不可用'))}
@@ -194,35 +322,41 @@ function receivePlayers(m){
  function add(p){
   if(peers.has(p.id)){peers.get(p.id).state=p;return}
   let model=avatar.clone(true);model.position.set(p.x,.06,p.z);model.rotation.y=p.rotation;
-  scene.add(model);peers.set(p.id,{model,state:p});
+  scene.add(model);peers.set(p.id,{model,state:p,tag:makeTag(p.name||'訪客')});
  }
- if(m.type==='clear'){for(let p of peers.values())scene.remove(p.model);peers.clear()}
+ if(m.type==='clear'){for(let p of peers.values()){scene.remove(p.model);p.tag.remove()}peers.clear()}
  if(m.type==='welcome')m.players.forEach(add);
  if(m.type==='join'||m.type==='state')add(m.player);
- if(m.type==='leave'){let p=peers.get(m.id);if(p)scene.remove(p.model);peers.delete(m.id)}
+ if(m.type==='leave'){let p=peers.get(m.id);if(p){scene.remove(p.model);p.tag.remove()}peers.delete(m.id)}
+ window.dispatchEvent(new Event('court-players-change'));
 }
 const rooms=createRooms(receivePlayers,s=>window.dispatchEvent(new CustomEvent('court-room-status',{detail:s})));
-function connectRoom(url,number){rooms.connect(url,number,()=>({x:avatar.position.x,z:avatar.position.z,rotation:avatar.rotation.y,pose:bowStart>0&&clock.elapsedTime-bowStart<3?'bow':seatTarget&&!goal?'sit':goal?'walk':rituals.claspActive()?'clasp':'stand'}))}
+function connectRoom(url,number){rooms.connect(url,number,()=>({x:avatar.position.x,z:avatar.position.z,rotation:avatar.rotation.y,name:rituals.nickname(),pose:interaction?.phase==='act'?'bow':bowStart>0&&clock.elapsedTime-bowStart<3?'bow':seatTarget&&!goal?'sit':goal?'walk':rituals.claspActive()?'clasp':'stand'}))}
 const rituals=initRituals({
- notify, tone:(f,d)=>tone(f,d), bow:()=>{seatTarget=null;bowStart=clock.elapsedTime;tone(330,1)}, 
- stopBow:()=>{bowStart=-100}, bowTime:()=>clock.elapsedTime-bowStart,
+ notify, tone:(f,d)=>tone(f,d), bow:prepareBow,
+ stopBow:cancelBow, bowTime:()=>bowStart<0?-1:clock.elapsedTime-bowStart,
  sit:()=>{seatTarget={x:avatar.position.x,z:avatar.position.z};goal=null},
- stand:()=>{seatTarget=null},
+ stand:()=>{cancelBow();seatTarget=null},
  clasp:on=>{avatar.userData.clasp=on},
  quality:()=>quality,setQuality:q=>{quality=['auto','low','high'].includes(q)?q:'auto';adaptiveScale=1;try{localStorage.setItem('court-quality',quality)}catch{}applyQuality()},
- setVolume:v=>{volume=v;if(ambientGain&&audio)ambientGain.gain.setTargetAtTime(.1*v,audio.currentTime,.05)},
- mapMove:(x,z,sit=false)=>{goal=null;seatTarget=sit?{x,z}:null;avatar.position.set(x,.06,z);avatar.rotation.y=0;following=false;closeView=false;
- if(z>12)flyTo([x+1.7,3.1,z-9],[x,2.1,z+4.5]);
- else flyTo([x+.35,2.65,z+6.4],[x,1.65,z-3.8])},
+ setAudioLevels:levels=>{volume=levels.effects;ambientVolume=levels.ambient;if(ambientGain&&audio)ambientGain.gain.setTargetAtTime(.2*ambientVolume,audio.currentTime,.05)},
+ playerCount:()=>peers.size+1,playerNames:()=>[rituals.nickname(),...Array.from(peers.values(),p=>p.state.name||'訪客')],
+ mapMove:(x,z,sit=false)=>navigate(x,z,sit),
+ offer:()=>beginInteraction('offer'),bell:()=>beginInteraction('bell'),viewTemple:()=>beginInteraction('temple'),
+ lightBell:()=>{bellStart=clock.elapsedTime;bellHit=false},
+
  reset,cameraMode,rooms,connectRoom,
  getPosition:()=>({x:avatar.position.x,z:avatar.position.z})
 });
+if(rooms.endpoint())queueMicrotask(()=>connectRoom(rooms.endpoint(),'1'));
 const ray=new T.Raycaster(), ground=new T.Plane(new T.Vector3(0,1,0),0),ptr=new T.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,time:performance.now()}});
 renderer.domElement.addEventListener('pointerup',e=>{if(!e.isPrimary||!down)return;let d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||performance.now()-d.time>500)return;
-ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<(p.z>12?23:8)&&p.z>-8&&p.z<47){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<(p.z>12?23:8)&&p.z> -6.7&&p.z<47){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+if(p.z>24.1&&p.z<29.82&&Math.abs(p.x)>1.7){notify('請點擊橋面');return}
+if(((p.x+8)/4.1)**2+((p.z-19)/3.25)**2<1){notify('請點擊附近的空地');return}
 let isSeat=p.z<10&&Math.abs(sx)<=6&&sz>=-5.71&&sz<=6.71&&Math.hypot(p.x-sx,p.z-sz)<.7;
-seatTarget=isSeat?{x:sx,z:sz}:null;goal=isSeat?new T.Vector3(sx,.06,sz):p;goal.y=.06;notify(t(isSeat?'前往坐垫':'缓步前行'))}});
+navigate(isSeat?sx:p.x,isSeat?sz:p.z,isSeat);notify(t(isSeat?'前往坐垫':'缓步前行'))}});
 function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('webglcontextlost',e=>{
@@ -241,32 +375,79 @@ if(stamp-sampleTime>4000){
  if(quality==='auto'&&fps<(mobile?23:38)&&adaptiveScale>.71){adaptiveScale=Math.max(.7,adaptiveScale-.15);applyQuality()}
  sampleTime=stamp;sampleFrames=0
 }
-lastFrame=stamp;let dt=Math.min(.08,clock.getDelta()),t=clock.elapsedTime;
-if((goal||t-bowStart<3.1||Math.abs(seatAmount-(seatTarget&&!goal?1:0))>.001)&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
-if(goal){let v=goal.clone().sub(avatar.position);if(v.length()<.12)goal=null;else{v.normalize();avatar.position.addScaledVector(v,Math.min(dt*2.4,goal.distanceTo(avatar.position)));avatar.rotation.y=Math.atan2(v.x,v.z);walkPhase+=dt*9}}
+lastFrame=stamp;let dt=Math.min(.35,clock.getDelta()),t=clock.elapsedTime;
+if((goal||(t-bellStart>=0&&t-bellStart<3)||t-bowStart<3.1||Math.abs(seatAmount-(seatTarget&&!goal?1:0))>.001)&&t-lastShadow>(mobile?.15:.05)){renderer.shadowMap.needsUpdate=true;lastShadow=t}
+if(goal){
+ let v=goal.clone().sub(avatar.position);v.y=0;let distance=v.length();
+ if(distance<.13){
+  if(route.length)goal=route.shift();
+  else{
+   goal=null;
+   if(interaction?.kind==='prayer'){
+    interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
+    bowStart=t;tone(330,1);flyTo([avatar.position.x+.25,2.05,avatar.position.z+4.5],[avatar.position.x*.9,1.35,-8]);
+    clearTimeout(noticeTimer);document.querySelector('#notice').classList.remove('show');
+   }else if(interaction?.kind==='temple'){
+    interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
+    flyTo([2.8,2.7,22],[0,2.8,10.5]);
+   }else if(interaction){interaction.phase='act';actionStart=t;avatar.rotation.y=interaction.kind==='offer'?Math.PI:Math.PI/2;notify(interaction.kind==='offer'?'正在供香':'敲響梵鐘');
+    if(interaction.kind==='bell'){
+     bellStart=t;bellHit=false;autoCamera=false;
+     flyTo([12,2.7,24.8],[8.8,2.7,19.5])
+    }
+   }else {
+    autoCamera=false;
+    if(seatTarget)avatar.rotation.y=Math.PI
+   }
+  }
+ }else{v.normalize();avatar.position.addScaledVector(v,Math.min(dt*2.4,distance));avatar.rotation.y=Math.atan2(v.x,v.z);walkPhase+=dt*9}
+}
+let actionPose=0,offering=interaction?.kind==='offer'&&interaction.phase==='act';
+if(interaction?.phase==='act'){
+ let elapsed=t-actionStart;
+ if(offering){
+  actionPose=elapsed<.85?smoothstep(elapsed/.85):elapsed<1.8?1:1-smoothstep((elapsed-1.8)/1.2);
+  if(elapsed>1.15&&!interaction.lit){interaction.lit=true;rituals.lightIncense();notify('已供香')}
+ }
+ if(elapsed>3.1){
+  if(offering){interaction=null;navigate(2,-6.5);notify('已供香')}
+  else{interaction=null;autoCamera=false}
+ }
+}
+heldIncense.visible=!!offering&&actionPose>.05;
+heldIncense.position.set(0,.95,.36+actionPose*.13);heldIncense.rotation.x=-.2;
+
+let az=avatar.position.z;
+avatar.position.y=.06+(az>24.1&&az<29.82&&Math.abs(avatar.position.x)<2.1?Math.sin((az-24.1)/5.72*Math.PI)*.55:0);
 seatAmount+=((seatTarget&&!goal?1:0)-seatAmount)*Math.min(1,dt*5);
-let b=t-bowStart;
+let b=bowStart<0?-1:t-bowStart;
 let bowPose=b>=0&&b<3? (b<.9?smoothstep(b/.9):b<1.7?1:1-smoothstep((b-1.7)/1.3)):0;
 bowAmount+=(bowPose-bowAmount)*Math.min(1,dt*15);
 torsoPivot.position.y=.62-seatAmount*.34-bowAmount*.14;
-torsoPivot.rotation.x=bowAmount*.98+seatAmount*.07;
+torsoPivot.rotation.x=bowAmount*1.12+seatAmount*.07+actionPose*.19;
 head.rotation.x=bowAmount*.18;
-head.rotation.y=goal?0:Math.sin(t*.42)*.045;
+head.rotation.y=goal||seatTarget?0:Math.sin(t*.42)*.07;
+head.rotation.z=goal||seatTarget?0:Math.sin(t*.29)*.018;
+torso.rotation.y=goal?Math.sin(walkPhase)*.025:Math.sin(t*1.5)*.008;
 if(t>blinkAt){blinkStart=t;blinkAt=t+2.6+rand()*3}
 let blink=Math.max(.035,Math.min(1,Math.abs(t-blinkStart)/.12));
 for(let eye of eyes)eye.scale.y=blink*(1-bowAmount*.28);
+ for(let lid of closedLids)lid.visible=blink<.25;
+ for(let brow of brows)brow.position.y=-bowAmount*.012;
 smile.scale.y=1+bowAmount*.65;smile.scale.x=1+bowAmount*.08;
 for(let {hip,knee,s} of legs){
  hip.position.y=.55-seatAmount*.34-bowAmount*.14;
- hip.rotation.x=-seatAmount*.95-bowAmount*.55+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
- knee.rotation.x=seatAmount*2.35+bowAmount*1.05+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
+ hip.rotation.x=-seatAmount*.95-bowAmount*.55*(1-seatAmount)+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
+ knee.rotation.x=seatAmount*2.35+bowAmount*1.05*(1-seatAmount)+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
 }
-let claspAmount=rituals.claspActive()||bowAmount>.02;
+let claspAmount=rituals.claspActive()||bowAmount>.02||!!offering;
 for(let arm of arms){
  let s=arm.s,hold=claspAmount?1:0;
  let rest=new T.Vector3(s*.29,.58,.18),prayer=new T.Vector3(s*.032,1.02,.39);
  arm.hand??=rest.clone();
- arm.hand.lerp(hold?prayer:rest,Math.min(1,dt*7));
+ let target=hold?prayer:rest;
+ if(offering&&actionPose>0)target=prayer.clone().lerp(new T.Vector3(s*.045,1.15+actionPose*.14,.48),actionPose);
+ arm.hand.lerp(target,Math.min(1,dt*7));
  armPose(arm,arm.hand);
 }
 for(let p of peers.values()){
@@ -277,7 +458,13 @@ for(let p of peers.values()){
  let pivot=p.model.getObjectByName('torsoPivot');
  if(pivot){pivot.rotation.x+=((s.pose==='bow'?.98:s.pose==='sit'?.07:0)-pivot.rotation.x)*k;pivot.position.y+=(.62-(s.pose==='sit'?.34:s.pose==='bow'?.14:0)-pivot.position.y)*k}
 }
-rituals.update(b);rituals.seated(!!seatTarget&&!goal);rituals.yard(avatar.position.z);
+rituals.update(bowStart<0?-1:b);rituals.seated(!!seatTarget&&!goal);rituals.yard(avatar.position.z);
+let pos=avatar.position;
+rituals.context(Math.hypot(pos.x,pos.z+8.05)<4,Math.hypot(pos.x-8,pos.z-19.5)<4.5);
+let hit=t-bellStart;
+let swing=hit<0||hit>3?0:hit<.4?-.80*smoothstep(hit/.4):-.80*Math.cos((hit-.4)*12)*Math.exp(-(hit-.4)*3.5);
+positionStriker(swing);
+if(hit>=.4&&!bellHit&&hit<3){bellHit=true;tone(196,3)}
 let outdoor=avatar.position.z>12;
 let fov=outdoor?53:43;
 if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
@@ -290,6 +477,12 @@ for(let i=0;i<smoke.length;i++){
  let size=.055+q*.34;o.scale.set(size*(.7+q*.5),size*1.5,1);
  o.material.opacity=Math.sin(q*Math.PI)*.3;o.material.rotation=Math.sin(t*.4+i)*.35
 }
+if(autoCamera&&!cameraFlight){
+ let forward=new T.Vector3(Math.sin(avatar.rotation.y),0,Math.cos(avatar.rotation.y));
+ let desired=avatar.position.clone().addScaledVector(forward,-5.5);desired.y=2.55;
+ let target=avatar.position.clone().addScaledVector(forward,1.5);target.y=1.4;
+ let k=1-Math.exp(-dt*2.5);camera.position.lerp(desired,k);controls.target.lerp(target,k)
+}
 if(cameraFlight){
  let k=1-Math.exp(-dt*5);
  camera.position.lerp(cameraFlight.pos,k);controls.target.lerp(cameraFlight.target,k);
@@ -301,5 +494,8 @@ if(cameraFlight){
  }else if(closeView){
  let desired=avatar.position.clone().add(new T.Vector3(0,1.32,0));controls.target.lerp(desired,Math.min(1,dt*3));
  }
- controls.autoRotate=rituals.woodActive()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,camera.position.z>12?-27:-9.2,camera.position.z>12?27:9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,camera.position.z>12?9:5.75);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,48);renderer.render(scene,camera)}
+ controls.autoRotate=false;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,camera.position.z>12?-27:-9.2,camera.position.z>12?27:9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,camera.position.z>12?9:5.75);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,48);renderer.render(scene,camera);
+ownTag.textContent=(language()==='en'?'You · ':'我 · ')+rituals.nickname();projectTag(ownTag,avatar);
+for(let p of peers.values()){p.tag.textContent=p.state.name||'訪客';projectTag(p.tag,p.model)}
+}
 frame();load.hidden=true;

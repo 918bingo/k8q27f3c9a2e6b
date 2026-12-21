@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/seed-pages.yml"
+      - "still-court-overlay/**"
   workflow_dispatch:
 permissions:
   contents: write

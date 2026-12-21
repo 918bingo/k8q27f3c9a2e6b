@@ -1,4 +1,5 @@
 import {t,language,setLanguage,applyLanguage} from './i18n.js';
+import {courtMap} from './court-map.js';
 export function initRituals(api){
  applyLanguage();
  const scriptURL=document.currentScript?.src||location.href;
@@ -7,11 +8,25 @@ export function initRituals(api){
  const style=document.createElement('style');style.textContent=`
  .glass,.actions,dialog,.bow-panel{background:linear-gradient(145deg,rgba(69,86,75,.73),rgba(29,45,38,.66));border:1px solid rgba(240,222,184,.38);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 1px 0 #ffffff25,0 5px 22px #101c1824}
  dialog::backdrop{background:#14231b66;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+ .glass{background:linear-gradient(145deg,rgba(69,86,75,.48),rgba(29,45,38,.43))}
+ .tools{background:rgba(30,46,38,.35);border:1px solid #e8d5aa55;border-radius:32px;padding:3px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .tools .glass{background:transparent;border-color:transparent;box-shadow:none}
  .bow-panel{position:fixed;top:105px;right:max(16px,env(safe-area-inset-right));z-index:2;border-radius:18px;padding:12px 15px;width:min(270px,85vw);font-size:13px}
+ #court-tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+ .court-name{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;border-radius:20px;background:#f1e4c9e8;color:#493a29;font-size:11px;white-space:nowrap}
+ .context-actions{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
+ .context-actions[hidden]{display:none}
  .court-map{position:relative;width:100%;height:190px;background:repeating-linear-gradient(0deg,#684c32 0 9px,#5a402b 10px 11px);border:1px solid #dec69888;border-radius:10px;margin:8px 0;overflow:hidden}
  .map-altar{position:absolute;top:2%;left:27%;width:46%;height:12%;text-align:center;background:#b39150;color:#302216;font-size:11px;border-radius:3px}
  .map-seat{position:absolute;width:19px;height:15px;border:1px solid #cba975;border-radius:4px;background:#39332a;transform:translate(-50%,-50%);padding:0}
  .map-you{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe4a5;box-shadow:0 0 6px #fff;transform:translate(-50%,-50%);pointer-events:none}
+ .illustrated-map{position:relative;width:min(100%,340px);margin:8px auto;line-height:0;overflow:hidden;border:1px solid #dec69877;border-radius:12px}
+ .illustrated-map svg{width:100%;display:block}.illustrated-map .map-seat{width:10px;height:8px;min-height:0;border:1px solid #d1b77c;padding:0}
+ .map-pin{position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;min-height:0;padding:0;border-radius:50%;background:#e8bc68;border:1px solid #553d25;z-index:1}.map-pin[data-destination="pond"] span{left:auto;right:15px;top:1px;transform:none}.map-pin[data-destination="bell"] span{left:15px;top:1px;transform:none}.map-pin[data-destination="hall"] span{top:auto;bottom:15px}.map-pin span{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:9px;line-height:1.2;white-space:nowrap;color:#fff2d6;text-shadow:0 1px 3px #26180f;background:#27392cc9;border-radius:4px;padding:2px 3px}.map-you{z-index:2;pointer-events:none}
+ .glass,.actions,dialog,.bow-panel{background-image:linear-gradient(145deg,rgba(255,255,255,.09),transparent 38%),linear-gradient(145deg,rgba(69,86,75,.73),rgba(29,45,38,.66))}
+ .glass{transition:background-color .18s,border-color .18s,box-shadow .18s}.glass:hover{border-color:#f3d79a99}.glass:active{box-shadow:inset 0 1px 5px #17251a66}
+ @media(prefers-reduced-motion:reduce){.glass{transition:none}}
+ .audio-settings section{padding:5px 10px;border:1px solid #dec69855;border-radius:12px;margin:8px 0}.audio-settings label{margin:8px 0!important}.audio-settings input[type=range]{width:45%}.court-guide{position:fixed;left:16px;bottom:92px;font-size:12px;z-index:2}.court-guide.first-visit{box-shadow:0 0 0 3px #e5c68b77}
  #room-url{min-width:0;width:55%;color:inherit;background:#263b30;border:1px solid #dec69877;padding:6px;border-radius:6px}
  #dialog-content select{color:inherit;background:#263b30}
  .bow-panel[hidden]{display:none}.bow-panel .row{display:flex;gap:7px;align-items:center;justify-content:space-between;margin-top:8px}
@@ -21,37 +36,82 @@ export function initRituals(api){
  const panel=document.createElement('section');panel.className='bow-panel';panel.hidden=true;
  panel.innerHTML='<div class="bow-status" aria-live="polite"></div><progress max="1" value="0"></progress><div class="row"><button class="glass" data-repeat="3"></button><button class="glass" data-repeat="9"></button><button class="glass bow-stop"></button></div>';
  document.body.appendChild(panel);
- const standButton=document.createElement('button');standButton.className='glass seat-stand';standButton.hidden=true;
- standButton.style.cssText='position:fixed;bottom:125px;left:50%;transform:translateX(-50%);z-index:2';
- standButton.textContent=t('起身');standButton.onclick=()=>{api.stand();standButton.hidden=true};
- document.body.appendChild(standButton);
+ const standButton=document.createElement('button');standButton.className='glass seat-stand';standButton.id='seat-stand';standButton.hidden=true;
+ 
+ standButton.textContent=t('起身');standButton.onclick=()=>{stopBow();api.stand();standButton.hidden=true};
+ 
+ const context=document.createElement('div');context.className='context-actions';context.hidden=true;
+ context.innerHTML='<button class="glass" id="offer-near"></button><button class="glass" id="support-near"></button><button class="glass" id="bell-near"></button>';
+ context.appendChild(standButton);document.body.appendChild(context);
+ let nearAltar=false,nearBell=false,seated=false;
+ function renderContext(){
+  let active=layer.hidden;
+  context.hidden=!active||(!seated&&!nearAltar&&!nearBell);
+  context.querySelector('#offer-near').hidden=seated||!nearAltar;
+  context.querySelector('#support-near').hidden=seated||!nearAltar;
+  context.querySelector('#bell-near').hidden=seated||!nearBell;
+  standButton.hidden=!seated;
+ }
+
+ let nicknameValue='清心客';try{nicknameValue=localStorage.getItem('court-nickname')||nicknameValue}catch{}
+ function support(){
+  show('支持清心庭','<p>感謝您支持清心庭的維護與創作。</p><p>目前預覽尚未設定收款方式。</p>');
+ }
+ context.querySelector('#offer-near').onclick=()=>api.offer();
+ function ringBell(){
+  if($('#sound').getAttribute('aria-pressed')!=='true')$('#sound').click();
+  api.bell()
+ }
+ context.querySelector('#bell-near').onclick=ringBell;
+ context.querySelector('#support-near').onclick=support;
+ let previousContext="";
+ function setContext(altar,bell){
+  let key=altar+':'+bell+':'+language();if(key===previousContext)return;previousContext=key;
+  nearAltar=altar;nearBell=bell;
+  context.querySelector('#offer-near').textContent=t('供香');
+  context.querySelector('#support-near').textContent=t('功德箱');
+  context.querySelector('#bell-near').textContent=t('敲響梵鐘');
+  renderContext()
+ }
+
  let bowTotal=0,bowDone=0,bowRunning=false;
  const bowStatus=panel.querySelector('.bow-status'),progress=panel.querySelector('progress');
  function bowLabels(){
   panel.querySelectorAll('[data-repeat]').forEach(b=>b.textContent=t('连续')+' '+b.dataset.repeat);
   panel.querySelector('.bow-stop').textContent=t('停止');
  }
- function startBow(n){bowTotal=n;bowDone=0;bowRunning=true;panel.hidden=false;api.bow();bowLabels();progress.value=0;bowStatus.textContent=t('礼拜')+' 1 / '+n}
+ function startBow(n){
+  if(!api.bow()){stopBow();return}
+  bowTotal=n;bowDone=0;bowRunning=true;panel.hidden=false;bowLabels();progress.value=0;
+  bowStatus.textContent=t('前往坐垫')
+ }
  function stopBow(){bowRunning=false;api.stopBow();panel.hidden=true}
  panel.querySelectorAll('[data-repeat]').forEach(b=>b.onclick=()=>startBow(+b.dataset.repeat));
  panel.querySelector('.bow-stop').onclick=stopBow;
  function updateBow(elapsed){
   if(!bowRunning)return;
+  if(elapsed<0){progress.value=0;return}
   progress.value=Math.min(1,Math.max(0,elapsed/3));
+  bowStatus.textContent=t('礼拜')+' '+(bowDone+1)+' / '+bowTotal;
   if(elapsed<3.05)return;
   bowDone++;
   if(bowDone>=bowTotal){bowRunning=false;progress.value=1;bowStatus.textContent=t('礼拜完成')+' · '+bowTotal;setTimeout(()=>{if(!bowRunning)panel.hidden=true},1800);return}
   api.bow();bowStatus.textContent=t('礼拜')+' '+(bowDone+1)+' / '+bowTotal;
  }
- let volume=.7;
+ let levels={ambient:.35,chant:.65,effects:.7};
+ try{let saved=JSON.parse(localStorage.getItem('court-audio-levels')||'null');if(saved)for(let key of Object.keys(levels))if(Number.isFinite(saved[key]))levels[key]=Math.max(0,Math.min(1,saved[key]))}catch{}
+ function applyLevels(){
+  api.setAudioLevels(levels);chantAudio.volume=levels.chant;
+  try{localStorage.setItem('court-audio-levels',JSON.stringify(levels))}catch{}
+ }
  let mode='',ticks=0,playing=false,interval=null,angle=0,drag=null,moved=0,chanting=false,clasp=false;
- const chantAudio=new Audio();chantAudio.loop=true;chantAudio.preload='none';
+ const chantAudio=new Audio();chantAudio.loop=true;chantAudio.preload='none';applyLevels();
  let incenseUntil=0;
  try{incenseUntil=Number(localStorage.getItem('court-incense-until'))||0}catch{}
  let incenseOn=incenseUntil>Date.now();
  function syncIncense(){
-  $('#incense').setAttribute('aria-pressed',incenseOn);
-  $('#incense span').textContent=t(incenseOn?'收香':'焚香')
+  $('#incense').removeAttribute('aria-pressed');
+  $('#incense span').textContent=t('供香')
  }
  syncIncense();
  let spin=0,spinFrame=0,spinLast=0,beadRemainder=0;
@@ -95,8 +155,8 @@ export function initRituals(api){
  }
  function updateCount(){let round=Math.max(1,Math.ceil(ticks/108));count.innerHTML=mode==='beads'?`<b>${ticks%108||(ticks?108:0)}</b> / 108 <small>　 ${language()==='en'?'Round '+round:'第 '+round+' 圈'}</small>`:t('轻点木鱼敲击')}
  function stopAuto(){playing=false;clearInterval(interval);interval=null;auto.textContent=t('自动播放');auto.setAttribute('aria-pressed','false')}
- function close(){stopAuto();stopSpin();beadRemainder=0;mode='';ticks=0;angle=0;layer.hidden=true;world.classList.remove('blurred');art.innerHTML='';document.querySelectorAll('#woodfish,#beads').forEach(b=>b.setAttribute('aria-pressed','false'))}
- function open(m){stopBow();if(mode===m){close();return}close();mode=m;layer.hidden=false;world.classList.add('blurred');$('#'+m).setAttribute('aria-pressed','true');art.innerHTML=m==='woodfish'?wood():beadArt();auto.hidden=m==='beads';if(m==='beads')drawBeads();updateCount()}
+ function close(){stopAuto();stopSpin();beadRemainder=0;mode='';ticks=0;angle=0;layer.hidden=true;renderContext();world.classList.remove('blurred');art.innerHTML='';document.querySelectorAll('#woodfish,#beads').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ function open(m){stopBow();if(mode===m){close();return}close();mode=m;layer.hidden=false;renderContext();world.classList.add('blurred');$('#'+m).setAttribute('aria-pressed','true');art.innerHTML=m==='woodfish'?wood():beadArt();auto.hidden=m==='beads';if(m==='beads')drawBeads();updateCount()}
  $('#woodfish').onclick=()=>open('woodfish');$('#beads').onclick=()=>open('beads');$('#ritual-close').onclick=close;
  auto.onclick=()=>{if(playing){stopAuto();return}playing=true;auto.textContent=t('暂停');auto.setAttribute('aria-pressed','true');strike();interval=setInterval(()=>strike(),850)};
  art.addEventListener('pointerdown',e=>{
@@ -120,7 +180,7 @@ export function initRituals(api){
  art.addEventListener('pointercancel',()=>{drag=null;stopSpin()});
  art.addEventListener('wheel',e=>{if(mode!=='beads')return;e.preventDefault();stopSpin();rotateBeads(Math.max(-.7,Math.min(.7,e.deltaY*.006)))},{passive:false});
  art.tabIndex=0;art.setAttribute('role','button');art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();strike()}});
- $('#bow').onclick=()=>{close();clasp=false;$('#clasp').setAttribute('aria-pressed','false');api.clasp(false);api.stand();startBow(1)};
+ $('#bow').onclick=()=>{close();clasp=false;$('#clasp').setAttribute('aria-pressed','false');api.clasp(false);startBow(1)};
  $('#clasp').onclick=function(){close();stopBow();clasp=!clasp;this.setAttribute('aria-pressed',clasp);api.clasp(clasp);api.notify(t(clasp?'合掌静心':'合掌已收起'))};
  function endChant(){
   chanting=false;chantAudio.pause();chantAudio.currentTime=0;
@@ -130,8 +190,9 @@ export function initRituals(api){
  $('#chant').onclick=async()=>{
   if(chanting){endChant();return}
   if($('#sound').getAttribute('aria-pressed')!=='true')$('#sound').click();
-  chantAudio.src=new URL('audio/chant-'+(language()==='en'?'en':'zh')+'.m4a',scriptURL).href;
-  chantAudio.volume=volume;chanting=true;
+  let track=language()==='en'?'en':'zh';
+  chantAudio.src=typeof __COURT_AUDIO__!=='undefined'?__COURT_AUDIO__[track]:new URL('audio/chant-'+track+'.m4a',scriptURL).href;
+  chantAudio.volume=levels.chant;chanting=true;
   $('#chant').textContent=t('停止诵读');$('#chant').setAttribute('aria-pressed','true');
   try{await chantAudio.play()}catch{endChant();api.notify(t('浏览器无法播放语音诵读'))}
  };
@@ -144,18 +205,18 @@ export function initRituals(api){
  }
  $('#dialog-close').onclick=()=>dialog.close();
  function mapMarkup(){
-  let seats='';
-  for(let x of [-6,-3,0,3,6])for(let z of [-5.7,-2.6,.5,3.6,6.7]){
-   let left=50+x/22*100,top=(z+15)/28*100;
-   seats+=`<button class="map-seat" style="left:${left}%;top:${top}%" data-place="${x},${z}" data-sit="true" aria-label="${t('坐垫')} ${x}, ${z}"></button>`
-  }
-  let p=api.getPosition(),left=50+p.x/22*100,top=Math.max(2,Math.min(98,(p.z+15)/28*100));
-  return `<p>选择地点前往</p><div class="court-map"><div class="map-altar">${t('佛壇')}</div>${seats}<i class="map-you" style="left:${left}%;top:${top}%"></i></div>
-  <button class="glass map-choice" data-place="0,3.5">石径 · 起点</button><button class="glass map-choice" data-place="0,-7.1">清心堂 · 佛壇前</button><button class="glass map-choice" data-place="-6,.5" data-sit="true">西側坐席</button><button class="glass map-choice" data-place="6,.5" data-sit="true">東側坐席</button>
-  <button class="glass map-choice" data-place="0,21">庭院 · 寺前</button><button class="glass map-choice" data-place="0,27">秋林 · 石径</button><button class="glass map-choice" data-place="0,35">山门 · 门外</button>`
+  return courtMap(api.getPosition(),{hall:t('清心堂 · 佛壇前'),bell:t('鐘亭 · 敲鐘'),pond:t('蓮花池 · 池邊'),gate:t('山门 · 门外'),seat:t('坐垫')})+
+   `<p class="map-legend">● ${t('目前位置')} · ${t('选择地点前往')}</p>
+   <button class="glass map-choice" id="view-temple">${t('寺廟正面')}</button>`
  }
  $('#map-open').onclick=()=>{
   stopBow();show('山庭地图',mapMarkup());
+  $('#view-temple').onclick=()=>{dialog.close();close();api.viewTemple()};
+  $('#dialog-content').querySelectorAll('[data-destination]').forEach(b=>b.onclick=()=>{
+   let id=b.dataset.destination;dialog.close();close();
+   if(id==='bell'){ringBell();return}
+   let [x,z]={hall:[0,-6.7],pond:[-3.4,19],gate:[0,35]}[id];api.mapMove(x,z)
+  });
   $('#dialog-content').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{
    let [x,z]=b.dataset.place.split(',').map(Number);api.mapMove(x,z,b.dataset.sit==='true');dialog.close();close()
   })
@@ -172,25 +233,66 @@ export function initRituals(api){
   let el=$('#room-status');if(el)el.textContent=t(roomMessages[api.rooms.status()]||'尚未连接')
  }
  window.addEventListener('court-room-status',roomStatus);
+ function refreshVisitors(){
+  let el=$('#visitor-count');if(el)el.textContent=api.rooms.status()==='online'?String(api.playerCount()):'1';
+  let list=$('#visitor-list');if(list){list.replaceChildren();for(let name of api.rooms.status()==='online'?api.playerNames():[nicknameValue]){let li=document.createElement('li');li.textContent=name;list.appendChild(li)}}
+ }
+ window.addEventListener('court-players-change',refreshVisitors);
  $('#room-open').onclick=()=>{
-  show('房间',`<p>多人房间需要独立运行的房间服务。</p>
-   <label>房间编号 <select id="room-number">${Array.from({length:8},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>
-   <label>房间服务地址 <input id="room-url" type="url" placeholder="wss://example.com/rooms"></label>
-   <p id="room-status" role="status"></p><button class="glass map-choice" id="room-connect">连接房间</button>
-   <button class="glass map-choice" id="room-disconnect">断开连接</button><button class="glass map-choice" id="return-start">返回起点</button>`);
-  $('#room-number').value=api.rooms.room();$('#room-url').value=api.rooms.endpoint();roomStatus();
-  $('#room-connect').onclick=()=>api.connectRoom($('#room-url').value.trim(),$('#room-number').value);
-  $('#room-disconnect').onclick=()=>api.rooms.disconnect()
+  show('房間 1',`<p>${t('單房間模式')}</p>
+   <label>${t('人物昵称')} <input id="nickname" maxlength="12"></label>
+   <p>${t('目前人數')} · <b id="visitor-count">1</b></p><ul id="visitor-list" aria-label="${t('訪客')}"></ul>
+   <p id="room-status" role="status"></p>
+   ${api.rooms.endpoint()?'<button class="glass map-choice" id="room-connect">'+t('连接房间')+'</button><button class="glass map-choice" id="room-disconnect">'+t('断开连接')+'</button>':''}
+   <button class="glass map-choice" id="return-start">${t('返回起点')}</button>`);
+  $('#nickname').value=nicknameValue;$('#nickname').onchange=e=>{
+   nicknameValue=e.target.value.trim().slice(0,12)||'清心客';e.target.value=nicknameValue;
+   try{localStorage.setItem('court-nickname',nicknameValue)}catch{}
+  };
+  $('#room-status').textContent=api.rooms.endpoint()?t(roomMessages[api.rooms.status()]||'尚未连接'):t('本機預覽');
+  refreshVisitors();
+  if($('#room-connect'))$('#room-connect').onclick=()=>api.connectRoom(api.rooms.endpoint(),'1');
+  if($('#room-disconnect'))$('#room-disconnect').onclick=()=>api.rooms.disconnect();
  };
  dialog.addEventListener('click',e=>{if(e.target.id==='return-start'){api.mapMove(0,3.5);dialog.close();close()}});
- $('#settings-open').onclick=()=>{show('声音与场景',`<label>画面质量 <select id="quality"><option value="auto">自动</option><option value="low">省电</option><option value="high">高清</option></select></label><label>音量 <input id="volume" type="range" min="0" max="100" value="${Math.round(volume*100)}"></label><button class="glass map-choice" id="view-reset">复位镜头</button><button class="glass map-choice" data-camera="follow">跟随人物</button><button class="glass map-choice" data-camera="close">人物近景</button><button class="glass map-choice" id="toggle-incense">焚香开关</button><button class="glass map-choice" id="ring-bell">鸣钟</button>`);$('#dialog-content').querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{api.cameraMode(b.dataset.camera);dialog.close()});$('#quality').value=api.quality();$('#quality').onchange=e=>api.setQuality(e.target.value);$('#volume').oninput=e=>{volume=+e.target.value/100;chantAudio.volume=volume;api.setVolume(volume)};$('#view-reset').onclick=()=>{api.reset();dialog.close()};$('#toggle-incense').onclick=()=>{toggleIncense();dialog.close()};$('#ring-bell').onclick=()=>{audible(196,3);dialog.close();api.notify(t('钟声回荡'))}};
+ $('#settings-open').onclick=()=>{
+  let channels=[['ambient','環境音'],['chant','誦讀'],['effects','效果音']];
+  show('声音与场景',`<div class="audio-settings">${channels.map(([key,label])=>`
+   <section><label>${t(label)} <input type="checkbox" data-channel="${key}" ${levels[key]>0?'checked':''}></label>
+   <label>${t('音量')} <input type="range" min="0" max="100" data-level="${key}" value="${Math.round(levels[key]*100)}"><output data-value="${key}">${Math.round(levels[key]*100)}%</output></label></section>`).join('')}</div>
+   <label>${t('画面质量')} <select id="quality"><option value="auto">${t('自动')}</option><option value="low">${t('省电')}</option><option value="high">${t('高清')}</option></select></label>
+   <button class="glass map-choice" id="view-reset">${t('复位镜头')}</button><button class="glass map-choice" data-camera="follow">${t('跟随人物')}</button><button class="glass map-choice" data-camera="close">${t('人物近景')}</button>
+   <button class="glass map-choice" id="help-open">${t('操作指南')}</button>`);
+  let previous={...levels};
+  for(let [key] of channels){
+   let check=$('[data-channel="'+key+'"]'),slider=$('[data-level="'+key+'"]'),out=$('[data-value="'+key+'"]');
+   function update(v){levels[key]=v;slider.value=Math.round(v*100);out.textContent=Math.round(v*100)+'%';check.checked=v>0;applyLevels()}
+   check.onchange=()=>{if(!check.checked){previous[key]=levels[key];update(0)}else update(previous[key]||.5)};
+   slider.oninput=()=>{if(+slider.value>0)previous[key]=+slider.value/100;update(+slider.value/100)};
+  }
+  $('#dialog-content').querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>{api.cameraMode(b.dataset.camera);dialog.close()});
+  $('#quality').value=api.quality();$('#quality').onchange=e=>api.setQuality(e.target.value);
+  $('#view-reset').onclick=()=>{api.reset();dialog.close()};
+  $('#help-open').onclick=()=>{dialog.close();help()};
+ };
+ function help(){
+  show('操作指南',`<p>${t('點擊地面移動')}</p><p>${t('拖動畫面環視')}</p><p>${t('滾輪或雙指縮放')}</p><p>${t('點擊坐墊前往跪坐')}</p><p>${t('靠近佛壇可供香，靠近鐘亭可敲鐘')}</p>`);
+ }
+ let seenHelp=false;try{seenHelp=localStorage.getItem('court-help-seen')==='1'}catch{}
+ const guide=document.createElement('button');guide.className='glass court-guide';guide.textContent=t('操作指南');guide.onclick=help;document.body.appendChild(guide);
+ if(!seenHelp){guide.classList.add('first-visit');setTimeout(()=>guide.classList.remove('first-visit'),12000);try{localStorage.setItem('court-help-seen','1')}catch{}}
+
  function toggleIncense(){
   incenseOn=!incenseOn;incenseUntil=incenseOn?Date.now()+20*60*1000:0;
   try{localStorage.setItem('court-incense-until',String(incenseUntil))}catch{}
   syncIncense();api.notify(t(incenseOn?'香烟渐起':'香已收起'));if(incenseOn)audible(392,.6)
  }
  setInterval(()=>{if(incenseOn&&Date.now()>incenseUntil){incenseOn=false;syncIncense()}},15000);
- $('#incense').onclick=toggleIncense;
+ function lightIncense(){
+  if(!incenseOn)toggleIncense();
+  else {incenseUntil=Date.now()+20*60*1000;try{localStorage.setItem('court-incense-until',String(incenseUntil))}catch{}}
+ }
+ $('#incense').onclick=()=>api.offer();
  $('#language-open').onclick=()=>{show('语言','<button class="glass map-choice" data-lang="zh-Hant">繁體中文</button><button class="glass map-choice" data-lang="en">English</button>');
   $('#dialog-content').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
    close();endChant();setLanguage(b.dataset.lang);
@@ -199,6 +301,6 @@ export function initRituals(api){
   })
  };
  // Shared with the scene animation.
- return {yard:updateYard,seated:on=>{if(standButton.hidden===on){standButton.hidden=!on;standButton.textContent=t('起身')}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
+ return {lightIncense,context:setContext,nickname:()=>nicknameValue,yard:updateYard,seated:on=>{if(seated!==on){seated=on;standButton.textContent=t('起身');renderContext()}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
 }
 let incenseOn=false;
