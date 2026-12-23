@@ -1,5 +1,5 @@
 import {t,language,setLanguage,applyLanguage} from './i18n.js';
-import {courtMap} from './court-map.js';
+import {openAtlas} from './court-map.js';
 export function initRituals(api){
  applyLanguage();
  const scriptURL=document.currentScript?.src||location.href;
@@ -11,7 +11,7 @@ export function initRituals(api){
  .glass{background:linear-gradient(145deg,rgba(69,86,75,.48),rgba(29,45,38,.43))}
  .tools{background:rgba(30,46,38,.35);border:1px solid #e8d5aa55;border-radius:32px;padding:3px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
  .tools .glass{background:transparent;border-color:transparent;box-shadow:none}
- .bow-panel{position:fixed;top:105px;right:max(16px,env(safe-area-inset-right));z-index:2;border-radius:18px;padding:12px 15px;width:min(270px,85vw);font-size:13px}
+ .bow-panel{position:fixed;top:105px;right:max(16px,env(safe-area-inset-right));z-index:2;border-radius:18px;padding:12px 15px;width:min(344px,90vw);font-size:13px}
  #court-tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
  .court-name{position:absolute;transform:translate(-50%,-100%);padding:3px 9px;border-radius:20px;background:#f1e4c9e8;color:#493a29;font-size:11px;white-space:nowrap}
  .context-actions{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
@@ -30,13 +30,6 @@ export function initRituals(api){
  .bench-routes button{min-height:44px;padding:6px 4px;font-size:13px}
  @media(max-width:680px){body:has(.context-actions[data-bench]:not([hidden])) .court-guide{visibility:hidden}}
  @media(max-height:500px){.context-actions[data-bench]{left:auto;right:12px;transform:none;bottom:100px}}
- .court-map{position:relative;width:100%;height:190px;background:repeating-linear-gradient(0deg,#684c32 0 9px,#5a402b 10px 11px);border:1px solid #dec69888;border-radius:10px;margin:8px 0;overflow:hidden}
- .map-altar{position:absolute;top:2%;left:27%;width:46%;height:12%;text-align:center;background:#b39150;color:#302216;font-size:11px;border-radius:3px}
- .map-seat{position:absolute;width:19px;height:15px;border:1px solid #cba975;border-radius:4px;background:#39332a;transform:translate(-50%,-50%);padding:0}
- .map-you{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe4a5;box-shadow:0 0 6px #fff;transform:translate(-50%,-50%);pointer-events:none}
- .illustrated-map{position:relative;width:min(100%,340px);margin:8px auto;line-height:0;overflow:hidden;border:1px solid #dec69877;border-radius:12px}
- .illustrated-map svg{width:100%;display:block}.illustrated-map .map-seat{width:10px;height:8px;min-height:0;border:1px solid #d1b77c;padding:0}
- .map-pin{position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;min-height:0;padding:0;border-radius:50%;background:#e8bc68;border:1px solid #553d25;z-index:1}.map-pin[data-destination="pond"] span{left:auto;right:15px;top:1px;transform:none}.map-pin[data-destination="bell"] span{left:15px;top:1px;transform:none}.map-pin[data-destination="hall"] span{top:auto;bottom:15px}.map-pin span{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:9px;line-height:1.2;white-space:nowrap;color:#fff2d6;text-shadow:0 1px 3px #26180f;background:#27392cc9;border-radius:4px;padding:2px 3px}.map-you{z-index:2;pointer-events:none}
  .glass,.actions,dialog,.bow-panel{background-image:linear-gradient(145deg,rgba(255,255,255,.09),transparent 38%),linear-gradient(145deg,rgba(69,86,75,.73),rgba(29,45,38,.66))}
  .glass{transition:background-color .18s,border-color .18s,box-shadow .18s}.glass:hover{border-color:#f3d79a99}.glass:active{box-shadow:inset 0 1px 5px #17251a66}
  @media(prefers-reduced-motion:reduce){.glass{transition:none}}
@@ -48,7 +41,7 @@ export function initRituals(api){
  @media(max-width:650px){.bow-panel{top:105px}}
  `;document.head.appendChild(style);
  const panel=document.createElement('section');panel.className='bow-panel';panel.hidden=true;
- panel.innerHTML='<div class="bow-status" aria-live="polite"></div><progress max="1" value="0"></progress><div class="row"><button class="glass" data-repeat="3"></button><button class="glass" data-repeat="9"></button><button class="glass bow-stop"></button></div>';
+ panel.innerHTML='<div class="bow-status" aria-live="polite"></div><progress max="1" value="0"></progress><div class="row"><button class="glass" data-repeat="3"></button><button class="glass" data-repeat="9"></button><button class="glass" data-repeat="25"></button><button class="glass bow-stop"></button></div>';
  document.body.appendChild(panel);
  const standButton=document.createElement('button');standButton.className='glass seat-stand';standButton.id='seat-stand';standButton.hidden=true;
  
@@ -94,7 +87,7 @@ export function initRituals(api){
 
  let nicknameValue='清心客';try{nicknameValue=localStorage.getItem('court-nickname')||nicknameValue}catch{}
  function support(){
-  show('支持清心庭','<p>感謝您支持清心庭的維護與創作。</p><p>目前預覽尚未設定收款方式。</p>');
+  show('功德箱','<p>感謝您支持清心庭的維護與創作。</p><p>目前預覽尚未設定收款方式。</p>');
  }
  context.querySelector('#offer-near').onclick=()=>api.offer();
  function ringBell(){
@@ -136,7 +129,7 @@ export function initRituals(api){
   progress.value=Math.min(1,Math.max(0,elapsed/3));
   bowStatus.textContent=t('礼拜')+' '+(bowDone+1)+' / '+bowTotal;
   if(elapsed<3.05)return;
-  bowDone++;
+  bowDone++;api.bowCompleted();
   if(bowDone>=bowTotal){bowRunning=false;progress.value=1;bowStatus.textContent=t('礼拜完成')+' · '+bowTotal;setTimeout(()=>{if(!bowRunning)panel.hidden=true},1800);return}
   api.bow();bowStatus.textContent=t('礼拜')+' '+(bowDone+1)+' / '+bowTotal;
  }
@@ -246,35 +239,14 @@ export function initRituals(api){
   dialog.showModal()
  }
  $('#dialog-close').onclick=()=>dialog.close();
- function mapMarkup(){
-  const names={pond:'蓮池長凳',hall:'殿前長凳',bell:'鐘亭長凳'};
-  return courtMap(api.getPosition(),{hall:t('清心堂 · 佛壇前'),bell:t('鐘亭 · 敲鐘'),pond:t('蓮花池 · 池邊'),gate:t('山门 · 门外'),seat:t('坐垫')})+
-   `<p class="map-legend">● ${t('目前位置')} · ${t('选择地点前往')}</p>
-   <div class="bench-routes">${api.benches.map(b=>`<button class="glass" data-walk-to="${b.id}">${t(names[b.id])}</button>`).join('')}</div>
-   <button class="glass map-choice" id="view-temple">${t('寺廟正面')}</button>`
- }
- $('#map-open').onclick=()=>{
-  stopBow();show('山庭地图',mapMarkup());
-  for(const b of api.benches){
-   $(`[data-walk-to="${b.id}"]`).onclick=()=>{dialog.close();close();api.walkToBench(b)};
-  }
-  $('#view-temple').onclick=()=>{dialog.close();close();api.viewTemple()};
-  $('#dialog-content').querySelectorAll('[data-destination]').forEach(b=>b.onclick=()=>{
-   let id=b.dataset.destination;dialog.close();close();
-   if(id==='bell'){ringBell();return}
-   let [x,z]={hall:[0,-6.7],pond:[-3.4,19],gate:[0,35]}[id];api.mapMove(x,z)
-  });
-  $('#dialog-content').querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{
-   let [x,z]=b.dataset.place.split(',').map(Number);api.mapMove(x,z,b.dataset.sit==='true');dialog.close();close()
-  })
- };
+ $('#map-open').onclick=()=>{stopBow();openAtlas(dialog,{...api,bell:ringBell},show,close)};
  const yardButton=document.createElement('button');yardButton.className='glass';yardButton.id='yard-open';
  yardButton.textContent=t('庭院');$('#map-open').parentElement.appendChild(yardButton);
  window.addEventListener('court-language-change',()=>{yardButton.textContent=t(inYard?'殿堂':'庭院');guide.textContent=t('操作指南')});
  let inYard=false;
  yardButton.onclick=()=>{stopBow();close();api.mapMove(inYard?0:0,inYard?3.5:21)};
- function updateYard(z){
-  let next=z>12;if(next===inYard)return;inYard=next;yardButton.textContent=t(next?'殿堂':'庭院')
+ function updateYard(z,x=0){
+  let next=z>12||Math.abs(x)>11;if(next===inYard)return;inYard=next;yardButton.textContent=t(next?'殿堂':'庭院')
  }
  const roomMessages={offline:'尚未连接',connecting:'连接中',online:'已连接',failed:'连接失败',invalid:'请输入有效的房间地址',full:'房间已满'};
  function roomStatus(){
@@ -305,13 +277,15 @@ export function initRituals(api){
  dialog.addEventListener('click',e=>{if(e.target.id==='return-start'){api.mapMove(0,3.5);dialog.close();close()}});
  $('#settings-open').onclick=()=>{
   let channels=[['ambient','環境音'],['chant','誦讀'],['effects','效果音']];
-  show('声音与场景',`<div class="audio-settings">${channels.map(([key,label])=>`
+  show('声音与场景',`${api.weather.settings()}<div class="audio-settings">${channels.map(([key,label])=>`
    <section><label>${t(label)} <input type="checkbox" data-channel="${key}" ${levels[key]>0?'checked':''}></label>
    <label>${t('音量')} <input type="range" min="0" max="100" data-level="${key}" value="${Math.round(levels[key]*100)}"><output data-value="${key}">${Math.round(levels[key]*100)}%</output></label></section>`).join('')}</div>
    <label>${t('画面质量')} <select id="quality"><option value="auto">${t('自动')}</option><option value="low">${t('省电')}</option><option value="high">${t('高清')}</option></select></label>
    <button class="glass map-choice" id="view-reset">${t('复位镜头')}</button><button class="glass map-choice" data-camera="follow">${t('跟随人物')}</button><button class="glass map-choice" data-camera="close">${t('人物近景')}</button>
+   <button class="glass map-choice" id="studio-open">${language()==='en'?'Architecture collection':'建築圖錄'}</button>
    <button class="glass map-choice" id="help-open">${t('操作指南')}</button>`);
-  let previous={...levels};
+  $('#studio-open').onclick=()=>{location.search='?view=studio&lang='+language()};
+  api.weather.bind();let previous={...levels};
   for(let [key] of channels){
    let check=$('[data-channel="'+key+'"]'),slider=$('[data-level="'+key+'"]'),out=$('[data-value="'+key+'"]');
    function update(v){levels[key]=v;slider.value=Math.round(v*100);out.textContent=Math.round(v*100)+'%';check.checked=v>0;applyLevels()}
@@ -349,6 +323,6 @@ export function initRituals(api){
   })
  };
  // Shared with the scene animation.
- return {lightIncense,context:setContext,nickname:()=>nicknameValue==='清心客'?t('清心客'):nicknameValue,yard:updateYard,seated:on=>{if(seated!==on){seated=on;standButton.textContent=t('起身');renderContext()}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
+ return {show,support,stopBow,startBow,lightIncense,context:setContext,nickname:()=>nicknameValue==='清心客'?t('清心客'):nicknameValue,yard:updateYard,seated:on=>{if(seated!==on){seated=on;standButton.textContent=t('起身');renderContext()}},update:updateBow,incenseActive:()=>incenseOn,claspActive:()=>clasp,woodActive:()=>mode==='woodfish'};
 }
 let incenseOn=false;

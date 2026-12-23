@@ -1,17 +1,31 @@
+import {bounds,blockedBank} from './grounds.js';
 // Ground navigation with a clearance radius around solid scenery.
 export function createNavigation(){
- const obstacles=[],radius=.32,step=.4,minX=-23,minZ=-8.5;
- function circle(x,z,r){obstacles.push({x,z,r})}
- function rect(x,z,w,d){obstacles.push({x,z,w:w/2,d:d/2})}
+ const obstacles=[],radius=.32,step=.4,minX=-bounds.x,minZ=bounds.minZ;
+ // Test only obstacles overlapping the current 3m square on each path sample.
+ const grid=new Map(),keyOf=(i,j)=>i*256+j;
+ function register(o){
+  obstacles.push(o);
+  const w=(o.r??o.w)+radius,d=(o.r??o.d)+radius;
+  for(let i=Math.floor((o.x-w)/3);i<=Math.floor((o.x+w)/3);i++)
+   for(let j=Math.floor((o.z-d)/3);j<=Math.floor((o.z+d)/3);j++){
+    const k=keyOf(i,j);if(!grid.has(k))grid.set(k,[]);
+    grid.get(k).push(o)
+   }
+ }
+ function circle(x,z,r){register({x,z,r})}
+ function rect(x,z,w,d){register({x,z,w:w/2,d:d/2})}
  function inside(o,x,z){
   if(o.r!==undefined)return Math.hypot(x-o.x,z-o.z)<o.r+radius;
   let dx=Math.max(0,Math.abs(x-o.x)-o.w),dz=Math.max(0,Math.abs(z-o.z)-o.d);
   return dx*dx+dz*dz<radius*radius
  }
  function floor(x,z){
-  if(z<minZ||z>47||Math.abs(x)>23)return false;
-  if(z<12&&Math.abs(x)>9.2)return false;
-  if(z>=24.1&&z<=29.82&&Math.abs(x)>1.42)return false;
+  if(z<minZ||z>bounds.maxZ||Math.abs(x)>bounds.x)return false;
+  const side=Math.abs(x);
+  if(z<12&&side>9.2&&side<11.15)return false;
+  if(z>=12&&z<13.8&&side>2.78&&side<3.39)return false;
+  if(blockedBank(x,z))return false;
   return true
  }
  // Hall columns, front lattice walls, altar steps and incense table.
@@ -20,7 +34,7 @@ export function createNavigation(){
   for(let z=-14;z<=11.6;z+=3.6)circle(s*9.7,z,.46);
   circle(s*3.15,11.55,.43);circle(s*10,11.55,.43)
  }
- rect(0,-8.05,3.25,1.12);rect(0,-9.05,9,.75);
+ rect(3,-7.98,1.79,.98);rect(0,-8.05,3.25,1.12);rect(0,-9.05,9,.75);
  for(let x of [-6,-3,0,3,6])for(let z of [-5.7,-2.6,.5,3.6,6.7]){
   rect(x,z,1.18,1.18);obstacles[obstacles.length-1].seat=true
  }
@@ -29,7 +43,7 @@ export function createNavigation(){
   for(let o of obstacles){
    if(inside(o,start.x,start.z)||(sit&&o.seat&&Math.abs(o.x-end.x)<.1&&Math.abs(o.z-end.z)<.1))ignored.add(o)
   }
-  const free=(x,z)=>floor(x,z)&&!obstacles.some(o=>!ignored.has(o)&&inside(o,x,z));
+  const free=(x,z)=>floor(x,z)&&!grid.get(keyOf(Math.floor(x/3),Math.floor(z/3)))?.some(o=>!ignored.has(o)&&inside(o,x,z));
   function line(a,b){
    let n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.12);
    for(let i=1;i<=n;i++){let u=i/n;if(!free(a.x+(b.x-a.x)*u,a.z+(b.z-a.z)*u))return false}return true

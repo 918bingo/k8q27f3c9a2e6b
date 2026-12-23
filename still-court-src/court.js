@@ -1,3 +1,8 @@
+import {coffee} from './coffee.js';
+import {bounds,inPond,blockedBank} from './grounds.js';
+import {climate} from './climate.js';
+import {bakeAtlas} from "./atlas-camera.js";
+import {assemble,floorLevel,slot,tower,completed} from './studio/assembly.js';
 import {benches,nearestBench,benchView,takePhoto} from './benches.js';
 import {buildHall} from './hall.js';
 import {createNavigation} from './navigation.js';
@@ -8,6 +13,10 @@ import {createRooms} from './rooms.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {showStudio} from './studio/viewer.js';
+if(new URLSearchParams(location.search).get('view')==='studio')showStudio();
+else runCourt();
+function runCourt(){
 // Production pages sit two levels below the site home.
 if(/\/(zh-hant|en)\/sanctum\/(?:index\.html)?$/.test(location.pathname)){
  document.querySelector('#home-link').href=new URL('../../',location.href).href
@@ -25,21 +34,12 @@ function applyQuality(){
 }
 applyQuality();renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;world.appendChild(renderer.domElement);
 const scene=new T.Scene();let sky=document.createElement('canvas');sky.width=1024;sky.height=512;
-let skyCtx=sky.getContext('2d'),skyGrad=skyCtx.createLinearGradient(0,0,0,512);
-skyGrad.addColorStop(0,'#529fdf');skyGrad.addColorStop(.57,'#b7e3fc');skyGrad.addColorStop(1,'#f2f8f5');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
-// High, wispy streaks of cloud with a clear centre above the main path.
-for(const [x,y,w] of [[78,88,192],[338,42,110],[770,108,167],[972,61,106]]){
- skyCtx.save();skyCtx.translate(x,y);skyCtx.scale(w,18);
- const haze=skyCtx.createRadialGradient(0,0,0,0,0,1);
- haze.addColorStop(0,'rgba(255,255,255,.45)');haze.addColorStop(1,'rgba(255,255,255,0)');
- skyCtx.fillStyle=haze;skyCtx.fillRect(-1,-1,2,2);skyCtx.restore()
-}
 scene.background=new T.CanvasTexture(sky);scene.background.colorSpace=T.SRGBColorSpace;scene.fog=new T.FogExp2(0xc1e5f3,.011);
 const camera=new T.PerspectiveCamera(43,1,.1,180);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.2;controls.minDistance=2.3;controls.maxDistance=14;controls.enablePan=true;controls.screenSpacePanning=false;
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.2;controls.minDistance=2.3;controls.maxDistance=20;controls.enablePan=true;controls.screenSpacePanning=false;
 let cameraFlight=null,following=false,closeView=false;
 function flyTo(pos,target){cameraFlight={pos:new T.Vector3(...pos),target:new T.Vector3(...target)}}
-function reset(){if(resting){flyTo(...benchView(resting.bench,camera.aspect));return}following=false;closeView=false;flyTo([.35,2.65,7.8],[0,1.65,-4.8])}
+function reset(){if(resting){flyTo(...benchView(resting.bench,camera.aspect));return}following=false;closeView=false;flyTo([.35,3.37,7.8],[0,2.37,-4.8])}
 controls.addEventListener('start',()=>{cameraFlight=null;following=false;closeView=false;autoCamera=false});
 function cameraMode(mode){
  following=mode==='follow';closeView=mode==='close';
@@ -51,16 +51,32 @@ const initialView=new URLSearchParams(location.search).get('view');
 const previewBench=benches.find(b=>initialView==='bench-'+b.id);
 const portraitView=initialView==='portrait';
 const entranceView=portraitView||initialView==='plaque';
-if(previewBench){
+const views={
+ cafe:[[5.12,2.45,43.6],[13,1.99,43.6],[10.46,43.56]],
+ teaside:[[10.8,2.5,52.7],[13.25,1.84,45.8],[12.1,48.8]],
+ altar:[[0,2.5,2.6],[0,2.68,-11],[1.4,-6.67]],
+ exit:[[0,2.42,-1],[0,2.6,12],[1.5,5]],
+ gate:[[0,3.4,56],[0,2.36,44],[0,48]],
+ bridge:[[27,3.1,30],[21,1.26,24],[21,24]],
+ pond:[[6.8,3.3,40],[11,.8,33],[6.25,33]],
+ approach:[[0,9.4,43],[0,1.55,28],[-1.5,33.6]],
+ bell:[[4,2.3,26],[8,2.42,19.5],[5.05,19.5]],
+ front:[[0,3.15,26.55],[0,2.66,11.5],[-1.65,15.65]],side:[[19.7,2.49,8],[10,2.1,4],[14.6,5]],site:[[-16.5,2.35,28],[-17,1.78,17],[-15.5,22]],tower:[[5.6,3.4,38.8],[0,2.24,29],[.6,32.5]]};
+const view=views[initialView];
+if(innerWidth/innerHeight<.85){
+ views.cafe[0]=[1.05,2.74,42.85];views.cafe[1]=[12,1.99,43.56];views.altar[0]=[0,2.65,11];views.exit[0]=[0,2.65,-7]
+}
+if(view){camera.position.set(...view[0]);controls.target.set(...view[1])}
+else if(previewBench){
  const {x,z}=previewBench;
  camera.position.set(x,2.12,z+5.85);controls.target.set(x,1,z);
 }else if(entranceView){
  camera.position.set(0,3.36,22.6);controls.target.set(0,2.67,12);
 }else{
- camera.position.set(.35,2.75,9.5);controls.target.set(0,1.65,-4.8);
+ camera.position.set(.35,3.47,9.5);controls.target.set(0,2.37,-4.8);
 }
 controls.update();
-scene.add(new T.HemisphereLight(0xe2f3ff,0xead6ba,2.1));
+const hemi=new T.HemisphereLight(0xe2f3ff,0xead6ba,2.1);scene.add(hemi);
 const sun=new T.DirectionalLight(0xfff0d6,2.05);sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:65});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;scene.add(sun);
 let seed=42;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 const mats=new Map();function mat(c,opts={}){let k=c+JSON.stringify(opts);if(!mats.has(k))mats.set(k,new T.MeshStandardMaterial({color:c,roughness:.88,...opts}));return mats.get(k)}
@@ -70,8 +86,12 @@ function ball(x,y,z,a,b,c,col,p=scene,detail=1){let o=mesh(new T.IcosahedronGeom
 function rod(a,b,r1,r2,col,p=scene){let v=new T.Vector3(...b).sub(new T.Vector3(...a));let o=mesh(new T.CylinderGeometry(r2,r1,v.length(),8),col,...new T.Vector3(...a).addScaledVector(v,.5).toArray(),p);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o}
 const wood=0x86462d,trim=0xc49451;
 const navigation=createNavigation();
+const hallStart=scene.children.length;
 buildHall({scene,mesh,box,rod,mat});
+for(const o of scene.children.slice(hallStart))o.position.y+=.72;
+assemble(scene,navigation);
 buildCourtyard({scene,mesh,box,rod,navigation});
+const tableStart=scene.children.length;
 // Incense table in front of the altar.
 box(0,.72,-8.05,3.25,.16,1.12,0x402419);
 box(0,.62,-8.05,3.05,.09,1.0,0x754329);
@@ -82,6 +102,7 @@ for(let x of [-1.35,1.35]){
  mesh(new T.CylinderGeometry(.11,.15,.08,16),trim,x,.84,-8.05);
  mesh(new T.CylinderGeometry(.038,.055,.46,12),0xe0cba1,x,1.1,-8.05)
 }
+for(const o of scene.children.slice(tableStart))o.position.y+=.72;
 const fill=new T.DirectionalLight(0xfff9ee,1.13);fill.position.set(0,3,9);scene.add(fill);
 for(let x of [-5,0,5]){
  let light=new T.PointLight(0xffddac,12,10,2);light.position.set(x,3.8,-10);scene.add(light);
@@ -90,7 +111,7 @@ for(let x of [-5,0,5]){
 scene.updateMatrixWorld(true);
 const batches=new Map(), originals=[];
 scene.traverse(o=>{
- if(!o.isMesh||o.isInstancedMesh||!o.material.isMeshStandardMaterial)return;
+ if(o.material?.vertexColors||!o.isMesh||o.isInstancedMesh||!o.material.isMeshStandardMaterial)return;
  let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();
  g.applyMatrix4(o.matrixWorld);
  for(let key of Object.keys(g.attributes))if(!['position','normal','uv'].includes(key))g.deleteAttribute(key);
@@ -103,6 +124,7 @@ for(let [material,geometries] of batches){
  let combined=mergeGeometries(geometries);
  if(combined){let o=new T.Mesh(combined,material);o.castShadow=true;o.receiveShadow=true;scene.add(o)}
 }
+batches.clear();originals.length=0;
 // The log points radially at the bell. The ropes follow its pendulum arc.
 const striker=new T.Group();scene.add(striker);
 const log=mesh(new T.CylinderGeometry(.16,.18,1.35,16),0x6d4025,0,0,0,striker);
@@ -132,6 +154,7 @@ function projectTag(el,obj){
 }
 // Rounded, stylised novice. Facial features are sculpted meshes.
 const avatar=new T.Group();scene.add(avatar);avatar.position.set(0,.04,portraitView?16.35:entranceView?14.8:1.4);avatar.rotation.y=portraitView?0:Math.PI;
+if(view){avatar.position.set(view[2][0],.06,view[2][1]);avatar.rotation.y=Math.atan2(view[1][0]-view[2][0],view[1][2]-view[2][1])}
 if(previewBench){
  const side=previewBench.x<0?1:-1;
  avatar.position.set(previewBench.approach.x,.06,previewBench.approach.z);
@@ -254,7 +277,7 @@ function armPose(arm,hand){
  fore.quaternion.copy(upper.quaternion).invert().multiply(new T.Quaternion().setFromUnitVectors(downAxis,lowerDir));
 }
 // Incense brazier
-const incense=new T.Group();scene.add(incense);incense.position.set(0,.8,-8.05);
+const incense=new T.Group();scene.add(incense);incense.position.set(0,1.52,-8.05);
 mesh(new T.CylinderGeometry(.53,.6,.12,20),0x715332,0,.06,0,incense);
 mesh(new T.CylinderGeometry(.32,.36,.12,20),trim,0,.16,0,incense);
 mesh(new T.CylinderGeometry(.48,.29,.32,24),0x987044,0,.36,0,incense);
@@ -353,13 +376,17 @@ const heldIncense=new T.Group();torso.add(heldIncense);
 mesh(new T.CylinderGeometry(.012,.012,.43,8),wood,0,.22,0,heldIncense);
 mesh(new T.SphereGeometry(.019,8,6),0xff7935,0,.44,0,heldIncense);
 heldIncense.visible=false;
+const marker=new T.Mesh(new T.RingGeometry(.246,.3,64),new T.MeshBasicMaterial({color:0xffedbb,transparent:true,depthWrite:false,side:T.DoubleSide}));
+marker.rotation.x=-Math.PI/2;marker.visible=false;scene.add(marker);
 function navigate(x,z,sit=false,kind=null){
+ if(cafe.locked())return false;
+ if(kind!=='prayer'&&bowStart>=0)rituals.stopBow();
  let points=navigation.findPath(resting?.bench.front??avatar.position,{x,z},sit);
  if(!points?.length){notify(t('無法前往此處'));return false}
  if(resting)getUp();
  seatTarget=sit?{x,z}:null;interaction=kind?{kind,phase:'approach'}:null;
  let path=points.map(p=>new T.Vector3(p.x,.06,p.z));
- goal=path.shift();route=path;autoCamera=true;cameraFlight=null;
+ marker.position.set(x,floorLevel(x,z)+(sit?.24:.135),z);goal=path.shift();route=path;autoCamera=true;cameraFlight=null;
  following=false;closeView=false;return true
 }
 function beginInteraction(kind){
@@ -418,7 +445,8 @@ function receivePlayers(m){
 }
 const rooms=createRooms(receivePlayers,s=>window.dispatchEvent(new CustomEvent('court-room-status',{detail:s})));
 function connectRoom(url,number){rooms.connect(url,number,()=>({x:avatar.position.x,z:avatar.position.z,rotation:avatar.rotation.y,name:rituals.nickname(),pose:interaction?.phase==='act'?'bow':bowStart>0&&clock.elapsedTime-bowStart<3?'bow':seatTarget&&!goal?'sit':goal?'walk':rituals.claspActive()?'clasp':'stand'}))}
-const rituals=initRituals({
+const weather=climate({scene,renderer,hemi,sun,fill,sky,avatar,mobile});
+const rituals=initRituals({weather,bowCompleted:()=>cafe.bow(),
  benches,walkToBench,sitOnBench,getUp,photo:()=>takePhoto(renderer,scene,camera),
  notify, tone:(f,d)=>tone(f,d), bow:prepareBow,
  stopBow:cancelBow, bowTime:()=>bowStart<0?-1:clock.elapsedTime-bowStart,
@@ -428,13 +456,16 @@ const rituals=initRituals({
  quality:()=>quality,setQuality:q=>{quality=['auto','low','high'].includes(q)?q:'auto';adaptiveScale=1;try{localStorage.setItem('court-quality',quality)}catch{}applyQuality()},
  setAudioLevels:levels=>{volume=levels.effects;ambientVolume=levels.ambient;if(ambientGain&&audio)ambientGain.gain.setTargetAtTime(.2*ambientVolume,audio.currentTime,.05)},
  playerCount:()=>peers.size+1,playerNames:()=>[rituals.nickname(),...Array.from(peers.values(),p=>p.state.name||'訪客')],
- mapMove:(x,z,sit=false)=>navigate(x,z,sit),
+ mapMove:(x,z,sit=false,key)=>navigate(x,z,sit,key&&views[key]?'visit-'+key:null),
  offer:()=>beginInteraction('offer'),bell:()=>beginInteraction('bell'),viewTemple:()=>beginInteraction('temple'),
  lightBell:()=>{bellStart=clock.elapsedTime;bellHit=false},
 
  reset,cameraMode,rooms,connectRoom,
  getPosition:()=>({x:avatar.position.x,z:avatar.position.z})
 });
+const cafe=coffee({scene,torso,mesh,avatar,navigate,flyTo,notify,rituals});
+const hitBox=(x,y,z,w,h,d)=>new T.Box3().setFromCenterAndSize(new T.Vector3(x,y,z),new T.Vector3(w,h,d));
+const meritBox=hitBox(3,1.22,-7.98,1.8,1,1),bin=hitBox(11,.6,46.5,.64,1.2,.64),machine=hitBox(13.06,1.72,42.05,.79,1,.91);
 window.addEventListener('court-language-change',()=>{
  ownTag.textContent=(language()==='en'?'You · ':'我 · ')+rituals.nickname()
 });
@@ -443,7 +474,13 @@ const ray=new T.Raycaster(), ground=new T.Plane(new T.Vector3(0,1,0),0),ptr=new 
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,time:performance.now()}});
 renderer.domElement.addEventListener('pointerup',e=>{if(!e.isPrimary||!down)return;let d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||performance.now()-d.time>500)return;
 ptr.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ptr,camera);let p=new T.Vector3();
-if(resting)return;
+if(resting||cafe.locked())return;
+if(ray.ray.intersectBox(meritBox,p)&&avatar.position.z<11){
+ if(Math.hypot(avatar.position.x-3,avatar.position.z+8)<4)rituals.support();else navigate(2,-6.66,false,'merit');
+ return
+}
+if(avatar.position.z>38&&ray.ray.intersectBox(bin,p)){cafe.recycle();return}
+if(avatar.position.z>38&&ray.ray.intersectBox(machine,p)){navigate(11.74,42.05,false,'menu');return}
 for(const bench of benches){
  if(ray.ray.intersectBox(bench.bounds,p)){
   if(nearestBench(avatar.position)!==bench)walkToBench(bench);
@@ -451,12 +488,21 @@ for(const bench of benches){
   return
  }
 }
-if(ray.ray.intersectPlane(ground,p)&&Math.abs(p.x)<(p.z>12?23:8)&&p.z> -6.7&&p.z<47){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
+// The floor is raised. Test its finite surface first, otherwise a shallow
+// ray can pass through the doorway floor and select the yard behind it.
+if(!ray.ray.intersectPlane(ground,p))return;
+const hallPoint=ray.ray.intersectPlane(new T.Plane(ground.normal,-.72),new T.Vector3());
+if(hallPoint&&Math.abs(hallPoint.x)<=10.76&&hallPoint.z>=-14.8&&hallPoint.z<=12.15){
+ p.copy(hallPoint)
+}else if(floorLevel(p.x,p.z)>.1){
+ ray.ray.intersectPlane(new T.Plane(ground.normal,-floorLevel(p.x,p.z)),p)
+}
+if(p.z!==undefined&&ray.ray.direction.y<0&&Math.abs(p.x)<bounds.x&&p.z> -6.7&&p.z<bounds.maxZ){let sx=Math.round((p.x+6)/3)*3-6,sz=Math.round((p.z+5.7)/3.1)*3.1-5.7;
 // Treat taps in the bench's collision margin as requests to approach it.
 const edgeBench=nearestBench(p,.4);
 if(edgeBench){walkToBench(edgeBench);return}
-if(p.z>24.1&&p.z<29.82&&Math.abs(p.x)>1.7){notify('請點擊橋面');return}
-if(((p.x+8)/4.1)**2+((p.z-19)/3.25)**2<1){notify('請點擊附近的空地');return}
+if(blockedBank(p.x,p.z)){notify('請點擊橋面');return}
+if(inPond(p.x,p.z)){notify('請點擊附近的空地');return}
 let isSeat=p.z<10&&Math.abs(sx)<=6&&sz>=-5.71&&sz<=6.71&&Math.hypot(p.x-sx,p.z-sz)<.7;
 if(navigate(isSeat?sx:p.x,isSeat?sz:p.z,isSeat))notify(t(isSeat?'前往坐垫':'缓步前行'))}});
 function resize(){let w=innerWidth,h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);if(resting&&!resting.standing)flyTo(...benchView(resting.bench,camera.aspect))}
@@ -485,7 +531,12 @@ if(goal&&!resting){
   if(route.length)goal=route.shift();
   else{
    goal=null;
-   if(interaction?.kind==='bench'){
+   if(['brew','recycle','menu','merit'].includes(interaction?.kind)){
+    const kind=interaction.kind;interaction=null;autoCamera=false;
+    if(kind==='merit')rituals.support();
+    else if(kind==='menu')cafe.menu();
+    else cafe.arrive(kind);
+   }else if(interaction?.kind==='bench'){
     startRest(interaction.bench);
    }else if(interaction?.kind==='walkToBench'){
     const {x,z}=interaction.bench;
@@ -494,11 +545,14 @@ if(goal&&!resting){
     flyTo([x,2.12,z+5.85],[x,1,z]);
    }else if(interaction?.kind==='prayer'){
     interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
-    bowStart=t;tone(330,1);flyTo([avatar.position.x+.25,2.05,avatar.position.z+4.5],[avatar.position.x*.9,1.35,-8]);
+    bowStart=t;tone(330,1);flyTo([avatar.position.x+.25,2.77,avatar.position.z+4.5],[avatar.position.x*.9,2.07,-8]);
     clearTimeout(noticeTimer);document.querySelector('#notice').classList.remove('show');
+   }else if(interaction?.kind.startsWith('visit-')){
+    const [pos,look]=views[interaction.kind.slice(6)];
+    interaction=null;autoCamera=false;avatar.rotation.y=Math.atan2(look[0]-avatar.position.x,look[2]-avatar.position.z);flyTo(pos,look);
    }else if(interaction?.kind==='temple'){
     interaction=null;autoCamera=false;avatar.rotation.y=Math.PI;
-    flyTo([2.8,2.7,22],[0,2.8,10.5]);
+    flyTo(views.front[0],views.front[1]);
    }else if(interaction){interaction.phase='act';actionStart=t;avatar.rotation.y=interaction.kind==='offer'?Math.PI:Math.atan2(8-avatar.position.x,19.5-avatar.position.z);notify(interaction.kind==='offer'?'正在供香':'敲響梵鐘');
     if(interaction.kind==='bell'){
      bellStart=t;bellHit=false;autoCamera=false;
@@ -528,7 +582,7 @@ heldIncense.position.set(0,.95,.36+actionPose*.13);heldIncense.rotation.x=-.2;
 
 const benchBend=updateRest(dt);
 let az=avatar.position.z;
-avatar.position.y=.06+.20*benchBend+(az>24.1&&az<29.82&&Math.abs(avatar.position.x)<2.1?Math.sin((az-24.1)/5.72*Math.PI)*.55:0);
+avatar.position.y=.06+floorLevel(avatar.position.x,az)+.20*benchBend;
 seatAmount+=((seatTarget&&!goal?1:0)-seatAmount)*Math.min(1,dt*5);
 let b=bowStart<0?-1:t-bowStart;
 let bowPose=b>=0&&b<3? (b<.9?smoothstep(b/.9):b<1.7?1:1-smoothstep((b-1.7)/1.3)):0;
@@ -550,13 +604,18 @@ for(let {hip,knee,s} of legs){
  hip.rotation.x=-1.41*benchBend-seatAmount*.95-bowAmount*.55*(1-seatAmount)+(goal?Math.sin(walkPhase+s*Math.PI/2)*.36:0);
  knee.rotation.x=1.47*benchBend+seatAmount*2.35+bowAmount*1.05*(1-seatAmount)+(goal?Math.max(0,Math.sin(walkPhase+s*Math.PI/2))*.22:0);
 }
+const benchMode=resting?(resting.amount===1&&!resting.standing?'seated':'moving'):
+ interaction?.kind==='bench'?'moving':(!interaction||interaction.kind==='walkToBench')&&nearestBench(avatar.position)?'near':'';
+rituals.context(Math.hypot(avatar.position.x,avatar.position.z+8.05)<4||Math.hypot(avatar.position.x-3,avatar.position.z+8)<3,Math.hypot(avatar.position.x-8,avatar.position.z-19.5)<4.5,benchMode);
+marker.visible=!!goal;marker.scale.setScalar(1+.055*Math.sin(t*5));
+const drink=cafe.update(t,benchMode);
 let claspAmount=rituals.claspActive()||bowAmount>.02||!!offering;
 for(let arm of arms){
  let s=arm.s,hold=claspAmount?1:0;
  let rest=new T.Vector3(s*.29,.58,.18),prayer=new T.Vector3(s*.032,1.02,.39);
  arm.hand??=rest.clone();
  rest.y+=.11*benchBend;rest.z+=.135*benchBend;rest.x-=s*.10*benchBend;
- let target=hold?prayer:rest;
+ let target=drink?new T.Vector3(s*.098,drink.y,drink.z):hold?prayer:rest;
  if(offering&&actionPose>0)target=prayer.clone().lerp(new T.Vector3(s*.045,1.15+actionPose*.14,.48),actionPose);
  arm.hand.lerp(target,Math.min(1,dt*7));
  armPose(arm,arm.hand);
@@ -569,17 +628,14 @@ for(let p of peers.values()){
  let pivot=p.model.getObjectByName('torsoPivot');
  if(pivot){pivot.rotation.x+=((s.pose==='bow'?.98:s.pose==='sit'?.07:0)-pivot.rotation.x)*k;pivot.position.y+=(.62-(s.pose==='sit'?.34:s.pose==='bow'?.14:0)-pivot.position.y)*k}
 }
-rituals.update(bowStart<0?-1:b);rituals.seated(!!seatTarget&&!goal);rituals.yard(avatar.position.z);
-let pos=avatar.position;
-const benchMode=resting?(resting.amount===1&&!resting.standing?'seated':'moving'):
- interaction?.kind==='bench'?'moving':(!interaction||interaction.kind==='walkToBench')&&nearestBench(pos)?'near':'';
-rituals.context(Math.hypot(pos.x,pos.z+8.05)<4,Math.hypot(pos.x-8,pos.z-19.5)<4.5,benchMode);
+rituals.update(bowStart<0?-1:b);rituals.seated(!!seatTarget&&!goal);rituals.yard(avatar.position.z,avatar.position.x);
 let hit=t-bellStart;
 let swing=hit<0||hit>3?0:hit<.4?-.80*smoothstep(hit/.4):-.80*Math.cos((hit-.4)*12)*Math.exp(-(hit-.4)*3.5);
 positionStriker(swing);
 if(hit>=.4&&!bellHit&&hit<3){bellHit=true;tone(196,3)}
-let outdoor=avatar.position.z>12;
-let fov=outdoor?53:43;
+weather.update(t);
+let outdoor=avatar.position.z>12||Math.abs(avatar.position.x)>11;
+let fov=outdoor?(camera.aspect<.85?67:53):43; if(camera.aspect<.55&&Math.abs(controls.target.z-43.56)<.1&&Math.abs(controls.target.x-12)<.1)fov=Math.min(87,2*Math.atan(.369/camera.aspect)*180/Math.PI);
 if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
 let burning=rituals.incenseActive();
 for(let tip of embers)tip.visible=burning;
@@ -592,8 +648,8 @@ for(let i=0;i<smoke.length;i++){
 }
 if(autoCamera&&!cameraFlight&&!resting){
  let forward=new T.Vector3(Math.sin(avatar.rotation.y),0,Math.cos(avatar.rotation.y));
- let desired=avatar.position.clone().addScaledVector(forward,-5.5);desired.y=2.55;
- let target=avatar.position.clone().addScaledVector(forward,1.5);target.y=1.4;
+ let desired=avatar.position.clone().addScaledVector(forward,-5.5);desired.y=2.55+floorLevel(avatar.position.x,az);
+ let target=avatar.position.clone().addScaledVector(forward,1.5);target.y=1.4+floorLevel(avatar.position.x,az);
  let k=1-Math.exp(-dt*2.5);camera.position.lerp(desired,k);controls.target.lerp(target,k)
 }
 if(cameraFlight){
@@ -607,8 +663,12 @@ if(cameraFlight){
  }else if(closeView){
  let desired=avatar.position.clone().add(new T.Vector3(0,1.32,0));controls.target.lerp(desired,Math.min(1,dt*3));
  }
- controls.autoRotate=false;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,camera.position.z>12?-27:-9.2,camera.position.z>12?27:9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,camera.position.z>12?9:5.75);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,48);renderer.render(scene,camera);
+ controls.autoRotate=false;controls.autoRotateSpeed=.35;controls.update(dt);camera.position.x=T.MathUtils.clamp(camera.position.x,outdoor?-38:-9.2,outdoor?38:9.2);camera.position.y=T.MathUtils.clamp(camera.position.y,.65,outdoor?12:6.5);camera.position.z=T.MathUtils.clamp(camera.position.z,-14,60);renderer.render(scene,camera);
 ownTag.textContent=(language()==='en'?'You · ':'我 · ')+rituals.nickname();projectTag(ownTag,avatar);
 for(let p of peers.values()){p.tag.textContent=p.state.name||'訪客';projectTag(p.tag,p.model)}
 }
-frame();load.hidden=true;
+if(new URLSearchParams(location.search).has("bake")){avatar.visible=false;bakeAtlas(renderer,scene)}else{frame();load.hidden=true;
+ if(initialView==='map')document.querySelector('#map-open').click()
+}
+
+}

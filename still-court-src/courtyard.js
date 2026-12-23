@@ -1,28 +1,36 @@
+import {tower,pond,bridge,streamX,waterWidth,blockedBank} from './grounds.js';
+import {placeLandmarks} from './studio/landmarks.js';
 import {benches} from './benches.js';
 import * as T from 'three';
-import {makePlaque} from './plaque.js';
+
 export function buildCourtyard({scene,mesh,box,rod,navigation}){
  let seed=806;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
- let earth=0x8b8051,red=0x983f27,wood=0x84452a,gold=0xc99a4c;
+ let earth=0x8b8051,wood=0x84452a;
  function blob(x,y,z,a,b,c,col,detail=0){
   let o=mesh(new T.IcosahedronGeometry(1,detail),col,x,y,z,scene,{flatShading:true});
   o.scale.set(a,b,c);return o
  }
  function tile(x,y,z,a,b,c,col){let o=box(x,y,z,a,b,c,col);return o}
- tile(0,-.26,31,60,.4,40,earth);
+ tile(0,-.26,15,168,.4,168,earth);
  // Extend the ground beyond the garden so the sky never shows below the hills.
  const meadow=mesh(new T.CircleGeometry(111,64),0x92b77a,0,-.36,15);
  meadow.rotation.x=-Math.PI/2;
  // Painted soil and fine leaf litter break up the courtyard surface.
- let groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=512;
- let gc=groundCanvas.getContext('2d');gc.fillStyle='#beb47b';gc.fillRect(0,0,512,512);
- for(let i=0;i<22000;i++){
-  gc.fillStyle=['#a49962','#d0c490','#a5ae71','#c3b783'][Math.floor(rnd()*4)];
-  gc.fillRect(rnd()*512,rnd()*512,1+rnd()*3,1+rnd()*2)
+ let groundCanvas=document.createElement('canvas');groundCanvas.width=groundCanvas.height=2048;
+ let gc=groundCanvas.getContext('2d');gc.fillStyle='#94785d';gc.fillRect(0,0,2048,2048);gc.save();gc.translate(1024,1024);gc.scale(2048/168,2048/168);gc.translate(0,-15);gc.lineCap='round';gc.lineJoin='round';
+ // Leave the centre line uninterrupted. Narrow walks form a loop on either side.
+ const walks=['M0 19 L-11 19 Q-14 19 -14 22 L-14 26','M-14 23 Q-22 22 -23 32 T-12 43 Q-5 42 0 39','M0 24 L27 24','M1 41 Q17 45 17 33 Q17 24 14 17 C8 6 22 -5 7 -20','M-13 19 C-11 11 -27 -7 0 -21','M-10 42 L-10 26 L0 26','M27 65 C18 48 30 43 27 24 S31 7 26 -16'];
+ for(const path of walks)for(let n=0;n<8;n++){
+  gc.lineWidth=3.25-n*.255;gc.strokeStyle='rgba(247,191,132,.13)';gc.stroke(new Path2D(path))
  }
- let soilTex=new T.CanvasTexture(groundCanvas);soilTex.colorSpace=T.SRGBColorSpace;soilTex.wrapS=soilTex.wrapT=T.RepeatWrapping;soilTex.repeat.set(10,7);
- let soil=new T.Mesh(new T.PlaneGeometry(60,40),new T.MeshStandardMaterial({map:soilTex,roughness:1}));
- soil.rotation.x=-Math.PI/2;soil.position.set(0,-.045,31);soil.receiveShadow=true;scene.add(soil);
+ gc.restore();
+ for(let i=0;i<250000;i++){
+  gc.fillStyle=['#a49962','#d0c490','#a5ae71','#c3b783'][Math.floor(rnd()*4)];
+  gc.globalAlpha=.22;gc.fillRect(rnd()*2048,rnd()*2048,.5+rnd()*3,.5+rnd()*2)
+ }
+ let soilTex=new T.CanvasTexture(groundCanvas);soilTex.colorSpace=T.SRGBColorSpace;soilTex.wrapS=soilTex.wrapT=T.RepeatWrapping;soilTex.repeat.set(1,1);
+ let soil=new T.Mesh(new T.PlaneGeometry(168,168),new T.MeshStandardMaterial({map:soilTex,roughness:1}));
+ soil.rotation.x=-Math.PI/2;soil.position.set(0,-.045,15);soil.receiveShadow=true;scene.add(soil);
  let leafCanvas=document.createElement('canvas');leafCanvas.width=leafCanvas.height=256;
  let lc=leafCanvas.getContext('2d');lc.fillStyle='#a7aa92';lc.fillRect(0,0,256,256);
  // Layered leaf shapes and veins give the crowns a finer canopy texture.
@@ -56,12 +64,12 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
    leafMats.set(col,new T.MeshStandardMaterial({color:col,map:leafTex,roughness:1}));
    sprayMats.set(col,new T.MeshStandardMaterial({color:col,map:sprayTex,roughness:1,alphaTest:.42,side:T.DoubleSide}))
   }
-  let o=new T.Mesh(new T.IcosahedronGeometry(1,3),leafMats.get(col));
-  o.position.set(x,y,z);o.scale.set(a*.77,b*.76,c*.77);scene.add(o);
-  for(let j=0;j<2;j++){
+  let o=new T.Mesh(new T.IcosahedronGeometry(1,1),leafMats.get(col));
+  o.position.set(x,y,z);o.scale.set(a*.81,b*.83,c*.81);scene.add(o);
+  for(let j=0;j<3;j++){
    let spray=new T.Mesh(sprayGeometry,sprayMats.get(col));
    spray.position.set(x,y+(j?.12:-.06)*b,z);spray.scale.set(a*1.22,b*1.12,c*1.22);
-   spray.rotation.order='YXZ';spray.rotation.y=j*Math.PI/2+rnd()*.4;spray.rotation.x=j?.45:-.3;
+   spray.rotation.order='YXZ';spray.rotation.y=j*Math.PI/2+rnd()*.4;spray.rotation.x=j===2?1.5:j?.45:-.3;
    scene.add(spray)
   }
   return o
@@ -78,120 +86,52 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
   st.beginPath();st.moveTo(x,y);st.bezierCurveTo(x+12,y-8,x+20,y+10,x+38,y+4);st.stroke()
  }
  let stoneTex=new T.CanvasTexture(stoneCanvas);stoneTex.colorSpace=T.SRGBColorSpace;stoneTex.anisotropy=4;
- // Broad approach and individually laid flagstones.
- for(let row=0;row<23;row++){
-  let z=12.4+row*1.55;
-  if(z>24&&z<30)continue;
-  for(let col=0;col<3;col++){
-   let x=(col-1)*1.55+(row%2?.12:-.12)+Math.sin((z-12)*.12)*.55;
-   let o=tile(x,-.005,z,1.51,.13,1.5,[0x989fa4,0xa3abb0,0xa9acab,0x8e989e][Math.floor(rnd()*4)]);
-   o.material.map=stoneTex;o.material.needsUpdate=true;o.rotation.y=(rnd()-.5)*.015
+ // Straight centre path with flush borders and a round stone apron.
+ const stone=(x,z,w,d,color,y=-.01)=>{
+  const slab=tile(x,y,z,w,.106,d,color);
+  slab.material.map=stoneTex;return slab
+ };
+ const paving=[0x858178,0x928e84,0x8b8980,0x969287];
+ for(let row=0;row<32;row++){
+  const z=13.75+(row+.5)*1.19;
+  for(let j=-1;j<=1;j++)stone(j*1.34,z,1.318,1.168,paving[Math.floor(rnd()*4)]);
+  for(const s of [-1,1])stone(s*2.13,z,.22,1.18,0x726e65)
+ }
+ // Tapered paving voussoirs around the tower and pond, with fine radial joints.
+ function courtRing(x,z,r,w,n,y,col){
+  const step=Math.PI*2/n;
+  for(let i=0;i<n;i++){
+   const slab=mesh(new T.RingGeometry(r,r+w,3,1,i*step+.002,step-.004),col[i%col.length],x,y,z);
+   slab.rotation.x=-Math.PI/2;slab.material.map=stoneTex;
   }
  }
- function roof(x,y,z,width,depth){
-  let slope=mesh(new T.CylinderGeometry(1,1,1,4),0x315848,x,y,z,scene,{roughness:.8});
-  // A wide, shallow hipped roof with raised eaves and tiled ridges.
-  slope.geometry.dispose();
-  let pos=[],idx=[];
-  for(let level=0;level<3;level++){
-   let w=[width/2,width*.44,width*.32][level],d=[depth/2,depth*.36,depth*.035][level],yy=[0,.15,1.1][level];
-   for(let [sx,sz] of [[-1,-1],[1,-1],[1,1],[-1,1]])pos.push(x+sx*w,y+yy+(level===0?.13:0),z+sz*d)
+ courtRing(tower.x,tower.z,.95,2.12,24,.054,[0xa59881,0xa79c86]);
+ courtRing(tower.x,tower.z,3.1,1.54,42,.058,[0xb5aa99,0xb1a593,0xafa393]);
+ courtRing(tower.x,tower.z,4.65,.26,48,.058,[0x7d7368]);
+ courtRing(pond.x,pond.z,4.5,1.28,45,.046,[0x94836f,0xa3907b,0x978471]);
+ // Quiet west courtyard, two shade trees in open square wells.
+ for(let ix=0;ix<12;ix++)for(let iz=0;iz<10;iz++){
+  if((ix===2||ix===3||ix===8||ix===9)&&(iz===4||iz===5))continue;
+  stone(-12+(ix-5.5)*1.13,32+(iz-4.5)*1.13,1.114,1.114,iz===0||iz===9||ix===0||ix===11?0xa19781:0xd3c4ab)
+ }
+ placeLandmarks(scene,navigation);
+ // One narrow stream runs along the east boundary. Its banks share the navigation curve.
+ const bank=[],faces=[];
+ for(let j=0;j<=332;j++){
+  const z=-68+j*.5,x=streamX(z),r=waterWidth(z);
+  bank.push(x-r,.015,z,x+r,.015,z);
+  if(j){const i=j*2;faces.push(i-2,i,i-1,i,i+1,i-1)}
+  if(Math.abs(z-bridge.z)<2.15)continue;
+  for(const sign of [-1,1]){
+   if(rnd()<.23)continue;
+   const radius=.14+rnd()*.18;
+   blob(x+sign*(r+rnd()*.16),.008,z,radius,.08+rnd()*.1,radius*1.32,j%3?0x797567:0x998971)
   }
-  for(let l=0;l<2;l++)for(let j=0;j<4;j++){let a=l*4+j,b=l*4+(j+1)%4;idx.push(a,b,a+4,b,b+4,a+4)}
-  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
-  slope.geometry=g;slope.position.set(0,0,0);slope.material.side=T.DoubleSide;
-  tile(x,y+1.12,z,width*.67,.16,.2,0x294b3b);
-  for(let s of [-1,1]){
-   tile(x,y+.03,z+s*depth*.49,width,.13,.14,0x294b3b);
-   for(let j=0;j<=Math.floor(width/.32);j++){
-    let xx=x-width*.48+j*(width*.96/Math.floor(width/.32));
-    rod([xx,y+.12,z+s*depth*.49],[x+(xx-x)*.66,y+1.1,z+s*depth*.035],.032,.025,0x456750)
-   }
-  }
+  if(j%2===0)blob(x+(rnd()-.5)*2,.021,z,.08+rnd()*.23,.006,.035,0x679689)
  }
- // Gate at the far end of the approach.
- for(let x of [-4.7,4.7]){
-  navigation.circle(x,32,.55);
-  tile(x,.12,32,1,.24,1,0x615847);
-  mesh(new T.CylinderGeometry(.24,.29,4.4,14),red,x,2.3,32);
-  tile(x,4.2,32,.8,.25,.8,gold)
- }
- tile(0,3.9,32,10.5,.38,.46,red);tile(0,4.4,32,11,.27,.53,wood);
- roof(0,4.5,32,12.4,3.5);
- // Temple front, open central doorway and decorated wooden lattice.
- for(let x of [-10,-3.15,3.15,10]){
-  navigation.circle(x,11.55,.48);
-  tile(x,.14,11.55,.85,.28,.85,0x625747);
-  mesh(new T.CylinderGeometry(.28,.34,5.8,16),red,x,3.08,11.55);
-  tile(x,5.8,11.55,.8,.26,.8,gold);
-  tile(x,6.03,11.55,1,.22,.85,0x357255)
- }
- tile(0,5.45,11.55,20.8,.46,.53,red);
- tile(0,5.84,11.55,21.2,.2,.62,0x357255);
- tile(0,6.1,11.55,21.8,.23,.72,gold);
- for(let x=-9.6;x<10;x+=.48){
-  tile(x,5.72,11.87,.22,.21,.22,0x397354);
-  tile(x,5.55,11.94,.12,.09,.13,gold)
- }
- for(let side of [-1,1]){
-  let cx=side*6.55;
-  tile(cx,.45,11.5,6.3,.9,.32,red);
-  tile(cx,4.93,11.5,6.3,.28,.32,red);
-  for(let x=cx-3;x<=cx+3;x+=.38)tile(x,2.96,11.5,.055,3.9,.12,wood);
-  for(let y=1.15;y<4.9;y+=.39)tile(cx,y,11.56,6.15,.055,.12,wood);
-  tile(cx,.91,11.58,6.2,.12,.25,gold)
- }
- roof(0,6.15,10.8,23.2,5.2);
- makePlaque({scene,box});
- // River crosses the courtyard. The central arched timber bridge joins the path.
- let water=mesh(new T.PlaneGeometry(60,3.7),0x479ea6,0,.035,27,scene,{roughness:.22,metalness:.23});
- water.rotation.x=-Math.PI/2;
- for(let x=-29;x<=29;x+=.9){
-  for(let z of [25.1,28.9])blob(x,.06,z,.48,.17,.28,0x777466,0);
- }
- for(let j=0;j<=22;j++){
-  let z=24.1+j*.26,y=.14+Math.sin(j/22*Math.PI)*.55;
-  tile(0,y,z,3.7,.14,.25,wood);
-  if(j%3===0)for(let x of [-1.8,1.8]){
-   tile(x,y+.42,z,.11,.9,.11,red);
-   if(j<22){let y2=.14+Math.sin((j+3)/22*Math.PI)*.55;rod([x,y+.82,z],[x,y2+.82,z+.78],.065,.065,red)}
-  }
- }
- // Lotus pond with pads, blossoms and shoreline stones.
- navigation.rect(-8,19,8.2,6.5);
- let pond=mesh(new T.CircleGeometry(1,48),0x419e92,-8,.035,19,scene,{roughness:.28,metalness:.2});
- pond.rotation.x=-Math.PI/2;pond.scale.set(4.1,3.25,1);
- for(let j=0;j<36;j++){
-  let a=j*Math.PI*2/36;
-  blob(-8+Math.cos(a)*4.1,.07,19+Math.sin(a)*3.25,.45,.23,.4,0x797668,1)
- }
- for(let j=0;j<18;j++){
-  let a=rnd()*6.28,r=Math.sqrt(rnd()),x=-8+Math.cos(a)*3.4*r,z=19+Math.sin(a)*2.6*r;
-  let pad=mesh(new T.CylinderGeometry(.27,.27,.035,16),j%2?0x66a262:0x90b956,x,.075,z);
-  if(j%4===0)for(let k=0;k<7;k++){
-   let q=k*6.28/7,petal=blob(x+Math.cos(q)*.11,.19,z+Math.sin(q)*.11,.075,.18,.075,0xf1a2aa,1);
-   petal.rotation.z=-Math.cos(q)*.4
-  }
- }
- // Bell pavilion beside the approach.
- let bx=8,bz=19.5;
- navigation.rect(bx,bz,5,4.8);
- tile(bx,.13,bz,5,.26,4.8,0x696456);
- for(let x of [bx-2,bx+2])for(let z of [bz-1.9,bz+1.9]){
-  tile(x,.34,z,.52,.2,.52,0x645b4a);
-  mesh(new T.CylinderGeometry(.15,.2,3.6,12),wood,x,2.2,z)
- }
- tile(bx,3.9,bz,4.8,.27,4.4,wood);roof(bx,4.05,bz,5.7,5.2);
- rod([bx,3.9,bz],[bx,3.35,bz],.09,.09,gold);
- let bellPts=[[.08,1.25],[.32,1.21],[.47,1.06],[.51,.72],[.58,.3],[.72,.05],[.72,0],[.61,.02]].map(([x,y])=>new T.Vector2(x,y));
- mesh(new T.LatheGeometry(bellPts,32),0x527b66,bx,2.15,bz,scene,{metalness:.65,roughness:.35,side:T.DoubleSide});
- for(let y of [2.24,2.4,3.13]){
-  let ring=mesh(new T.TorusGeometry(y<2.3?.7:y<2.5?.61:.48,.027,8,32),gold,bx,y,bz);
-  ring.rotation.x=Math.PI/2
- }
- for(let j=0;j<20;j++){
-  let a=j*6.28/20;blob(bx+Math.sin(a)*.5,2.89,bz+Math.cos(a)*.5,.045,.06,.045,gold,1)
- }
+ const creek=new T.BufferGeometry();
+ creek.setAttribute('position',new T.Float32BufferAttribute(bank,3));creek.setIndex(faces);creek.computeVertexNormals();
+ mesh(creek,0x155957,0,0,0,scene,{roughness:.35});
  // A soft contact shadow keeps the benches grounded beyond the sun shadow map.
  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=64;
  const shade=shadowCanvas.getContext('2d');shade.scale(2,1);
@@ -210,32 +150,75 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
   tile(x,.94,z-.25,1.8,.19,.10,wood);
   tile(x,1.038,z-.25,1.83,.025,.12,0xab663e)
  }
- // Branches and clustered autumn crowns.
- const leaves=[0xcd4a28,0xdb7027,0xe8ad36,0x82a055,0xbbb437];
- for(let s of [-1,1])for(let row=0;row<2;row++)for(let z=13;z<49;z+=4.7){
-  let x=s*(5.2+row*8+rnd()*1.6),zz=z+rnd()*1.5,h=3.5+rnd()*2.4;
-  if(benches.some(b=>Math.abs(x-b.x)<1.9&&Math.abs(zz-b.z)<1.55))continue;
-  if((x<0&&x>-13&&zz>14&&zz<24)||(x>0&&x<13&&zz>15&&zz<24)||(zz>24&&zz<30))continue;
-  navigation.circle(x,zz,.27);
-  rod([x,0,zz],[x+s*.18,h,zz],.23,.1,wood);
-  for(let j=0;j<4;j++){
-   let a=j*Math.PI/2+rnd()*.5,xx=x+Math.cos(a)*1.1,zzz=zz+Math.sin(a)*1.1,yy=h+rnd()*.8;
-   rod([x,h*.58,zz],[xx,yy,zzz],.09,.035,wood);
-   let leaf=leaves[Math.floor(rnd()*leaves.length)];
-   canopy(xx,yy,zzz,1.35,.95,1.35,leaf);
-   for(let k=0;k<5;k++){let q=k*6.28/5;canopy(xx+Math.cos(q)*.95,yy+(rnd()-.5)*.6,zzz+Math.sin(q)*.95,.65,.56,.65,leaf)}
+ // Separated maple crowns leave the paths, river and architecture legible.
+ const leaves=[0xe33f22,0xc93525,0xec7026,0xfab53b,0x96a44c,0xc24023,0xb3281e,0x798b4e];
+ const planted=[];
+ function tree(x,z,size,col){
+  const h=size*(3.8+rnd()*.88);
+  planted.push([x,z]);
+  if(Math.abs(x)<31&&z<53&&z> -10)navigation.circle(x,z,.24*size);
+  const drift=(rnd()-.5)*.45;
+  rod([x,-.09,z],[x+drift,h,z],.17*size,.071*size,0x60331e);
+  const count=size>.92?6:4;
+  for(let i=0;i<count;i++){
+   const a=2*Math.PI*i/count+.32*rnd(),r=(.55+.7*rnd())*size;
+   const xx=x+Math.cos(a)*r,zz=z+Math.sin(a)*r,y=h+(.3+rnd()*1.15)*size;
+   rod([x+drift*.52,h*.51,z],[xx,y,zz],.082*size,.025*size,0x60331e);
+   canopy(xx,y,zz,1.38*size,1.12*size,1.28*size,col);
   }
-  blob(x,.015,zz,1.5,.045,1.5,0x777046,1)
+  canopy(x+drift,h+size*1.52,z,1.67*size,1.27*size,1.59*size,col)
  }
- // Trees framing the entrance and the pavilion.
- for(let [x,z,col] of [[-5,14,0xdc6329],[5,14,0xd4452f],[-13,18,0xa53923],[13,18,0xc48629],[-6.8,23.7,0xe5aa39],[6.8,23.7,0xa73e23]]){
-  let h=4.7+rnd();
-  navigation.circle(x,z,.28);
-  rod([x,0,z],[x+.16,h,z],.24,.1,wood);
-  for(let j=0;j<7;j++){
-   let a=j*6.28/7,xx=x+Math.cos(a)*1.05,zz=z+Math.sin(a)*1.05,yy=h+(rnd()-.5)*1.2;
-   rod([x,h*.65,z],[xx,yy,zz],.09,.035,wood);
-   canopy(xx,yy,zz,1.12,.85,1.12,col)
+ for(const [x,z,k,c] of [
+  [-15.39,32,1,0xc63219],[-8.61,32,.84,0xdc7a23],
+  [-11.95,13.35,1.12,0xb7301a],[12.75,12.9,.95,0xbc321f],
+  [-21.7,18,.9,0xdb702d],[-7,21,.7,0xe6a634],[15.6,18.9,.83,0xd53d22],
+  [-19.7,26,.96,0xc43924],[4.95,23,.55,0xe59425],[5.45,36,.6,0xb0301a],
+  [15.9,38.8,.8,0xd69220],[-7.7,42.4,.94,0xd15e25],[6.2,41,.86,0xbc3320],
+  [-16,44.6,1.05,0x87944e],[17.6,50.6,.98,0xd57424],[-25,36,1,0x7d9149],
+  [-11,23,.54,0xdb4b23],[-5.2,25,.48,0x7d8c40],[-5.4,16.3,.77,0xb73323],
+  [-18,2,.84,0xc42d17],[-16,-6,1.06,0xf39a24],[14.7,-3,.91,0xb92e21],[14,-10,.77,0xea6230],
+  [-20.5,-11,1,0xe25a1a],[13.6,27,.69,0xe2481e],[16.5,30.1,.53,0x798d44],
+  [6.6,29,.42,0xe08832],[-6.3,38.7,.5,0xe5ab28],[18.1,42.2,.74,0xe28819],
+  [-21.3,41,.67,0xcd471a],[-23.8,29.4,.81,0xd48234],[-10,48.8,1.04,0x748839],
+  [-5.8,51.2,.83,0xd85229],[6.1,51,.83,0xe7961e],[26.5,33,.79,0xe3371b]
+ ])tree(x,z,k,c);
+ // A deliberately porous woodland edge. Keep the riverbank and bridge landings clear.
+ for(let i=0;i<1400&&planted.length<226;i++){
+  const x=rnd()*87-43.5,z=rnd()*113-42;
+  if(Math.abs(x-streamX(z))<3.4||Math.abs(z-24)<3.8&&x>15&&x<31)continue;
+  if(Math.abs(x)<24&&z> -18&&z<53)continue;
+  if(Math.abs(x)<5.5&&z>45&&z<58)continue;
+  if(x>23&&x<29&&z>0&&z<46)continue;
+  if(planted.some(([a,b])=>Math.hypot(a-x,b-z)<4.34))continue;
+  tree(x,z,.71+.59*rnd(),leaves[Math.floor(rnd()*leaves.length)])
+ }
+ // Extend the background forest upstream, beyond the visible horizon of the atlas.
+ for(let j=0;j<7;j++)for(let k=0;k<18;k++){
+  const x=(k-8.5)*6+(rnd()-.5)*3.5,z=-43-j*4.7-rnd()*2.1;
+  if(Math.abs(x-streamX(z))<3.1||planted.some(([a,b])=>Math.hypot(x-a,z-b)<3.5))continue;
+  const h=3+rnd()*3.1;
+  rod([x,0,z],[x,h,z],.19,.09,wood);
+  const col=leaves[Math.floor(rnd()*leaves.length)];
+  for(let i=0;i<3;i++)canopy(x+1.3*Math.sin(i*2),h+rnd(),z+1.3*Math.cos(i*2),2.46,2.04,2.46,col)
+ }
+ for(let i=0;i<41;i++){
+  let x=-24+rnd()*5,z=6.8+rnd()*5.4,h=2.9+rnd()*3.75;
+  rod([x,0,z],[x,h,z],.064,.033,0x637537);navigation.circle(x,z,.09);
+  for(let j=0;j<5;j++){
+   const a=j*2+i;
+   let sprig=blob(x+.33*Math.cos(a),h-j*.42,z+.33*Math.sin(a),.52,.085,.13,0x608038);
+   sprig.rotation.y=-a;sprig.rotation.z=.6
+  }
+ }
+ // Group small garden rocks and planting in two beds along the west paving.
+ for(const [x,z] of [[-15.39,32],[-8.61,32]]){
+  for(let i=0;i<20;i++){
+   const a=i*Math.PI/10;
+   blob(x+.89*Math.cos(a),.075,z+.89*Math.sin(a),.18,.16,.18,0x756d53)
+  }
+  for(let i=0;i<11;i++){
+   const a=i*2.4;
+   blob(x+.57*Math.cos(a),.13,z+.57*Math.sin(a),.26,.19,.27,i%2?0x75803d:0x909841,1)
   }
  }
  // Fallen maple leaves collect along the path and under the trees.
@@ -246,21 +229,19 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
  fallen.setIndex([0,1,2,0,2,3,0,3,4,0,4,5]);fallen.computeVertexNormals();
  for(let i=0;i<620;i++){
   let z=12+rnd()*35,x=(rnd()>.5?1:-1)*(2.25+Math.pow(rnd(),1.7)*18);
-  if(z>24&&z<30&&Math.abs(x)<2.1)continue;
+  if(blockedBank(x,z)||Math.hypot(x-pond.x,z-pond.z)<4.2)continue;
   let col=[0xa85b28,0xc48b36,0x9a4825,0xb49749][Math.floor(rnd()*4)];
   let leaf=mesh(fallen,col,x,.015+rnd()*.012,z,scene,{side:T.DoubleSide});
   leaf.rotation.y=rnd()*Math.PI*2;let size=.55+rnd()*.65;leaf.scale.setScalar(size)
  }
- for(let i=0;i<130;i++){
-  let x=(rnd()>.5?1:-1)*(4.5+rnd()*20),z=12+rnd()*36;
-  if(rnd()>.55){
-   let a=.18+rnd()*.3,b=.13+rnd()*.2,c=.18+rnd()*.3;
-   if(benches.some(b=>Math.abs(x-b.x)<1.9&&Math.abs(z-b.z)<1.55))continue;
-   blob(x,.08,z,a,b,c,0x747354,0);navigation.circle(x,z,Math.max(a,c)*.8)
-  }
-  else{
-   let g=mesh(new T.ConeGeometry(.055,.25+rnd()*.22,3),0x64703b,x,.15,z,scene,{flatShading:true});
-   g.rotation.z=(rnd()-.5)*.5
+ // Fine grass and small stones at the foot of the trees, away from the paving.
+ for(const [x,z] of planted){
+  if(z< -28||z>57||Math.abs(x)>39)continue;
+  if(x>-19&&x< -5&&z>26&&z<38)continue;
+  for(let j=0;j<9;j++){
+   const a=rnd()*6.28,r=.25+rnd()*1.2,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;
+   if(j===0)blob(px,.012,pz,.21,.12,.18,0x766e58);
+   else mesh(new T.ConeGeometry(.055,.21+rnd()*.23,3),0x78804b,px,.078,pz).rotation.z=rnd()-.5
   }
  }
  // Three continuous ridgelines in cool daylight, further peaks softened by scene fog.
@@ -278,6 +259,6 @@ export function buildCourtyard({scene,mesh,box,rod,navigation}){
    }
   }
   const ridge=new T.BufferGeometry();ridge.setAttribute('position',new T.Float32BufferAttribute(vertices,3));ridge.setIndex(indices);ridge.computeVertexNormals();
-  scene.add(new T.Mesh(ridge,new T.MeshBasicMaterial({color:[0x66987f,0x6599a2,0x8bbacb][layer],side:T.DoubleSide,toneMapped:false})))
+  const silhouette=new T.Mesh(ridge,new T.MeshBasicMaterial({color:[0x66987f,0x6599a2,0x8bbacb][layer],side:T.DoubleSide,toneMapped:false}));silhouette.name='mountain';scene.add(silhouette)
  }
 }
